@@ -149,6 +149,10 @@
         /* safety cap: logo never larger than this, even if style.css fails to load */
         .site-logo img { max-width: 180px; height: auto; }
         .site-footer .footer-brand img { max-width: 180px; height: auto; }
+        .ts-social { display: flex; gap: 10px; margin-top: 16px; }
+        .ts-social a { display: inline-flex; align-items: center; justify-content: center; width: 38px; height: 38px; border: 1px solid #e5e1db; border-radius: 50%; color: #171717 !important; background: #fff; text-decoration: none; transition: background .2s ease, border-color .2s ease, color .2s ease, transform .2s ease; }
+        .ts-social a:hover { background: #eef6ff; border-color: #73a9ea; color: #4d8fe0 !important; transform: translateY(-2px); }
+        .ts-social svg { width: 17px; height: 17px; }
     </style>
 </head>
 
@@ -258,6 +262,7 @@
         <div class="footer-brand">
             <img src="images/tatsyafira-logo.png" alt="Tatsyafira">
             <p>Menulis. Mengajar. Bertumbuh.</p>
+            <div class="ts-social" aria-label="Media sosial Tatsyafira"><a href="https://www.instagram.com/tatsyafira" target="_blank" rel="noopener" aria-label="Instagram @tatsyafira"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.4" cy="6.6" r="1.2" fill="currentColor"/></svg></a><a href="https://www.tiktok.com/@tatsyafira" target="_blank" rel="noopener" aria-label="TikTok @tatsyafira"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.6 3c.4 2.3 1.8 3.8 4.1 4v3.1c-1.5.1-2.9-.4-4.1-1.2v6.3c0 3.6-2.6 5.8-5.7 5.8-3.4 0-5.6-2.6-5.6-5.6 0-3.4 3-6 6.5-5.5v3.2c-1.6-.4-3.4.6-3.4 2.3 0 1.4 1.1 2.5 2.5 2.5 1.5 0 2.6-1 2.6-2.9V3h3.1z"/></svg></a><a href="https://www.linkedin.com/in/tatjanasyafira/" target="_blank" rel="noopener" aria-label="LinkedIn Tatjana Syafira"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4.5 9h3.2v11H4.5zM6.1 3.6a1.9 1.9 0 1 1 0 3.8 1.9 1.9 0 0 1 0-3.8zM10 9h3.1v1.6c.5-.9 1.6-1.9 3.4-1.9 3.4 0 4 2.2 4 5.1V20h-3.2v-5.5c0-1.3 0-3-1.8-3s-2.2 1.4-2.2 2.9V20H10z"/></svg></a></div>
         </div>
         <div class="footer-links">
             <a href="catatan.html">Catatan</a>

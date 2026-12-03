@@ -9,7 +9,7 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 
     <style>
@@ -281,6 +281,69 @@
         /* safety cap: logo never larger than this, even if style.css fails to load */
         .site-logo img { max-width: 180px; height: auto; }
         .site-footer .footer-brand img { max-width: 180px; height: auto; }
+        .bj-story { position: relative; overflow: hidden; display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 50px; align-items: center; margin-bottom: 18px; padding: 50px; border-radius: 32px; background: var(--bj-ink); color: #fff; }
+        .bj-story::before { content: ""; position: absolute; width: 420px; height: 420px; right: -120px; top: -200px; border-radius: 50%; background: radial-gradient(circle, rgba(115,169,234,.45), transparent 65%); }
+        .bj-story > * { position: relative; }
+        .bj-story-kicker { margin: 0 0 14px; font-family: "Caveat", cursive; font-size: 26px; color: var(--bj-yellow); }
+        .bj-story h3 { margin: 0; font-family: "Playfair Display", Georgia, serif; font-size: clamp(28px, 3vw, 40px); font-weight: 500; line-height: 1.15; letter-spacing: -.5px; }
+        .bj-story h3 em { color: #bcd8fb; font-weight: 400; }
+        .bj-story-text > p:last-child { margin: 18px 0 0; color: rgba(255,255,255,.72); font-size: 16px; line-height: 1.8; }
+        .bj-story-text strong { color: #fff; }
+        .bj-score { display: flex; flex-direction: column; padding: 30px; border-radius: 24px; background: var(--bj-ivory); color: var(--bj-ink); transform: rotate(2deg); box-shadow: 0 24px 50px rgba(0,0,0,.3); }
+        .bj-score-label { color: var(--bj-muted); font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; }
+        .bj-score strong { margin: 10px 0 4px; font-family: "Playfair Display", Georgia, serif; font-size: 84px; font-weight: 500; line-height: 1; letter-spacing: -3px; color: var(--bj-blue-dark); }
+        .bj-score strong small { margin-left: 4px; font-size: 28px; letter-spacing: 0; color: var(--bj-muted); }
+        .bj-score-eq { font-size: 15px; color: #5f5b56; }
+        .bj-score-eq b { color: var(--bj-ink); }
+        .bj-score-bar { height: 8px; margin: 20px 0 10px; border-radius: 99px; background: var(--bj-blue-soft); overflow: hidden; }
+        .bj-score-bar i { display: block; width: 91.6%; height: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--bj-blue), var(--bj-blue-dark)); }
+        .bj-score-cefr { color: var(--bj-muted); font-size: 12px; font-weight: 600; }
+        .bj-exam-who { color: var(--bj-muted); font-size: 12px; font-weight: 600; }
+        .bj-exam h3 em { font-weight: 400; }
+        .bj-exam--toefl h3 em { color: var(--bj-blue-dark); }
+        .bj-exam--ielts h3 em { color: var(--bj-red); }
+        .bj-exam-facts { margin: 0 0 24px; padding: 0; list-style: none; }
+        .bj-exam-facts li { display: grid; grid-template-columns: 110px 1fr; gap: 12px; padding: 12px 0; border-top: 1px solid rgba(0,0,0,.07); font-size: 14px; line-height: 1.5; }
+        .bj-exam-facts b { color: var(--bj-muted); font-size: 12px; font-weight: 700; letter-spacing: .5px; text-transform: uppercase; padding-top: 2px; }
+        .bj-exam-mock { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-top: auto; padding: 14px 16px; border-radius: 16px; background: rgba(255,255,255,.85); font-size: 13px; }
+        .bj-path { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin: 18px 0 0; padding: 0; list-style: none; }
+        .bj-path li { display: flex; flex-direction: column; gap: 10px; padding: 26px; border: 1px solid var(--bj-line); border-radius: 24px; background: #fff; }
+        .bj-path li > span { font-family: "Playfair Display", Georgia, serif; font-size: 30px; font-style: italic; color: var(--bj-blue-dark); line-height: 1; }
+        .bj-path li div { color: var(--bj-muted); font-size: 14px; line-height: 1.6; }
+        .bj-path li b { display: block; margin-bottom: 4px; color: var(--bj-ink); font-size: 16px; }
+        .bj-path li a { margin-top: auto; color: var(--bj-ink); font-size: 14px; font-weight: 700; text-decoration: none; }
+        .bj-path li a:hover { color: var(--bj-blue-dark); }
+        @media (max-width: 1050px) { .bj-story { grid-template-columns: 1fr; gap: 34px; } .bj-score { max-width: 340px; } }
+        @media (max-width: 760px) {
+            .bj-story { padding: 32px 22px; border-radius: 26px; }
+            .bj-score { transform: rotate(1.5deg); }
+            .bj-score strong { font-size: 68px; }
+            .bj-exam-facts li { grid-template-columns: 1fr; gap: 2px; }
+            .bj-path { grid-template-columns: 1fr; }
+        }
+        .ts-social { display: flex; gap: 10px; margin-top: 16px; }
+        .ts-social a { display: inline-flex; align-items: center; justify-content: center; width: 38px; height: 38px; border: 1px solid #e5e1db; border-radius: 50%; color: #171717 !important; background: #fff; text-decoration: none; transition: background .2s ease, border-color .2s ease, color .2s ease, transform .2s ease; }
+        .ts-social a:hover { background: #eef6ff; border-color: #73a9ea; color: #4d8fe0 !important; transform: translateY(-2px); }
+        .ts-social svg { width: 17px; height: 17px; }
+        .bj-story { grid-template-columns: minmax(0, 1fr) 360px !important; }
+        .bj-story-visual { position: relative; padding: 0 0 64px 60px; }
+        .bj-story-photo { position: relative; margin: 0; padding: 12px 12px 44px; background: #fff; border-radius: 6px; transform: rotate(-3deg); box-shadow: 0 24px 50px rgba(0,0,0,.35); }
+        .bj-story-photo::before { content: ""; position: absolute; z-index: 1; top: -12px; left: 50%; width: 96px; height: 26px; margin-left: -48px; background: rgba(247,232,173,.85); transform: rotate(2deg); }
+        .bj-story-photo img { display: block; width: 100%; aspect-ratio: 1 / 1.1; object-fit: cover; object-position: center 30%; border-radius: 2px; }
+        .bj-story-photo figcaption { position: absolute; left: 0; right: 18px; bottom: 8px; text-align: right; font-family: "Caveat", cursive; font-size: 24px; color: var(--bj-ink); }
+        .bj-story-visual .bj-score { position: absolute; left: 0; bottom: 0; width: 240px; padding: 20px 22px; transform: rotate(3deg); }
+        .bj-story-visual .bj-score strong { font-size: 60px; margin: 6px 0 2px; }
+        .bj-story-visual .bj-score strong small { font-size: 22px; }
+        .bj-story-visual .bj-score-bar { margin: 14px 0 8px; }
+        .bj-prep-cta { margin-top: 34px; text-align: center; }
+        .bj-prep-cta .bj-btn { padding: 18px 30px; font-size: 15px; }
+        @media (max-width: 1050px) { .bj-story { grid-template-columns: 1fr !important; } .bj-story-visual { max-width: 380px; } }
+        @media (max-width: 760px) {
+            .bj-story-visual { padding: 0 0 80px 40px; margin: 0 auto; width: 100%; max-width: 320px; }
+            .bj-story-visual .bj-score { left: -6px; width: 200px; padding: 16px 18px; }
+            .bj-story-visual .bj-score strong { font-size: 46px; }
+            .bj-prep-cta .bj-btn, #test-prep .bj-head .bj-btn { width: 100%; }
+        }
     </style>
 </head>
 
@@ -528,35 +591,65 @@
             <div class="bj-head bj-reveal">
                 <div>
                     <p class="bj-eyebrow">04 / Persiapan TOEFL &amp; IELTS</p>
-                    <h2 class="bj-h2">Full mock <em>exam.</em></h2>
-                    <p class="bj-sub">Latihan dengan format lengkap empat section, lalu lihat perkiraan skormu sebelum tes yang sebenarnya.</p>
+                    <h2 class="bj-h2">Belajar <em>TOEFL &amp; IELTS.</em></h2>
+                    <p class="bj-sub">Sertifikat bahasa Inggris internasional adalah kunci pertama untuk program exchange, beasiswa, dan kuliah di luar negeri.</p>
                 </div>
-                <a href="test-prep.html" class="bj-btn bj-btn--ghost">Buka halaman Test Prep →</a>
+                <a href="test-prep.html" class="bj-btn">Kenali &amp; latihan TOEFL/IELTS →</a>
             </div>
+
+            <div class="bj-story bj-reveal">
+                <div class="bj-story-text">
+                    <p class="bj-story-kicker">Cerita aku</p>
+                    <h3>Alasanku bisa diterima di banyak program &amp; beasiswa? <em>Aku ambil TOEFL iBT dulu.</em></h3>
+                    <p>Hampir semua program internasional yang aku ikuti (dari exchange sampai konferensi di Eropa) meminta bukti kemampuan bahasa Inggris. Skor TOEFL iBT-ku jadi tiket yang membuka pintu-pintu itu. Sertifikasi ini juga bisa membuka banyak peluang ke luar negeri <strong>buat kamu</strong>.</p>
+                </div>
+                <div class="bj-story-visual">
+                <figure class="bj-story-photo"><img src="images/syafira.jpg" alt="Tatsyafira di depan Big Ben, London" loading="lazy"><figcaption>London ✦</figcaption></figure>
+                <div class="bj-score" aria-label="Skor TOEFL iBT Tatsyafira: 110 dari 120, setara IELTS 8.0">
+                    <span class="bj-score-label">TOEFL iBT · Tatsyafira</span>
+                    <strong>110<small>/120</small></strong>
+                    <span class="bj-score-eq">≈ setara <b>IELTS 8.0</b></span>
+                    <span class="bj-score-bar"><i></i></span>
+                    <span class="bj-score-cefr">Level C1, Advanced</span>
+                </div>
+                </div>
+            </div>
+
             <div class="bj-prep-grid">
                 <article class="bj-exam bj-exam--toefl bj-reveal">
-                    <div class="bj-exam-top"><span class="bj-exam-badge">TOEFL iBT</span><span class="bj-tag bj-tag--pro">🔒 Full Access</span></div>
-                    <h3>10 TOEFL iBT<br>Mock Exams</h3>
-                    <p>Reading, Listening, Writing, dan Speaking dengan format terbaru, lengkap dengan prediksi band skor 1–6 di akhir.</p>
-                    <div class="bj-exam-stats"><div><strong>10</strong><span>mock</span></div><div><strong>4</strong><span>section</span></div><div><strong>1–6</strong><span>band skor</span></div></div>
-                    <div class="bj-exam-actions">
-                        <a href="toefl-mock-test.html#mock-1" class="bj-btn">Mulai TOEFL Mock 1 →</a>
-                        <a href="#full-access" class="bj-btn bj-btn--ghost">Belum punya akses?</a>
-                    </div>
+                    <div class="bj-exam-top"><span class="bj-exam-badge">TOEFL iBT</span><span class="bj-exam-who">🇺🇸 dibuat oleh ETS</span></div>
+                    <h3>Kenali <em>TOEFL iBT</em></h3>
+                    <p>Tes bahasa Inggris akademik berbasis komputer. Banyak dipakai untuk kampus di Amerika, beasiswa, dan program exchange.</p>
+                    <ul class="bj-exam-facts">
+                        <li><b>Section</b>Reading, Listening, Writing, Speaking</li>
+                        <li><b>Skor</b>band 1–6 (dulu skala 0–120)</li>
+                        <li><b>Cocok untuk</b>kuliah &amp; exchange ke AS, beasiswa global</li>
+                    </ul>
+                    <div class="bj-exam-mock"><span>✦ Latihan: <b>10 mock exam lengkap</b></span><span class="bj-tag bj-tag--pro">🔒 Full Access</span></div>
                 </article>
                 <article class="bj-exam bj-exam--ielts bj-reveal">
-                    <div class="bj-exam-top"><span class="bj-exam-badge">IELTS Academic</span><span class="bj-tag bj-tag--pro">🔒 Full Access</span></div>
-                    <h3>10 IELTS Academic<br>Mock Exams</h3>
-                    <p>Listening, Reading, Writing, dan Speaking dengan format seperti tes asli, lengkap dengan perkiraan band score 0–9.</p>
-                    <div class="bj-exam-stats"><div><strong>10</strong><span>mock</span></div><div><strong>4</strong><span>section</span></div><div><strong>0–9</strong><span>band</span></div></div>
-                    <div class="bj-exam-actions">
-                        <a href="ielts-mock-test.html#mock-1" class="bj-btn">Mulai IELTS Mock 1 →</a>
-                        <a href="#full-access" class="bj-btn bj-btn--ghost">Belum punya akses?</a>
-                    </div>
+                    <div class="bj-exam-top"><span class="bj-exam-badge">IELTS Academic</span><span class="bj-exam-who">🇬🇧 British Council · IDP</span></div>
+                    <h3>Kenali <em>IELTS Academic</em></h3>
+                    <p>Tes bahasa Inggris akademik dengan speaking tatap muka bersama examiner. Populer untuk Inggris, Eropa, dan Australia.</p>
+                    <ul class="bj-exam-facts">
+                        <li><b>Section</b>Listening, Reading, Writing, Speaking</li>
+                        <li><b>Skor</b>band 0–9</li>
+                        <li><b>Cocok untuk</b>Inggris, Eropa, Australia, beasiswa LPDP &amp; Chevening</li>
+                    </ul>
+                    <div class="bj-exam-mock"><span>✦ Latihan: <b>10 mock exam lengkap</b></span><span class="bj-tag bj-tag--pro">🔒 Full Access</span></div>
                 </article>
             </div>
-            <p class="bj-prep-note">Halaman ini dikunci dengan password yang kamu dapat setelah membeli <a href="#full-access">Full Access</a>.<br>
-                Mock exam ditulis sendiri oleh Tatsyafira dengan meniru format tes; tidak berafiliasi dengan ETS maupun IELTS.</p>
+
+            <ol class="bj-path bj-reveal" aria-label="Cara mulai persiapan">
+                <li><span>01</span><div><b>Cek levelmu dulu</b>Gratis, 20 soal. Tahu posisimu sebelum mulai.</div><a href="tes-level.html">Tes level →</a></li>
+                <li><span>02</span><div><b>Perkuat dasarnya</b>Grammar &amp; speaking adalah fondasi skor tinggi.</div><a href="#kelas">Lihat kelas →</a></li>
+                <li><span>03</span><div><b>Latihan mock exam</b>Format lengkap 4 section + perkiraan skor.</div><a href="test-prep.html">Mulai latihan →</a></li>
+            </ol>
+
+            <div class="bj-prep-cta bj-reveal"><a href="test-prep.html" class="bj-btn">Kenali &amp; latihan TOEFL/IELTS →</a></div>
+
+            <p class="bj-prep-note">Mock exam bisa dibuka dengan password yang kamu dapat setelah membeli <a href="#full-access">Full Access</a>.<br>
+                Ditulis sendiri oleh Tatsyafira dengan meniru format tes; tidak berafiliasi dengan ETS maupun IELTS.</p>
         </div>
     </section>
 
@@ -658,6 +751,7 @@
         <div class="footer-brand">
             <img src="images/tatsyafira-logo.png" alt="Tatsyafira">
             <p>Menulis. Mengajar. Bertumbuh.</p>
+            <div class="ts-social" aria-label="Media sosial Tatsyafira"><a href="https://www.instagram.com/tatsyafira" target="_blank" rel="noopener" aria-label="Instagram @tatsyafira"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.4" cy="6.6" r="1.2" fill="currentColor"/></svg></a><a href="https://www.tiktok.com/@tatsyafira" target="_blank" rel="noopener" aria-label="TikTok @tatsyafira"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.6 3c.4 2.3 1.8 3.8 4.1 4v3.1c-1.5.1-2.9-.4-4.1-1.2v6.3c0 3.6-2.6 5.8-5.7 5.8-3.4 0-5.6-2.6-5.6-5.6 0-3.4 3-6 6.5-5.5v3.2c-1.6-.4-3.4.6-3.4 2.3 0 1.4 1.1 2.5 2.5 2.5 1.5 0 2.6-1 2.6-2.9V3h3.1z"/></svg></a><a href="https://www.linkedin.com/in/tatjanasyafira/" target="_blank" rel="noopener" aria-label="LinkedIn Tatjana Syafira"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4.5 9h3.2v11H4.5zM6.1 3.6a1.9 1.9 0 1 1 0 3.8 1.9 1.9 0 0 1 0-3.8zM10 9h3.1v1.6c.5-.9 1.6-1.9 3.4-1.9 3.4 0 4 2.2 4 5.1V20h-3.2v-5.5c0-1.3 0-3-1.8-3s-2.2 1.4-2.2 2.9V20H10z"/></svg></a></div>
         </div>
         <div class="footer-links">
             <a href="catatan.html">Catatan</a>
