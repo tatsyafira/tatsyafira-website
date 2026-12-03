@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tes Level Bahasa Inggris Gratis — Tatsyafira</title>
+    <meta name="description" content="Tes level bahasa Inggris gratis dari Tatsyafira: 20 soal grammar, hasil level CEFR (A1–C1), analisis tenses, subject–verb agreement, preposition, conditional, dan passive voice, plus rekomendasi kelas.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        :root {
+            --lv-ivory: #fffdfa; --lv-white: #fff; --lv-ink: #171717; --lv-muted: #77736d; --lv-line: #e5e1db;
+            --lv-blue: #73a9ea; --lv-blue-dark: #4d8fe0; --lv-blue-pale: #eef6ff; --lv-blue-soft: #dcecff;
+            --lv-yellow: #f7e8ad; --lv-pink: #f4dce6; --lv-green: #e2eee5;
+            --lv-good: #3f9a68; --lv-mid: #d39a2c; --lv-bad: #c9566e;
+        }
+        .lv-page { position: relative; overflow: hidden; background: var(--lv-ivory); color: var(--lv-ink); font-family: "DM Sans", sans-serif; }
+        .lv-page *, .lv-page *::before, .lv-page *::after { box-sizing: border-box; }
+        .lv-page a { color: inherit; }
+
+        /* ---------- layout ---------- */
+        .lv-wrap {
+            min-height: 100vh; padding: 130px 7vw 100px;
+            background:
+                radial-gradient(ellipse at 20% 15%, rgba(220,236,255,.9), transparent 35%),
+                radial-gradient(ellipse at 85% 30%, rgba(244,220,230,.55), transparent 30%),
+                radial-gradient(ellipse at 60% 90%, rgba(247,232,173,.3), transparent 30%),
+                var(--lv-ivory);
+        }
+        .lv-inner { max-width: 860px; margin: 0 auto; }
+        .lv-back { display: inline-flex; gap: 8px; margin-bottom: 26px; color: var(--lv-muted); font-size: 13px; font-weight: 600; text-decoration: none; }
+        .lv-back:hover { color: var(--lv-blue-dark); }
+        .lv-eyebrow { display: inline-flex; align-items: center; gap: 10px; margin: 0 0 18px; color: var(--lv-muted); font-size: 11px; font-weight: 700; letter-spacing: 3px; }
+        .lv-eyebrow::before { content: ""; width: 34px; height: 1px; background: var(--lv-blue-dark); }
+        .lv-card { padding: 44px; border: 1px solid rgba(0,0,0,.07); border-radius: 30px; background: rgba(255,255,255,.94); box-shadow: 0 25px 70px rgba(40,70,110,.1); }
+        .lv-h1 { margin: 0; font-family: "Playfair Display", Georgia, serif; font-size: clamp(42px, 6vw, 76px); font-weight: 500; line-height: .98; letter-spacing: -2.5px; }
+        .lv-h1 em { font-weight: 400; }
+        .lv-lead { max-width: 620px; margin: 24px 0 0; color: #66625d; font-size: 17px; line-height: 1.75; }
+        .lv-btn { display: inline-flex; align-items: center; justify-content: center; gap: 12px; padding: 15px 24px; border: 1px solid var(--lv-ink); border-radius: 999px; background: var(--lv-ink); color: #fff !important; font: 700 14px "DM Sans", sans-serif; text-decoration: none; cursor: pointer; transition: transform .3s ease, background .3s ease, gap .3s ease; }
+        .lv-btn:hover:not(:disabled) { transform: translateY(-3px); gap: 17px; background: var(--lv-blue-dark); border-color: var(--lv-blue-dark); }
+        .lv-btn:disabled { opacity: .35; cursor: default; }
+        .lv-btn--ghost { background: #fff; color: var(--lv-ink) !important; border-color: var(--lv-line); }
+        .lv-btn--ghost:hover:not(:disabled) { background: var(--lv-blue-pale); border-color: var(--lv-blue); color: var(--lv-ink) !important; }
+        .lv-btn--blue { background: var(--lv-blue-dark); border-color: var(--lv-blue-dark); }
+        .lv-btn--blue:hover:not(:disabled) { background: var(--lv-ink); border-color: var(--lv-ink); }
+
+        /* ---------- intro ---------- */
+        .lv-meta { display: flex; flex-wrap: wrap; gap: 10px; margin: 30px 0 0; padding: 0; list-style: none; }
+        .lv-meta li { padding: 9px 14px; border: 1px solid var(--lv-line); border-radius: 999px; background: #fff; font-size: 13px; font-weight: 600; }
+        .lv-topics { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin: 34px 0; }
+        .lv-topic { padding: 16px 14px; border-radius: 18px; background: var(--lv-blue-pale); text-align: center; }
+        .lv-topic strong { display: block; font-family: "Playfair Display", Georgia, serif; font-size: 17px; font-weight: 500; }
+        .lv-topic span { display: block; margin-top: 4px; color: var(--lv-muted); font-size: 11px; }
+        .lv-note { margin: 22px 0 0; color: var(--lv-muted); font-size: 12px; line-height: 1.7; }
+
+        /* ---------- quiz ---------- */
+        .lv-progress { display: flex; align-items: center; gap: 14px; margin-bottom: 30px; }
+        .lv-bar { flex: 1; height: 6px; border-radius: 99px; background: var(--lv-blue-soft); overflow: hidden; }
+        .lv-bar i { display: block; height: 100%; width: 0; border-radius: inherit; background: var(--lv-blue-dark); transition: width .35s ease; }
+        .lv-count { min-width: 64px; color: var(--lv-muted); font-size: 13px; font-weight: 700; text-align: right; }
+        .lv-qtag { display: inline-block; margin-bottom: 16px; padding: 6px 11px; border-radius: 999px; background: var(--lv-blue-pale); color: var(--lv-blue-dark); font-size: 11px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; }
+        .lv-qtext { margin: 0 0 26px; font-family: "Playfair Display", Georgia, serif; font-size: clamp(24px, 3.2vw, 32px); font-weight: 500; line-height: 1.35; }
+        .lv-qtext .gap { display: inline-block; min-width: 90px; border-bottom: 2px solid var(--lv-blue); }
+        .lv-options { display: grid; gap: 10px; }
+        .lv-option { display: flex; align-items: center; gap: 14px; width: 100%; padding: 16px 18px; border: 1px solid var(--lv-line); border-radius: 16px; background: #fff; color: var(--lv-ink); font: 500 16px "DM Sans", sans-serif; text-align: left; cursor: pointer; transition: .2s ease; }
+        .lv-option:hover { border-color: var(--lv-blue); background: var(--lv-blue-pale); }
+        .lv-option b { display: inline-flex; align-items: center; justify-content: center; flex: 0 0 30px; height: 30px; border-radius: 50%; background: var(--lv-blue-pale); color: var(--lv-blue-dark); font-size: 13px; }
+        .lv-option.selected { border-color: var(--lv-blue-dark); background: var(--lv-blue-pale); box-shadow: 0 0 0 3px rgba(77,143,224,.15); }
+        .lv-option.selected b { background: var(--lv-blue-dark); color: #fff; }
+        .lv-nav { display: flex; justify-content: space-between; gap: 12px; margin-top: 30px; }
+
+        /* ---------- result ---------- */
+        .lv-result-top { display: grid; grid-template-columns: auto 1fr; gap: 34px; align-items: center; }
+        .lv-level { display: flex; flex-direction: column; align-items: center; justify-content: center; width: 180px; height: 180px; border-radius: 50%; background: radial-gradient(circle at 30% 25%, #fff, var(--lv-blue-soft)); box-shadow: inset 0 0 0 1px rgba(77,143,224,.25), 0 20px 50px rgba(77,143,224,.18); }
+        .lv-level strong { font-family: "Playfair Display", Georgia, serif; font-size: 68px; font-weight: 500; line-height: 1; }
+        .lv-level span { margin-top: 6px; color: var(--lv-blue-dark); font-size: 11px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; }
+        .lv-result-title { margin: 0; font-family: "Playfair Display", Georgia, serif; font-size: clamp(30px, 4vw, 44px); font-weight: 500; line-height: 1.1; }
+        .lv-result-title em { font-weight: 400; }
+        .lv-result-desc { margin: 14px 0 0; color: #5f5b56; font-size: 15px; line-height: 1.75; }
+        .lv-score { margin: 12px 0 0; color: var(--lv-muted); font-size: 13px; font-weight: 600; }
+        .lv-scale { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin: 34px 0 8px; }
+        .lv-scale div { padding: 10px 4px; border-radius: 12px; background: #f3f1ec; color: var(--lv-muted); font-size: 11px; font-weight: 700; text-align: center; }
+        .lv-scale div.on { background: var(--lv-blue-dark); color: #fff; }
+        .lv-scale div small { display: block; margin-top: 2px; font-weight: 500; font-size: 10px; opacity: .85; }
+        .lv-section-h { margin: 44px 0 16px; font-family: "Playfair Display", Georgia, serif; font-size: 26px; font-weight: 500; }
+        .lv-skill { display: grid; grid-template-columns: 190px 1fr 92px; gap: 16px; align-items: center; padding: 14px 0; border-bottom: 1px solid var(--lv-line); }
+        .lv-skill-name strong { display: block; font-size: 15px; }
+        .lv-skill-name a { color: var(--lv-blue-dark); font-size: 12px; font-weight: 600; text-decoration: none; }
+        .lv-skill-bar { height: 10px; border-radius: 99px; background: #f0ede8; overflow: hidden; }
+        .lv-skill-bar i { display: block; height: 100%; border-radius: inherit; }
+        .lv-badge { justify-self: end; padding: 5px 10px; border-radius: 999px; font-size: 11px; font-weight: 700; white-space: nowrap; }
+        .lv-badge.good { background: #e4f3ea; color: var(--lv-good); }
+        .lv-badge.mid { background: #fbf1dc; color: #a8761a; }
+        .lv-badge.bad { background: #fbe6eb; color: var(--lv-bad); }
+
+        .lv-reco { position: relative; overflow: hidden; margin-top: 44px; padding: 38px; border-radius: 26px; background: var(--lv-ink); color: #fff; }
+        .lv-reco::before { content: ""; position: absolute; width: 360px; height: 360px; right: -120px; top: -150px; border-radius: 50%; background: radial-gradient(circle, rgba(115,169,234,.45), transparent 65%); }
+        .lv-reco::after { content: ""; position: absolute; width: 300px; height: 300px; left: -120px; bottom: -170px; border-radius: 50%; background: radial-gradient(circle, rgba(244,220,230,.35), transparent 65%); }
+        .lv-reco > * { position: relative; z-index: 1; }
+        .lv-reco-label { margin: 0 0 12px; color: rgba(255,255,255,.65); font-size: 11px; font-weight: 700; letter-spacing: 2.5px; }
+        .lv-reco h3 { margin: 0; font-family: "Playfair Display", Georgia, serif; font-size: clamp(28px, 3.6vw, 40px); font-weight: 500; line-height: 1.1; }
+        .lv-reco h3 em { font-weight: 400; color: #bcd8fb; }
+        .lv-reco p { max-width: 620px; margin: 14px 0 0; color: rgba(255,255,255,.78); font-size: 15px; line-height: 1.75; }
+        .lv-reco ul { display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0 0; padding: 0; list-style: none; }
+        .lv-reco li { padding: 7px 12px; border: 1px solid rgba(255,255,255,.2); border-radius: 999px; font-size: 12px; }
+        .lv-reco-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
+        .lv-reco .lv-btn { background: #fff; border-color: #fff; color: var(--lv-ink) !important; }
+        .lv-reco .lv-btn:hover { background: var(--lv-blue); border-color: var(--lv-blue); color: #fff !important; }
+        .lv-reco .lv-btn--line { background: transparent; border-color: rgba(255,255,255,.35); color: #fff !important; }
+        .lv-reco-small { margin-top: 14px !important; font-size: 12px !important; color: rgba(255,255,255,.55) !important; }
+
+        .lv-also { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 16px; }
+        .lv-also a { display: block; padding: 24px; border: 1px solid var(--lv-line); border-radius: 22px; background: #fff; text-decoration: none; transition: .3s ease; }
+        .lv-also a:hover { transform: translateY(-4px); border-color: var(--lv-blue); box-shadow: 0 18px 40px rgba(45,75,110,.1); }
+        .lv-also small { color: var(--lv-muted); font-size: 10px; font-weight: 700; letter-spacing: 2px; }
+        .lv-also strong { display: block; margin: 8px 0 6px; font-family: "Playfair Display", Georgia, serif; font-size: 21px; font-weight: 500; }
+        .lv-also span { color: var(--lv-muted); font-size: 13px; line-height: 1.6; }
+        .lv-also em { display: block; margin-top: 12px; color: var(--lv-blue-dark); font-size: 13px; font-style: normal; font-weight: 700; }
+
+        .lv-review { margin-top: 8px; }
+        .lv-review summary { cursor: pointer; padding: 16px 0; color: var(--lv-blue-dark); font-size: 14px; font-weight: 700; }
+        .lv-rv { padding: 16px 18px; margin-bottom: 10px; border: 1px solid var(--lv-line); border-left-width: 4px; border-radius: 14px; background: #fff; font-size: 14px; line-height: 1.6; }
+        .lv-rv.ok { border-left-color: var(--lv-good); }
+        .lv-rv.no { border-left-color: var(--lv-bad); }
+        .lv-rv p { margin: 4px 0 0; color: #5f5b56; }
+        .lv-rv .why { color: var(--lv-muted); font-size: 13px; }
+        .lv-actions-end { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+        [hidden] { display: none !important; }
+
+        @media (max-width: 760px) {
+            .lv-wrap { padding: 110px 20px 80px; }
+            .lv-card { padding: 26px 20px; border-radius: 24px; }
+            .lv-topics { grid-template-columns: repeat(2, 1fr); }
+            .lv-result-top { grid-template-columns: 1fr; justify-items: center; text-align: center; }
+            .lv-level { width: 150px; height: 150px; }
+            .lv-level strong { font-size: 56px; }
+            .lv-skill { grid-template-columns: 1fr auto; }
+            .lv-skill-bar { grid-column: 1 / -1; grid-row: 2; }
+            .lv-scale div small { display: none; }
+            .lv-reco { padding: 28px 22px; }
+            .lv-also { grid-template-columns: 1fr; }
+            .lv-nav .lv-btn { padding: 14px 18px; }
+        }
+        /* safety cap: logo never larger than this, even if style.css fails to load */
+        .site-logo img { max-width: 180px; height: auto; }
+        .site-footer .footer-brand img { max-width: 180px; height: auto; }
+    </style>
+</head>
+
+<body>
+
+<header class="site-header site-header-overlay">
+    <div class="header-inner">
+        <a href="index.html" class="site-logo"><img src="images/tatsyafira-logo.png" alt="Tatsyafira"></a>
+        <nav class="site-nav" aria-label="Main navigation">
+            <a href="catatan.html">Catatan</a>
+            <a href="belajar.html" class="active">Belajar</a>
+            <a href="index.html#toko">Toko</a>
+        </nav>
+    </div>
+</header>
+
+<main class="lv-page">
+<div class="lv-wrap">
+<div class="lv-inner">
+
+    <a href="belajar.html" class="lv-back">← Kembali ke Belajar</a>
+
+    <!-- ================= INTRO ================= -->
+    <section id="lvIntro" class="lv-card">
+        <p class="lv-eyebrow">TES LEVEL · GRATIS</p>
+        <h1 class="lv-h1">Tes level bahasa <em>Inggrismu.</em></h1>
+        <p class="lv-lead">
+            20 soal grammar, kira-kira 10 menit. Di akhir kamu langsung dapat
+            perkiraan level CEFR (A1–C1), bagian mana yang sudah kuat dan
+            yang masih perlu diperbaiki, plus rekomendasi kelas yang paling cocok.
+        </p>
+        <ul class="lv-meta">
+            <li>📝 20 soal pilihan ganda</li>
+            <li>⏱️ ± 10 menit</li>
+            <li>📊 Level A1–C1 + analisis per topik</li>
+            <li>💸 Gratis, tanpa daftar</li>
+        </ul>
+        <div class="lv-topics">
+            <div class="lv-topic"><strong>Tenses</strong><span>6 soal</span></div>
+            <div class="lv-topic"><strong>Subject–Verb</strong><span>4 soal</span></div>
+            <div class="lv-topic"><strong>Prepositions</strong><span>3 soal</span></div>
+            <div class="lv-topic"><strong>Conditionals</strong><span>3 soal</span></div>
+            <div class="lv-topic"><strong>Passive Voice</strong><span>4 soal</span></div>
+        </div>
+        <button type="button" class="lv-btn" id="lvStart">Mulai tes <span>→</span></button>
+        <p class="lv-note">
+            Kerjakan sendiri tanpa kamus atau Google supaya hasilnya akurat.
+            Tes ini mengukur grammar tertulis (bukan speaking), dan hasilnya
+            adalah perkiraan untuk membantu kamu memilih langkah belajar, bukan sertifikat CEFR resmi.
+        </p>
+    </section>
+
+    <!-- ================= QUIZ ================= -->
+    <section id="lvQuiz" class="lv-card" hidden>
+        <div class="lv-progress">
+            <div class="lv-bar"><i id="lvBar"></i></div>
+            <span class="lv-count" id="lvCount">1 / 20</span>
+        </div>
+        <span class="lv-qtag" id="lvTag">Tenses</span>
+        <p class="lv-qtext" id="lvQ"></p>
+        <div class="lv-options" id="lvOpts" role="radiogroup" aria-labelledby="lvQ"></div>
+        <div class="lv-nav">
+            <button type="button" class="lv-btn lv-btn--ghost" id="lvPrev">← Sebelumnya</button>
+            <button type="button" class="lv-btn" id="lvNext" disabled>Selanjutnya →</button>
+        </div>
+    </section>
+
+    <!-- ================= RESULT ================= -->
+    <section id="lvResult" hidden>
+        <div class="lv-card">
+            <p class="lv-eyebrow">HASIL TES LEVEL</p>
+            <div class="lv-result-top">
+                <div class="lv-level"><strong id="rLevel">B1</strong><span id="rLevelName">Intermediate</span></div>
+                <div>
+                    <h2 class="lv-result-title" id="rTitle"></h2>
+                    <p class="lv-result-desc" id="rDesc"></p>
+                    <p class="lv-score" id="rScore"></p>
+                </div>
+            </div>
+            <div class="lv-scale" id="rScale"></div>
+
+            <h3 class="lv-section-h">Hasil per topik</h3>
+            <div id="rSkills"></div>
+
+            <div class="lv-reco" id="rReco"></div>
+
+            <div class="lv-also" id="rAlso"></div>
+
+            <details class="lv-review">
+                <summary>Lihat pembahasan semua soal ↓</summary>
+                <div id="rReview"></div>
+            </details>
+
+            <div class="lv-actions-end">
+                <button type="button" class="lv-btn lv-btn--ghost" id="lvRetry">↺ Ulangi tes</button>
+                <a href="belajar.html" class="lv-btn lv-btn--ghost">Kembali ke Belajar</a>
+            </div>
+        </div>
+    </section>
+
+</div>
+</div>
+</main>
+
+<footer class="site-footer">
+    <div class="footer-inner">
+        <div class="footer-brand">
+            <img src="images/tatsyafira-logo.png" alt="Tatsyafira">
+            <p>Menulis. Mengajar. Bertumbuh.</p>
+        </div>
+        <div class="footer-links">
+            <a href="catatan.html">Catatan</a>
+            <a href="belajar.html">Belajar</a>
+            <a href="belajar.html#kelas">Kelas</a>
+            <a href="index.html#toko">Toko</a>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <span>© 2026 Tatsyafira</span>
+        <span>Made with curiosity.</span>
+    </div>
+</footer>
+
+<script src="links.js"></script>
+<script>
+(function () {
+    /* Fallback links (dipakai kalau links.js belum di-upload) */
+    var DEFAULT_LINKS = {
+        grammarClass: "https://forms.gle/kieMXUS1mC7cqm8B6",
+        speakingClass: "https://forms.gle/gDQ6zHSFSPEvU6Z49",
+        fullAccess: "https://lynk.id/tatsyafira/pq22gdgwq7yv/checkout"
+    };
+    function link(key) { var l = window.TATSYAFIRA_LINKS || {}; return l[key] || DEFAULT_LINKS[key]; }
+
+    var TOPICS = {
+        tenses: { name: "Tenses", learn: "learn-12-tenses.html", learnLabel: "Pelajari 12 Tenses" },
+        sva: { name: "Subject–Verb Agreement", learn: "learn-subject-verb.html", learnLabel: "Pelajari Subject–Verb Agreement" },
+        prep: { name: "Prepositions", learn: "learn-preposition.html", learnLabel: "Pelajari Prepositions" },
+        cond: { name: "Conditionals", learn: "learn-conditional.html", learnLabel: "Pelajari Conditionals" },
+        passive: { name: "Active & Passive Voice", learn: "grammar-practice.html", learnLabel: "Latihan Passive Voice" }
+    };
+
+    /* 20 questions — answer = correct option text */
+    var Q = [
+        { t: "tenses", lv: "A1", q: "She ___ to school by bus every day.", o: ["goes", "go", "going", "is go"], a: "goes", why: "Kebiasaan → Simple Present. Subjek she (orang ketiga tunggal) → verb + -es: goes." },
+        { t: "sva", lv: "A1", q: "My brother ___ a doctor at the city hospital.", o: ["is", "are", "am", "be"], a: "is", why: "My brother = satu orang (tunggal) → is." },
+        { t: "prep", lv: "A1", q: "Our English class starts ___ Monday.", o: ["on", "in", "at", "by"], a: "on", why: "Hari dan tanggal memakai on: on Monday, on 5 May." },
+        { t: "tenses", lv: "A2", q: "Yesterday we ___ a movie at home.", o: ["watched", "watch", "have watched", "are watching"], a: "watched", why: "Yesterday = waktu lampau yang sudah selesai → Simple Past: watched." },
+        { t: "tenses", lv: "A2", q: "Look! The children ___ in the garden right now.", o: ["are playing", "play", "played", "have play"], a: "are playing", why: "Look! / right now = sedang terjadi → Present Continuous: are playing." },
+        { t: "sva", lv: "A2", q: "Everyone in my class ___ excited about the trip.", o: ["is", "are", "were", "have been"], a: "is", why: "Everyone, everybody, someone selalu dianggap tunggal → is." },
+        { t: "prep", lv: "A2", q: "I'm good ___ drawing, but I'm bad ___ math.", o: ["at / at", "in / on", "on / in", "for / with"], a: "at / at", why: "Ungkapan tetap: good at, bad at." },
+        { t: "cond", lv: "A2", q: "If it rains tomorrow, we ___ at home.", o: ["will stay", "stay", "would stay", "stayed"], a: "will stay", why: "First conditional (kemungkinan nyata di masa depan): If + present, will + verb." },
+        { t: "passive", lv: "A2", q: "This bridge ___ in 1990.", o: ["was built", "built", "is build", "has build"], a: "was built", why: "Jembatan tidak membangun dirinya sendiri → passive. Lampau (1990) → was + V3: was built." },
+        { t: "tenses", lv: "B1", q: "I ___ in Jakarta since 2019.", o: ["have lived", "live", "lived", "am living"], a: "have lived", why: "Since + titik waktu → kegiatan dari masa lalu sampai sekarang → Present Perfect: have lived." },
+        { t: "tenses", lv: "B1", q: "When I arrived at the station, the train ___.", o: ["had already left", "already left", "has already left", "was already leave"], a: "had already left", why: "Kejadian yang terjadi lebih dulu sebelum kejadian lampau lain → Past Perfect: had already left." },
+        { t: "sva", lv: "B1", q: "The list of new students ___ on the notice board.", o: ["is", "are", "were", "have"], a: "is", why: "Subjek utamanya the list (tunggal), bukan students → is." },
+        { t: "prep", lv: "B1", q: "She has been interested ___ marine biology since she was a child.", o: ["in", "on", "at", "about"], a: "in", why: "Ungkapan tetap: interested in." },
+        { t: "cond", lv: "B1", q: "If I ___ more free time, I would learn to play the guitar.", o: ["had", "have", "will have", "would have"], a: "had", why: "Second conditional (situasi tidak nyata sekarang): If + past, would + verb → had." },
+        { t: "passive", lv: "B1", q: "English ___ in many countries around the world.", o: ["is spoken", "speaks", "is speaking", "spoken"], a: "is spoken", why: "Bahasa tidak berbicara sendiri → passive. Fakta umum → is + V3: is spoken." },
+        { t: "passive", lv: "B1", q: "The exam results ___ next Friday.", o: ["will be announced", "will announce", "are announcing", "announced"], a: "will be announced", why: "Hasil ujian diumumkan (oleh seseorang) → passive. Masa depan → will be + V3." },
+        { t: "tenses", lv: "B2", q: "By the end of this year, she ___ English for five years.", o: ["will have been studying", "will study", "has studied", "is studying"], a: "will have been studying", why: "By + waktu di masa depan + durasi (for five years) → Future Perfect Continuous." },
+        { t: "sva", lv: "B2", q: "Neither the teacher nor the students ___ aware of the schedule change.", o: ["were", "was", "is", "has"], a: "were", why: "Neither… nor…: verb mengikuti subjek yang paling dekat (the students → jamak) → were." },
+        { t: "cond", lv: "B2", q: "If she had studied harder, she ___ the exam.", o: ["would have passed", "would pass", "will pass", "had passed"], a: "would have passed", why: "Third conditional (pengandaian masa lalu): If + had + V3, would have + V3." },
+        { t: "passive", lv: "B2", q: "We can't use the new library yet because it ___ at the moment.", o: ["is being built", "is building", "has built", "builds"], a: "is being built", why: "Sedang dalam proses (at the moment) + passive → is being + V3: is being built." }
+    ];
+
+    /* stable shuffle so the right answer isn't always in the same position */
+    function seeded(i) { var s = (i + 1) * 9301 + 49297; return function () { s = (s * 9301 + 49297) % 233280; return s / 233280; }; }
+    Q.forEach(function (q, i) {
+        var r = seeded(i), o = q.o.slice();
+        for (var k = o.length - 1; k > 0; k--) { var j = Math.floor(r() * (k + 1)); var t = o[k]; o[k] = o[j]; o[j] = t; }
+        q.opts = o;
+    });
+
+    var LEVELS = {
+        A1: { name: "Beginner", title: "Masih <em>beginner</em> — dan itu awal yang bagus.",
+              desc: "Kamu masih di tahap awal banget. Struktur kalimat dasar seperti Simple Present, to be (is/am/are), dan preposition sederhana masih sering tertukar. Fokus dulu ke fondasi: kalau dasarnya kuat, semua skill lain (speaking, writing, TOEFL/IELTS) jadi jauh lebih gampang." },
+        A2: { name: "Elementary", title: "Dasarnya <em>udah mulai ada.</em>",
+              desc: "Kamu sudah bisa memahami dan membuat kalimat sederhana sehari-hari, tapi masih goyah di tenses yang lebih kompleks, passive voice, dan conditional. Ini level paling pas untuk merapikan grammar secara sistematis sebelum naik ke materi yang lebih sulit." },
+        B1: { name: "Intermediate", title: "Udah <em>cukup oke!</em>",
+              desc: "Kamu sudah nyaman dengan sebagian besar grammar dasar dan bisa berkomunikasi untuk kebutuhan sehari-hari. Yang biasanya masih bikin salah: present perfect vs past, passive voice, dan conditional. Rapikan bagian yang lemah, lalu kamu siap naik ke B2." },
+        B2: { name: "Upper-Intermediate", title: "Udah <em>bagus banget.</em>",
+              desc: "Grammar kamu sudah kuat dan kamu bisa memakai struktur yang cukup kompleks. Tantangan berikutnya biasanya bukan lagi grammar, tapi kelancaran: berbicara spontan, menyusun argumen, dan memakai vocabulary yang lebih variatif." },
+        C1: { name: "Advanced", title: "Grammar kamu <em>sudah sangat kuat.</em>",
+              desc: "Hampir semua soal kamu jawab dengan benar, termasuk struktur yang sulit. Saatnya fokus ke penggunaan nyata: speaking yang natural dan spontan, academic writing, atau persiapan skor tinggi TOEFL/IELTS." }
+    };
+    var ORDER = ["A1", "A2", "B1", "B2", "C1"];
+
+    var $ = function (id) { return document.getElementById(id); };
+    var idx = 0, answers = new Array(Q.length).fill(null);
+
+    function show(id) { ["lvIntro", "lvQuiz", "lvResult"].forEach(function (s) { $(s).hidden = s !== id; }); window.scrollTo({ top: 0, behavior: "smooth" }); }
+
+    function renderQ() {
+        var q = Q[idx];
+        $("lvBar").style.width = (idx / Q.length * 100) + "%";
+        $("lvCount").textContent = (idx + 1) + " / " + Q.length;
+        $("lvTag").textContent = TOPICS[q.t].name;
+        $("lvQ").innerHTML = q.q.replace("___", '<span class="gap">&nbsp;</span>');
+        $("lvOpts").innerHTML = q.opts.map(function (o, i) {
+            var sel = answers[idx] === o;
+            return '<button type="button" role="radio" aria-checked="' + sel + '" class="lv-option' + (sel ? " selected" : "") + '" data-o="' + i + '"><b>' + "ABCD"[i] + "</b>" + o + "</button>";
+        }).join("");
+        $("lvOpts").querySelectorAll(".lv-option").forEach(function (b) {
+            b.onclick = function () { answers[idx] = q.opts[+b.dataset.o]; renderQ(); };
+        });
+        $("lvPrev").disabled = idx === 0;
+        $("lvNext").disabled = answers[idx] === null;
+        $("lvNext").textContent = idx === Q.length - 1 ? "Lihat hasil →" : "Selanjutnya →";
+    }
+
+    function levelFor(score, basicsWrong) {
+        var lv = score <= 6 ? "A1" : score <= 10 ? "A2" : score <= 14 ? "B1" : score <= 17 ? "B2" : "C1";
+        // missing several basic (A1–A2) items caps the level
+        if (basicsWrong >= 3 && ORDER.indexOf(lv) > 1) lv = "A2";
+        else if (basicsWrong >= 2 && ORDER.indexOf(lv) > 2) lv = "B1";
+        return lv;
+    }
+
+    function finish() {
+        var score = 0, basicsWrong = 0, by = {};
+        Object.keys(TOPICS).forEach(function (k) { by[k] = { ok: 0, n: 0 }; });
+        Q.forEach(function (q, i) {
+            var ok = answers[i] === q.a;
+            by[q.t].n++; if (ok) { by[q.t].ok++; score++; }
+            if (!ok && (q.lv === "A1" || q.lv === "A2")) basicsWrong++;
+        });
+        var lv = levelFor(score, basicsWrong), L = LEVELS[lv];
+        var weak = Object.keys(by).filter(function (k) { return by[k].ok / by[k].n < .75; })
+            .sort(function (a, b) { return by[a].ok / by[a].n - by[b].ok / by[b].n; });
+
+        $("rLevel").textContent = lv;
+        $("rLevelName").textContent = L.name;
+        $("rTitle").innerHTML = L.title;
+        $("rDesc").textContent = L.desc;
+        $("rScore").textContent = "Skor: " + score + " / " + Q.length + " benar";
+        $("rScale").innerHTML = ORDER.map(function (k) { return '<div class="' + (k === lv ? "on" : "") + '">' + k + "<small>" + LEVELS[k].name + "</small></div>"; }).join("");
+
+        $("rSkills").innerHTML = Object.keys(TOPICS).map(function (k) {
+            var p = Math.round(by[k].ok / by[k].n * 100);
+            var st = p >= 75 ? ["good", "Kuat", "#3f9a68"] : p >= 50 ? ["mid", "Perlu latihan", "#d39a2c"] : ["bad", "Prioritas", "#c9566e"];
+            return '<div class="lv-skill"><div class="lv-skill-name"><strong>' + TOPICS[k].name + " · " + by[k].ok + "/" + by[k].n + '</strong><a href="' + TOPICS[k].learn + '">' + TOPICS[k].learnLabel + " →</a></div>" +
+                '<div class="lv-skill-bar"><i style="width:' + Math.max(p, 4) + "%;background:" + st[2] + '"></i></div><span class="lv-badge ' + st[0] + '">' + st[1] + "</span></div>";
+        }).join("");
+
+        var weakNames = weak.map(function (k) { return TOPICS[k].name; });
+        var needGrammar = ORDER.indexOf(lv) <= 2 || weak.length >= 2;
+        var reco;
+        if (needGrammar) {
+            reco = '<p class="lv-reco-label">REKOMENDASI UNTUKMU</p>' +
+                "<h3>Daftar <em>Grammar Intensive</em> bareng Tatsyafira.</h3>" +
+                "<p>" + (weak.length ? "Bagian yang paling perlu dibenahi: <strong>" + weakNames.join(", ") + "</strong>. " : "") +
+                "Di Grammar Intensive kita bahas semua dasarnya secara sistematis — 12 tenses, subject–verb agreement, prepositions, conditionals, dan active &amp; passive voice — supaya fondasimu beres dulu sebelum lanjut ke speaking atau TOEFL/IELTS.</p>" +
+                "<ul><li>12 Tenses</li><li>Subject–Verb Agreement</li><li>Prepositions</li><li>Conditionals</li><li>Active &amp; Passive Voice</li></ul>" +
+                '<div class="lv-reco-actions"><a class="lv-btn" data-link="grammarClass" href="' + link("grammarClass") + '" target="_blank" rel="noopener">Daftar Grammar Intensive →</a>' +
+                '<a class="lv-btn lv-btn--line" href="belajar.html#kelas">Lihat detail kelas</a></div>' +
+                '<p class="lv-reco-small">Batch baru dibuka setiap bulan · kuota terbatas.</p>';
+        } else {
+            reco = '<p class="lv-reco-label">REKOMENDASI UNTUKMU</p>' +
+                "<h3>Grammar-mu udah kuat. Saatnya <em>berani ngomong.</em></h3>" +
+                "<p>" + (weak.length ? "Tinggal sedikit dirapikan di <strong>" + weakNames.join(", ") + "</strong> (cek materinya di atas). " : "") +
+                "Langkah terbaik berikutnya adalah Improv-Speaking: latihan berbicara spontan supaya kamu berhenti menerjemahkan di kepala dan bisa ngobrol dengan lancar dan percaya diri.</p>" +
+                '<div class="lv-reco-actions"><a class="lv-btn" data-link="speakingClass" href="' + link("speakingClass") + '" target="_blank" rel="noopener">Daftar Improv-Speaking →</a>' +
+                '<a class="lv-btn lv-btn--line" href="belajar.html#kelas">Lihat detail kelas</a></div>' +
+                '<p class="lv-reco-small">Batch baru dibuka setiap bulan · kuota terbatas.</p>';
+        }
+        $("rReco").innerHTML = reco;
+
+        var other = needGrammar
+            ? '<a data-link="speakingClass" href="' + link("speakingClass") + '" target="_blank" rel="noopener"><small>SETELAH GRAMMAR BERES</small><strong>Improv-Speaking</strong><span>Latihan speaking spontan tanpa overthinking.</span><em>Lihat kelas →</em></a>'
+            : '<a data-link="grammarClass" href="' + link("grammarClass") + '" target="_blank" rel="noopener"><small>MAU REVIEW DASAR?</small><strong>Grammar Intensive</strong><span>Semua grammar dasar, dibahas runtut.</span><em>Lihat kelas →</em></a>';
+        $("rAlso").innerHTML = other +
+            '<a data-link="fullAccess" href="' + link("fullAccess") + '" target="_blank" rel="noopener"><small>BELAJAR MANDIRI · RP35.000</small><strong>Full Access</strong><span>Test Prep, latihan per skill, dan 20 full mock exam TOEFL &amp; IELTS.</span><em>Dapatkan akses →</em></a>';
+
+        $("rReview").innerHTML = Q.map(function (q, i) {
+            var ok = answers[i] === q.a;
+            return '<div class="lv-rv ' + (ok ? "ok" : "no") + '"><strong>' + (i + 1) + ". " + q.q.replace("___", "_____") + "</strong>" +
+                "<p>" + (ok ? "✓ Benar: " + q.a : "✗ Jawabanmu: " + (answers[i] || "—") + " · Jawaban benar: <strong>" + q.a + "</strong>") + "</p>" +
+                '<p class="why">' + q.why + "</p></div>";
+        }).join("");
+
+        try {
+            localStorage.setItem("tatsyafira_level_v1", JSON.stringify({ level: lv, name: L.name, score: score, total: Q.length, weak: weakNames, topics: Object.keys(by).reduce(function (o, k) { o[TOPICS[k].name] = Math.round(by[k].ok / by[k].n * 100); return o; }, {}), date: new Date().toISOString() }));
+        } catch (e) {}
+        if (window.tatsyafiraApplyLinks) window.tatsyafiraApplyLinks();
+        show("lvResult");
+    }
+
+    $("lvStart").onclick = function () { idx = 0; show("lvQuiz"); renderQ(); };
+    $("lvPrev").onclick = function () { if (idx > 0) { idx--; renderQ(); } };
+    $("lvNext").onclick = function () { if (answers[idx] === null) return; if (idx < Q.length - 1) { idx++; renderQ(); } else finish(); };
+    $("lvRetry").onclick = function () { answers = new Array(Q.length).fill(null); idx = 0; show("lvQuiz"); renderQ(); };
+    document.addEventListener("keydown", function (e) {
+        if ($("lvQuiz").hidden) return;
+        var n = "1234abcd".indexOf(e.key.toLowerCase());
+        if (n !== -1) { answers[idx] = Q[idx].opts[n % 4]; renderQ(); }
+        if (e.key === "Enter" && answers[idx] !== null) $("lvNext").click();
+    });
+})();
+</script>
+
+</body>
+</html>

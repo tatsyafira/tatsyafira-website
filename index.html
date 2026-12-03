@@ -2,2330 +2,840 @@
 <html lang="id">
 
 <head>
-
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tatsyafira — Menulis, Belajar, Bertumbuh</title>
+    <meta name="description" content="Tatsyafira — dari desa kecil di Yogyakarta ke 27 negara. Catatan perjalanan, belajar bahasa Inggris, tes level gratis, TOEFL & IELTS mock test, dan karya.">
 
-    <meta
-        name="viewport"
-        content="width=device-width, initial-scale=1.0"
-    >
+    <!-- preview saat link dibagikan (WhatsApp, Instagram, X) -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Tatsyafira">
+    <meta property="og:title" content="Tatsyafira — Menulis, Belajar, Bertumbuh">
+    <meta property="og:description" content="Dari desa kecil di Yogyakarta ke 27 negara. Catatan perjalanan, belajar bahasa Inggris, dan full mock test TOEFL & IELTS.">
+    <meta name="twitter:card" content="summary_large_image">
 
-    <title>
-        Tatsyafira — Menulis, Belajar, Bertumbuh
-    </title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
 
-    <meta
-        name="description"
-        content="Tatsyafira — menulis, belajar, mengajar, dan bertumbuh."
-    >
+    <style>
+        :root {
+            --ivory: #fffdfa; --ink: #171717; --muted: #77736d; --line: #e5e1db;
+            --blue: #73a9ea; --blue-dark: #4d8fe0; --blue-pale: #eef6ff; --blue-soft: #dcecff;
+            --yellow: #f7e8ad; --pink: #f4dce6; --green: #e2eee5;
+            --serif: "Playfair Display", Georgia, serif; --sans: "DM Sans", sans-serif; --hand: "Caveat", "Segoe Print", cursive;
+        }
+        .site-header { z-index: 100; }
+        .site-logo img { max-width: 180px; height: auto; }
+        .site-footer .footer-brand img { max-width: 180px; height: auto; }
 
-    <link
-        rel="preconnect"
-        href="https://fonts.googleapis.com"
-    >
+        .hx { position: relative; overflow: hidden; background: var(--ivory); color: var(--ink); font-family: var(--sans); }
+        .hx *, .hx *::before, .hx *::after { box-sizing: border-box; }
+        .hx a { color: inherit; }
+        .hx img { max-width: 100%; }
+        .hx-wrap { width: 100%; max-width: 1240px; margin: 0 auto; padding: 0 5vw; }
+        .hx-kicker { display: inline-flex; align-items: center; gap: 12px; margin: 0 0 22px; color: var(--muted); font-size: 11px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; }
+        .hx-kicker::before { content: ""; width: 36px; height: 1px; background: var(--blue-dark); }
+        .hx-h2 { margin: 0; font-family: var(--serif); font-size: clamp(42px, 5.6vw, 76px); font-weight: 500; line-height: .98; letter-spacing: -2.2px; }
+        .hx-h2 em { font-weight: 400; color: var(--blue-dark); }
+        .hx-h2--sm { font-size: clamp(38px, 4.4vw, 60px); }
+        .hx-lead { max-width: 560px; margin: 22px 0 0; color: #66625d; font-size: 17px; line-height: 1.75; }
+        .hx-hand { font-family: var(--hand); font-weight: 600; }
+        .hx-btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; padding: 15px 24px; border: 1px solid var(--ink); border-radius: 999px; background: var(--ink); color: #fff !important; font: 700 14px var(--sans); white-space: nowrap; text-decoration: none; transition: transform .3s ease, background .3s ease, border-color .3s ease, gap .3s ease; }
+        .hx-btn:hover { transform: translateY(-3px); gap: 15px; background: var(--blue-dark); border-color: var(--blue-dark); }
+        .hx-btn--ghost { background: rgba(255,255,255,.8); color: var(--ink) !important; border-color: var(--line); }
+        .hx-btn--ghost:hover { background: var(--blue-pale); border-color: var(--blue); }
+        .hx-rv { opacity: 0; transform: translateY(28px); transition: opacity .9s ease, transform .9s cubic-bezier(.2,.7,.2,1); }
+        .hx-rv.in { opacity: 1; transform: none; }
+        .hx-section { position: relative; padding: 115px 0; }
 
-    <link
-        rel="preconnect"
-        href="https://fonts.gstatic.com"
-        crossorigin
-    >
+        /* =====================================================
+           HERO — world map + polaroids
+        ===================================================== */
+        .hx-hero { position: relative; padding: 118px 0 70px;
+            background:
+                radial-gradient(ellipse at 80% 8%, rgba(247,232,173,.35), transparent 30%),
+                radial-gradient(ellipse at 10% 30%, rgba(244,220,230,.45), transparent 32%),
+                radial-gradient(ellipse at 55% 70%, rgba(220,236,255,.9), transparent 55%),
+                var(--ivory); }
+        .hx-hero-top { display: grid; grid-template-columns: 1.25fr .75fr; gap: 50px; align-items: end; position: relative; z-index: 5; }
+        .hx-hero-eyebrow { display: flex; align-items: center; gap: 10px; margin: 0 0 22px; color: var(--muted); font-size: 12px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; }
+        .hx-hero-eyebrow b { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--blue-dark); box-shadow: 0 0 0 5px rgba(77,143,224,.18); animation: hxPulse 2.4s ease-in-out infinite; }
+        .hx-h1 { margin: 0; font-family: var(--serif); font-size: clamp(56px, 8.2vw, 122px); font-weight: 500; line-height: .86; letter-spacing: -4px; }
+        .hx-h1 em { display: block; padding-left: .9em; font-weight: 400; color: var(--blue-dark); }
+        .hx-h1 .hx-hand { position: relative; top: -.3em; display: inline-block; margin-left: .2em; font-size: .3em; letter-spacing: 0; white-space: nowrap; color: var(--muted); transform: rotate(-6deg); }
+        .hx-hero-side p { margin: 0 0 26px; color: #5f5b56; font-size: 17px; line-height: 1.75; }
+        .hx-hero-side strong { color: var(--ink); }
+        .hx-hero-ctas { display: flex; flex-wrap: wrap; gap: 10px; }
 
-    <link
-        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap"
-        rel="stylesheet"
-    >
+        .hx-stage-wrap { position: relative; max-width: 1340px; margin-top: 4px; padding-top: 54px; }
+        .hx-stage { position: relative; width: 100%; aspect-ratio: 1200 / 508; }
+        .hx-map { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+        .hx-dots { stroke: #c4daf3; stroke-width: 3.5; stroke-linecap: round; fill: none; }
+        .hx-arc { fill: none; stroke: var(--blue-dark); stroke-width: 1.4; stroke-dasharray: 5 6; opacity: .55; }
+        .hx-arc-draw { stroke-dasharray: 1400; stroke-dashoffset: 1400; animation: hxDraw 2.6s cubic-bezier(.4,.1,.2,1) forwards; }
+        .hx-lead-line { stroke: #b9b3aa; stroke-width: 1; stroke-dasharray: 2 4; fill: none; }
+        .hx-pin circle.core { fill: var(--blue-dark); }
+        .hx-pin circle.ring { fill: none; stroke: var(--blue-dark); stroke-width: 1.5; transform-box: fill-box; transform-origin: center; animation: hxRing 2.8s ease-out infinite; }
+        .hx-pin.home circle.core { fill: #e06a87; }
+        .hx-pin.home circle.ring { stroke: #e06a87; }
+        .hx-pin.hot circle.core { fill: var(--ink); }
+        .hx-plane { fill: var(--ink); }
+        .hx-tag { position: absolute; transform: translate(-50%, -100%); margin-top: -14px; padding: 6px 11px; border: 1px solid var(--line); border-radius: 999px; background: #fff; box-shadow: 0 8px 20px rgba(40,70,110,.1); font-size: 11px; font-weight: 700; white-space: nowrap; pointer-events: none; }
+        .hx-tag span { color: var(--muted); font-weight: 500; }
+        .hx-tag--home { border-color: #f1c3cf; background: #fff5f8; }
+        .hx-note { position: absolute; font-family: var(--hand); font-size: clamp(16px, 1.7vw, 24px); color: var(--muted); white-space: nowrap; transform: rotate(-4deg); pointer-events: none; }
 
-    <link
-        rel="stylesheet"
-        href="style.css"
-    >
+        .hx-pol { position: absolute; z-index: 3; width: 10.5%; padding: .55% .55% 0; background: #fff; box-shadow: 0 14px 34px rgba(30,40,60,.18), 0 2px 6px rgba(30,40,60,.08); transform: translate(var(--mx, 0px), var(--my, 0px)) rotate(var(--r)); transition: transform .5s cubic-bezier(.2,.7,.2,1), box-shadow .4s ease; opacity: 0; animation: hxDrop .9s cubic-bezier(.2,.8,.2,1) forwards; cursor: default; }
+        .hx-pol:hover { z-index: 6; transform: translate(var(--mx, 0px), calc(var(--my, 0px) - 8px)) rotate(0deg) scale(1.12); box-shadow: 0 26px 60px rgba(30,40,60,.25); }
+        .hx-pol::before { content: ""; position: absolute; z-index: 2; left: 50%; top: -9px; width: 46%; height: 18px; transform: translateX(-50%) rotate(-3deg); background: rgba(247,232,173,.8); box-shadow: 0 1px 2px rgba(0,0,0,.06); }
+        .hx-pol .ph { aspect-ratio: 1 / 1.05; overflow: hidden; background: var(--blue-pale); }
+        .hx-pol img { display: block; width: 100%; height: 100%; object-fit: cover; }
+        .hx-pol figcaption { padding: 6% 2% 8%; font-family: var(--hand); font-size: clamp(13px, 1.25vw, 19px); line-height: 1.05; text-align: center; color: #3b3935; }
+        .hx-pol figcaption small { display: block; font-family: var(--sans); font-size: clamp(8px, .62vw, 10px); font-weight: 700; letter-spacing: 1.2px; color: var(--blue-dark); text-transform: uppercase; }
 
+        .hx-strip, .hx-strip-hint { display: none; }
+
+
+
+        .hx-board { position: relative; z-index: 4; margin-top: 70px; padding: 26px 30px 14px; border: 1px solid var(--line); border-radius: 24px; background: rgba(255,255,255,.88); backdrop-filter: blur(6px); box-shadow: 0 24px 60px rgba(40,70,110,.08); }
+        .hx-board-head { display: flex; justify-content: space-between; gap: 16px; padding-bottom: 16px; color: var(--muted); font-size: 11px; font-weight: 700; letter-spacing: 2.5px; text-transform: uppercase; }
+        .hx-board-row { display: grid; grid-template-columns: 1.1fr 1.4fr 140px; gap: 20px; align-items: center; padding: 15px 0; border-top: 1px solid var(--line); font-size: 15px; }
+        .hx-board-row .dst { font-family: var(--serif); font-size: 21px; font-weight: 500; }
+        .hx-board-row > span:nth-child(2) { color: #5f5b56; }
+        .hx-board-cols { padding: 0 0 10px; border-top: 0; color: var(--muted); font-size: 10px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; }
+        .hx-board .st { justify-self: end; padding: 6px 12px; border-radius: 999px; font-size: 11px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; }
+        .hx-board .st.ok { background: var(--green); color: #2f7350; }
+        .hx-board .st.go { background: var(--blue-dark); color: #fff; animation: hxBlink 1.6s ease-in-out infinite; }
+        .hx-board-row.next .dst { color: var(--blue-dark); font-style: italic; }
+        .hx-board .hx-board-row:not(.hx-board-cols) { opacity: 0; transform: rotateX(80deg); transform-origin: top; transition: opacity .5s ease, transform .6s cubic-bezier(.2,.8,.2,1); transition-delay: calc(var(--i) * .12s + .2s); }
+        .hx-board.in .hx-board-row:not(.hx-board-cols) { opacity: 1; transform: none; }
+        @keyframes hxBlink { 50% { opacity: .55; } }
+
+        /* route (replaces the black marquee) */
+        .hx-route-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; margin-top: 70px; padding: 34px 0 0; border-top: 1px dashed rgba(77,143,224,.4); position: relative; }
+        .hx-route-strip::before { content: "✈"; position: absolute; top: -13px; left: 0; color: var(--blue-dark); font-size: 18px; animation: hxFly 9s ease-in-out infinite; }
+        .hx-stop { padding-right: 30px; text-decoration: none; }
+        .hx-stop small { color: var(--blue-dark); font-size: 11px; font-weight: 700; letter-spacing: 2.5px; }
+        .hx-stop strong { display: block; margin: 8px 0 6px; font-family: var(--serif); font-size: 26px; font-weight: 500; }
+        .hx-stop span { display: block; color: var(--muted); font-size: 14px; line-height: 1.6; }
+        .hx-stop:hover strong { color: var(--blue-dark); }
+
+        /* =====================================================
+           ABOUT — passport page
+        ===================================================== */
+        .hx-about-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: 80px; align-items: center; }
+        .hx-passport { position: relative; padding: 30px; border-radius: 28px; background: linear-gradient(160deg, #fff, var(--blue-pale)); border: 1px solid rgba(77,143,224,.18); box-shadow: 0 30px 70px rgba(40,70,110,.12); }
+        .hx-passport-head { display: flex; justify-content: space-between; margin-bottom: 18px; color: var(--muted); font-size: 10px; font-weight: 700; letter-spacing: 2.5px; }
+        .hx-passport-photo { position: relative; overflow: hidden; border-radius: 18px; aspect-ratio: 4 / 4.6; background: var(--blue-soft); }
+        .hx-passport-photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+        .hx-passport-foot { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 20px; margin-top: 20px; font-size: 12px; }
+        .hx-passport-foot small { display: block; color: var(--muted); font-size: 9px; font-weight: 700; letter-spacing: 2px; }
+        .hx-passport-foot strong { font-family: var(--serif); font-size: 17px; font-weight: 500; }
+        .hx-mrz { margin-top: 18px; padding-top: 14px; border-top: 1px dashed rgba(77,143,224,.35); color: #9db8d8; font: 600 11px/1.6 ui-monospace, "SF Mono", Menlo, monospace; letter-spacing: 2px; word-break: break-all; }
+        .hx-stamp { position: absolute; z-index: 3; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; font-weight: 700; text-transform: uppercase; letter-spacing: 1.2px; mix-blend-mode: multiply; opacity: 0; transform: scale(1.6) rotate(var(--r)); transition: opacity .35s ease, transform .45s cubic-bezier(.3,1.6,.5,1); }
+        .hx-about.in .hx-stamp { opacity: .92; transform: scale(1) rotate(var(--r)); }
+        .hx-stamp small { font-size: 8px; letter-spacing: 1.5px; }
+        .hx-stamp b { font-family: var(--serif); font-size: 17px; letter-spacing: 0; text-transform: none; line-height: 1.05; }
+        .hx-stamp--round { width: 120px; height: 120px; border-radius: 50%; border: 2.5px double currentColor; }
+        .hx-stamp--rect { padding: 12px 16px; border-radius: 8px; border: 2.5px solid currentColor; }
+        .hx-about-copy p { margin: 0 0 20px; color: #5f5b56; font-size: 16px; line-height: 1.85; }
+        .hx-about-copy p strong { color: var(--ink); font-weight: 600; }
+        .hx-about-copy .hx-h2 { margin-bottom: 30px; }
+        .hx-sign { margin-top: 10px; font-family: var(--hand); font-size: 34px; color: var(--blue-dark); transform: rotate(-3deg); display: inline-block; }
+
+        .hx-stats { display: grid; grid-template-columns: repeat(5, 1fr); margin-top: 90px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+        .hx-stat { padding: 34px 20px; border-right: 1px solid var(--line); }
+        .hx-stat:last-child { border-right: 0; }
+        .hx-stat strong { display: block; font-family: var(--serif); font-size: clamp(34px, 3.6vw, 50px); font-weight: 500; letter-spacing: -1.5px; line-height: 1; white-space: nowrap; }
+        .hx-stat strong small { margin-left: 6px; font-family: var(--sans); font-size: 15px; font-weight: 600; letter-spacing: 0; color: var(--muted); }
+        .hx-stat span { display: block; margin-top: 10px; color: var(--muted); font-size: 13px; line-height: 1.5; }
+
+        /* =====================================================
+           CATATAN — postcards
+        ===================================================== */
+        .hx-catatan { background: linear-gradient(180deg, var(--ivory), #f6faff 60%, var(--ivory)); }
+        .hx-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 30px; margin-bottom: 60px; }
+        .hx-head .hx-lead { margin-top: 18px; }
+        .hx-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; }
+        .hx-post { position: relative; display: flex; flex-direction: column; padding: 14px 14px 26px; border-radius: 6px; background: #fff; box-shadow: 0 18px 40px rgba(40,60,90,.1), 0 1px 3px rgba(40,60,90,.06); text-decoration: none; transform: rotate(var(--r, 0deg)); transition: transform .45s cubic-bezier(.2,.7,.2,1), box-shadow .45s ease; }
+        .hx-post:hover { transform: rotate(0) translateY(-8px); box-shadow: 0 30px 60px rgba(40,60,90,.16); }
+        .hx-post-img { position: relative; overflow: hidden; aspect-ratio: 4 / 3; border-radius: 3px; background: var(--blue-pale); }
+        .hx-post-img img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .8s ease; }
+        .hx-post:hover .hx-post-img img { transform: scale(1.05); }
+        .hx-post-body { padding: 22px 8px 0; }
+        .hx-post-body small { color: var(--blue-dark); font-size: 10px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; }
+        .hx-post-body h3 { margin: 10px 0 10px; font-family: var(--serif); font-size: 24px; font-weight: 500; line-height: 1.2; }
+        .hx-post-body p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.7; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+        .hx-post-body em { display: inline-block; margin-top: 16px; font-family: var(--hand); font-size: 22px; font-style: normal; color: var(--blue-dark); }
+        /* journal page (spiral notebook) */
+        .hx-journal { position: relative; margin-left: 26px; padding: 54px 56px 64px 104px; border-radius: 4px 18px 18px 4px;
+            background:
+                linear-gradient(90deg, transparent 78px, rgba(224,106,135,.35) 78px, rgba(224,106,135,.35) 80px, transparent 80px),
+                repeating-linear-gradient(180deg, transparent 0 35px, rgba(77,143,224,.10) 35px 36px),
+                url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .42 0 0 0 0 .38 0 0 0 0 .3 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+                #fffefa;
+            box-shadow: 8px 8px 0 -1px #f6f2ea, 8px 8px 0 0 #e9e3d8, 16px 16px 0 -1px #f9f6f0, 16px 16px 0 0 #ece7de, 0 40px 80px rgba(40,60,90,.12); }
+        .hx-spiral { position: absolute; left: -26px; top: 26px; bottom: 26px; display: flex; flex-direction: column; justify-content: space-between; pointer-events: none; }
+        .hx-spiral i { position: relative; display: block; width: 58px; height: 13px; }
+        .hx-spiral i::before { content: ""; position: absolute; right: 2px; top: 1px; width: 11px; height: 11px; border-radius: 50%; background: #e3ddd2; box-shadow: inset 1px 1px 2px rgba(0,0,0,.35); }
+        .hx-spiral i::after { content: ""; position: absolute; left: 0; top: 3px; width: 50px; height: 7px; border-radius: 6px; background: linear-gradient(180deg, #f4f4f4 0%, #a9a9ab 45%, #6f7074 60%, #c9c9cb 100%); box-shadow: 0 2px 3px rgba(0,0,0,.25); }
+        .hx-journal-note { margin: -8px 0 26px; font-family: var(--hand); font-size: 28px; color: var(--muted); transform: rotate(-1.5deg); }
+        .hx-journal .hx-post { box-shadow: 0 12px 26px rgba(40,60,90,.12), 0 1px 2px rgba(40,60,90,.08); }
+        .hx-journal .hx-post::before { content: ""; position: absolute; z-index: 2; left: 50%; top: -10px; width: 80px; height: 22px; transform: translateX(-50%) rotate(-3deg); background: rgba(247,232,173,.85); }
+        .hx-journal .hx-empty, .hx-journal .hx-skel { background-color: rgba(255,255,255,.7); }
+        .hx-empty { grid-column: 1 / -1; padding: 50px; border: 1px dashed var(--line); border-radius: 20px; color: var(--muted); text-align: center; }
+        .hx-empty a { color: var(--blue-dark); font-weight: 700; }
+        .hx-skel { height: 380px; border-radius: 6px; background: linear-gradient(90deg, #f3f0eb, #faf8f4, #f3f0eb); background-size: 200% 100%; animation: hxSkel 1.4s linear infinite; }
+
+        /* =====================================================
+           BELAJAR — tickets
+        ===================================================== */
+        .hx-learn-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+        .hx-ticket { position: relative; display: grid; grid-template-columns: 1fr auto; border-radius: 26px; text-decoration: none; transition: transform .4s cubic-bezier(.2,.7,.2,1), box-shadow .4s ease; }
+        .hx-ticket:hover { transform: translateY(-6px); }
+        .hx-ticket-main { padding: 38px; }
+        .hx-ticket-stub { display: flex; flex-direction: column; justify-content: space-between; align-items: center; width: 130px; padding: 30px 14px; border-left: 2px dashed; text-align: center; }
+        .hx-ticket::before, .hx-ticket::after { content: ""; position: absolute; right: 120px; width: 22px; height: 22px; border-radius: 50%; background: var(--ivory); }
+        .hx-ticket::before { top: -11px; } .hx-ticket::after { bottom: -11px; }
+        .hx-ticket small.lbl { display: block; font-size: 10px; font-weight: 700; letter-spacing: 2.5px; text-transform: uppercase; }
+        .hx-ticket h3 { margin: 14px 0 12px; font-family: var(--serif); font-size: clamp(30px, 3vw, 40px); font-weight: 500; line-height: 1.05; }
+        .hx-ticket p { margin: 0; font-size: 15px; line-height: 1.7; }
+        .hx-route { display: flex; align-items: center; gap: 14px; margin: 26px 0; }
+        .hx-route div small { display: block; font-size: 9px; font-weight: 700; letter-spacing: 2px; opacity: .65; }
+        .hx-route div strong { font-family: var(--serif); font-size: 26px; font-weight: 500; }
+        .hx-route i { flex: 1; height: 1px; border-top: 1.5px dashed currentColor; opacity: .4; position: relative; }
+        .hx-route i::after { content: "✈"; position: absolute; left: 50%; top: -12px; transform: translateX(-50%); font-style: normal; font-size: 15px; opacity: 1; }
+        .hx-stub-big { font-family: var(--serif); font-size: 30px; font-weight: 500; line-height: 1; }
+        .hx-stub-small { font-size: 9px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; opacity: .7; }
+        .hx-barcode { width: 70px; height: 46px; background: repeating-linear-gradient(90deg, currentColor 0 2px, transparent 2px 4px, currentColor 4px 5px, transparent 5px 8px, currentColor 8px 11px, transparent 11px 12px); opacity: .8; }
+        .hx-go { display: inline-flex; align-items: center; gap: 10px; margin-top: 26px; padding: 13px 20px; border-radius: 999px; font-size: 14px; font-weight: 700; }
+
+        .hx-ticket--free { background: linear-gradient(135deg, var(--blue-pale), #fff 75%); border: 1px solid rgba(77,143,224,.2); box-shadow: 0 20px 50px rgba(45,75,110,.08); }
+        .hx-ticket--free .hx-ticket-stub { border-color: rgba(77,143,224,.3); color: var(--blue-dark); }
+        .hx-ticket--free small.lbl { color: var(--blue-dark); }
+        .hx-ticket--free p { color: #5f5b56; }
+        .hx-ticket--free .hx-go { background: var(--ink); color: #fff; }
+        .hx-ticket--free:hover { box-shadow: 0 30px 70px rgba(45,75,110,.16); }
+
+        .hx .hx-ticket--pro { overflow: hidden; background: var(--ink); color: #fff; box-shadow: 0 30px 70px rgba(0,0,0,.25); }
+        .hx-ticket--pro::before, .hx-ticket--pro::after { z-index: 2; }
+        .hx-ticket--pro .hx-ticket-main, .hx-ticket--pro .hx-ticket-stub { position: relative; z-index: 1; }
+        .hx-ticket--pro .hx-glow { position: absolute; width: 420px; height: 420px; right: -60px; top: -220px; border-radius: 50%; background: radial-gradient(circle, rgba(115,169,234,.55), transparent 62%); pointer-events: none; }
+        .hx-ticket--pro .hx-glow + .hx-glow { right: auto; top: auto; left: -160px; bottom: -260px; background: radial-gradient(circle, rgba(244,220,230,.35), transparent 62%); }
+        .hx-ticket--pro .hx-ticket-stub { border-color: rgba(255,255,255,.22); }
+        .hx-ticket--pro small.lbl { color: var(--yellow); }
+        .hx-ticket--pro h3 em { color: #bcd8fb; font-weight: 400; }
+        .hx-ticket--pro p { color: rgba(255,255,255,.72); }
+        .hx-ticket--pro ul { display: grid; gap: 8px; margin: 22px 0 0; padding: 0; list-style: none; font-size: 14px; }
+        .hx-ticket--pro li::before { content: "✓"; margin-right: 10px; color: var(--blue); font-weight: 700; }
+        .hx-ticket--pro .hx-go { background: var(--blue-dark); color: #fff; }
+
+        .hx-classes { display: grid; grid-template-columns: 1fr 1fr 1.1fr; gap: 22px; margin-top: 22px; }
+        .hx-class { display: flex; flex-direction: column; padding: 34px; border: 1px solid var(--line); border-radius: 26px; background: #fff; text-decoration: none; transition: transform .4s ease, box-shadow .4s ease, border-color .4s ease; }
+        .hx-class:hover { transform: translateY(-6px); border-color: var(--blue); box-shadow: 0 24px 55px rgba(45,75,110,.12); }
+        .hx-class-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 22px; }
+        .hx-class-top b { display: inline-flex; align-items: center; justify-content: center; width: 50px; height: 50px; border-radius: 16px; font-size: 24px; }
+        .hx-class-top span { padding: 6px 11px; border-radius: 999px; background: #f3f1ec; font-size: 10px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; }
+        .hx-class small { color: var(--muted); font-size: 10px; font-weight: 700; letter-spacing: 2px; }
+        .hx-class h3 { margin: 8px 0 12px; font-family: var(--serif); font-size: 30px; font-weight: 500; line-height: 1.08; }
+        .hx-class h3 em { color: var(--blue-dark); font-weight: 400; }
+        .hx-class p { margin: 0 0 22px; color: var(--muted); font-size: 14px; line-height: 1.7; }
+        .hx-class em.go { margin-top: auto; color: var(--blue-dark); font-size: 14px; font-style: normal; font-weight: 700; }
+        .hx-class-all { display: flex; flex-direction: column; justify-content: space-between; padding: 34px; border-radius: 26px; background: var(--yellow); text-decoration: none; transition: transform .4s ease; }
+        .hx-class-all:hover { transform: translateY(-6px) rotate(-.5deg); }
+        .hx-class-all .hx-hand { font-size: 30px; line-height: 1.15; }
+        .hx-class-all ul { display: flex; flex-wrap: wrap; gap: 6px; margin: 20px 0; padding: 0; list-style: none; }
+        .hx-class-all li { padding: 6px 11px; border-radius: 999px; background: rgba(255,255,255,.7); font-size: 12px; font-weight: 600; }
+        .hx-class-all strong { font-size: 14px; }
+
+
+        /* =====================================================
+           DREAM WALL
+        ===================================================== */
+        .hx-dream-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+        .hx-wall { position: relative; padding: 60px 50px; border-radius: 6px; background:
+            repeating-linear-gradient(180deg, transparent 0 43px, rgba(77,143,224,.16) 43px 44px), #fff; box-shadow: 0 30px 70px rgba(40,60,90,.12); transform: rotate(-1.5deg); }
+        .hx-wall::before, .hx-wall::after { content: ""; position: absolute; top: -14px; width: 110px; height: 28px; background: rgba(247,232,173,.85); }
+        .hx-wall::before { left: 30px; transform: rotate(-6deg); } .hx-wall::after { right: 30px; transform: rotate(5deg); }
+        .hx-wall h3 { margin: 0; font-family: var(--hand); font-size: 32px; font-weight: 600; line-height: 44px; }
+        .hx-wall ul { margin: 0; padding: 0; list-style: none; }
+        .hx-wall li { display: flex; align-items: center; gap: 14px; height: 44px; font-family: var(--hand); font-size: 28px; color: #2f2d2a; }
+        .hx-wall li b { position: relative; display: inline-flex; align-items: center; justify-content: center; flex: 0 0 24px; height: 24px; border: 2px solid #2f2d2a; border-radius: 5px; font-family: var(--sans); font-size: 16px; color: #e06a87; }
+        .hx-wall li b::after { content: "✓"; opacity: 0; transform: scale(2); transition: .4s cubic-bezier(.3,1.6,.5,1); transition-delay: var(--d); }
+        .hx-wall li span { position: relative; }
+        .hx-wall li span::after { content: ""; position: absolute; left: -4px; right: -4px; top: 55%; height: 2.5px; background: #e06a87; transform: scaleX(0); transform-origin: left; transition: transform .7s ease; transition-delay: var(--d); }
+        .hx-wall.in li b::after { opacity: 1; transform: scale(1); }
+        .hx-wall.in li span::after { transform: scaleX(1); }
+        .hx-wall li.todo span::after { display: none; }
+        .hx-wall li.todo b { border-style: dashed; }
+        .hx-wall li.todo b::after { content: ""; }
+        .hx-wall li.todo { color: var(--blue-dark); }
+        .hx-wall-sign { position: absolute; right: 40px; bottom: 26px; font-family: var(--hand); font-size: 22px; color: var(--muted); transform: rotate(-4deg); }
+
+        /* =====================================================
+           TOKO
+        ===================================================== */
+        .hx-shop { background: linear-gradient(180deg, var(--ivory), #fdf6f8 50%, var(--ivory)); }
+        .hx-shop-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: 24px; }
+        .hx-product { position: relative; overflow: hidden; display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 20px; padding: 40px; border-radius: 30px; background: #fff; border: 1px solid var(--line); }
+        .hx-product-img { position: relative; display: flex; align-items: center; justify-content: center; aspect-ratio: 1; border-radius: 22px; background: radial-gradient(circle at 50% 45%, #fff, var(--pink)); }
+        .hx-product-img img { width: 78%; height: 78%; object-fit: contain; filter: drop-shadow(0 22px 30px rgba(60,30,40,.25)); transition: transform .6s cubic-bezier(.2,.7,.2,1); }
+        .hx-product:hover .hx-product-img img { transform: rotate(-3deg) scale(1.04); }
+        .hx-product small { color: var(--muted); font-size: 10px; font-weight: 700; letter-spacing: 2.5px; }
+        .hx-product h3 { margin: 12px 0 14px; font-family: var(--serif); font-size: clamp(28px, 2.8vw, 38px); font-weight: 500; line-height: 1.08; }
+        .hx-product p { margin: 0 0 24px; color: var(--muted); font-size: 14px; line-height: 1.75; }
+        .hx-badge { position: absolute; left: 50px; top: 50px; z-index: 2; padding: 6px 12px; border-radius: 999px; background: var(--ink); color: #fff; font-size: 10px; font-weight: 700; letter-spacing: 1.5px; }
+        .hx-product--merch { grid-template-columns: 1fr; }
+        .hx-product--merch .hx-product-img { aspect-ratio: 16 / 10; background: radial-gradient(circle at 50% 45%, #fff, var(--blue-soft)); }
+        .hx-soon { display: inline-flex; padding: 12px 18px; border: 1px dashed var(--muted); border-radius: 999px; color: var(--muted); font-size: 13px; font-weight: 700; }
+
+        /* =====================================================
+           CLOSING — boarding pass
+        ===================================================== */
+        .hx-closing { padding: 110px 0 140px; text-align: center; }
+        .hx-pass { position: relative; max-width: 860px; margin: 0 auto; display: grid; grid-template-columns: 1fr 200px; border-radius: 30px; background: #fff; border: 1px solid var(--line); box-shadow: 0 30px 80px rgba(40,70,110,.12); text-align: left; }
+        .hx-pass::before, .hx-pass::after { content: ""; position: absolute; right: 189px; width: 22px; height: 22px; border-radius: 50%; background: var(--ivory); border: 1px solid var(--line); }
+        .hx-pass::before { top: -12px; clip-path: inset(50% 0 0 0); } .hx-pass::after { bottom: -12px; clip-path: inset(0 0 50% 0); }
+        .hx-pass-main { padding: 46px; }
+        .hx-pass-top { display: flex; justify-content: space-between; color: var(--muted); font-size: 10px; font-weight: 700; letter-spacing: 2.5px; }
+        .hx-pass-route { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 22px; margin: 30px 0; }
+        .hx-pass-route small { display: block; color: var(--muted); font-size: 10px; font-weight: 700; letter-spacing: 2px; }
+        .hx-pass-route strong { font-family: var(--serif); font-size: clamp(34px, 4.2vw, 56px); font-weight: 500; line-height: 1; }
+        .hx-pass-route strong.q { color: var(--blue-dark); font-style: italic; }
+        .hx-pass-route i { position: relative; height: 1px; border-top: 1.5px dashed var(--line); }
+        .hx-pass-route i::after { content: "✈"; position: absolute; left: 0; top: -13px; font-style: normal; font-size: 18px; color: var(--blue-dark); animation: hxFly 4s ease-in-out infinite; }
+        .hx-pass h2 { margin: 0; font-family: var(--serif); font-size: clamp(44px, 6vw, 84px); font-weight: 500; line-height: .95; letter-spacing: -2.5px; }
+        .hx-pass h2 em { font-weight: 400; color: var(--blue-dark); }
+        .hx-pass-stub { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; padding: 30px 20px; border-left: 2px dashed var(--line); text-align: center; }
+        .hx-pass-stub small { color: var(--muted); font-size: 9px; font-weight: 700; letter-spacing: 2px; }
+        .hx-pass-stub strong { font-family: var(--serif); font-size: 22px; font-weight: 500; }
+        .hx-pass-stub a { color: var(--blue-dark) !important; font-size: 13px; font-weight: 700; text-decoration: none; }
+
+        /* =====================================================
+           KEYFRAMES
+        ===================================================== */
+        @keyframes hxPulse { 50% { box-shadow: 0 0 0 9px rgba(77,143,224,.06); } }
+        @keyframes hxRing { 0% { transform: scale(.6); opacity: .9; } 100% { transform: scale(2.6); opacity: 0; } }
+        @keyframes hxDraw { to { stroke-dashoffset: 0; } }
+        @keyframes hxDrop { from { opacity: 0; transform: translate(0, -30px) rotate(calc(var(--r) * 3)) scale(1.1); } to { opacity: 1; } }
+        @keyframes hxTicker { to { transform: translateX(-50%); } }
+        @keyframes hxSkel { to { background-position: -200% 0; } }
+        @keyframes hxFly { 0% { left: 0; opacity: 0; } 15% { opacity: 1; } 85% { opacity: 1; } 100% { left: calc(100% - 18px); opacity: 0; } }
+
+        /* =====================================================
+           RESPONSIVE
+        ===================================================== */
+        @media (max-width: 1080px) {
+            .hx-hero-top { grid-template-columns: 1fr; gap: 26px; }
+            .hx-hero-side { max-width: 560px; }
+            .hx-about-grid, .hx-dream-grid { grid-template-columns: 1fr; gap: 60px; }
+            .hx-passport { max-width: 460px; }
+            .hx-stats { grid-template-columns: repeat(3, 1fr); }
+            .hx-stat:nth-child(3) { border-right: 0; }
+            .hx-stat:nth-child(n+4) { border-top: 1px solid var(--line); }
+            .hx-learn-grid, .hx-shop-grid { grid-template-columns: 1fr; }
+            .hx-classes { grid-template-columns: 1fr 1fr; }
+            .hx-class-all { grid-column: 1 / -1; }
+            .hx-cards { grid-template-columns: 1fr 1fr; }
+            .hx-journal { padding: 48px 34px 54px 92px; }
+            .hx-tag { display: none; }
+        }
+        @media (max-width: 760px) {
+            .hx-wrap { padding: 0 20px; }
+            .hx-section { padding: 90px 0; }
+            .hx-hero { padding-top: 112px; }
+            .hx-h1 { letter-spacing: -2.5px; }
+            .hx-hero-side p { font-size: 16px; }
+            .hx-hero-ctas .hx-btn { flex: 1 1 auto; }
+            .hx-stage-wrap { margin-top: 40px; padding-top: 0; }
+            .hx-stage .hx-pol, .hx-stage .hx-note, .hx-lead-line { display: none; }
+            .hx-strip { display: flex; gap: 18px; margin-top: 26px; padding: 18px 20px 30px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+            .hx-strip::-webkit-scrollbar { display: none; }
+            .hx-strip .hx-pol { position: relative; flex: 0 0 150px; width: 150px; padding: 8px 8px 0; scroll-snap-align: center; animation: none; opacity: 1; }
+            .hx-strip .hx-pol figcaption { font-size: 19px; }
+            .hx-strip .hx-pol figcaption small { font-size: 9px; }
+            .hx-strip-hint { display: block; margin: 14px 0 0; padding: 0 20px; font-family: var(--hand); font-size: 20px; color: var(--muted); }
+            .hx-board { margin-top: 30px; padding: 20px 18px 8px; }
+            .hx-board-head span:last-child { display: none; }
+            .hx-board-cols { display: none !important; }
+            .hx-board-row { grid-template-columns: 1fr auto; gap: 4px 12px; }
+            .hx-board-row > span:nth-child(2) { grid-column: 1; grid-row: 2; font-size: 13px; }
+            .hx-board-row .st { grid-column: 2; grid-row: 1 / 3; }
+            .hx-board-row .dst { font-size: 18px; }
+            .hx-route-strip { grid-template-columns: 1fr; gap: 26px; margin-top: 50px; }
+            .hx-passport { padding: 20px; }
+            .hx-stamp--round { width: 96px; height: 96px; }
+            .hx-stamp[style*="right"] { right: -6px !important; }
+            .hx-stamp[style*="left"] { left: -6px !important; }
+            .hx-stamp b { font-size: 14px; }
+            .hx-stats { grid-template-columns: 1fr 1fr; margin-top: 60px; }
+            .hx-stat { padding: 26px 14px; border-right: 1px solid var(--line) !important; border-top: 1px solid var(--line); }
+            .hx-stat:nth-child(-n+2) { border-top: 0; }
+            .hx-stat:nth-child(2n) { border-right: 0 !important; }
+            .hx-stat:last-child { grid-column: 1 / -1; border-right: 0 !important; }
+            .hx-head { flex-direction: column; align-items: flex-start; margin-bottom: 40px; }
+            .hx-cards, .hx-classes { grid-template-columns: 1fr; }
+            .hx-journal { margin: 26px 0 0; padding: 62px 18px 36px; border-radius: 4px 4px 16px 16px;
+                background:
+                    linear-gradient(180deg, transparent 46px, rgba(224,106,135,.3) 46px, rgba(224,106,135,.3) 48px, transparent 48px),
+                    repeating-linear-gradient(180deg, transparent 0 35px, rgba(77,143,224,.10) 35px 36px),
+                    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .42 0 0 0 0 .38 0 0 0 0 .3 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+                    #fffefa;
+                box-shadow: 0 6px 0 -1px #f6f2ea, 0 6px 0 0 #e9e3d8, 0 12px 0 -1px #f9f6f0, 0 12px 0 0 #ece7de, 0 30px 60px rgba(40,60,90,.12); }
+            .hx-spiral { left: 14px; right: 14px; top: -24px; bottom: auto; flex-direction: row; }
+            .hx-spiral i { width: 13px; height: 50px; }
+            .hx-spiral i:nth-child(n+12) { display: none; }
+            .hx-spiral i::before { right: auto; top: auto; bottom: 2px; left: 1px; }
+            .hx-spiral i::after { top: 0; left: 3px; width: 7px; height: 42px; background: linear-gradient(90deg, #f4f4f4 0%, #a9a9ab 45%, #6f7074 60%, #c9c9cb 100%); }
+            .hx-journal-note { font-size: 24px; margin: 0 0 22px; }
+            .hx-cards { gap: 34px; }
+            .hx-ticket { grid-template-columns: 1fr; }
+            .hx-ticket-main { padding: 30px 24px; }
+            .hx-ticket-stub { flex-direction: row; width: auto; padding: 18px 24px; border-left: 0; border-top: 2px dashed; }
+            .hx-ticket--free .hx-ticket-stub { border-color: rgba(77,143,224,.3); }
+            .hx-ticket--pro .hx-ticket-stub { border-color: rgba(255,255,255,.22); }
+            .hx-ticket::before, .hx-ticket::after { display: none; }
+            .hx-class, .hx-class-all { padding: 28px 24px; }
+            .hx-wall { padding: 50px 24px 70px; }
+            .hx-wall li { font-size: 23px; }
+            .hx-product { grid-template-columns: 1fr; padding: 24px; }
+            .hx-badge { left: 34px; top: 34px; }
+            .hx-pass { grid-template-columns: 1fr; }
+            .hx-pass::before, .hx-pass::after { display: none; }
+            .hx-pass-main { padding: 34px 24px; }
+            .hx-pass-route { gap: 12px; }
+            .hx-pass-stub { flex-direction: row; flex-wrap: wrap; justify-content: space-between; border-left: 0; border-top: 2px dashed var(--line); padding: 22px 24px; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .hx-rv, .hx-pol, .hx-board .hx-board-row { opacity: 1 !important; transform: rotate(var(--r, 0deg)); animation: none !important; transition: none !important; }
+            .hx-rv { transform: none; }
+            .hx-arc-draw { animation: none; stroke-dashoffset: 0; }
+            .hx-board .st.go, .hx-route-strip::before, .hx-pin circle.ring, .hx-pass-route i::after { animation: none !important; }
+            .hx-plane { display: none; }
+        }
+    </style>
 </head>
 
-
 <body>
-
 
 <!-- =========================================================
      HEADER
 ========================================================= -->
-
 <header class="site-header site-header-overlay">
-
     <div class="header-inner">
-
-        <a
-            href="index.html"
-            class="site-logo"
-        >
-
-            <img
-                src="images/tatsyafira-logo.png"
-                alt="Tatsyafira"
-            >
-
-        </a>
-
-
-        <nav
-            class="site-nav"
-            aria-label="Main navigation"
-        >
-
-            <a href="catatan.html">
-                Catatan
-            </a>
-
-            <a href="belajar.html">
-                Belajar
-            </a>
-
-            <a href="#resources">
-                Resources
-            </a>
-
-            <a href="#toko">
-                Toko
-            </a>
-
+        <a href="index.html" class="site-logo"><img src="images/tatsyafira-logo.png" alt="Tatsyafira"></a>
+        <nav class="site-nav" aria-label="Main navigation">
+            <a href="#about">Tentang</a>
+            <a href="catatan.html">Catatan</a>
+            <a href="belajar.html">Belajar</a>
+            <a href="#toko">Toko</a>
         </nav>
-
     </div>
-
 </header>
 
-
-
-<main>
-
+<main class="hx">
 
 <!-- =========================================================
-     HERO — TATSYAFIRA'S JOURNEY
+     01. HERO — THE JOURNEY MAP
 ========================================================= -->
-
-<section
-    class="journey-hero"
-    id="journey"
->
-
-    <div
-        class="journey-blue-glow"
-        aria-hidden="true"
-    ></div>
-
-
-    <div
-        class="journey-orbit orbit-one"
-        aria-hidden="true"
-    ></div>
-
-
-    <div
-        class="journey-orbit orbit-two"
-        aria-hidden="true"
-    ></div>
-
-
-    <svg
-        class="journey-network"
-        viewBox="0 0 1200 700"
-        preserveAspectRatio="none"
-        aria-hidden="true"
-    >
-
-        <path
-            class="network-line"
-            d="M70 430 C210 330, 280 260, 405 300 C520 335, 560 165, 710 210 C850 250, 900 410, 1100 325"
-        />
-
-        <path
-            class="network-line network-line-two"
-            d="M150 180 C310 245, 405 115, 565 175 C720 235, 835 135, 1050 215"
-        />
-
-        <path
-            class="network-line network-line-three"
-            d="M235 555 C380 495, 450 580, 600 505 C745 430, 835 545, 1060 465"
-        />
-
-    </svg>
-
-
-    <span class="network-dot dot-one"></span>
-    <span class="network-dot dot-two"></span>
-    <span class="network-dot dot-three"></span>
-    <span class="network-dot dot-four"></span>
-    <span class="network-dot dot-five"></span>
-
-
-    <div class="journey-stamp stamp-one">
-
-        <span>
-            ✦
-        </span>
-
-        <small>
-            TRAVEL
-        </small>
-
-        <small>
-            STORIES
-        </small>
-
-    </div>
-
-
-    <div class="journey-stamp stamp-two">
-
-        <span>
-            ◎
-        </span>
-
-        <small>
-            ACROSS
-        </small>
-
-        <small>
-            BORDERS
-        </small>
-
-    </div>
-
-
-    <div class="journey-stamp stamp-three">
-
-        <span>
-            ✧
-        </span>
-
-        <small>
-            KEEP
-        </small>
-
-        <small>
-            GOING
-        </small>
-
-    </div>
-
-
-    <div
-        class="airmail-lines airmail-one"
-        aria-hidden="true"
-    >
-
-        <i></i>
-        <i></i>
-        <i></i>
-
-    </div>
-
-
-    <div
-        class="airmail-lines airmail-two"
-        aria-hidden="true"
-    >
-
-        <i></i>
-        <i></i>
-        <i></i>
-
-    </div>
-
-
-    <!-- POLAROIDS -->
-
-    <div class="polaroid polaroid-norway">
-
-        <div class="tape"></div>
-
-        <div class="polaroid-photo">
-
-            <img
-                src="images/norway.png"
-                alt="Tatsyafira in Norway"
-            >
-
+<section class="hx-hero" id="journey">
+    <div class="hx-wrap hx-hero-top">
+        <div>
+            <p class="hx-hero-eyebrow"><b></b>Yogyakarta → everywhere</p>
+            <h1 class="hx-h1">tatsyafira's <em>journey</em></h1>
         </div>
-
-    </div>
-
-
-    <div class="polaroid polaroid-germany">
-
-        <div class="tape"></div>
-
-        <div class="polaroid-photo">
-
-            <img
-                src="images/germany.png"
-                alt="Tatsyafira in Germany"
-            >
-
+        <div class="hx-hero-side">
+            <p>Dari sebuah desa kecil di Yogyakarta ke <strong>27 negara</strong>. Di sini aku menulis catatan perjalanan, mengajar bahasa Inggris, dan berbagi apa yang aku pelajari di sepanjang jalan.</p>
+            <div class="hx-hero-ctas">
+                <a href="belajar.html" class="hx-btn">Mulai belajar →</a>
+                <a href="catatan.html" class="hx-btn hx-btn--ghost">Baca catatan</a>
+            </div>
         </div>
-
     </div>
 
-
-    <div class="polaroid polaroid-turkey">
-
-        <div class="tape"></div>
-
-        <div class="polaroid-photo">
-
-            <img
-                src="images/turkey.png"
-                alt="Tatsyafira in Türkiye"
-            >
-
+    <div class="hx-wrap hx-stage-wrap">
+        <div class="hx-stage" id="hxStage">
+            <svg class="hx-map" viewBox="0 0 1200 508" aria-label="Peta perjalanan Tatsyafira dari Yogyakarta ke berbagai negara" role="img">
+                <path class="hx-dots" d="M10.8 3.6h0M363.6 3.6h0M370.8 3.6h0M378 3.6h0M392.4 3.6h0M406.8 3.6h0M414 3.6h0M421.2 3.6h0M428.4 3.6h0M442.8 3.6h0M450 3.6h0M457.2 3.6h0M464.4 3.6h0M471.6 3.6h0M478.8 3.6h0M486 3.6h0M493.2 3.6h0M500.4 3.6h0M507.6 3.6h0M514.8 3.6h0M522 3.6h0M529.2 3.6h0M536.4 3.6h0M543.6 3.6h0M550.8 3.6h0M630 3.6h0M637.2 3.6h0M644.4 3.6h0M831.6 3.6h0M838.8 3.6h0M1191.6 3.6h0M3.6 10.8h0M10.8 10.8h0M18 10.8h0M313.2 10.8h0M342 10.8h0M356.4 10.8h0M363.6 10.8h0M385.2 10.8h0M442.8 10.8h0M457.2 10.8h0M464.4 10.8h0M471.6 10.8h0M478.8 10.8h0M486 10.8h0M493.2 10.8h0M500.4 10.8h0M507.6 10.8h0M514.8 10.8h0M522 10.8h0M529.2 10.8h0M536.4 10.8h0M543.6 10.8h0M550.8 10.8h0M745.2 10.8h0M752.4 10.8h0M759.6 10.8h0M838.8 10.8h0M846 10.8h0M853.2 10.8h0M860.4 10.8h0M1162.8 10.8h0M1177.2 10.8h0M1191.6 10.8h0M306 18h0M313.2 18h0M363.6 18h0M370.8 18h0M378 18h0M471.6 18h0M478.8 18h0M486 18h0M493.2 18h0M500.4 18h0M507.6 18h0M514.8 18h0M522 18h0M529.2 18h0M536.4 18h0M543.6 18h0M738 18h0M810 18h0M817.2 18h0M824.4 18h0M831.6 18h0M838.8 18h0M846 18h0M853.2 18h0M860.4 18h0M867.6 18h0M1177.2 18h0M1184.4 18h0M3.6 25.2h0M10.8 25.2h0M18 25.2h0M25.2 25.2h0M46.8 25.2h0M61.2 25.2h0M68.4 25.2h0M75.6 25.2h0M298.8 25.2h0M313.2 25.2h0M320.4 25.2h0M327.6 25.2h0M334.8 25.2h0M356.4 25.2h0M363.6 25.2h0M378 25.2h0M385.2 25.2h0M392.4 25.2h0M399.6 25.2h0M406.8 25.2h0M414 25.2h0M421.2 25.2h0M464.4 25.2h0M471.6 25.2h0M478.8 25.2h0M486 25.2h0M493.2 25.2h0M500.4 25.2h0M507.6 25.2h0M514.8 25.2h0M522 25.2h0M529.2 25.2h0M536.4 25.2h0M543.6 25.2h0M730.8 25.2h0M774 25.2h0M781.2 25.2h0M795.6 25.2h0M802.8 25.2h0M810 25.2h0M817.2 25.2h0M824.4 25.2h0M831.6 25.2h0M838.8 25.2h0M846 25.2h0M853.2 25.2h0M860.4 25.2h0M867.6 25.2h0M874.8 25.2h0M882 25.2h0M889.2 25.2h0M896.4 25.2h0M903.6 25.2h0M910.8 25.2h0M918 25.2h0M946.8 25.2h0M954 25.2h0M961.2 25.2h0M968.4 25.2h0M1047.6 25.2h0M1184.4 25.2h0M1191.6 25.2h0M1198.8 25.2h0M3.6 32.4h0M10.8 32.4h0M18 32.4h0M25.2 32.4h0M32.4 32.4h0M39.6 32.4h0M46.8 32.4h0M54 32.4h0M61.2 32.4h0M68.4 32.4h0M75.6 32.4h0M82.8 32.4h0M90 32.4h0M97.2 32.4h0M104.4 32.4h0M111.6 32.4h0M126 32.4h0M133.2 32.4h0M140.4 32.4h0M190.8 32.4h0M198 32.4h0M205.2 32.4h0M212.4 32.4h0M219.6 32.4h0M226.8 32.4h0M234 32.4h0M241.2 32.4h0M248.4 32.4h0M262.8 32.4h0M270 32.4h0M277.2 32.4h0M284.4 32.4h0M291.6 32.4h0M313.2 32.4h0M320.4 32.4h0M327.6 32.4h0M334.8 32.4h0M342 32.4h0M356.4 32.4h0M370.8 32.4h0M385.2 32.4h0M414 32.4h0M421.2 32.4h0M428.4 32.4h0M464.4 32.4h0M471.6 32.4h0M478.8 32.4h0M486 32.4h0M493.2 32.4h0M500.4 32.4h0M507.6 32.4h0M514.8 32.4h0M522 32.4h0M529.2 32.4h0M536.4 32.4h0M644.4 32.4h0M651.6 32.4h0M658.8 32.4h0M666 32.4h0M673.2 32.4h0M680.4 32.4h0M723.6 32.4h0M759.6 32.4h0M774 32.4h0M781.2 32.4h0M788.4 32.4h0M795.6 32.4h0M802.8 32.4h0M810 32.4h0M817.2 32.4h0M824.4 32.4h0M831.6 32.4h0M838.8 32.4h0M846 32.4h0M853.2 32.4h0M860.4 32.4h0M867.6 32.4h0M874.8 32.4h0M882 32.4h0M889.2 32.4h0M896.4 32.4h0M903.6 32.4h0M910.8 32.4h0M918 32.4h0M925.2 32.4h0M932.4 32.4h0M939.6 32.4h0M946.8 32.4h0M954 32.4h0M961.2 32.4h0M968.4 32.4h0M975.6 32.4h0M982.8 32.4h0M990 32.4h0M997.2 32.4h0M1004.4 32.4h0M1011.6 32.4h0M1018.8 32.4h0M1033.2 32.4h0M1040.4 32.4h0M1047.6 32.4h0M1098 32.4h0M1105.2 32.4h0M1112.4 32.4h0M1119.6 32.4h0M1126.8 32.4h0M1134 32.4h0M1141.2 32.4h0M1148.4 32.4h0M1155.6 32.4h0M1170 32.4h0M1177.2 32.4h0M1184.4 32.4h0M1191.6 32.4h0M1198.8 32.4h0M3.6 39.6h0M10.8 39.6h0M18 39.6h0M25.2 39.6h0M32.4 39.6h0M39.6 39.6h0M46.8 39.6h0M54 39.6h0M61.2 39.6h0M68.4 39.6h0M75.6 39.6h0M82.8 39.6h0M90 39.6h0M97.2 39.6h0M104.4 39.6h0M111.6 39.6h0M118.8 39.6h0M126 39.6h0M133.2 39.6h0M140.4 39.6h0M147.6 39.6h0M183.6 39.6h0M190.8 39.6h0M198 39.6h0M205.2 39.6h0M212.4 39.6h0M219.6 39.6h0M226.8 39.6h0M234 39.6h0M241.2 39.6h0M248.4 39.6h0M255.6 39.6h0M262.8 39.6h0M270 39.6h0M277.2 39.6h0M284.4 39.6h0M291.6 39.6h0M298.8 39.6h0M306 39.6h0M313.2 39.6h0M320.4 39.6h0M327.6 39.6h0M334.8 39.6h0M342 39.6h0M349.2 39.6h0M356.4 39.6h0M363.6 39.6h0M370.8 39.6h0M378 39.6h0M385.2 39.6h0M414 39.6h0M421.2 39.6h0M428.4 39.6h0M435.6 39.6h0M464.4 39.6h0M471.6 39.6h0M478.8 39.6h0M486 39.6h0M493.2 39.6h0M500.4 39.6h0M507.6 39.6h0M644.4 39.6h0M651.6 39.6h0M658.8 39.6h0M666 39.6h0M673.2 39.6h0M680.4 39.6h0M687.6 39.6h0M694.8 39.6h0M702 39.6h0M716.4 39.6h0M723.6 39.6h0M730.8 39.6h0M738 39.6h0M745.2 39.6h0M752.4 39.6h0M759.6 39.6h0M766.8 39.6h0M774 39.6h0M781.2 39.6h0M795.6 39.6h0M802.8 39.6h0M810 39.6h0M817.2 39.6h0M824.4 39.6h0M831.6 39.6h0M838.8 39.6h0M846 39.6h0M853.2 39.6h0M860.4 39.6h0M867.6 39.6h0M874.8 39.6h0M882 39.6h0M889.2 39.6h0M896.4 39.6h0M903.6 39.6h0M910.8 39.6h0M918 39.6h0M925.2 39.6h0M932.4 39.6h0M939.6 39.6h0M946.8 39.6h0M954 39.6h0M961.2 39.6h0M968.4 39.6h0M975.6 39.6h0M982.8 39.6h0M990 39.6h0M997.2 39.6h0M1004.4 39.6h0M1011.6 39.6h0M1018.8 39.6h0M1026 39.6h0M1033.2 39.6h0M1040.4 39.6h0M1047.6 39.6h0M1054.8 39.6h0M1062 39.6h0M1069.2 39.6h0M1076.4 39.6h0M1112.4 39.6h0M1119.6 39.6h0M1126.8 39.6h0M1134 39.6h0M1141.2 39.6h0M1148.4 39.6h0M1155.6 39.6h0M1162.8 39.6h0M1170 39.6h0M1177.2 39.6h0M1184.4 39.6h0M1191.6 39.6h0M1198.8 39.6h0M3.6 46.8h0M10.8 46.8h0M18 46.8h0M25.2 46.8h0M32.4 46.8h0M39.6 46.8h0M46.8 46.8h0M54 46.8h0M61.2 46.8h0M68.4 46.8h0M75.6 46.8h0M82.8 46.8h0M90 46.8h0M97.2 46.8h0M104.4 46.8h0M111.6 46.8h0M126 46.8h0M140.4 46.8h0M147.6 46.8h0M169.2 46.8h0M176.4 46.8h0M183.6 46.8h0M190.8 46.8h0M198 46.8h0M205.2 46.8h0M212.4 46.8h0M219.6 46.8h0M226.8 46.8h0M234 46.8h0M241.2 46.8h0M248.4 46.8h0M255.6 46.8h0M262.8 46.8h0M270 46.8h0M277.2 46.8h0M284.4 46.8h0M291.6 46.8h0M298.8 46.8h0M306 46.8h0M313.2 46.8h0M320.4 46.8h0M327.6 46.8h0M334.8 46.8h0M342 46.8h0M349.2 46.8h0M356.4 46.8h0M363.6 46.8h0M370.8 46.8h0M378 46.8h0M399.6 46.8h0M406.8 46.8h0M414 46.8h0M421.2 46.8h0M464.4 46.8h0M471.6 46.8h0M478.8 46.8h0M486 46.8h0M543.6 46.8h0M550.8 46.8h0M558 46.8h0M637.2 46.8h0M644.4 46.8h0M651.6 46.8h0M673.2 46.8h0M680.4 46.8h0M687.6 46.8h0M709.2 46.8h0M716.4 46.8h0M723.6 46.8h0M730.8 46.8h0M738 46.8h0M745.2 46.8h0M752.4 46.8h0M759.6 46.8h0M766.8 46.8h0M774 46.8h0M781.2 46.8h0M788.4 46.8h0M795.6 46.8h0M802.8 46.8h0M810 46.8h0M817.2 46.8h0M824.4 46.8h0M831.6 46.8h0M838.8 46.8h0M846 46.8h0M853.2 46.8h0M860.4 46.8h0M867.6 46.8h0M874.8 46.8h0M882 46.8h0M889.2 46.8h0M896.4 46.8h0M903.6 46.8h0M910.8 46.8h0M918 46.8h0M925.2 46.8h0M932.4 46.8h0M939.6 46.8h0M946.8 46.8h0M954 46.8h0M961.2 46.8h0M968.4 46.8h0M975.6 46.8h0M982.8 46.8h0M990 46.8h0M997.2 46.8h0M1004.4 46.8h0M1011.6 46.8h0M1018.8 46.8h0M1026 46.8h0M1033.2 46.8h0M1040.4 46.8h0M1047.6 46.8h0M1054.8 46.8h0M1062 46.8h0M1069.2 46.8h0M1083.6 46.8h0M1090.8 46.8h0M1112.4 46.8h0M1119.6 46.8h0M1126.8 46.8h0M1134 46.8h0M1141.2 46.8h0M1148.4 46.8h0M1155.6 46.8h0M1162.8 46.8h0M1170 46.8h0M1177.2 46.8h0M1184.4 46.8h0M1191.6 46.8h0M1198.8 46.8h0M3.6 54h0M10.8 54h0M18 54h0M25.2 54h0M32.4 54h0M39.6 54h0M46.8 54h0M54 54h0M61.2 54h0M68.4 54h0M75.6 54h0M82.8 54h0M90 54h0M97.2 54h0M104.4 54h0M111.6 54h0M162 54h0M169.2 54h0M176.4 54h0M183.6 54h0M190.8 54h0M198 54h0M205.2 54h0M212.4 54h0M219.6 54h0M226.8 54h0M234 54h0M241.2 54h0M248.4 54h0M255.6 54h0M262.8 54h0M270 54h0M277.2 54h0M284.4 54h0M291.6 54h0M298.8 54h0M306 54h0M313.2 54h0M320.4 54h0M327.6 54h0M334.8 54h0M342 54h0M349.2 54h0M356.4 54h0M414 54h0M471.6 54h0M478.8 54h0M486 54h0M630 54h0M637.2 54h0M644.4 54h0M658.8 54h0M666 54h0M673.2 54h0M680.4 54h0M687.6 54h0M694.8 54h0M702 54h0M709.2 54h0M716.4 54h0M723.6 54h0M730.8 54h0M738 54h0M745.2 54h0M752.4 54h0M759.6 54h0M766.8 54h0M774 54h0M781.2 54h0M788.4 54h0M795.6 54h0M802.8 54h0M810 54h0M817.2 54h0M824.4 54h0M831.6 54h0M838.8 54h0M846 54h0M853.2 54h0M860.4 54h0M867.6 54h0M874.8 54h0M882 54h0M889.2 54h0M896.4 54h0M903.6 54h0M910.8 54h0M918 54h0M925.2 54h0M932.4 54h0M939.6 54h0M946.8 54h0M954 54h0M961.2 54h0M968.4 54h0M975.6 54h0M982.8 54h0M990 54h0M997.2 54h0M1004.4 54h0M1011.6 54h0M1018.8 54h0M1026 54h0M1033.2 54h0M1040.4 54h0M1047.6 54h0M1054.8 54h0M1062 54h0M1069.2 54h0M1076.4 54h0M1126.8 54h0M1134 54h0M1141.2 54h0M1148.4 54h0M1155.6 54h0M1162.8 54h0M1170 54h0M1177.2 54h0M1184.4 54h0M1191.6 54h0M1198.8 54h0M3.6 61.2h0M10.8 61.2h0M18 61.2h0M25.2 61.2h0M32.4 61.2h0M39.6 61.2h0M68.4 61.2h0M75.6 61.2h0M82.8 61.2h0M162 61.2h0M169.2 61.2h0M176.4 61.2h0M183.6 61.2h0M190.8 61.2h0M205.2 61.2h0M212.4 61.2h0M219.6 61.2h0M226.8 61.2h0M234 61.2h0M241.2 61.2h0M248.4 61.2h0M255.6 61.2h0M262.8 61.2h0M270 61.2h0M277.2 61.2h0M284.4 61.2h0M291.6 61.2h0M298.8 61.2h0M306 61.2h0M313.2 61.2h0M320.4 61.2h0M327.6 61.2h0M334.8 61.2h0M342 61.2h0M392.4 61.2h0M399.6 61.2h0M406.8 61.2h0M471.6 61.2h0M478.8 61.2h0M615.6 61.2h0M622.8 61.2h0M630 61.2h0M637.2 61.2h0M644.4 61.2h0M658.8 61.2h0M666 61.2h0M673.2 61.2h0M680.4 61.2h0M687.6 61.2h0M694.8 61.2h0M702 61.2h0M709.2 61.2h0M716.4 61.2h0M723.6 61.2h0M730.8 61.2h0M738 61.2h0M745.2 61.2h0M752.4 61.2h0M759.6 61.2h0M766.8 61.2h0M774 61.2h0M781.2 61.2h0M788.4 61.2h0M795.6 61.2h0M802.8 61.2h0M810 61.2h0M817.2 61.2h0M824.4 61.2h0M831.6 61.2h0M838.8 61.2h0M846 61.2h0M853.2 61.2h0M860.4 61.2h0M867.6 61.2h0M874.8 61.2h0M882 61.2h0M889.2 61.2h0M896.4 61.2h0M903.6 61.2h0M910.8 61.2h0M918 61.2h0M925.2 61.2h0M932.4 61.2h0M939.6 61.2h0M946.8 61.2h0M954 61.2h0M961.2 61.2h0M968.4 61.2h0M975.6 61.2h0M982.8 61.2h0M990 61.2h0M997.2 61.2h0M1004.4 61.2h0M1011.6 61.2h0M1018.8 61.2h0M1047.6 61.2h0M1054.8 61.2h0M1062 61.2h0M1134 61.2h0M1141.2 61.2h0M1148.4 61.2h0M1155.6 61.2h0M1162.8 61.2h0M1170 61.2h0M1184.4 61.2h0M1191.6 61.2h0M1198.8 61.2h0M54 68.4h0M154.8 68.4h0M162 68.4h0M169.2 68.4h0M176.4 68.4h0M226.8 68.4h0M234 68.4h0M241.2 68.4h0M248.4 68.4h0M255.6 68.4h0M262.8 68.4h0M270 68.4h0M277.2 68.4h0M284.4 68.4h0M291.6 68.4h0M298.8 68.4h0M306 68.4h0M313.2 68.4h0M320.4 68.4h0M327.6 68.4h0M334.8 68.4h0M385.2 68.4h0M392.4 68.4h0M399.6 68.4h0M406.8 68.4h0M421.2 68.4h0M615.6 68.4h0M622.8 68.4h0M637.2 68.4h0M644.4 68.4h0M666 68.4h0M673.2 68.4h0M680.4 68.4h0M687.6 68.4h0M694.8 68.4h0M702 68.4h0M709.2 68.4h0M716.4 68.4h0M723.6 68.4h0M730.8 68.4h0M738 68.4h0M745.2 68.4h0M752.4 68.4h0M759.6 68.4h0M766.8 68.4h0M774 68.4h0M781.2 68.4h0M788.4 68.4h0M795.6 68.4h0M802.8 68.4h0M810 68.4h0M817.2 68.4h0M824.4 68.4h0M831.6 68.4h0M838.8 68.4h0M846 68.4h0M853.2 68.4h0M860.4 68.4h0M867.6 68.4h0M874.8 68.4h0M882 68.4h0M889.2 68.4h0M896.4 68.4h0M903.6 68.4h0M910.8 68.4h0M918 68.4h0M925.2 68.4h0M932.4 68.4h0M939.6 68.4h0M946.8 68.4h0M954 68.4h0M961.2 68.4h0M968.4 68.4h0M975.6 68.4h0M982.8 68.4h0M990 68.4h0M1040.4 68.4h0M1047.6 68.4h0M1155.6 68.4h0M1162.8 68.4h0M32.4 75.6h0M39.6 75.6h0M46.8 75.6h0M226.8 75.6h0M234 75.6h0M241.2 75.6h0M248.4 75.6h0M255.6 75.6h0M262.8 75.6h0M270 75.6h0M277.2 75.6h0M284.4 75.6h0M291.6 75.6h0M298.8 75.6h0M306 75.6h0M313.2 75.6h0M320.4 75.6h0M327.6 75.6h0M334.8 75.6h0M342 75.6h0M349.2 75.6h0M392.4 75.6h0M399.6 75.6h0M406.8 75.6h0M414 75.6h0M421.2 75.6h0M428.4 75.6h0M586.8 75.6h0M637.2 75.6h0M644.4 75.6h0M666 75.6h0M673.2 75.6h0M680.4 75.6h0M687.6 75.6h0M694.8 75.6h0M702 75.6h0M709.2 75.6h0M716.4 75.6h0M723.6 75.6h0M730.8 75.6h0M738 75.6h0M745.2 75.6h0M752.4 75.6h0M759.6 75.6h0M766.8 75.6h0M774 75.6h0M781.2 75.6h0M788.4 75.6h0M795.6 75.6h0M802.8 75.6h0M810 75.6h0M817.2 75.6h0M824.4 75.6h0M831.6 75.6h0M838.8 75.6h0M846 75.6h0M853.2 75.6h0M860.4 75.6h0M867.6 75.6h0M874.8 75.6h0M882 75.6h0M889.2 75.6h0M896.4 75.6h0M903.6 75.6h0M910.8 75.6h0M918 75.6h0M925.2 75.6h0M932.4 75.6h0M939.6 75.6h0M946.8 75.6h0M954 75.6h0M961.2 75.6h0M968.4 75.6h0M975.6 75.6h0M982.8 75.6h0M1040.4 75.6h0M1047.6 75.6h0M1054.8 75.6h0M1162.8 75.6h0M25.2 82.8h0M32.4 82.8h0M234 82.8h0M241.2 82.8h0M248.4 82.8h0M255.6 82.8h0M262.8 82.8h0M270 82.8h0M277.2 82.8h0M284.4 82.8h0M291.6 82.8h0M298.8 82.8h0M306 82.8h0M313.2 82.8h0M320.4 82.8h0M327.6 82.8h0M334.8 82.8h0M342 82.8h0M349.2 82.8h0M356.4 82.8h0M363.6 82.8h0M378 82.8h0M385.2 82.8h0M392.4 82.8h0M399.6 82.8h0M406.8 82.8h0M414 82.8h0M421.2 82.8h0M428.4 82.8h0M435.6 82.8h0M579.6 82.8h0M594 82.8h0M651.6 82.8h0M658.8 82.8h0M666 82.8h0M673.2 82.8h0M680.4 82.8h0M687.6 82.8h0M694.8 82.8h0M702 82.8h0M709.2 82.8h0M716.4 82.8h0M723.6 82.8h0M730.8 82.8h0M738 82.8h0M745.2 82.8h0M752.4 82.8h0M759.6 82.8h0M766.8 82.8h0M774 82.8h0M781.2 82.8h0M788.4 82.8h0M795.6 82.8h0M802.8 82.8h0M810 82.8h0M817.2 82.8h0M824.4 82.8h0M831.6 82.8h0M838.8 82.8h0M846 82.8h0M853.2 82.8h0M860.4 82.8h0M867.6 82.8h0M874.8 82.8h0M882 82.8h0M889.2 82.8h0M896.4 82.8h0M903.6 82.8h0M910.8 82.8h0M918 82.8h0M925.2 82.8h0M932.4 82.8h0M939.6 82.8h0M946.8 82.8h0M954 82.8h0M961.2 82.8h0M968.4 82.8h0M975.6 82.8h0M982.8 82.8h0M990 82.8h0M1047.6 82.8h0M1054.8 82.8h0M1155.6 82.8h0M18 90h0M234 90h0M241.2 90h0M248.4 90h0M255.6 90h0M262.8 90h0M270 90h0M277.2 90h0M284.4 90h0M291.6 90h0M298.8 90h0M306 90h0M313.2 90h0M320.4 90h0M327.6 90h0M334.8 90h0M342 90h0M349.2 90h0M356.4 90h0M363.6 90h0M378 90h0M385.2 90h0M392.4 90h0M399.6 90h0M406.8 90h0M414 90h0M421.2 90h0M428.4 90h0M435.6 90h0M579.6 90h0M586.8 90h0M594 90h0M601.2 90h0M615.6 90h0M622.8 90h0M630 90h0M637.2 90h0M644.4 90h0M651.6 90h0M658.8 90h0M666 90h0M673.2 90h0M680.4 90h0M687.6 90h0M694.8 90h0M702 90h0M709.2 90h0M716.4 90h0M723.6 90h0M730.8 90h0M738 90h0M745.2 90h0M752.4 90h0M759.6 90h0M766.8 90h0M774 90h0M781.2 90h0M788.4 90h0M795.6 90h0M802.8 90h0M810 90h0M817.2 90h0M824.4 90h0M831.6 90h0M838.8 90h0M846 90h0M853.2 90h0M860.4 90h0M867.6 90h0M874.8 90h0M882 90h0M889.2 90h0M896.4 90h0M903.6 90h0M910.8 90h0M918 90h0M925.2 90h0M932.4 90h0M939.6 90h0M946.8 90h0M954 90h0M961.2 90h0M968.4 90h0M975.6 90h0M982.8 90h0M990 90h0M997.2 90h0M1004.4 90h0M1054.8 90h0M234 97.2h0M241.2 97.2h0M248.4 97.2h0M255.6 97.2h0M262.8 97.2h0M270 97.2h0M277.2 97.2h0M284.4 97.2h0M291.6 97.2h0M298.8 97.2h0M306 97.2h0M313.2 97.2h0M320.4 97.2h0M327.6 97.2h0M334.8 97.2h0M342 97.2h0M349.2 97.2h0M356.4 97.2h0M363.6 97.2h0M370.8 97.2h0M378 97.2h0M385.2 97.2h0M392.4 97.2h0M399.6 97.2h0M406.8 97.2h0M414 97.2h0M421.2 97.2h0M428.4 97.2h0M435.6 97.2h0M586.8 97.2h0M594 97.2h0M601.2 97.2h0M608.4 97.2h0M615.6 97.2h0M622.8 97.2h0M630 97.2h0M637.2 97.2h0M644.4 97.2h0M651.6 97.2h0M658.8 97.2h0M666 97.2h0M673.2 97.2h0M680.4 97.2h0M687.6 97.2h0M694.8 97.2h0M702 97.2h0M709.2 97.2h0M716.4 97.2h0M723.6 97.2h0M730.8 97.2h0M738 97.2h0M745.2 97.2h0M752.4 97.2h0M759.6 97.2h0M766.8 97.2h0M774 97.2h0M781.2 97.2h0M788.4 97.2h0M795.6 97.2h0M802.8 97.2h0M810 97.2h0M817.2 97.2h0M824.4 97.2h0M831.6 97.2h0M838.8 97.2h0M846 97.2h0M853.2 97.2h0M860.4 97.2h0M867.6 97.2h0M874.8 97.2h0M882 97.2h0M889.2 97.2h0M896.4 97.2h0M903.6 97.2h0M910.8 97.2h0M918 97.2h0M925.2 97.2h0M932.4 97.2h0M939.6 97.2h0M946.8 97.2h0M954 97.2h0M961.2 97.2h0M968.4 97.2h0M975.6 97.2h0M982.8 97.2h0M990 97.2h0M997.2 97.2h0M1004.4 97.2h0M234 104.4h0M241.2 104.4h0M248.4 104.4h0M255.6 104.4h0M262.8 104.4h0M270 104.4h0M277.2 104.4h0M284.4 104.4h0M291.6 104.4h0M298.8 104.4h0M306 104.4h0M313.2 104.4h0M320.4 104.4h0M327.6 104.4h0M334.8 104.4h0M342 104.4h0M349.2 104.4h0M356.4 104.4h0M363.6 104.4h0M370.8 104.4h0M378 104.4h0M385.2 104.4h0M392.4 104.4h0M406.8 104.4h0M428.4 104.4h0M435.6 104.4h0M601.2 104.4h0M608.4 104.4h0M615.6 104.4h0M622.8 104.4h0M630 104.4h0M637.2 104.4h0M644.4 104.4h0M651.6 104.4h0M658.8 104.4h0M666 104.4h0M673.2 104.4h0M680.4 104.4h0M687.6 104.4h0M694.8 104.4h0M702 104.4h0M709.2 104.4h0M716.4 104.4h0M723.6 104.4h0M730.8 104.4h0M738 104.4h0M745.2 104.4h0M752.4 104.4h0M759.6 104.4h0M766.8 104.4h0M774 104.4h0M781.2 104.4h0M788.4 104.4h0M795.6 104.4h0M802.8 104.4h0M810 104.4h0M817.2 104.4h0M824.4 104.4h0M831.6 104.4h0M838.8 104.4h0M846 104.4h0M853.2 104.4h0M860.4 104.4h0M867.6 104.4h0M874.8 104.4h0M882 104.4h0M889.2 104.4h0M896.4 104.4h0M903.6 104.4h0M910.8 104.4h0M918 104.4h0M925.2 104.4h0M932.4 104.4h0M939.6 104.4h0M946.8 104.4h0M954 104.4h0M961.2 104.4h0M968.4 104.4h0M975.6 104.4h0M982.8 104.4h0M990 104.4h0M997.2 104.4h0M1004.4 104.4h0M1011.6 104.4h0M1018.8 104.4h0M234 111.6h0M241.2 111.6h0M248.4 111.6h0M255.6 111.6h0M262.8 111.6h0M270 111.6h0M277.2 111.6h0M284.4 111.6h0M291.6 111.6h0M298.8 111.6h0M306 111.6h0M313.2 111.6h0M320.4 111.6h0M327.6 111.6h0M334.8 111.6h0M342 111.6h0M349.2 111.6h0M356.4 111.6h0M363.6 111.6h0M370.8 111.6h0M378 111.6h0M385.2 111.6h0M392.4 111.6h0M399.6 111.6h0M406.8 111.6h0M435.6 111.6h0M442.8 111.6h0M601.2 111.6h0M608.4 111.6h0M615.6 111.6h0M622.8 111.6h0M630 111.6h0M637.2 111.6h0M644.4 111.6h0M651.6 111.6h0M658.8 111.6h0M666 111.6h0M673.2 111.6h0M680.4 111.6h0M687.6 111.6h0M694.8 111.6h0M702 111.6h0M709.2 111.6h0M723.6 111.6h0M730.8 111.6h0M738 111.6h0M745.2 111.6h0M759.6 111.6h0M766.8 111.6h0M774 111.6h0M781.2 111.6h0M788.4 111.6h0M795.6 111.6h0M802.8 111.6h0M810 111.6h0M817.2 111.6h0M824.4 111.6h0M831.6 111.6h0M838.8 111.6h0M846 111.6h0M853.2 111.6h0M860.4 111.6h0M867.6 111.6h0M874.8 111.6h0M882 111.6h0M889.2 111.6h0M896.4 111.6h0M903.6 111.6h0M910.8 111.6h0M918 111.6h0M925.2 111.6h0M932.4 111.6h0M939.6 111.6h0M946.8 111.6h0M954 111.6h0M961.2 111.6h0M968.4 111.6h0M975.6 111.6h0M982.8 111.6h0M990 111.6h0M997.2 111.6h0M1004.4 111.6h0M1011.6 111.6h0M234 118.8h0M241.2 118.8h0M248.4 118.8h0M255.6 118.8h0M262.8 118.8h0M270 118.8h0M277.2 118.8h0M284.4 118.8h0M291.6 118.8h0M298.8 118.8h0M306 118.8h0M313.2 118.8h0M320.4 118.8h0M327.6 118.8h0M334.8 118.8h0M342 118.8h0M349.2 118.8h0M356.4 118.8h0M363.6 118.8h0M370.8 118.8h0M378 118.8h0M385.2 118.8h0M392.4 118.8h0M399.6 118.8h0M406.8 118.8h0M414 118.8h0M601.2 118.8h0M608.4 118.8h0M615.6 118.8h0M622.8 118.8h0M630 118.8h0M644.4 118.8h0M651.6 118.8h0M658.8 118.8h0M666 118.8h0M673.2 118.8h0M680.4 118.8h0M687.6 118.8h0M702 118.8h0M709.2 118.8h0M716.4 118.8h0M723.6 118.8h0M730.8 118.8h0M738 118.8h0M759.6 118.8h0M766.8 118.8h0M774 118.8h0M781.2 118.8h0M788.4 118.8h0M795.6 118.8h0M802.8 118.8h0M810 118.8h0M817.2 118.8h0M824.4 118.8h0M831.6 118.8h0M838.8 118.8h0M846 118.8h0M853.2 118.8h0M860.4 118.8h0M867.6 118.8h0M874.8 118.8h0M882 118.8h0M889.2 118.8h0M896.4 118.8h0M903.6 118.8h0M910.8 118.8h0M918 118.8h0M925.2 118.8h0M932.4 118.8h0M939.6 118.8h0M946.8 118.8h0M954 118.8h0M961.2 118.8h0M968.4 118.8h0M975.6 118.8h0M982.8 118.8h0M990 118.8h0M997.2 118.8h0M1004.4 118.8h0M1026 118.8h0M226.8 126h0M234 126h0M241.2 126h0M248.4 126h0M255.6 126h0M262.8 126h0M270 126h0M277.2 126h0M284.4 126h0M291.6 126h0M298.8 126h0M306 126h0M313.2 126h0M320.4 126h0M327.6 126h0M334.8 126h0M342 126h0M349.2 126h0M356.4 126h0M363.6 126h0M370.8 126h0M378 126h0M385.2 126h0M579.6 126h0M586.8 126h0M594 126h0M601.2 126h0M608.4 126h0M637.2 126h0M658.8 126h0M666 126h0M673.2 126h0M680.4 126h0M723.6 126h0M730.8 126h0M738 126h0M759.6 126h0M766.8 126h0M774 126h0M781.2 126h0M788.4 126h0M795.6 126h0M802.8 126h0M810 126h0M817.2 126h0M824.4 126h0M831.6 126h0M838.8 126h0M846 126h0M853.2 126h0M860.4 126h0M867.6 126h0M874.8 126h0M882 126h0M889.2 126h0M896.4 126h0M903.6 126h0M910.8 126h0M918 126h0M925.2 126h0M932.4 126h0M939.6 126h0M946.8 126h0M954 126h0M961.2 126h0M968.4 126h0M975.6 126h0M982.8 126h0M990 126h0M997.2 126h0M1004.4 126h0M1026 126h0M1033.2 126h0M1040.4 126h0M226.8 133.2h0M234 133.2h0M241.2 133.2h0M248.4 133.2h0M255.6 133.2h0M262.8 133.2h0M270 133.2h0M277.2 133.2h0M284.4 133.2h0M291.6 133.2h0M298.8 133.2h0M306 133.2h0M313.2 133.2h0M320.4 133.2h0M327.6 133.2h0M334.8 133.2h0M342 133.2h0M349.2 133.2h0M356.4 133.2h0M363.6 133.2h0M370.8 133.2h0M378 133.2h0M579.6 133.2h0M586.8 133.2h0M594 133.2h0M601.2 133.2h0M644.4 133.2h0M666 133.2h0M673.2 133.2h0M680.4 133.2h0M702 133.2h0M709.2 133.2h0M730.8 133.2h0M738 133.2h0M745.2 133.2h0M766.8 133.2h0M774 133.2h0M781.2 133.2h0M788.4 133.2h0M795.6 133.2h0M802.8 133.2h0M810 133.2h0M817.2 133.2h0M824.4 133.2h0M831.6 133.2h0M838.8 133.2h0M846 133.2h0M853.2 133.2h0M860.4 133.2h0M867.6 133.2h0M874.8 133.2h0M882 133.2h0M889.2 133.2h0M896.4 133.2h0M903.6 133.2h0M910.8 133.2h0M918 133.2h0M925.2 133.2h0M932.4 133.2h0M939.6 133.2h0M946.8 133.2h0M954 133.2h0M961.2 133.2h0M968.4 133.2h0M975.6 133.2h0M982.8 133.2h0M990 133.2h0M219.6 140.4h0M226.8 140.4h0M234 140.4h0M241.2 140.4h0M248.4 140.4h0M255.6 140.4h0M262.8 140.4h0M270 140.4h0M277.2 140.4h0M284.4 140.4h0M291.6 140.4h0M298.8 140.4h0M306 140.4h0M313.2 140.4h0M320.4 140.4h0M327.6 140.4h0M334.8 140.4h0M342 140.4h0M349.2 140.4h0M356.4 140.4h0M363.6 140.4h0M572.4 140.4h0M579.6 140.4h0M586.8 140.4h0M594 140.4h0M651.6 140.4h0M666 140.4h0M687.6 140.4h0M694.8 140.4h0M702 140.4h0M709.2 140.4h0M716.4 140.4h0M723.6 140.4h0M730.8 140.4h0M738 140.4h0M745.2 140.4h0M766.8 140.4h0M774 140.4h0M781.2 140.4h0M788.4 140.4h0M795.6 140.4h0M802.8 140.4h0M810 140.4h0M817.2 140.4h0M824.4 140.4h0M831.6 140.4h0M838.8 140.4h0M846 140.4h0M853.2 140.4h0M860.4 140.4h0M867.6 140.4h0M874.8 140.4h0M882 140.4h0M889.2 140.4h0M896.4 140.4h0M903.6 140.4h0M910.8 140.4h0M918 140.4h0M925.2 140.4h0M932.4 140.4h0M939.6 140.4h0M946.8 140.4h0M954 140.4h0M961.2 140.4h0M975.6 140.4h0M990 140.4h0M1033.2 140.4h0M219.6 147.6h0M226.8 147.6h0M234 147.6h0M241.2 147.6h0M248.4 147.6h0M255.6 147.6h0M262.8 147.6h0M270 147.6h0M277.2 147.6h0M284.4 147.6h0M291.6 147.6h0M298.8 147.6h0M306 147.6h0M313.2 147.6h0M320.4 147.6h0M327.6 147.6h0M334.8 147.6h0M342 147.6h0M349.2 147.6h0M356.4 147.6h0M579.6 147.6h0M586.8 147.6h0M594 147.6h0M644.4 147.6h0M687.6 147.6h0M694.8 147.6h0M702 147.6h0M709.2 147.6h0M716.4 147.6h0M723.6 147.6h0M730.8 147.6h0M738 147.6h0M745.2 147.6h0M752.4 147.6h0M774 147.6h0M781.2 147.6h0M788.4 147.6h0M795.6 147.6h0M802.8 147.6h0M810 147.6h0M817.2 147.6h0M824.4 147.6h0M831.6 147.6h0M838.8 147.6h0M846 147.6h0M853.2 147.6h0M860.4 147.6h0M867.6 147.6h0M874.8 147.6h0M882 147.6h0M889.2 147.6h0M896.4 147.6h0M903.6 147.6h0M910.8 147.6h0M918 147.6h0M925.2 147.6h0M932.4 147.6h0M939.6 147.6h0M946.8 147.6h0M954 147.6h0M961.2 147.6h0M968.4 147.6h0M975.6 147.6h0M997.2 147.6h0M1033.2 147.6h0M226.8 154.8h0M234 154.8h0M241.2 154.8h0M248.4 154.8h0M255.6 154.8h0M262.8 154.8h0M270 154.8h0M277.2 154.8h0M284.4 154.8h0M291.6 154.8h0M298.8 154.8h0M306 154.8h0M313.2 154.8h0M320.4 154.8h0M327.6 154.8h0M334.8 154.8h0M342 154.8h0M349.2 154.8h0M356.4 154.8h0M601.2 154.8h0M608.4 154.8h0M615.6 154.8h0M622.8 154.8h0M630 154.8h0M716.4 154.8h0M723.6 154.8h0M730.8 154.8h0M738 154.8h0M745.2 154.8h0M752.4 154.8h0M759.6 154.8h0M766.8 154.8h0M774 154.8h0M781.2 154.8h0M788.4 154.8h0M795.6 154.8h0M802.8 154.8h0M810 154.8h0M817.2 154.8h0M824.4 154.8h0M831.6 154.8h0M838.8 154.8h0M846 154.8h0M853.2 154.8h0M860.4 154.8h0M867.6 154.8h0M874.8 154.8h0M882 154.8h0M889.2 154.8h0M896.4 154.8h0M903.6 154.8h0M910.8 154.8h0M918 154.8h0M925.2 154.8h0M932.4 154.8h0M939.6 154.8h0M946.8 154.8h0M954 154.8h0M961.2 154.8h0M968.4 154.8h0M997.2 154.8h0M1004.4 154.8h0M1026 154.8h0M1033.2 154.8h0M1040.4 154.8h0M234 162h0M241.2 162h0M248.4 162h0M255.6 162h0M262.8 162h0M270 162h0M277.2 162h0M284.4 162h0M291.6 162h0M298.8 162h0M306 162h0M313.2 162h0M320.4 162h0M327.6 162h0M334.8 162h0M342 162h0M349.2 162h0M579.6 162h0M586.8 162h0M594 162h0M601.2 162h0M608.4 162h0M615.6 162h0M622.8 162h0M630 162h0M716.4 162h0M723.6 162h0M730.8 162h0M738 162h0M745.2 162h0M752.4 162h0M759.6 162h0M766.8 162h0M774 162h0M781.2 162h0M788.4 162h0M795.6 162h0M802.8 162h0M810 162h0M817.2 162h0M824.4 162h0M831.6 162h0M838.8 162h0M846 162h0M853.2 162h0M860.4 162h0M867.6 162h0M874.8 162h0M882 162h0M889.2 162h0M896.4 162h0M903.6 162h0M910.8 162h0M918 162h0M925.2 162h0M932.4 162h0M939.6 162h0M946.8 162h0M954 162h0M961.2 162h0M968.4 162h0M975.6 162h0M1018.8 162h0M1026 162h0M234 169.2h0M241.2 169.2h0M248.4 169.2h0M255.6 169.2h0M262.8 169.2h0M270 169.2h0M277.2 169.2h0M284.4 169.2h0M291.6 169.2h0M298.8 169.2h0M306 169.2h0M313.2 169.2h0M320.4 169.2h0M327.6 169.2h0M334.8 169.2h0M342 169.2h0M572.4 169.2h0M579.6 169.2h0M586.8 169.2h0M594 169.2h0M601.2 169.2h0M608.4 169.2h0M615.6 169.2h0M622.8 169.2h0M630 169.2h0M637.2 169.2h0M644.4 169.2h0M666 169.2h0M673.2 169.2h0M716.4 169.2h0M723.6 169.2h0M730.8 169.2h0M738 169.2h0M745.2 169.2h0M752.4 169.2h0M759.6 169.2h0M766.8 169.2h0M774 169.2h0M781.2 169.2h0M788.4 169.2h0M795.6 169.2h0M802.8 169.2h0M810 169.2h0M817.2 169.2h0M824.4 169.2h0M831.6 169.2h0M838.8 169.2h0M846 169.2h0M853.2 169.2h0M860.4 169.2h0M867.6 169.2h0M874.8 169.2h0M882 169.2h0M889.2 169.2h0M896.4 169.2h0M903.6 169.2h0M910.8 169.2h0M918 169.2h0M925.2 169.2h0M932.4 169.2h0M939.6 169.2h0M946.8 169.2h0M954 169.2h0M961.2 169.2h0M968.4 169.2h0M975.6 169.2h0M982.8 169.2h0M234 176.4h0M241.2 176.4h0M248.4 176.4h0M255.6 176.4h0M262.8 176.4h0M270 176.4h0M277.2 176.4h0M284.4 176.4h0M291.6 176.4h0M298.8 176.4h0M306 176.4h0M327.6 176.4h0M334.8 176.4h0M572.4 176.4h0M579.6 176.4h0M586.8 176.4h0M594 176.4h0M601.2 176.4h0M608.4 176.4h0M615.6 176.4h0M622.8 176.4h0M630 176.4h0M637.2 176.4h0M644.4 176.4h0M651.6 176.4h0M658.8 176.4h0M666 176.4h0M673.2 176.4h0M680.4 176.4h0M687.6 176.4h0M694.8 176.4h0M702 176.4h0M709.2 176.4h0M716.4 176.4h0M723.6 176.4h0M730.8 176.4h0M738 176.4h0M745.2 176.4h0M752.4 176.4h0M759.6 176.4h0M766.8 176.4h0M774 176.4h0M781.2 176.4h0M788.4 176.4h0M795.6 176.4h0M802.8 176.4h0M810 176.4h0M817.2 176.4h0M824.4 176.4h0M831.6 176.4h0M838.8 176.4h0M846 176.4h0M853.2 176.4h0M860.4 176.4h0M867.6 176.4h0M874.8 176.4h0M882 176.4h0M889.2 176.4h0M896.4 176.4h0M903.6 176.4h0M910.8 176.4h0M918 176.4h0M925.2 176.4h0M932.4 176.4h0M939.6 176.4h0M946.8 176.4h0M954 176.4h0M961.2 176.4h0M968.4 176.4h0M975.6 176.4h0M982.8 176.4h0M248.4 183.6h0M255.6 183.6h0M262.8 183.6h0M270 183.6h0M277.2 183.6h0M284.4 183.6h0M565.2 183.6h0M572.4 183.6h0M579.6 183.6h0M586.8 183.6h0M594 183.6h0M601.2 183.6h0M608.4 183.6h0M615.6 183.6h0M622.8 183.6h0M630 183.6h0M637.2 183.6h0M644.4 183.6h0M651.6 183.6h0M658.8 183.6h0M666 183.6h0M673.2 183.6h0M680.4 183.6h0M687.6 183.6h0M694.8 183.6h0M702 183.6h0M709.2 183.6h0M716.4 183.6h0M723.6 183.6h0M730.8 183.6h0M738 183.6h0M745.2 183.6h0M752.4 183.6h0M766.8 183.6h0M774 183.6h0M781.2 183.6h0M788.4 183.6h0M795.6 183.6h0M802.8 183.6h0M810 183.6h0M817.2 183.6h0M824.4 183.6h0M831.6 183.6h0M838.8 183.6h0M846 183.6h0M853.2 183.6h0M860.4 183.6h0M867.6 183.6h0M874.8 183.6h0M882 183.6h0M889.2 183.6h0M896.4 183.6h0M903.6 183.6h0M910.8 183.6h0M918 183.6h0M925.2 183.6h0M932.4 183.6h0M939.6 183.6h0M946.8 183.6h0M954 183.6h0M961.2 183.6h0M968.4 183.6h0M975.6 183.6h0M982.8 183.6h0M248.4 190.8h0M255.6 190.8h0M262.8 190.8h0M270 190.8h0M277.2 190.8h0M284.4 190.8h0M342 190.8h0M558 190.8h0M565.2 190.8h0M572.4 190.8h0M579.6 190.8h0M586.8 190.8h0M594 190.8h0M601.2 190.8h0M608.4 190.8h0M615.6 190.8h0M622.8 190.8h0M630 190.8h0M637.2 190.8h0M644.4 190.8h0M651.6 190.8h0M658.8 190.8h0M666 190.8h0M673.2 190.8h0M680.4 190.8h0M687.6 190.8h0M694.8 190.8h0M702 190.8h0M709.2 190.8h0M723.6 190.8h0M730.8 190.8h0M738 190.8h0M745.2 190.8h0M752.4 190.8h0M759.6 190.8h0M788.4 190.8h0M795.6 190.8h0M802.8 190.8h0M810 190.8h0M817.2 190.8h0M824.4 190.8h0M831.6 190.8h0M838.8 190.8h0M846 190.8h0M853.2 190.8h0M860.4 190.8h0M867.6 190.8h0M874.8 190.8h0M882 190.8h0M889.2 190.8h0M896.4 190.8h0M903.6 190.8h0M910.8 190.8h0M918 190.8h0M925.2 190.8h0M932.4 190.8h0M939.6 190.8h0M946.8 190.8h0M954 190.8h0M961.2 190.8h0M968.4 190.8h0M975.6 190.8h0M982.8 190.8h0M241.2 198h0M255.6 198h0M262.8 198h0M270 198h0M277.2 198h0M558 198h0M565.2 198h0M572.4 198h0M579.6 198h0M586.8 198h0M594 198h0M601.2 198h0M608.4 198h0M615.6 198h0M622.8 198h0M630 198h0M637.2 198h0M644.4 198h0M651.6 198h0M658.8 198h0M666 198h0M673.2 198h0M680.4 198h0M687.6 198h0M694.8 198h0M702 198h0M709.2 198h0M723.6 198h0M730.8 198h0M738 198h0M745.2 198h0M752.4 198h0M759.6 198h0M781.2 198h0M824.4 198h0M831.6 198h0M838.8 198h0M846 198h0M853.2 198h0M860.4 198h0M867.6 198h0M874.8 198h0M882 198h0M889.2 198h0M896.4 198h0M903.6 198h0M910.8 198h0M918 198h0M925.2 198h0M932.4 198h0M939.6 198h0M946.8 198h0M954 198h0M961.2 198h0M968.4 198h0M975.6 198h0M982.8 198h0M255.6 205.2h0M262.8 205.2h0M270 205.2h0M277.2 205.2h0M334.8 205.2h0M550.8 205.2h0M558 205.2h0M565.2 205.2h0M572.4 205.2h0M579.6 205.2h0M586.8 205.2h0M594 205.2h0M601.2 205.2h0M608.4 205.2h0M615.6 205.2h0M622.8 205.2h0M630 205.2h0M637.2 205.2h0M644.4 205.2h0M651.6 205.2h0M658.8 205.2h0M666 205.2h0M673.2 205.2h0M680.4 205.2h0M687.6 205.2h0M694.8 205.2h0M702 205.2h0M709.2 205.2h0M716.4 205.2h0M730.8 205.2h0M738 205.2h0M745.2 205.2h0M752.4 205.2h0M759.6 205.2h0M766.8 205.2h0M774 205.2h0M781.2 205.2h0M788.4 205.2h0M831.6 205.2h0M838.8 205.2h0M846 205.2h0M853.2 205.2h0M860.4 205.2h0M867.6 205.2h0M874.8 205.2h0M882 205.2h0M889.2 205.2h0M896.4 205.2h0M903.6 205.2h0M910.8 205.2h0M918 205.2h0M925.2 205.2h0M932.4 205.2h0M939.6 205.2h0M946.8 205.2h0M954 205.2h0M961.2 205.2h0M968.4 205.2h0M975.6 205.2h0M262.8 212.4h0M270 212.4h0M277.2 212.4h0M306 212.4h0M313.2 212.4h0M349.2 212.4h0M550.8 212.4h0M558 212.4h0M565.2 212.4h0M572.4 212.4h0M579.6 212.4h0M586.8 212.4h0M594 212.4h0M601.2 212.4h0M608.4 212.4h0M615.6 212.4h0M622.8 212.4h0M630 212.4h0M637.2 212.4h0M644.4 212.4h0M651.6 212.4h0M658.8 212.4h0M666 212.4h0M673.2 212.4h0M680.4 212.4h0M687.6 212.4h0M694.8 212.4h0M702 212.4h0M709.2 212.4h0M716.4 212.4h0M730.8 212.4h0M738 212.4h0M745.2 212.4h0M752.4 212.4h0M759.6 212.4h0M766.8 212.4h0M774 212.4h0M781.2 212.4h0M788.4 212.4h0M831.6 212.4h0M838.8 212.4h0M846 212.4h0M853.2 212.4h0M860.4 212.4h0M867.6 212.4h0M874.8 212.4h0M882 212.4h0M903.6 212.4h0M910.8 212.4h0M918 212.4h0M925.2 212.4h0M932.4 212.4h0M939.6 212.4h0M946.8 212.4h0M90 219.6h0M262.8 219.6h0M270 219.6h0M277.2 219.6h0M284.4 219.6h0M306 219.6h0M363.6 219.6h0M370.8 219.6h0M550.8 219.6h0M558 219.6h0M565.2 219.6h0M572.4 219.6h0M579.6 219.6h0M586.8 219.6h0M594 219.6h0M601.2 219.6h0M608.4 219.6h0M615.6 219.6h0M622.8 219.6h0M630 219.6h0M637.2 219.6h0M644.4 219.6h0M651.6 219.6h0M658.8 219.6h0M666 219.6h0M673.2 219.6h0M680.4 219.6h0M687.6 219.6h0M694.8 219.6h0M702 219.6h0M709.2 219.6h0M716.4 219.6h0M738 219.6h0M745.2 219.6h0M752.4 219.6h0M759.6 219.6h0M766.8 219.6h0M774 219.6h0M781.2 219.6h0M788.4 219.6h0M838.8 219.6h0M846 219.6h0M853.2 219.6h0M860.4 219.6h0M867.6 219.6h0M874.8 219.6h0M910.8 219.6h0M918 219.6h0M925.2 219.6h0M932.4 219.6h0M939.6 219.6h0M961.2 219.6h0M997.2 219.6h0M270 226.8h0M277.2 226.8h0M284.4 226.8h0M291.6 226.8h0M298.8 226.8h0M306 226.8h0M550.8 226.8h0M558 226.8h0M565.2 226.8h0M572.4 226.8h0M579.6 226.8h0M586.8 226.8h0M594 226.8h0M601.2 226.8h0M608.4 226.8h0M615.6 226.8h0M622.8 226.8h0M630 226.8h0M637.2 226.8h0M644.4 226.8h0M651.6 226.8h0M658.8 226.8h0M666 226.8h0M673.2 226.8h0M680.4 226.8h0M687.6 226.8h0M694.8 226.8h0M702 226.8h0M709.2 226.8h0M716.4 226.8h0M723.6 226.8h0M745.2 226.8h0M752.4 226.8h0M759.6 226.8h0M766.8 226.8h0M774 226.8h0M781.2 226.8h0M846 226.8h0M853.2 226.8h0M860.4 226.8h0M867.6 226.8h0M910.8 226.8h0M918 226.8h0M925.2 226.8h0M932.4 226.8h0M939.6 226.8h0M946.8 226.8h0M997.2 226.8h0M298.8 234h0M306 234h0M313.2 234h0M320.4 234h0M550.8 234h0M558 234h0M565.2 234h0M572.4 234h0M579.6 234h0M586.8 234h0M594 234h0M601.2 234h0M608.4 234h0M615.6 234h0M622.8 234h0M630 234h0M637.2 234h0M644.4 234h0M651.6 234h0M658.8 234h0M666 234h0M673.2 234h0M680.4 234h0M687.6 234h0M694.8 234h0M702 234h0M709.2 234h0M716.4 234h0M723.6 234h0M745.2 234h0M752.4 234h0M759.6 234h0M766.8 234h0M846 234h0M853.2 234h0M860.4 234h0M925.2 234h0M932.4 234h0M939.6 234h0M946.8 234h0M954 234h0M997.2 234h0M306 241.2h0M313.2 241.2h0M320.4 241.2h0M550.8 241.2h0M558 241.2h0M565.2 241.2h0M572.4 241.2h0M579.6 241.2h0M586.8 241.2h0M594 241.2h0M601.2 241.2h0M608.4 241.2h0M615.6 241.2h0M622.8 241.2h0M630 241.2h0M637.2 241.2h0M644.4 241.2h0M651.6 241.2h0M658.8 241.2h0M666 241.2h0M673.2 241.2h0M680.4 241.2h0M687.6 241.2h0M694.8 241.2h0M702 241.2h0M709.2 241.2h0M716.4 241.2h0M723.6 241.2h0M730.8 241.2h0M738 241.2h0M745.2 241.2h0M752.4 241.2h0M853.2 241.2h0M860.4 241.2h0M939.6 241.2h0M946.8 241.2h0M954 241.2h0M320.4 248.4h0M550.8 248.4h0M558 248.4h0M565.2 248.4h0M572.4 248.4h0M579.6 248.4h0M586.8 248.4h0M594 248.4h0M601.2 248.4h0M608.4 248.4h0M615.6 248.4h0M622.8 248.4h0M630 248.4h0M637.2 248.4h0M644.4 248.4h0M651.6 248.4h0M658.8 248.4h0M666 248.4h0M673.2 248.4h0M680.4 248.4h0M687.6 248.4h0M694.8 248.4h0M702 248.4h0M709.2 248.4h0M716.4 248.4h0M723.6 248.4h0M730.8 248.4h0M738 248.4h0M766.8 248.4h0M853.2 248.4h0M860.4 248.4h0M946.8 248.4h0M954 248.4h0M961.2 248.4h0M320.4 255.6h0M349.2 255.6h0M356.4 255.6h0M370.8 255.6h0M378 255.6h0M385.2 255.6h0M392.4 255.6h0M558 255.6h0M565.2 255.6h0M572.4 255.6h0M579.6 255.6h0M586.8 255.6h0M594 255.6h0M601.2 255.6h0M608.4 255.6h0M615.6 255.6h0M622.8 255.6h0M630 255.6h0M637.2 255.6h0M644.4 255.6h0M651.6 255.6h0M658.8 255.6h0M666 255.6h0M673.2 255.6h0M680.4 255.6h0M687.6 255.6h0M694.8 255.6h0M702 255.6h0M709.2 255.6h0M716.4 255.6h0M723.6 255.6h0M730.8 255.6h0M738 255.6h0M745.2 255.6h0M752.4 255.6h0M759.6 255.6h0M766.8 255.6h0M853.2 255.6h0M860.4 255.6h0M1011.6 255.6h0M342 262.8h0M349.2 262.8h0M356.4 262.8h0M363.6 262.8h0M370.8 262.8h0M378 262.8h0M385.2 262.8h0M392.4 262.8h0M399.6 262.8h0M558 262.8h0M565.2 262.8h0M572.4 262.8h0M579.6 262.8h0M586.8 262.8h0M594 262.8h0M601.2 262.8h0M608.4 262.8h0M615.6 262.8h0M622.8 262.8h0M630 262.8h0M637.2 262.8h0M644.4 262.8h0M651.6 262.8h0M658.8 262.8h0M666 262.8h0M673.2 262.8h0M680.4 262.8h0M687.6 262.8h0M694.8 262.8h0M702 262.8h0M709.2 262.8h0M716.4 262.8h0M723.6 262.8h0M730.8 262.8h0M738 262.8h0M745.2 262.8h0M752.4 262.8h0M759.6 262.8h0M867.6 262.8h0M932.4 262.8h0M1011.6 262.8h0M1018.8 262.8h0M349.2 270h0M356.4 270h0M363.6 270h0M370.8 270h0M378 270h0M385.2 270h0M392.4 270h0M399.6 270h0M406.8 270h0M572.4 270h0M579.6 270h0M586.8 270h0M594 270h0M601.2 270h0M622.8 270h0M630 270h0M637.2 270h0M644.4 270h0M651.6 270h0M658.8 270h0M666 270h0M673.2 270h0M680.4 270h0M687.6 270h0M694.8 270h0M702 270h0M709.2 270h0M716.4 270h0M723.6 270h0M730.8 270h0M738 270h0M745.2 270h0M752.4 270h0M759.6 270h0M867.6 270h0M939.6 270h0M990 270h0M349.2 277.2h0M356.4 277.2h0M363.6 277.2h0M370.8 277.2h0M378 277.2h0M385.2 277.2h0M392.4 277.2h0M399.6 277.2h0M406.8 277.2h0M414 277.2h0M421.2 277.2h0M428.4 277.2h0M630 277.2h0M637.2 277.2h0M644.4 277.2h0M651.6 277.2h0M658.8 277.2h0M666 277.2h0M673.2 277.2h0M680.4 277.2h0M687.6 277.2h0M694.8 277.2h0M702 277.2h0M709.2 277.2h0M716.4 277.2h0M723.6 277.2h0M730.8 277.2h0M738 277.2h0M745.2 277.2h0M752.4 277.2h0M925.2 277.2h0M939.6 277.2h0M982.8 277.2h0M990 277.2h0M342 284.4h0M349.2 284.4h0M356.4 284.4h0M363.6 284.4h0M370.8 284.4h0M378 284.4h0M385.2 284.4h0M392.4 284.4h0M399.6 284.4h0M406.8 284.4h0M414 284.4h0M421.2 284.4h0M428.4 284.4h0M637.2 284.4h0M644.4 284.4h0M651.6 284.4h0M658.8 284.4h0M666 284.4h0M673.2 284.4h0M680.4 284.4h0M687.6 284.4h0M694.8 284.4h0M702 284.4h0M709.2 284.4h0M716.4 284.4h0M723.6 284.4h0M730.8 284.4h0M738 284.4h0M745.2 284.4h0M752.4 284.4h0M932.4 284.4h0M975.6 284.4h0M982.8 284.4h0M990 284.4h0M334.8 291.6h0M342 291.6h0M349.2 291.6h0M356.4 291.6h0M363.6 291.6h0M370.8 291.6h0M378 291.6h0M385.2 291.6h0M392.4 291.6h0M399.6 291.6h0M406.8 291.6h0M414 291.6h0M421.2 291.6h0M428.4 291.6h0M637.2 291.6h0M644.4 291.6h0M651.6 291.6h0M658.8 291.6h0M666 291.6h0M673.2 291.6h0M680.4 291.6h0M687.6 291.6h0M694.8 291.6h0M702 291.6h0M709.2 291.6h0M716.4 291.6h0M723.6 291.6h0M730.8 291.6h0M738 291.6h0M932.4 291.6h0M939.6 291.6h0M968.4 291.6h0M975.6 291.6h0M982.8 291.6h0M990 291.6h0M1011.6 291.6h0M1026 291.6h0M334.8 298.8h0M342 298.8h0M349.2 298.8h0M356.4 298.8h0M363.6 298.8h0M370.8 298.8h0M378 298.8h0M385.2 298.8h0M392.4 298.8h0M399.6 298.8h0M406.8 298.8h0M414 298.8h0M421.2 298.8h0M428.4 298.8h0M435.6 298.8h0M442.8 298.8h0M637.2 298.8h0M644.4 298.8h0M651.6 298.8h0M658.8 298.8h0M666 298.8h0M673.2 298.8h0M680.4 298.8h0M687.6 298.8h0M694.8 298.8h0M702 298.8h0M709.2 298.8h0M716.4 298.8h0M723.6 298.8h0M730.8 298.8h0M738 298.8h0M939.6 298.8h0M946.8 298.8h0M968.4 298.8h0M975.6 298.8h0M982.8 298.8h0M1004.4 298.8h0M1011.6 298.8h0M1026 298.8h0M1040.4 298.8h0M334.8 306h0M342 306h0M349.2 306h0M356.4 306h0M363.6 306h0M370.8 306h0M378 306h0M385.2 306h0M392.4 306h0M399.6 306h0M406.8 306h0M414 306h0M421.2 306h0M428.4 306h0M435.6 306h0M442.8 306h0M450 306h0M457.2 306h0M464.4 306h0M637.2 306h0M644.4 306h0M651.6 306h0M658.8 306h0M666 306h0M673.2 306h0M680.4 306h0M687.6 306h0M694.8 306h0M702 306h0M709.2 306h0M716.4 306h0M723.6 306h0M730.8 306h0M939.6 306h0M946.8 306h0M975.6 306h0M982.8 306h0M997.2 306h0M1004.4 306h0M1033.2 306h0M1047.6 306h0M1054.8 306h0M1062 306h0M1069.2 306h0M334.8 313.2h0M342 313.2h0M349.2 313.2h0M356.4 313.2h0M363.6 313.2h0M370.8 313.2h0M378 313.2h0M385.2 313.2h0M392.4 313.2h0M399.6 313.2h0M406.8 313.2h0M414 313.2h0M421.2 313.2h0M428.4 313.2h0M435.6 313.2h0M442.8 313.2h0M450 313.2h0M457.2 313.2h0M464.4 313.2h0M471.6 313.2h0M478.8 313.2h0M644.4 313.2h0M651.6 313.2h0M658.8 313.2h0M666 313.2h0M673.2 313.2h0M680.4 313.2h0M687.6 313.2h0M694.8 313.2h0M702 313.2h0M709.2 313.2h0M716.4 313.2h0M723.6 313.2h0M946.8 313.2h0M1062 313.2h0M1069.2 313.2h0M1076.4 313.2h0M1083.6 313.2h0M1105.2 313.2h0M334.8 320.4h0M342 320.4h0M349.2 320.4h0M356.4 320.4h0M363.6 320.4h0M370.8 320.4h0M378 320.4h0M385.2 320.4h0M392.4 320.4h0M399.6 320.4h0M406.8 320.4h0M414 320.4h0M421.2 320.4h0M428.4 320.4h0M435.6 320.4h0M442.8 320.4h0M450 320.4h0M457.2 320.4h0M464.4 320.4h0M471.6 320.4h0M478.8 320.4h0M644.4 320.4h0M651.6 320.4h0M658.8 320.4h0M666 320.4h0M673.2 320.4h0M680.4 320.4h0M687.6 320.4h0M694.8 320.4h0M702 320.4h0M709.2 320.4h0M716.4 320.4h0M723.6 320.4h0M730.8 320.4h0M961.2 320.4h0M968.4 320.4h0M975.6 320.4h0M1062 320.4h0M1069.2 320.4h0M1076.4 320.4h0M1083.6 320.4h0M342 327.6h0M349.2 327.6h0M356.4 327.6h0M363.6 327.6h0M370.8 327.6h0M378 327.6h0M385.2 327.6h0M392.4 327.6h0M399.6 327.6h0M406.8 327.6h0M414 327.6h0M421.2 327.6h0M428.4 327.6h0M435.6 327.6h0M442.8 327.6h0M450 327.6h0M457.2 327.6h0M464.4 327.6h0M471.6 327.6h0M478.8 327.6h0M644.4 327.6h0M651.6 327.6h0M658.8 327.6h0M666 327.6h0M673.2 327.6h0M680.4 327.6h0M687.6 327.6h0M694.8 327.6h0M702 327.6h0M709.2 327.6h0M716.4 327.6h0M723.6 327.6h0M730.8 327.6h0M990 327.6h0M1018.8 327.6h0M1069.2 327.6h0M1090.8 327.6h0M1134 327.6h0M349.2 334.8h0M356.4 334.8h0M363.6 334.8h0M370.8 334.8h0M378 334.8h0M385.2 334.8h0M392.4 334.8h0M399.6 334.8h0M406.8 334.8h0M414 334.8h0M421.2 334.8h0M428.4 334.8h0M435.6 334.8h0M442.8 334.8h0M450 334.8h0M457.2 334.8h0M464.4 334.8h0M471.6 334.8h0M651.6 334.8h0M658.8 334.8h0M666 334.8h0M673.2 334.8h0M680.4 334.8h0M687.6 334.8h0M694.8 334.8h0M702 334.8h0M709.2 334.8h0M716.4 334.8h0M723.6 334.8h0M730.8 334.8h0M349.2 342h0M356.4 342h0M363.6 342h0M370.8 342h0M378 342h0M385.2 342h0M392.4 342h0M399.6 342h0M406.8 342h0M414 342h0M421.2 342h0M428.4 342h0M435.6 342h0M442.8 342h0M450 342h0M457.2 342h0M464.4 342h0M471.6 342h0M644.4 342h0M651.6 342h0M658.8 342h0M666 342h0M673.2 342h0M680.4 342h0M687.6 342h0M694.8 342h0M702 342h0M709.2 342h0M716.4 342h0M723.6 342h0M730.8 342h0M1033.2 342h0M1040.4 342h0M1047.6 342h0M349.2 349.2h0M356.4 349.2h0M363.6 349.2h0M370.8 349.2h0M378 349.2h0M385.2 349.2h0M392.4 349.2h0M399.6 349.2h0M406.8 349.2h0M414 349.2h0M421.2 349.2h0M428.4 349.2h0M435.6 349.2h0M442.8 349.2h0M450 349.2h0M457.2 349.2h0M464.4 349.2h0M644.4 349.2h0M651.6 349.2h0M658.8 349.2h0M666 349.2h0M673.2 349.2h0M680.4 349.2h0M687.6 349.2h0M694.8 349.2h0M702 349.2h0M709.2 349.2h0M716.4 349.2h0M723.6 349.2h0M730.8 349.2h0M759.6 349.2h0M1018.8 349.2h0M1033.2 349.2h0M1040.4 349.2h0M1047.6 349.2h0M1069.2 349.2h0M1076.4 349.2h0M363.6 356.4h0M370.8 356.4h0M378 356.4h0M385.2 356.4h0M392.4 356.4h0M399.6 356.4h0M406.8 356.4h0M414 356.4h0M421.2 356.4h0M428.4 356.4h0M435.6 356.4h0M442.8 356.4h0M450 356.4h0M457.2 356.4h0M464.4 356.4h0M644.4 356.4h0M651.6 356.4h0M658.8 356.4h0M666 356.4h0M673.2 356.4h0M680.4 356.4h0M687.6 356.4h0M694.8 356.4h0M702 356.4h0M709.2 356.4h0M716.4 356.4h0M723.6 356.4h0M730.8 356.4h0M752.4 356.4h0M759.6 356.4h0M1011.6 356.4h0M1018.8 356.4h0M1026 356.4h0M1033.2 356.4h0M1040.4 356.4h0M1047.6 356.4h0M1069.2 356.4h0M1076.4 356.4h0M1191.6 356.4h0M370.8 363.6h0M378 363.6h0M385.2 363.6h0M392.4 363.6h0M399.6 363.6h0M406.8 363.6h0M414 363.6h0M421.2 363.6h0M428.4 363.6h0M435.6 363.6h0M442.8 363.6h0M450 363.6h0M457.2 363.6h0M464.4 363.6h0M644.4 363.6h0M651.6 363.6h0M658.8 363.6h0M666 363.6h0M673.2 363.6h0M680.4 363.6h0M687.6 363.6h0M694.8 363.6h0M702 363.6h0M709.2 363.6h0M716.4 363.6h0M745.2 363.6h0M752.4 363.6h0M759.6 363.6h0M1004.4 363.6h0M1011.6 363.6h0M1018.8 363.6h0M1026 363.6h0M1033.2 363.6h0M1040.4 363.6h0M1047.6 363.6h0M1054.8 363.6h0M1062 363.6h0M1069.2 363.6h0M1076.4 363.6h0M1184.4 363.6h0M370.8 370.8h0M378 370.8h0M385.2 370.8h0M392.4 370.8h0M399.6 370.8h0M406.8 370.8h0M414 370.8h0M421.2 370.8h0M428.4 370.8h0M435.6 370.8h0M442.8 370.8h0M450 370.8h0M457.2 370.8h0M464.4 370.8h0M644.4 370.8h0M651.6 370.8h0M658.8 370.8h0M666 370.8h0M673.2 370.8h0M680.4 370.8h0M687.6 370.8h0M694.8 370.8h0M702 370.8h0M709.2 370.8h0M745.2 370.8h0M752.4 370.8h0M788.4 370.8h0M990 370.8h0M997.2 370.8h0M1004.4 370.8h0M1011.6 370.8h0M1018.8 370.8h0M1026 370.8h0M1033.2 370.8h0M1040.4 370.8h0M1047.6 370.8h0M1054.8 370.8h0M1062 370.8h0M1069.2 370.8h0M1076.4 370.8h0M1083.6 370.8h0M378 378h0M385.2 378h0M392.4 378h0M399.6 378h0M406.8 378h0M414 378h0M421.2 378h0M428.4 378h0M435.6 378h0M442.8 378h0M450 378h0M457.2 378h0M464.4 378h0M651.6 378h0M658.8 378h0M666 378h0M673.2 378h0M680.4 378h0M687.6 378h0M694.8 378h0M702 378h0M709.2 378h0M745.2 378h0M752.4 378h0M975.6 378h0M982.8 378h0M990 378h0M997.2 378h0M1004.4 378h0M1011.6 378h0M1018.8 378h0M1026 378h0M1033.2 378h0M1040.4 378h0M1047.6 378h0M1054.8 378h0M1062 378h0M1069.2 378h0M1076.4 378h0M1083.6 378h0M1141.2 378h0M378 385.2h0M385.2 385.2h0M392.4 385.2h0M399.6 385.2h0M406.8 385.2h0M414 385.2h0M421.2 385.2h0M428.4 385.2h0M435.6 385.2h0M442.8 385.2h0M450 385.2h0M651.6 385.2h0M658.8 385.2h0M666 385.2h0M673.2 385.2h0M680.4 385.2h0M687.6 385.2h0M694.8 385.2h0M702 385.2h0M709.2 385.2h0M745.2 385.2h0M752.4 385.2h0M968.4 385.2h0M975.6 385.2h0M982.8 385.2h0M990 385.2h0M997.2 385.2h0M1004.4 385.2h0M1011.6 385.2h0M1018.8 385.2h0M1026 385.2h0M1033.2 385.2h0M1040.4 385.2h0M1047.6 385.2h0M1054.8 385.2h0M1062 385.2h0M1069.2 385.2h0M1076.4 385.2h0M1083.6 385.2h0M378 392.4h0M385.2 392.4h0M392.4 392.4h0M399.6 392.4h0M406.8 392.4h0M414 392.4h0M421.2 392.4h0M428.4 392.4h0M435.6 392.4h0M442.8 392.4h0M651.6 392.4h0M658.8 392.4h0M666 392.4h0M673.2 392.4h0M680.4 392.4h0M687.6 392.4h0M694.8 392.4h0M702 392.4h0M975.6 392.4h0M982.8 392.4h0M990 392.4h0M997.2 392.4h0M1004.4 392.4h0M1011.6 392.4h0M1018.8 392.4h0M1026 392.4h0M1033.2 392.4h0M1040.4 392.4h0M1047.6 392.4h0M1054.8 392.4h0M1062 392.4h0M1069.2 392.4h0M1076.4 392.4h0M1083.6 392.4h0M1090.8 392.4h0M378 399.6h0M385.2 399.6h0M392.4 399.6h0M399.6 399.6h0M406.8 399.6h0M414 399.6h0M421.2 399.6h0M428.4 399.6h0M435.6 399.6h0M442.8 399.6h0M651.6 399.6h0M658.8 399.6h0M666 399.6h0M673.2 399.6h0M680.4 399.6h0M687.6 399.6h0M694.8 399.6h0M702 399.6h0M968.4 399.6h0M975.6 399.6h0M982.8 399.6h0M990 399.6h0M997.2 399.6h0M1004.4 399.6h0M1011.6 399.6h0M1018.8 399.6h0M1026 399.6h0M1033.2 399.6h0M1040.4 399.6h0M1047.6 399.6h0M1054.8 399.6h0M1062 399.6h0M1069.2 399.6h0M1076.4 399.6h0M1083.6 399.6h0M1090.8 399.6h0M378 406.8h0M385.2 406.8h0M392.4 406.8h0M399.6 406.8h0M406.8 406.8h0M414 406.8h0M421.2 406.8h0M428.4 406.8h0M435.6 406.8h0M658.8 406.8h0M666 406.8h0M673.2 406.8h0M680.4 406.8h0M687.6 406.8h0M694.8 406.8h0M968.4 406.8h0M975.6 406.8h0M982.8 406.8h0M990 406.8h0M997.2 406.8h0M1004.4 406.8h0M1011.6 406.8h0M1018.8 406.8h0M1026 406.8h0M1033.2 406.8h0M1040.4 406.8h0M1047.6 406.8h0M1054.8 406.8h0M1062 406.8h0M1069.2 406.8h0M1076.4 406.8h0M1083.6 406.8h0M378 414h0M385.2 414h0M392.4 414h0M399.6 414h0M406.8 414h0M414 414h0M421.2 414h0M428.4 414h0M435.6 414h0M658.8 414h0M666 414h0M673.2 414h0M680.4 414h0M687.6 414h0M694.8 414h0M968.4 414h0M975.6 414h0M982.8 414h0M990 414h0M997.2 414h0M1004.4 414h0M1011.6 414h0M1018.8 414h0M1026 414h0M1033.2 414h0M1040.4 414h0M1047.6 414h0M1054.8 414h0M1062 414h0M1069.2 414h0M1076.4 414h0M1083.6 414h0M378 421.2h0M385.2 421.2h0M392.4 421.2h0M399.6 421.2h0M406.8 421.2h0M414 421.2h0M421.2 421.2h0M428.4 421.2h0M658.8 421.2h0M666 421.2h0M673.2 421.2h0M680.4 421.2h0M687.6 421.2h0M968.4 421.2h0M975.6 421.2h0M982.8 421.2h0M990 421.2h0M1026 421.2h0M1033.2 421.2h0M1040.4 421.2h0M1047.6 421.2h0M1054.8 421.2h0M1062 421.2h0M1069.2 421.2h0M1076.4 421.2h0M378 428.4h0M385.2 428.4h0M392.4 428.4h0M399.6 428.4h0M406.8 428.4h0M414 428.4h0M968.4 428.4h0M1040.4 428.4h0M1047.6 428.4h0M1054.8 428.4h0M1062 428.4h0M1069.2 428.4h0M25.2 435.6h0M378 435.6h0M385.2 435.6h0M392.4 435.6h0M399.6 435.6h0M406.8 435.6h0M414 435.6h0M421.2 435.6h0M1040.4 435.6h0M1047.6 435.6h0M1054.8 435.6h0M1062 435.6h0M32.4 442.8h0M378 442.8h0M385.2 442.8h0M392.4 442.8h0M399.6 442.8h0M406.8 442.8h0M414 442.8h0M1141.2 442.8h0M1148.4 442.8h0M378 450h0M385.2 450h0M392.4 450h0M399.6 450h0M406.8 450h0M1141.2 450h0M32.4 457.2h0M385.2 457.2h0M392.4 457.2h0M399.6 457.2h0M1047.6 457.2h0M1126.8 457.2h0M25.2 464.4h0M385.2 464.4h0M392.4 464.4h0M399.6 464.4h0M1112.4 464.4h0M25.2 471.6h0M32.4 471.6h0M378 471.6h0M385.2 471.6h0M392.4 471.6h0M1098 471.6h0M1105.2 471.6h0M378 478.8h0M385.2 478.8h0M392.4 478.8h0M399.6 478.8h0M385.2 486h0M392.4 486h0M392.4 493.2h0M399.6 493.2h0M428.4 493.2h0M406.8 500.4h0"/>
+                <g id="hxLeads"><line class="hx-lead-line" x1="515.0" y1="34.0" x2="627.6" y2="52.2"/><line class="hx-lead-line" x1="447.0" y1="216.0" x2="630.3" y2="96.1"/><line class="hx-lead-line" x1="587.0" y1="270.0" x2="648.3" y2="107.2"/><line class="hx-lead-line" x1="805.0" y1="44.0" x2="642.1" y2="100.2"/><line class="hx-lead-line" x1="769.0" y1="248.0" x2="688.7" y2="134.6"/><line class="hx-lead-line" x1="325.0" y1="280.0" x2="606.9" y2="104.7"/><line class="hx-lead-line" x1="1063.0" y1="416.0" x2="966.9" y2="323.4"/></g>
+                <g id="hxArcs"><path id="arc-colorado" class="hx-arc hx-arc-draw" style="animation-delay:0.20s" d="M966.9 323.4 Q621.9 2.9 276.8 139.5"/><path id="arc-oxford" class="hx-arc hx-arc-draw" style="animation-delay:0.32s" d="M966.9 323.4 Q781.6 69.3 596.4 94"/><path id="arc-paris" class="hx-arc hx-arc-draw" style="animation-delay:0.44s" d="M966.9 323.4 Q786.9 79.3 606.9 104.7"/><path id="arc-germany" class="hx-arc hx-arc-draw" style="animation-delay:0.56s" d="M966.9 323.4 Q798.6 79.8 630.3 96.1"/><path id="arc-trondheim" class="hx-arc hx-arc-draw" style="animation-delay:0.68s" d="M966.9 323.4 Q797.2 48.8 627.6 52.2"/><path id="arc-moscow" class="hx-arc hx-arc-draw" style="animation-delay:0.80s" d="M966.9 323.4 Q836.4 87.0 705.9 79.3"/><path id="arc-tokyo" class="hx-arc hx-arc-draw" style="animation-delay:0.92s" d="M966.9 323.4 Q1002.0 180.9 1037.2 155.1"/><path id="arc-istanbul" class="hx-arc hx-arc-draw" style="animation-delay:1.04s" d="M966.9 323.4 Q827.8 121.4 688.7 134.6"/><path id="arc-vienna" class="hx-arc hx-arc-draw" style="animation-delay:1.16s" d="M966.9 323.4 Q807.6 92.1 648.3 107.2"/><path id="arc-prague" class="hx-arc hx-arc-draw" style="animation-delay:1.28s" d="M966.9 323.4 Q804.5 85.7 642.1 100.2"/><path id="arc-switzerland" class="hx-arc hx-arc-draw" style="animation-delay:1.40s" d="M966.9 323.4 Q795.7 89.2 624.5 112.4"/></g>
+                <g class="hx-plane" opacity="0"><path d="M-7 -1.4 L3 -1.4 L7 0 L3 1.4 L-7 1.4 Z M-1 -1.2 L-4 -7 L-1.5 -7 L3 -1.2 Z M-1 1.2 L-4 7 L-1.5 7 L3 1.2 Z M-7 -1 L-9 -4 L-7.6 -4 L-5 -1 Z M-7 1 L-9 4 L-7.6 4 L-5 1 Z"/><set attributeName="opacity" to="1" begin="2.6s" fill="freeze"/><animateMotion dur="9s" begin="2.6s" repeatCount="indefinite" rotate="auto" keyPoints="0;1" keyTimes="0;1" calcMode="linear"><mpath href="#arc-colorado"/></animateMotion></g><g class="hx-plane" opacity="0"><path d="M-7 -1.4 L3 -1.4 L7 0 L3 1.4 L-7 1.4 Z M-1 -1.2 L-4 -7 L-1.5 -7 L3 -1.2 Z M-1 1.2 L-4 7 L-1.5 7 L3 1.2 Z M-7 -1 L-9 -4 L-7.6 -4 L-5 -1 Z M-7 1 L-9 4 L-7.6 4 L-5 1 Z"/><set attributeName="opacity" to="1" begin="4s" fill="freeze"/><animateMotion dur="6s" begin="4s" repeatCount="indefinite" rotate="auto" keyPoints="0;1" keyTimes="0;1" calcMode="linear"><mpath href="#arc-tokyo"/></animateMotion></g><g class="hx-plane" opacity="0"><path d="M-7 -1.4 L3 -1.4 L7 0 L3 1.4 L-7 1.4 Z M-1 -1.2 L-4 -7 L-1.5 -7 L3 -1.2 Z M-1 1.2 L-4 7 L-1.5 7 L3 1.2 Z M-7 -1 L-9 -4 L-7.6 -4 L-5 -1 Z M-7 1 L-9 4 L-7.6 4 L-5 1 Z"/><set attributeName="opacity" to="1" begin="3.2s" fill="freeze"/><animateMotion dur="7s" begin="3.2s" repeatCount="indefinite" rotate="auto" keyPoints="0;1" keyTimes="0;1" calcMode="linear"><mpath href="#arc-trondheim"/></animateMotion></g>
+                <g id="hxPins"><g class="hx-pin home" data-place="yogyakarta"><title>Yogyakarta — rumah</title><circle class="ring" cx="966.9" cy="323.4" r="5"/><circle class="core" cx="966.9" cy="323.4" r="5"/></g><g class="hx-pin" data-place="colorado"><title>Colorado, USA — KL-YES</title><circle class="ring" cx="276.8" cy="139.5" r="5"/><circle class="core" cx="276.8" cy="139.5" r="4"/></g><g class="hx-pin" data-place="germany"><title>Jerman — Erasmus+</title><circle class="ring" cx="630.3" cy="96.1" r="5"/><circle class="core" cx="630.3" cy="96.1" r="4"/></g><g class="hx-pin" data-place="trondheim"><title>Trondheim — ISFiT 2025</title><circle class="ring" cx="627.6" cy="52.2" r="5"/><circle class="core" cx="627.6" cy="52.2" r="4"/></g><g class="hx-pin" data-place="moscow"><title>Moscow — We Are Together Prize</title><circle class="ring" cx="705.9" cy="79.3" r="5"/><circle class="core" cx="705.9" cy="79.3" r="4"/></g><g class="hx-pin" data-place="tokyo"><title>Tokyo, Jepang</title><circle class="ring" cx="1037.2" cy="155.1" r="5"/><circle class="core" cx="1037.2" cy="155.1" r="4"/></g><g class="hx-pin" data-place="istanbul"><title>Istanbul, Türkiye</title><circle class="ring" cx="688.7" cy="134.6" r="5"/><circle class="core" cx="688.7" cy="134.6" r="4"/></g><g class="hx-pin" data-place="vienna"><title>Wina, Austria</title><circle class="ring" cx="648.3" cy="107.2" r="5"/><circle class="core" cx="648.3" cy="107.2" r="4"/></g><g class="hx-pin" data-place="switzerland"><title>Swiss</title><circle class="ring" cx="624.5" cy="112.4" r="5"/><circle class="core" cx="624.5" cy="112.4" r="4"/></g><g class="hx-pin" data-place="paris"><title>Paris, Prancis</title><circle class="ring" cx="606.9" cy="104.7" r="5"/><circle class="core" cx="606.9" cy="104.7" r="4"/></g><g class="hx-pin" data-place="oxford"><title>Oxford, UK — SEF 2026</title><circle class="ring" cx="596.4" cy="94" r="5"/><circle class="core" cx="596.4" cy="94" r="4"/></g><g class="hx-pin" data-place="prague"><title>Praha, Ceko</title><circle class="ring" cx="642.1" cy="100.2" r="5"/><circle class="core" cx="642.1" cy="100.2" r="4"/></g></g>
+            </svg>
+            <span class="hx-tag " style="left:23.07%;top:27.46%">Colorado, USA <span>· KL-YES</span></span><span class="hx-tag " style="left:58.82%;top:15.61%">Moscow <span>· Top 10</span></span><span class="hx-tag " style="left:86.43%;top:30.53%">Tokyo <span>· Jepang</span></span><span class="hx-note" style="left:68.08%;top:71.54%">semua dimulai dari sini ↗</span>
+            <figure class="hx-pol" data-place="trondheim" style="left:37.67%;top:-9.06%;--r:-7deg;animation-delay:0.9s"><div class="ph"><img src="images/norway.png" alt="Tatsyafira di Trondheim, ISFiT 2025" ></div><figcaption><small>ISFiT 2025</small>Trondheim</figcaption></figure><figure class="hx-pol" data-place="germany" style="left:32.00%;top:26.77%;--r:5deg;animation-delay:1.05s"><div class="ph"><img src="images/germany.png" alt="Tatsyafira di Jerman, Erasmus+" ></div><figcaption><small>Erasmus+</small>Jerman</figcaption></figure><figure class="hx-pol" data-place="vienna" style="left:43.67%;top:37.40%;--r:-4deg;animation-delay:1.2s"><div class="ph"><img src="images/switzerland.png" alt="Tatsyafira di Wina, Austria" ></div><figcaption><small>Austria</small>Wina</figcaption></figure><figure class="hx-pol" data-place="prague" style="left:61.83%;top:-7.09%;--r:6deg;animation-delay:1.35s"><div class="ph"><img src="images/austria.png" alt="Tatsyafira di Praha, Ceko" ></div><figcaption><small>Ceko</small>Praha</figcaption></figure><figure class="hx-pol" data-place="istanbul" style="left:58.83%;top:33.07%;--r:-5deg;animation-delay:1.5s"><div class="ph"><img src="images/turkey.png" alt="Tatsyafira di Istanbul, Türkiye" ></div><figcaption><small>Türkiye</small>Istanbul</figcaption></figure><figure class="hx-pol" data-place="paris" style="left:21.83%;top:39.37%;--r:-5deg;animation-delay:1.65s"><div class="ph"><img src="images/japan.png" alt="Tatsyafira di Paris, Prancis" ></div><figcaption><small>Prancis</small>Paris</figcaption></figure><figure class="hx-pol" data-place="yogyakarta" style="left:83.33%;top:66.14%;--r:-5deg;animation-delay:1.8s"><div class="ph"><img src="images/indonesia.png" alt="Tatsyafira di Rumah, Yogyakarta" ></div><figcaption><small>Yogyakarta</small>Rumah</figcaption></figure>
         </div>
-
     </div>
 
-
-    <div class="polaroid polaroid-japan">
-
-        <div class="tape"></div>
-
-        <div class="polaroid-photo">
-
-            <img
-                src="images/japan.png"
-                alt="Tatsyafira in Japan"
-            >
-
-        </div>
-
-    </div>
-
-
-    <div class="polaroid polaroid-austria">
-
-        <div class="tape"></div>
-
-        <div class="polaroid-photo">
-
-            <img
-                src="images/austria.png"
-                alt="Tatsyafira in Austria"
-            >
-
-        </div>
-
-    </div>
-
-
-    <div class="polaroid polaroid-indonesia">
-
-        <div class="tape"></div>
-
-        <div class="polaroid-photo">
-
-            <img
-                src="images/indonesia.png"
-                alt="Tatsyafira in Indonesia"
-            >
-
-        </div>
-
-    </div>
-
-
-    <div class="polaroid polaroid-switzerland">
-
-        <div class="tape"></div>
-
-        <div class="polaroid-photo">
-
-            <img
-                src="images/switzerland.png"
-                alt="Tatsyafira in Switzerland"
-            >
-
-        </div>
-
-    </div>
-
-
-    <!-- HERO CENTER -->
-
-    <div class="journey-center">
-
-        <h1>
-
-            tatsyafira's
-
-            <span>
-                journey
-            </span>
-
-        </h1>
-
-
-        <p class="hero-note">
-            halaman dan perjalanan Tatsyafira
-        </p>
-
-    </div>
+    <p class="hx-strip-hint" aria-hidden="true">geser untuk lihat →</p>
+    <div class="hx-strip" aria-label="Foto perjalanan"><figure class="hx-pol" data-place="yogyakarta" style="--r:-3deg"><div class="ph"><img src="images/indonesia.png" alt="Tatsyafira di Rumah, Yogyakarta"  loading="lazy"></div><figcaption><small>Yogyakarta</small>Rumah</figcaption></figure><figure class="hx-pol" data-place="germany" style="--r:2deg"><div class="ph"><img src="images/germany.png" alt="Tatsyafira di Jerman, Erasmus+"  loading="lazy"></div><figcaption><small>Erasmus+</small>Jerman</figcaption></figure><figure class="hx-pol" data-place="trondheim" style="--r:-2deg"><div class="ph"><img src="images/norway.png" alt="Tatsyafira di Trondheim, ISFiT 2025"  loading="lazy"></div><figcaption><small>ISFiT 2025</small>Trondheim</figcaption></figure><figure class="hx-pol" data-place="paris" style="--r:3deg"><div class="ph"><img src="images/japan.png" alt="Tatsyafira di Paris, Prancis"  loading="lazy"></div><figcaption><small>Prancis</small>Paris</figcaption></figure><figure class="hx-pol" data-place="vienna" style="--r:-3deg"><div class="ph"><img src="images/switzerland.png" alt="Tatsyafira di Wina, Austria"  loading="lazy"></div><figcaption><small>Austria</small>Wina</figcaption></figure><figure class="hx-pol" data-place="prague" style="--r:2deg"><div class="ph"><img src="images/austria.png" alt="Tatsyafira di Praha, Ceko"  loading="lazy"></div><figcaption><small>Ceko</small>Praha</figcaption></figure><figure class="hx-pol" data-place="istanbul" style="--r:-2deg"><div class="ph"><img src="images/turkey.png" alt="Tatsyafira di Istanbul, Türkiye"  loading="lazy"></div><figcaption><small>Türkiye</small>Istanbul</figcaption></figure></div>
 
 </section>
 
-
-
 <!-- =========================================================
-     CATATAN — JOURNAL
+     02. ABOUT — PASSPORT
 ========================================================= -->
-
-<section
-    class="catatan-section journal-section"
-    id="catatan"
->
-
-    <div
-        class="bedsheet-glow"
-        aria-hidden="true"
-    ></div>
-
-
-    <div
-        class="bedsheet-fold fold-one"
-        aria-hidden="true"
-    ></div>
-
-
-    <div
-        class="bedsheet-fold fold-two"
-        aria-hidden="true"
-    ></div>
-
-
-    <div class="journal-scene journal-scene-static">
-
-        <div
-            class="journal-book"
-            id="journal-book"
-        >
-
-            <div class="journal-single-page reveal">
-
-                <div class="journal-page-inner">
-
-
-                    <!-- JOURNAL INTRO -->
-
-                    <div class="journal-intro">
-
-                        <span class="journal-page-label">
-                            01 — CATATAN
-                        </span>
-
-
-                        <h3>
-                            catatan
-                        </h3>
-
-
-                        <p class="journal-handnote">
-                            isi hati dan pikiran Tatsyafira.
-                        </p>
-
-                    </div>
-
-
-                    <!-- SUPABASE ARTICLES -->
-
-                   <div
-    class="homepage-catatan-list"
-    id="homepage-catatan-list"
->
-
-    <div class="article-loading">
-        Memuat catatan...
-    </div>
-
-</div>
-
-
-<div class="catatan-more">
-
-    <a
-        href="catatan.html"
-        class="catatan-more-link"
-    >
-
-    </a>
-
-</div>
-
-
-<div class="newspaper-bottom-rule"></div>
-
-    <a
-        href="catatan.html"
-        class="journal-more-link"
-    >
-
-        <span>
-            Baca artikel lainnya
-        </span>
-
-        <span class="journal-more-arrow">
-            →
-        </span>
-
-    </a>
-
-</div>
-
-
-                    <span class="journal-page-number">
-                        01
-                    </span>
-
-
+<section class="hx-section hx-about" id="about">
+    <div class="hx-wrap">
+        <div class="hx-about-grid">
+            <div class="hx-passport hx-rv">
+                <div class="hx-passport-head"><span>PASPOR · PASSPORT</span><span>REPUBLIK INDONESIA</span></div>
+                <div class="hx-passport-photo">
+                    <img src="images/syafira.jpg" alt="Syafira" loading="lazy">
                 </div>
+                <div class="hx-passport-foot">
+                    <div><small>NAMA / NAME</small><strong>Syafira</strong></div>
+                    <div><small>ASAL / ORIGIN</small><strong>Yogyakarta</strong></div>
+                    <div><small>STUDI / STUDY</small><strong>Business–Finance</strong></div>
+                    <div><small>TUJUAN / DESTINATION</small><strong>Everywhere</strong></div>
+                </div>
+                <div class="hx-mrz">P&lt;IDNTATSYAFIRA&lt;&lt;THINK&lt;WRITE&lt;LEARN&lt;BUILD&lt;&lt;&lt;</div>
 
+                <div class="hx-stamp hx-stamp--round" style="--r:-14deg; right:-34px; top:40px; color:#4d8fe0; transition-delay:.2s"><small>KL-YES</small><b>Colorado</b><small>USA</small></div>
+                <div class="hx-stamp hx-stamp--rect" style="--r:9deg; left:-30px; top:150px; color:#c9566e; transition-delay:.45s"><small>Erasmus+</small><b>Jerman</b></div>
+                <div class="hx-stamp hx-stamp--round" style="--r:12deg; right:-26px; top:300px; color:#2f7350; transition-delay:.7s"><small>ISFiT 2025</small><b>Trondheim</b><small>Norwegia</small></div>
+                <div class="hx-stamp hx-stamp--rect" style="--r:-7deg; left:-26px; top:56%; color:#a8761a; transition-delay:.95s"><small>Top 10 · Moscow</small><b>We Are Together</b></div>
+                <div class="hx-stamp hx-stamp--round hx-stamp--asef" style="--r:-10deg; left:-30px; top:33%; color:#171717; transition-delay:1.2s"><small>SEF 2026</small><b>Oxford</b><small>United Kingdom</small></div>
             </div>
 
+            <div class="hx-about-copy hx-rv">
+                <p class="hx-kicker">02 — Profil</p>
+                <h2 class="hx-h2">Tentang <em>Tatsyafira.</em></h2>
+                <p>Lahir dan besar di Yogyakarta, saat ini aku sedang menjalani studiku di <strong>Business–Finance</strong>. Seorang <strong>pemikir, penulis buku best-seller <em>Lima Tanya yang Tertinggal Saat Ibu Pergi</em>, changemaker</strong>, dan <strong>a lifelong learner</strong>.</p>
+                <p>Perjalananku melihat dunia dimulai saat aku mengikuti <strong>KL-YES di Colorado, Amerika Serikat</strong>. Dari situ aku mulai percaya bahwa <strong>mimpi pantas untuk diraih</strong>: terpilih untuk <strong>Erasmus+ di Jerman</strong>, menjadi bagian dari <strong>ISFiT 2025 di Trondheim, Norwegia</strong> dan <strong>Oxford SEF 2026</strong>, hingga masuk <strong>Top 10 We Are Together Prize di Moscow</strong>. Di sepanjang perjalanan itu, aku juga membangun <strong>Impactional</strong>.</p>
+                <p><strong>I'm an aspiring financial analyst</strong>, dan berharap bisa membawa lebih banyak dampak lewat <strong>strategic approaches in finance and social impact.</strong></p>
+            </div>
         </div>
 
-    </div>
+        <div class="hx-stats hx-rv" aria-label="Tatsyafira dalam angka">
+            <div class="hx-stat"><strong data-count="358" data-suffix="K+">0</strong><span>📸 Instagram followers</span></div>
+            <div class="hx-stat"><strong data-count="390" data-suffix="K+">0</strong><span>🎵 TikTok followers</span></div>
+            <div class="hx-stat"><strong data-count="2000" data-suffix="+">0</strong><span>📚 Buku terjual</span></div>
+            <div class="hx-stat"><strong data-count="7" data-unit="negara">0</strong><span>🎓 Lewat program exchange &amp; internasional</span></div>
+            <div class="hx-stat"><strong data-count="27" data-unit="negara">0</strong><span>🌍 Sudah dijelajahi</span></div>
+        </div>
 
+        <div class="hx-board hx-rv" aria-label="Papan keberangkatan: program internasional Tatsyafira">
+            <div class="hx-board-head">
+                <span>✈ Keberangkatan · Departures</span>
+                <span>Dari: Yogyakarta (YOG)</span>
+            </div>
+            <div class="hx-board-row hx-board-cols" aria-hidden="true"><span>Tujuan</span><span>Program</span><span>Status</span></div>
+            <div class="hx-board-row" style="--i:0"><span class="dst">Colorado, USA</span><span>KL-YES Exchange</span><span class="st ok">Tiba ✓</span></div>
+            <div class="hx-board-row" style="--i:1"><span class="dst">Jerman</span><span>Erasmus+</span><span class="st ok">Tiba ✓</span></div>
+            <div class="hx-board-row" style="--i:2"><span class="dst">Trondheim, Norwegia</span><span>ISFiT 2025</span><span class="st ok">Tiba ✓</span></div>
+            <div class="hx-board-row" style="--i:3"><span class="dst">Moscow, Rusia</span><span>We Are Together Prize · Top 10</span><span class="st ok">Tiba ✓</span></div>
+            <div class="hx-board-row" style="--i:4"><span class="dst">Oxford, UK</span><span>Oxford SEF 2026</span><span class="st ok">Tiba ✓</span></div>
+            <div class="hx-board-row next" style="--i:5"><span class="dst">???</span><span>Tujuan berikutnya</span><span class="st go">Boarding</span></div>
+        </div>
+    </div>
 </section>
 
-
-
 <!-- =========================================================
-     ABOUT TATSYAFIRA
+     03. CATATAN — POSTCARDS (Supabase)
 ========================================================= -->
-
-<section
-    class="about-section reveal"
-    id="about"
->
-
-    <div class="section-rule"></div>
-
-
-    <div class="about-layout">
-
-
-        <div class="about-content">
-
-            <p class="section-kicker">
-                02 — TENTANG TATSYAFIRA
-            </p>
-
-
-            <h2>
-
-                <span class="about-highlight">
-                    Tentang Tatsyafira
-                </span>
-
-            </h2>
-
-
-            <p>
-
-                Lahir dan besar di Yogyakarta, saat ini aku sedang menjalani studiku di
-
-                <strong>
-                    Business-Finance
-                </strong>.
-
-                Seorang
-
-                <strong>
-                    Pemikir, Penulis buku best-seller
-                    <em>
-                        Lima Tanya yang Tertinggal Saat Ibu Pergi
-                    </em>,
-                    Changemaker,
-                </strong>
-
-                dan
-
-                <strong>
-                    a Lifelong Learner.
-                </strong>
-
-            </p>
-
-
-            <p>
-
-                Aku memulai perjalananku dari sebuah kampung kecil di Yogyakarta,
-                dan perjalanan pertamaku melihat dunia dimulai saat aku mengikuti
-
-                <strong>
-                    KL-YES di Colorado, Amerika Serikat
-                </strong>.
-
-                Perjalanan itu terus berlanjut ketika aku mulai percaya bahwa
-
-                <strong>
-                    mimpi pantas untuk diraih
-                </strong>,
-
-                dan terpilih untuk mengikuti
-
-                <strong>
-                    Erasmus+ di Jerman
-                </strong>,
-
-                hingga menjadi bagian dari
-
-                <strong>
-                    ISFiT 2025 di Trondheim, Norwegia
-                </strong>,
-
-                <strong>
-                    ASEFYLS 2026
-                </strong>,
-
-                dan masuk
-
-                <strong>
-                    Top 10 We Are Together Prize di Moscow
-                </strong>.
-
-                Di sepanjang perjalanan itu, aku juga membangun
-
-                <strong>
-                    Impactional
-                </strong>
-
-                dan terus belajar dari setiap kesempatan yang datang.
-
-            </p>
-
-
-            <p>
-
-                <strong>
-                    I’m an aspiring financial analyst
-                </strong>,
-
-                dan berharap dapat membawa lebih banyak dampak ke dunia lewat
-
-                <strong>
-                    strategic approaches in finance and social impact.
-                </strong>
-
-            </p>
-
+<section class="hx-section hx-catatan" id="catatan">
+    <div class="hx-wrap">
+        <div class="hx-head hx-rv">
+            <div>
+                <p class="hx-kicker">03 — Catatan</p>
+                <h2 class="hx-h2"><em>Catatan.</em></h2>
+                <p class="hx-lead">Isi hati dan kepala Tatsyafira.</p>
+            </div>
+            <a href="catatan.html" class="hx-btn hx-btn--ghost">Semua catatan →</a>
         </div>
-
-
-        <div class="about-photo-wrap">
-
-            <div class="about-photo-line"></div>
-
-
-            <img
-                src="images/syafira.jpg"
-                alt="Syafira"
-            >
-
-
-            <span class="photo-caption">
-                Yogyakarta → everywhere
-            </span>
-
+        <div class="hx-journal hx-rv">
+            <div class="hx-spiral" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            <p class="hx-journal-note" aria-hidden="true">catatan terbaru —</p>
+            <div class="hx-cards" id="homepage-catatan-list">
+                <div class="hx-skel"></div><div class="hx-skel"></div><div class="hx-skel"></div>
+            </div>
         </div>
-
     </div>
-
-
-    <!-- ABOUT STATISTICS -->
-
-    <div
-        class="about-stats"
-        aria-label="Tatsyafira in numbers"
-    >
-
-
-        <div class="about-stat">
-
-            <strong
-                class="stat-number"
-                data-target="358"
-                data-suffix="K+"
-            >
-                0
-            </strong>
-
-
-            <span>
-
-                <span
-                    class="stat-emoji"
-                    aria-hidden="true"
-                >
-                    📸
-                </span>
-
-                Instagram Followers
-
-            </span>
-
-        </div>
-
-
-        <div class="about-stat">
-
-            <strong
-                class="stat-number"
-                data-target="390"
-                data-suffix="K+"
-            >
-                0
-            </strong>
-
-
-            <span>
-
-                <span
-                    class="stat-emoji"
-                    aria-hidden="true"
-                >
-                    🎵
-                </span>
-
-                TikTok Followers
-
-            </span>
-
-        </div>
-
-
-        <div class="about-stat">
-
-            <strong
-                class="stat-number"
-                data-target="2000"
-                data-suffix="+"
-            >
-                0
-            </strong>
-
-
-            <span>
-
-                <span
-                    class="stat-emoji"
-                    aria-hidden="true"
-                >
-                    📚
-                </span>
-
-                Buku Terjual
-
-            </span>
-
-        </div>
-
-
-        <div class="about-stat about-stat-programs">
-
-            <strong
-                class="stat-number"
-                data-target="7"
-                data-suffix=" Negara"
-            >
-                0
-            </strong>
-
-
-            <span>
-
-                <span
-                    class="stat-emoji"
-                    aria-hidden="true"
-                >
-                    🌎
-                </span>
-
-                Exchange &amp; International Programs
-
-            </span>
-
-
-            <small>
-                🇺🇸 🇯🇵 🇩🇪
-            </small>
-
-        </div>
-
-
-        <div class="about-stat">
-
-            <strong
-                class="stat-number"
-                data-target="27"
-                data-suffix=" Negara"
-            >
-                0
-            </strong>
-
-
-            <span>
-
-                <span
-                    class="stat-emoji"
-                    aria-hidden="true"
-                >
-                    🌍
-                </span>
-
-                Countries Explored
-
-            </span>
-
-        </div>
-
-
-    </div>
-
-
-    <div class="about-bottom-line">
-
-        <span>
-            THINK · WRITE · LEARN · BUILD
-        </span>
-
-        <span>
-            02
-        </span>
-
-    </div>
-
 </section>
 
-
-
 <!-- =========================================================
-     BELAJAR
+     04. BELAJAR — TICKETS
 ========================================================= -->
-
-<section
-    class="english-section reveal"
-    id="belajar"
->
-
-    <div class="section-rule"></div>
-
-
-    <div class="english-heading">
-
-        <div>
-
-            <p class="section-kicker">
-                03 — BELAJAR BERSAMA
-            </p>
-
-
-            <h2>
-
-                Daftar kelas
-
-                <em>
-                    bahasa Inggris.
-                </em>
-
-            </h2>
-
+<section class="hx-section" id="belajar">
+    <div class="hx-wrap">
+        <div class="hx-head hx-rv">
+            <div>
+                <p class="hx-kicker">04 — Belajar bareng Tatsyafira</p>
+                <h2 class="hx-h2">Bahasa Inggris, <em>sampai berani dipakai.</em></h2>
+                <p class="hx-lead">Bahasa Inggris yang membawaku ke banyak tempat. Sekarang giliranmu: mulai dari tahu level-mu dulu.</p>
+            </div>
+            <a href="belajar.html" class="hx-btn hx-btn--ghost">Semua materi →</a>
         </div>
 
-
-        <div class="english-heading-copy">
-
-            <p>
-                Belajar bahasa Inggris bukan cuma soal menghafal.
-                Kita latihan sampai kamu benar-benar berani memakainya.
-            </p>
-
-
-            <a
-                href="belajar.html"
-                class="text-link"
-            >
-
-                Lihat semua materi
-
-                <span>
-                    →
-                </span>
-
+        <div class="hx-learn-grid">
+            <a href="tes-level.html" class="hx-ticket hx-ticket--free hx-rv">
+                <div class="hx-ticket-main">
+                    <small class="lbl">Gratis · ± 10 menit</small>
+                    <h3>Tes level bahasa Inggrismu</h3>
+                    <p>20 soal grammar. Langsung tahu level CEFR-mu, topik yang masih lemah, dan kelas yang paling cocok.</p>
+                    <div class="hx-route">
+                        <div><small>FROM</small><strong>A1?</strong></div><i></i><div><small>TO</small><strong>C1</strong></div>
+                    </div>
+                    <span class="hx-go">Mulai tes →</span>
+                </div>
+                <div class="hx-ticket-stub">
+                    <span class="hx-stub-small">Gate</span>
+                    <span class="hx-stub-big">20</span>
+                    <span class="hx-stub-small">soal</span>
+                    <span class="hx-barcode"></span>
+                </div>
             </a>
 
+            <a href="belajar.html#full-access" class="hx-ticket hx-ticket--pro hx-rv">
+                <span class="hx-glow"></span><span class="hx-glow"></span>
+                <div class="hx-ticket-main">
+                    <small class="lbl">✦ Full Access · First class</small>
+                    <h3>20 full mock <em>TOEFL &amp; IELTS.</em></h3>
+                    <p>Sekali bayar, akses seumur hidup.</p>
+                    <ul>
+                        <li>10 TOEFL iBT + 10 IELTS Academic</li>
+                        <li>Prediksi skor di setiap mock</li>
+                        <li>Materi Test Prep + latihan per skill</li>
+                    </ul>
+                    <span class="hx-go">Lihat Full Access →</span>
+                </div>
+                <div class="hx-ticket-stub">
+                    <span class="hx-stub-small">Harga</span>
+                    <span class="hx-stub-big">35<small style="font-size:14px">rb</small></span>
+                    <span class="hx-stub-small">sekali bayar</span>
+                    <span class="hx-barcode"></span>
+                </div>
+            </a>
         </div>
 
-    </div>
-
-
-    <div class="english-cards">
-
-
-        <!-- GRAMMAR -->
-
-        <a
-            href="https://forms.gle/LXyA2aWuLerkUGjg6"
-            class="english-card card-grammar card-animated"
-            style="--card-delay: 0ms;"
-        >
-
-            <div class="english-card-top">
-
-                <span class="english-icon">
-                    📚
-                </span>
-
-                <span class="english-arrow">
-                    ↗
-                </span>
-
-            </div>
-
-
-            <p class="card-label">
-                01 · GRAMMAR INTENSIVE
-            </p>
-
-
-            <h3>
-
-                Make grammar
-
-                <br>
-
-                <em>
-                    make sense.
-                </em>
-
-            </h3>
-
-
-            <p>
-                Dari tenses sampai sentence structure —
-                belajar grammar dengan pola yang lebih mudah dipahami.
-            </p>
-
-
-            <div class="card-footer">
-
-                <span>
-                    Daftar Grammar Intensive
-                </span>
-
-                <span>
-                    →
-                </span>
-
-            </div>
-
-        </a>
-
-
-        <!-- VOCABULARY -->
-
-        <a
-            href="https://forms.gle/jYRv8HczM76xEzt89"
-            class="english-card card-vocab card-animated"
-            style="--card-delay: 100ms;"
-        >
-
-            <div class="english-card-top">
-
-                <span class="english-icon">
-                    🧠
-                </span>
-
-                <span class="english-arrow">
-                    ↗
-                </span>
-
-            </div>
-
-
-            <p class="card-label">
-                02 · VOCAB INTENSIVE
-            </p>
-
-
-            <h3>
-
-                Words you'll
-
-                <br>
-
-                <em>
-                    actually use.
-                </em>
-
-            </h3>
-
-
-            <p>
-                Bangun vocabulary yang lebih akademik,
-                natural, dan siap dipakai dalam speaking maupun writing.
-            </p>
-
-
-            <div class="card-footer">
-
-                <span>
-                    Daftar Vocab Intensive
-                </span>
-
-                <span>
-                    →
-                </span>
-
-            </div>
-
-        </a>
-
-
-        <!-- SPEAKING -->
-
-        <a
-            href="https://forms.gle/o7X56RmGqBB9DrhM6"
-            class="english-card card-speaking card-animated"
-            style="--card-delay: 200ms;"
-        >
-
-            <div class="english-card-top">
-
-                <span class="english-icon">
-                    🎙️
-                </span>
-
-                <span class="english-arrow">
-                    ↗
-                </span>
-
-            </div>
-
-
-            <p class="card-label">
-                03 · IMPROV SPEAKING
-            </p>
-
-
-            <h3>
-
-                Think less.
-
-                <br>
-
-                <em>
-                    Speak more.
-                </em>
-
-            </h3>
-
-
-            <p>
-                Latihan spontan untuk membantu kamu berhenti menerjemahkan
-                setiap kata di kepala dan mulai benar-benar berbicara.
-            </p>
-
-
-            <div class="card-footer">
-
-                <span>
-                    Daftar Improv Speaking
-                </span>
-
-                <span>
-                    →
-                </span>
-
-            </div>
-
-        </a>
-
-
-    </div>
-
-
-    <div
-        class="english-marquee"
-        aria-hidden="true"
-    >
-
-        <span>
-            grammar ✦ vocabulary ✦ speaking ✦ TOEFL ✦ confidence ✦ study abroad ✦
-        </span>
-
-        <span>
-            grammar ✦ vocabulary ✦ speaking ✦ TOEFL ✦ confidence ✦ study abroad ✦
-        </span>
-
-    </div>
-
-</section>
-
-<!-- =========================================================
-    UNTUK AKU DAN KAMU DI MASA DEPAN
-========================================================= -->
-
-<section
-    class="dream-wall-card-section"
-    style="
-        padding: 80px 24px;
-        background:
-            linear-gradient(
-                180deg,
-                #ffffff 0%,
-                #f5faff 100%
-            );
-    "
->
-
-    <div
-        style="
-            max-width: 1100px;
-            margin: 0 auto;
-        "
-    >
-
-        <a
-            href="untuk-aku.html"
-            style="
-                display: block;
-                position: relative;
-                padding: 56px 60px;
-                background: #ffffff;
-                border: 1px solid #dfeaf7;
-                border-radius: 24px;
-                text-decoration: none;
-                color: #171717;
-                overflow: hidden;
-                box-shadow:
-                    0 20px 50px rgba(77, 143, 224, 0.08);
-                transition:
-                    transform 0.3s ease,
-                    box-shadow 0.3s ease;
-            "
-            onmouseover="
-                this.style.transform = 'translateY(-4px)';
-                this.style.boxShadow =
-                    '0 25px 60px rgba(77, 143, 224, 0.14)';
-            "
-            onmouseout="
-                this.style.transform = 'translateY(0)';
-                this.style.boxShadow =
-                    '0 20px 50px rgba(77, 143, 224, 0.08)';
-            "
-        >
-
-            <!-- DECORATIVE BLUE GLOW -->
-
-            <div
-                style="
-                    position: absolute;
-                    width: 260px;
-                    height: 260px;
-                    border-radius: 50%;
-                    background: #eef6ff;
-                    top: -120px;
-                    right: -80px;
-                    pointer-events: none;
-                "
-            ></div>
-
-
-            <div
-                style="
-                    position: absolute;
-                    width: 180px;
-                    height: 180px;
-                    border-radius: 50%;
-                    background: #f5faff;
-                    bottom: -100px;
-                    left: -60px;
-                    pointer-events: none;
-                "
-            ></div>
-
-
-            <!-- CONTENT -->
-
-            <div
-                style="
-                    position: relative;
-                    z-index: 2;
-                    max-width: 780px;
-                "
-            >
-
-                <p
-                    style="
-                        margin: 0 0 14px;
-                        font-family: 'DM Sans', sans-serif;
-                        font-size: 12px;
-                        font-weight: 700;
-                        letter-spacing: 0.14em;
-                        text-transform: uppercase;
-                        color: #73a9ea;
-                    "
-                >
-                    UNTUK AKU DAN KAMU DI MASA DEPAN
-                </p>
-
-
-                <h2
-                    style="
-                        margin: 0 0 22px;
-                        font-family: 'Playfair Display', serif;
-                        font-size: clamp(32px, 4vw, 52px);
-                        line-height: 1.08;
-                        font-weight: 500;
-                        color: #171717;
-                    "
-                >
-                    Dulu aku menulis
-                    <em
-                        style="
-                            color: #4d8fe0;
-                            font-weight: 400;
-                        "
-                    >
-                        mimpi-mimpi
-                    </em>
-                    yang terasa mustahil.
-                </h2>
-
-
-                <p
-                    style="
-                        max-width: 720px;
-                        margin: 0 0 30px;
-                        font-family: 'DM Sans', sans-serif;
-                        font-size: 16px;
-                        line-height: 1.8;
-                        color: #6d6964;
-                    "
-                >
-                    Dulu... saat aku masih kecil, aku selalu menulis
-                    mimpi-mimpi yang terasa mustahil di dinding kamarku.
-                    Rasanya naif sekali anak kecil dari sebuah kampung di
-                    kabupaten bermimpi untuk melihat pencakar langit di
-                    kota New York, pegunungan Alpen di Swiss, atau Big Ben
-                    di London.
-                    <br><br>
-                    Sekarang di awal 20-an, semua mimpi-mimpi itu menjadi
-                    kenyataan. Halaman ini aku dedikasikan untuk teman-teman
-                    yang merasa mimpi kalian terasa mustahil.
-                </p>
-
-
-                <!-- BUTTON -->
-
-                <span
-                    style="
-                        display: inline-flex;
-                        align-items: center;
-                        gap: 12px;
-                        padding: 13px 22px;
-                        background: #171717;
-                        color: #ffffff;
-                        border-radius: 999px;
-                        font-family: 'DM Sans', sans-serif;
-                        font-size: 14px;
-                        font-weight: 600;
-                    "
-                >
-                    Mulai tulis mimpi-mimpi itu
-
-                    <span
-                        style="
-                            font-size: 18px;
-                            line-height: 1;
-                        "
-                    >
-                        →
-                    </span>
-
-                </span>
-
-            </div>
-
-        </a>
-
-    </div>
-
-</section>
-
-<!-- =========================================================
-     RESOURCES
-========================================================= -->
-
-<section
-    class="resources-section reveal"
-    id="resources"
->
-
-    <div class="section-rule"></div>
-
-
-    <div class="section-heading resources-heading">
-
-        <div>
-
-            <p class="section-kicker">
-                04 — RESOURCES
-            </p>
-
-
-            <h2>
-
-                Things worth
-
-                <em>
-                    keeping.
-                </em>
-
-            </h2>
-
+        <div class="hx-classes">
+            <a href="https://forms.gle/kieMXUS1mC7cqm8B6" data-link="grammarClass" target="_blank" rel="noopener" class="hx-class hx-rv">
+                <div class="hx-class-top"><b style="background:var(--blue-pale)">🧩</b><span>Batch bulanan</span></div>
+                <small>KELAS · GRAMMAR INTENSIVE</small>
+                <h3>Make grammar <em>make sense.</em></h3>
+                <p>12 tenses, subject–verb agreement, prepositions, conditionals, dan passive voice, dibahas runtut sampai paham.</p>
+                <em class="go">Daftar Grammar Intensive →</em>
+            </a>
+            <a href="https://forms.gle/gDQ6zHSFSPEvU6Z49" data-link="speakingClass" target="_blank" rel="noopener" class="hx-class hx-rv">
+                <div class="hx-class-top"><b style="background:var(--pink)">🎙️</b><span>Batch bulanan</span></div>
+                <small>KELAS · IMPROV-SPEAKING</small>
+                <h3>Think less. <em>Speak more.</em></h3>
+                <p>Latihan spontan supaya kamu berhenti menerjemahkan di kepala dan mulai benar-benar berbicara.</p>
+                <em class="go">Daftar Improv-Speaking →</em>
+            </a>
+            <a href="belajar.html#materi" class="hx-class-all hx-rv">
+                <span class="hx-hand">Mau belajar sendiri dulu? Semua materi dasarnya gratis ✦</span>
+                <ul><li>12 Tenses</li><li>Prepositions</li><li>Conditionals</li><li>Vocabulary</li><li>Speaking practice</li></ul>
+                <strong>Buka halaman Belajar →</strong>
+            </a>
         </div>
 
-
-        <p class="resources-intro">
-
-            Hal-hal kecil yang aku buat untuk membantu hidup,
-            belajar, dan merencanakan langkah berikutnya
-            jadi sedikit lebih mudah.
-
-        </p>
-
-    </div>
-
-
-    <div class="resource-cards">
-
-
-        <a
-            href="#"
-            class="resource-card resource-featured"
-        >
-
-            <span class="resource-icon">
-                ₿
-            </span>
-
-
-            <p class="card-label">
-                PERSONAL FINANCE
-            </p>
-
-
-            <h3>
-                Financial Tracker
-            </h3>
-
-
-            <p>
-                Tracker sederhana untuk melihat pemasukan,
-                pengeluaran, tabungan, dan progress
-                financial goals-mu.
-            </p>
-
-
-            <span class="resource-link">
-                Open tracker →
-            </span>
-
-        </a>
-
-
-        <a
-            href="#"
-            class="resource-card"
-        >
-
-            <span class="resource-icon">
-                ✈
-            </span>
-
-
-            <p class="card-label">
-                STUDY ABROAD
-            </p>
-
-
-            <h3>
-                Erasmus Preparation Notes
-            </h3>
-
-
-            <p>
-                Catatan dan checklist yang bisa kamu gunakan
-                untuk mempersiapkan perjalanan Erasmus.
-            </p>
-
-
-            <span class="resource-link">
-                Coming soon →
-            </span>
-
-        </a>
-
-
-        <a
-            href="#"
-            class="resource-card"
-        >
-
-            <span class="resource-icon">
-                ✦
-            </span>
-
-
-            <p class="card-label">
-                SCHOLARSHIP
-            </p>
-
-
-            <h3>
-                Scholarship Planner
-            </h3>
-
-
-            <p>
-                Ruang untuk mengorganisasi deadline,
-                dokumen, essays, dan application journey-mu.
-            </p>
-
-
-            <span class="resource-link">
-                Coming soon →
-            </span>
-
-        </a>
-
-
+        <nav class="hx-route-strip hx-rv" aria-label="Alur belajar">
+            <a href="tes-level.html" class="hx-stop"><small>01 · CEK</small><strong>Tes level</strong><span>Tahu posisimu sekarang dan topik yang perlu dibenahi.</span></a>
+            <a href="belajar.html#materi" class="hx-stop"><small>02 · BELAJAR</small><strong>Materi &amp; kelas</strong><span>Belajar mandiri gratis, atau ikut kelas batch bulanan.</span></a>
+            <a href="belajar.html#full-access" class="hx-stop"><small>03 · UJI DIRI</small><strong>Full mock exam</strong><span>Simulasi TOEFL &amp; IELTS lengkap dengan prediksi skor.</span></a>
+        </nav>
     </div>
 
 </section>
 
-
-
 <!-- =========================================================
-     TOKO
+     05. UNTUK AKU DAN KAMU DI MASA DEPAN — DREAM WALL
 ========================================================= -->
-
-<section
-    class="shop-section reveal"
-    id="toko"
->
-
-    <div class="section-rule"></div>
-
-
-    <div class="shop-heading">
-
-        <div>
-
-            <p class="section-kicker">
-                05 — TOKO
-            </p>
-
-
-            <h2>
-
-                Karya
-
-                <em>
-                    Tatsyafira.
-                </em>
-
-            </h2>
-
+<section class="hx-section" id="mimpi">
+    <div class="hx-wrap hx-dream-grid">
+        <div class="hx-wall hx-rv" id="hxWall">
+            <h3>mimpi-mimpi di dinding kamarku:</h3>
+            <ul>
+                <li style="--d:.3s"><b></b><span>lihat pencakar langit New York</span></li>
+                <li style="--d:.8s"><b></b><span>pegunungan Alpen di Swiss</span></li>
+                <li style="--d:1.3s"><b></b><span>Big Ben di London</span></li>
+                <li style="--d:1.8s"><b></b><span>sekolah &amp; tinggal di luar negeri</span></li>
+                <li class="todo"><b></b><span>mimpimu selanjutnya…</span></li>
+            </ul>
+            <span class="hx-wall-sign">— Syafira kecil</span>
         </div>
-
-
-        <p>
-            Buku, merchandise, dan sedikit hal dari meja kerjaku
-            yang ingin kubagikan ke kamu.
-        </p>
-
+        <div class="hx-rv">
+            <p class="hx-kicker">05 — Untuk aku dan kamu di masa depan</p>
+            <h2 class="hx-h2 hx-h2--sm">Dulu aku menulis <em>mimpi-mimpi</em> yang terasa mustahil.</h2>
+            <p class="hx-lead">Waktu kecil, aku menulis mimpi-mimpiku di dinding kamar. Rasanya naif sekali: anak kecil dari sebuah desa di kabupaten bermimpi melihat pencakar langit New York, pegunungan Alpen di Swiss, atau Big Ben di London.</p>
+            <p class="hx-lead">Sekarang di awal 20-an, semuanya menjadi kenyataan. Halaman ini untuk kamu yang merasa mimpimu terlalu jauh.</p>
+            <div style="margin-top:32px"><a href="untuk-aku.html" class="hx-btn">Mulai tulis mimpi-mimpimu →</a></div>
+        </div>
     </div>
-
-
-    <div class="shop-grid">
-
-
-        <article class="product-card">
-
-            <div class="product-visual book-visual">
-
-                <img
-                    src="images/lima-tanya-book.png"
-                    alt="Lima Tanya yang Tertinggal Saat Ibu Pergi"
-                >
-
-
-                <span class="product-sticker">
-                    BOOK
-                </span>
-
-            </div>
-
-
-            <div class="product-info">
-
-                <p>
-                    BUKU
-                </p>
-
-
-                <h3>
-
-                    Lima Tanya yang
-
-                    <br>
-
-                    Tertinggal Saat Ibu Pergi
-
-                </h3>
-
-
-                <a
-                    href="https://s.shopee.co.id/5VUrncLCfT"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="product-button"
-                >
-
-                    Beli di Shopee
-
-                    <span>
-                        →
-                    </span>
-
-                </a>
-
-            </div>
-
-        </article>
-
-
-        <article class="product-card">
-
-            <div class="product-visual merch-visual">
-
-                <img
-                    src="images/lima-tanya-merchandise.png"
-                    alt="Lima Tanya Collection Merchandise"
-                >
-
-
-                <span class="product-sticker">
-                    MERCH
-                </span>
-
-            </div>
-
-
-            <div class="product-info">
-
-                <p>
-                    MERCHANDISE
-                </p>
-
-
-                <h3>
-
-                    Lima Tanya
-
-                    <br>
-
-                    Collection
-
-                </h3>
-
-
-                <a
-                    href="#"
-                    class="product-button"
-                >
-
-                    Lihat merchandise
-
-                    <span>
-                        →
-                    </span>
-
-                </a>
-
-            </div>
-
-        </article>
-
-
-    </div>
-
 </section>
-
-
 
 <!-- =========================================================
-     CLOSING
+     06. TOKO
 ========================================================= -->
-
-<section class="closing-section reveal">
-
-    <div class="closing-line"></div>
-
-
-    <p>
-        A LIFE IN PROGRESS
-    </p>
-
-
-    <h2>
-
-        Still
-
-        <em>
-            becoming.
-        </em>
-
-    </h2>
-
-
-    <a href="#journey">
-        Back to the beginning ↑
-    </a>
-
+<section class="hx-section hx-shop" id="toko">
+    <div class="hx-wrap">
+        <div class="hx-head hx-rv">
+            <div>
+                <p class="hx-kicker">06 — Toko</p>
+                <h2 class="hx-h2">Karya <em>Tatsyafira.</em></h2>
+                <p class="hx-lead">Buku, merchandise, dan sedikit hal dari meja kerjaku yang ingin kubagikan ke kamu.</p>
+            </div>
+        </div>
+        <div class="hx-shop-grid">
+            <article class="hx-product hx-rv">
+                <span class="hx-badge">BEST-SELLER</span>
+                <div class="hx-product-img"><img src="images/lima-tanya-book.png" alt="Buku Lima Tanya yang Tertinggal Saat Ibu Pergi" loading="lazy"></div>
+                <div>
+                    <small>BUKU</small>
+                    <h3>Lima Tanya yang Tertinggal Saat Ibu Pergi</h3>
+                    <p>Sudah terjual lebih dari 2.000 eksemplar.</p>
+                    <a href="https://s.shopee.co.id/5VUrncLCfT" target="_blank" rel="noopener noreferrer" class="hx-btn">Beli di Shopee →</a>
+                </div>
+            </article>
+            <article class="hx-product hx-product--merch hx-rv">
+                <div class="hx-product-img"><img src="images/lima-tanya-merchandise.png" alt="Lima Tanya Collection merchandise" loading="lazy"></div>
+                <div>
+                    <small>MERCHANDISE</small>
+                    <h3>Lima Tanya Collection</h3>
+                    <span class="hx-soon">Segera hadir</span>
+                </div>
+            </article>
+        </div>
+    </div>
 </section>
 
+<!-- =========================================================
+     07. CLOSING — BOARDING PASS
+========================================================= -->
+<section class="hx-closing">
+    <div class="hx-wrap">
+        <div class="hx-pass hx-rv">
+            <div class="hx-pass-main">
+                <div class="hx-pass-top"><span>BOARDING PASS · A LIFE IN PROGRESS</span><span>SEAT 27A</span></div>
+                <div class="hx-pass-route">
+                    <div><small>FROM</small><strong>YOG</strong></div>
+                    <i></i>
+                    <div><small>NEXT DESTINATION</small><strong class="q">???</strong></div>
+                </div>
+                <h2>Still <em>becoming.</em></h2>
+            </div>
+            <div class="hx-pass-stub">
+                <div><small>PASSENGER</small><br><strong>Tatsyafira</strong></div>
+                <span class="hx-barcode" style="color:var(--ink)"></span>
+                <a href="#journey">Kembali ke awal ↑</a>
+            </div>
+        </div>
+    </div>
+</section>
 
 </main>
-
-
 
 <!-- =========================================================
      FOOTER
 ========================================================= -->
-
 <footer class="site-footer">
-
     <div class="footer-inner">
-
-
         <div class="footer-brand">
-
-            <img
-                src="images/tatsyafira-logo.png"
-                alt="Tatsyafira"
-            >
-
-
-            <p>
-                Menulis. Mengajar. Bertumbuh.
-            </p>
-
+            <img src="images/tatsyafira-logo.png" alt="Tatsyafira">
+            <p>Menulis. Mengajar. Bertumbuh.</p>
         </div>
-
-
         <div class="footer-links">
-
-            <a href="#catatan">
-                Catatan
-            </a>
-
-            <a href="belajar.html">
-                Belajar
-            </a>
-
-            <a href="#resources">
-                Resources
-            </a>
-
-            <a href="#toko">
-                Toko
-            </a>
-
+            <a href="catatan.html">Catatan</a>
+            <a href="belajar.html">Belajar</a>
+            <a href="belajar.html#kelas">Kelas</a>
+            <a href="#toko">Toko</a>
         </div>
-
     </div>
-
-
     <div class="footer-bottom">
-
-        <span>
-            © 2026 Tatsyafira
-        </span>
-
-
-        <span>
-            Made with curiosity.
-        </span>
-
+        <span>© 2026 Tatsyafira</span>
+        <span>Made with curiosity.</span>
     </div>
-
 </footer>
 
-
-
-<!-- =========================================================
-     SUPABASE
-========================================================= -->
-
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
-
+<script src="links.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2"></script>
 <script>
-
-
-const SUPABASE_URL =
-    "https://gtaljywggqalmfqizjhj.supabase.co";
-
-
-const SUPABASE_ANON_KEY =
-    "sb_publishable_Lvgk-7rPMaxhO7TAOdGp6Q_MWACHYtR";
-
-
-const supabaseClient =
-    supabase.createClient(
-        SUPABASE_URL,
-        SUPABASE_ANON_KEY
-    );
-
-
-
-/* =========================================================
-   ESCAPE HTML
-========================================================= */
-
-function escapeHTML(value) {
-
-    return String(value || "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;")
-        .replace(/'/g, "&#039;");
-
-}
-
-
-
-/* =========================================================
-   LOAD HOMEPAGE ARTICLES
-========================================================= */
-
-async function loadHomepageArticles() {
-
-    const container =
-        document.getElementById(
-            "homepage-catatan-list"
-        );
-
-
-    try {
-
-        const {
-            data: articles,
-            error
-        } = await supabaseClient
-
-            .from("articles")
-
-            .select("*")
-
-            .order(
-                "date",
-                {
-                    ascending: false
-                }
-            )
-
-            .limit(3);
-
-
-        if (error) {
-            throw error;
-        }
-
-
-        if (!articles || !articles.length) {
-
-            container.innerHTML = `
-
-                <div class="article-empty">
-
-                    Belum ada catatan.
-
-                </div>
-
-            `;
-
-            return;
-
-        }
-
-
-        container.innerHTML = articles.map(
-            (article, index) => {
-
-                const articleURL =
-                    article.article_url ||
-                    article.url ||
-                    (
-                        article.slug
-                            ? "artikel-" +
-                              article.slug +
-                              ".html"
-                            : "#"
-                    );
-
-
-                const imageURL =
-                    article.image_url ||
-                    article.image ||
-                    "images/catatan.png";
-
-
-                const category =
-                    article.category ||
-                    "Catatan";
-
-
-                const excerpt =
-                    article.excerpt ||
-                    "";
-
-
-                const dateValue =
-                    article.date ||
-                    article.created_at;
-
-
-                let formattedDate = "";
-
-
-                if (dateValue) {
-
-                    formattedDate =
-                        new Date(
-                            dateValue
-                        ).toLocaleDateString(
-                            "id-ID",
-                            {
-                                day: "numeric",
-                                month: "long",
-                                year: "numeric"
-                            }
-                        );
-
-                }
-
-
-                return `
-
-                    <a
-                        href="${escapeHTML(articleURL)}"
-                        class="journal-entry journal-entry-${index + 1} reveal-item"
-                        style="--entry-delay: ${index * 120}ms;"
-                    >
-
-                        <article>
-
-                            <div class="journal-entry-photo">
-
-                                <img
-                                    src="${escapeHTML(imageURL)}"
-                                    alt="${escapeHTML(article.title)}"
-                                    loading="lazy"
-                                >
-
-                                <span class="journal-photo-tape"></span>
-
-                            </div>
-
-
-                            <div class="journal-entry-copy">
-
-                                <div class="journal-entry-meta">
-
-                                    <span>
-                                        ${escapeHTML(formattedDate)}
-                                    </span>
-
-                                    <span>
-                                        ${escapeHTML(category)}
-                                    </span>
-
-                                </div>
-
-
-                                <h4>
-                                    ${escapeHTML(article.title)}
-                                </h4>
-
-
-                                ${
-                                    excerpt
-                                        ? `
-
-                                            <p>
-                                                ${escapeHTML(excerpt)}
-                                            </p>
-
-                                          `
-                                        : ""
-                                }
-
-
-                                <span class="journal-entry-read">
-
-                                    Read this note →
-
-                                </span>
-
-                            </div>
-
-                        </article>
-
-                    </a>
-
-                `;
-
-            }
-
-        ).join("");
-
-
-        container
-            .querySelectorAll(".reveal-item")
-            .forEach(
-                item => {
-
-                    journalRevealObserver.observe(
-                        item
-                    );
-
-                }
-            );
-
-
-    } catch (error) {
-
-        console.error(
-            "Supabase error:",
-            error
-        );
-
-
-        container.innerHTML = `
-
-            <div class="article-empty">
-
-                Belum dapat memuat catatan.
-
-                <a href="catatan.html">
-                    Lihat halaman Catatan →
-                </a>
-
-            </div>
-
-        `;
-
+(function () {
+    var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    /* ---------- reveal on scroll ---------- */
+    var io = "IntersectionObserver" in window ? new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+            if (!e.isIntersecting) return;
+            e.target.classList.add("in");
+            if (e.target.classList.contains("hx-passport")) document.querySelector(".hx-about").classList.add("in");
+            io.unobserve(e.target);
+        });
+    }, { threshold: .15 }) : null;
+    function watch(el) { if (io) io.observe(el); else el.classList.add("in"); }
+    document.querySelectorAll(".hx-rv").forEach(watch);
+
+    /* ---------- count-up stats ---------- */
+    var counted = false, statsBox = document.querySelector(".hx-stats");
+    function countUp() {
+        if (counted) return; counted = true;
+        document.querySelectorAll("[data-count]").forEach(function (el) {
+            var target = +el.dataset.count, suffix = el.dataset.suffix || "", unit = el.dataset.unit ? "<small>" + el.dataset.unit + "</small>" : "", t0 = performance.now(), dur = reduce ? 0 : 1600;
+            (function step(t) {
+                var p = dur ? Math.min((t - t0) / dur, 1) : 1, v = Math.floor(target * (1 - Math.pow(1 - p, 3)));
+                el.innerHTML = v.toLocaleString("en-US") + suffix + unit;
+                if (p < 1) requestAnimationFrame(step);
+            })(t0);
+        });
+    }
+    if (io) new IntersectionObserver(function (e, o) { if (e[0].isIntersecting) { countUp(); o.disconnect(); } }, { threshold: .4 }).observe(statsBox);
+    else countUp();
+
+    /* ---------- polaroid <-> pin highlight ---------- */
+    document.querySelectorAll(".hx-stage .hx-pol").forEach(function (p) {
+        var pin = document.querySelector('.hx-pin[data-place="' + p.dataset.place + '"]');
+        if (!pin) return;
+        p.addEventListener("mouseenter", function () { pin.classList.add("hot"); });
+        p.addEventListener("mouseleave", function () { pin.classList.remove("hot"); });
+    });
+
+    /* ---------- gentle parallax on the map (desktop only) ---------- */
+    var stage = document.getElementById("hxStage");
+    if (!reduce && window.matchMedia("(hover: hover) and (min-width: 761px)").matches) {
+        var pols = stage.querySelectorAll(".hx-pol"), raf = null, mx = 0, my = 0;
+        stage.addEventListener("mousemove", function (e) {
+            var r = stage.getBoundingClientRect();
+            mx = (e.clientX - r.left) / r.width - .5; my = (e.clientY - r.top) / r.height - .5;
+            if (!raf) raf = requestAnimationFrame(function () {
+                pols.forEach(function (p, i) { var k = 6 + (i % 3) * 4; p.style.setProperty("--mx", (mx * k).toFixed(1) + "px"); p.style.setProperty("--my", (my * k).toFixed(1) + "px"); });
+                raf = null;
+            });
+        });
+        stage.addEventListener("mouseleave", function () { pols.forEach(function (p) { p.style.setProperty("--mx", "0px"); p.style.setProperty("--my", "0px"); }); });
     }
 
-}
-
-
-
-/* =========================================================
-   SCROLL REVEAL
-========================================================= */
-
-const revealElements =
-    document.querySelectorAll(
-        ".reveal"
-    );
-
-
-const revealObserver =
-    new IntersectionObserver(
-        entries => {
-
-            entries.forEach(
-                entry => {
-
-                    if (
-                        entry.isIntersecting
-                    ) {
-
-                        entry.target.classList.add(
-                            "is-visible"
-                        );
-
-                    }
-
-                }
-            );
-
-        },
-        {
-            threshold: 0.12
-        }
-    );
-
-
-revealElements.forEach(
-    element => {
-
-        revealObserver.observe(
-            element
-        );
-
-    }
-);
-
-
-
-/* =========================================================
-   JOURNAL ARTICLE REVEAL
-========================================================= */
-
-const journalRevealObserver =
-    new IntersectionObserver(
-        entries => {
-
-            entries.forEach(
-                entry => {
-
-                    if (
-                        entry.isIntersecting
-                    ) {
-
-                        entry.target.classList.add(
-                            "is-visible"
-                        );
-
-                    }
-
-                }
-            );
-
-        },
-        {
-            threshold: 0.12
-        }
-    );
-
-
-
-/* =========================================================
-   JOURNAL — STATIC OPEN BOOK
-   The journal is intentionally always open.
-========================================================= */
-
-const journalSection =
-    document.querySelector(
-        ".journal-section"
-    );
-
-
-const journalBook =
-    document.getElementById(
-        "journal-book"
-    );
-
-
-if (journalBook) {
-
-    journalBook.style.setProperty(
-        "--journal-open",
-        "1"
-    );
-
-}
-
-
-if (journalSection) {
-
-    journalSection.classList.add(
-        "is-open"
-    );
-
-}
-
-
-
-/* =========================================================
-   ABOUT — COUNT-UP STATISTICS
-========================================================= */
-
-const statNumbers =
-    document.querySelectorAll(
-        ".stat-number"
-    );
-
-
-function animateStatNumber(element) {
-
-    if (
-        element.dataset.animated === "true"
-    ) {
-
-        return;
-
-    }
-
-
-    element.dataset.animated =
-        "true";
-
-
-    const target =
-        Number(
-            element.dataset.target
-        ) || 0;
-
-
-    const suffix =
-        element.dataset.suffix ||
-        "";
-
-
-    const duration =
-        1500;
-
-
-    const startTime =
-        performance.now();
-
-
-    function updateNumber(
-        currentTime
-    ) {
-
-        const elapsed =
-            currentTime -
-            startTime;
-
-
-        const progress =
-            Math.min(
-                elapsed / duration,
-                1
-            );
-
-
-        const easedProgress =
-            1 -
-            Math.pow(
-                1 - progress,
-                3
-            );
-
-
-        const currentValue =
-            Math.floor(
-                target *
-                easedProgress
-            );
-
-
-        element.textContent =
-            currentValue.toLocaleString(
-                "en-US"
-            ) + suffix;
-
-
-        if (
-            progress < 1
-        ) {
-
-            requestAnimationFrame(
-                updateNumber
-            );
-
-        } else {
-
-            element.textContent =
-                target.toLocaleString(
-                    "en-US"
-                ) + suffix;
-
-        }
-
-    }
-
-
-    requestAnimationFrame(
-        updateNumber
-    );
-
-}
-
-
-const statsObserver =
-    new IntersectionObserver(
-        entries => {
-
-            entries.forEach(
-                entry => {
-
-                    if (
-                        entry.isIntersecting
-                    ) {
-
-                        animateStatNumber(
-                            entry.target
-                        );
-
-                    }
-
-                }
-            );
-
-        },
-        {
-            threshold: 0.35
-        }
-    );
-
-
-statNumbers.forEach(
-    stat => {
-
-        statsObserver.observe(
-            stat
-        );
-
-    }
-);
-
-
-
-/* =========================================================
-   POLAROID PARALLAX
-========================================================= */
-
-const hero =
-    document.querySelector(
-        ".journey-hero"
-    );
-
-
-const polaroids =
-    document.querySelectorAll(
-        ".polaroid"
-    );
-
-
-let ticking =
-    false;
-
-
-function updateJourney() {
-
-    if (!hero) {
-
-        return;
-
-    }
-
-
-    const rect =
-        hero.getBoundingClientRect();
-
-
-    const progress =
-        Math.max(
-            0,
-            Math.min(
-                1,
-                -rect.top /
-                (hero.offsetHeight * 0.65)
-            )
-        );
-
-
-    polaroids.forEach(
-        (card, index) => {
-
-            const speed =
-                7 +
-                (index % 3) * 4;
-
-
-            const direction =
-                index % 2 === 0
-                    ? 1
-                    : -1;
-
-
-            card.style.setProperty(
-                "--scroll-y",
-                `${
-                    progress *
-                    speed *
-                    direction
-                }px`
-            );
-
-
-            card.style.setProperty(
-                "--scroll-x",
-                `${
-                    progress *
-                    4 *
-                    direction
-                }px`
-            );
-
-        }
-    );
-
-
-    ticking =
-        false;
-
-}
-
-
-window.addEventListener(
-    "scroll",
-    () => {
-
-        if (!ticking) {
-
-            window.requestAnimationFrame(
-                updateJourney
-            );
-
-            ticking =
-                true;
-
-        }
-
-    },
-    {
-        passive: true
-    }
-);
-
-
-updateJourney();
-
-
-loadHomepageArticles();
-
-
+    /* ---------- dream wall: check items when visible ---------- */
+    /* (handled by .hx-rv -> .in on #hxWall) */
+
+    /* ---------- CATATAN from Supabase ---------- */
+    var list = document.getElementById("homepage-catatan-list");
+    function esc(v) { return String(v == null ? "" : v).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#039;" }[c]; }); }
+    function fail() { list.innerHTML = '<div class="hx-empty">Belum dapat memuat catatan. <a href="catatan.html">Lihat halaman Catatan →</a></div>'; }
+    if (!window.supabase) { fail(); return; }
+    var client = window.supabase.createClient("https://gtaljywggqalmfqizjhj.supabase.co", "sb_publishable_Lvgk-7rPMaxhO7TAOdGp6Q_MWACHYtR");
+    var tilts = ["-1.2deg", ".8deg", "-.6deg"];
+    client.from("articles").select("*").order("date", { ascending: false }).limit(3).then(function (res) {
+        if (res.error) throw res.error;
+        var a = res.data || [];
+        if (!a.length) { list.innerHTML = '<div class="hx-empty">Belum ada catatan. Segera ditulis ✦</div>'; return; }
+        list.innerHTML = a.map(function (x, i) {
+            var url = x.article_url || x.url || (x.slug ? "artikel-" + x.slug + ".html" : "catatan.html");
+            var img = x.image_url || x.image || "images/catatan.png";
+            var d = x.date || x.created_at, dd = "", mm = "";
+            if (d) { var dt = new Date(d); dd = dt.toLocaleDateString("id-ID", { day: "numeric", month: "short" }); mm = dt.getFullYear(); }
+            return '<a class="hx-post hx-rv" style="--r:' + tilts[i % 3] + '" href="' + esc(url) + '">' +
+                '<div class="hx-post-img"><img src="' + esc(img) + '" alt="' + esc(x.title) + '" loading="lazy">' + "</div>" +
+                '<div class="hx-post-body"><small>' + esc(x.category || "Catatan") + (dd ? " · " + esc(dd) + " " + esc(mm) : "") + "</small><h3>" + esc(x.title) + "</h3>" +
+                (x.excerpt ? "<p>" + esc(x.excerpt) + "</p>" : "") + "<em>baca catatan →</em></div></a>";
+        }).join("");
+        list.querySelectorAll(".hx-rv").forEach(watch);
+    }).catch(function (err) { console.error("Supabase error:", err); fail(); });
+})();
 </script>
 
-
 </body>
-
 </html>
