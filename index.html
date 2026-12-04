@@ -421,6 +421,61 @@
         .ts-social a { display: inline-flex; align-items: center; justify-content: center; width: 38px; height: 38px; border: 1px solid #e5e1db; border-radius: 50%; color: #171717 !important; background: #fff; text-decoration: none; transition: background .2s ease, border-color .2s ease, color .2s ease, transform .2s ease; }
         .ts-social a:hover { background: #eef6ff; border-color: #73a9ea; color: #4d8fe0 !important; transform: translateY(-2px); }
         .ts-social svg { width: 17px; height: 17px; }
+        /* ---- English Writing Challenge teaser ---- */
+        .tct { position: relative; overflow: hidden; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 40px; align-items: center; margin: 60px 0 0; padding: 44px 48px; border-radius: 30px; background: #171717; color: #fff; font-family: "DM Sans", sans-serif; text-align: left; }
+        .tct::before { content: ""; position: absolute; width: 440px; height: 440px; right: -140px; top: -230px; border-radius: 50%; background: radial-gradient(circle, rgba(247,232,173,.28), transparent 65%); pointer-events: none; }
+        .tct > * { position: relative; }
+        .tct p.tct-kick { display: inline-flex; align-items: center; gap: 8px; margin: 0 0 14px; color: #f7e8ad; font-size: 11px; font-weight: 700; letter-spacing: 2.5px; text-transform: uppercase; }
+        .tct-kick i { display: none; width: 8px; height: 8px; border-radius: 50%; background: #e0566f; animation: tctPulse 1.4s ease-in-out infinite; }
+        .tct.live .tct-kick i { display: inline-block; }
+        @keyframes tctPulse { 0%,100% { box-shadow: 0 0 0 0 rgba(224,86,111,.7); } 50% { box-shadow: 0 0 0 7px rgba(224,86,111,0); } }
+        .tct h3 { margin: 0; font-family: "Playfair Display", Georgia, serif; font-size: clamp(28px, 3.2vw, 40px); font-weight: 500; line-height: 1.12; letter-spacing: -.6px; color: #fff; }
+        .tct h3 em { color: #bcd8fb; font-weight: 400; }
+        .tct p { max-width: 520px; margin: 12px 0 0; color: rgba(255,255,255,.7); font-size: 15px; line-height: 1.7; }
+        .tct-side { display: flex; flex-direction: column; align-items: flex-end; gap: 18px; }
+        .tct-clock { display: flex; gap: 8px; }
+        .tct-clock div { min-width: 66px; padding: 12px 6px 10px; border-radius: 16px; background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.1); text-align: center; }
+        .tct-clock strong { display: block; font-family: "Playfair Display", Georgia, serif; font-size: 32px; font-weight: 500; line-height: 1; font-variant-numeric: tabular-nums; color: #fff; }
+        .tct-clock span { display: block; margin-top: 6px; color: rgba(255,255,255,.5); font-size: 9px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; }
+        .tct-livebox { display: none; padding: 14px 20px; border-radius: 16px; background: rgba(224,86,111,.16); color: #ffb3c0; font-weight: 700; font-size: 15px; }
+        .tct.live .tct-livebox { display: block; }
+        .tct.live .tct-clock { display: none; }
+        a.tct-btn { display: inline-flex; align-items: center; gap: 10px; padding: 15px 24px; border-radius: 999px; background: #f7e8ad; color: #171717 !important; font: 700 14px "DM Sans", sans-serif; text-decoration: none !important; transition: transform .25s ease; }
+        a.tct-btn:hover { transform: translateY(-2px); }
+        @media (max-width: 860px) {
+            .tct { grid-template-columns: 1fr; gap: 26px; padding: 32px 22px; border-radius: 24px; }
+            .tct-side { align-items: stretch; }
+            .tct-clock div { flex: 1; min-width: 0; }
+            a.tct-btn { justify-content: center; }
+        }
+        /* ---- teaser: playful version ---- */
+        .tct { background: radial-gradient(rgba(255,255,255,.18) 1.4px, transparent 1.6px) 0 0 / 18px 18px, linear-gradient(135deg, #5b97e6 0%, #3d72d6 100%); border: 2.5px solid #171717; box-shadow: 8px 8px 0 #171717; overflow: visible; }
+        .tct::before { background: radial-gradient(circle, rgba(247,232,173,.35), transparent 65%); }
+        .tct h3 em { color: #f7e8ad; }
+        .tct p { color: rgba(255,255,255,.9); }
+        .tct p.tct-kick { padding: 6px 12px; border-radius: 999px; background: #fff; color: #171717; border: 2px solid #171717; letter-spacing: 2px; }
+        .tct.live p.tct-kick { color: #e0566f; }
+        .tct-clock div { background: #fff; border: 2.5px solid #171717; box-shadow: 3px 3px 0 #171717; transform: rotate(-2deg); }
+        .tct-clock div:nth-child(2) { background: #f7e8ad; transform: rotate(2deg); }
+        .tct-clock div:nth-child(3) { background: #f4dce6; transform: rotate(-1deg); }
+        .tct-clock div:nth-child(4) { background: #dff3e6; transform: rotate(2.5deg); }
+        .tct-clock strong { color: #171717; }
+        .tct-clock span { color: rgba(23,23,23,.6); }
+        .tct-livebox { background: #fff; color: #e0566f; border: 2.5px solid #171717; box-shadow: 3px 3px 0 #171717; }
+        a.tct-btn { border: 2.5px solid #171717; box-shadow: 4px 4px 0 #171717; }
+        a.tct-btn:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 #171717; }
+        .tct-doodle { position: absolute; z-index: 2; pointer-events: none; }
+        .tct-doodle svg { display: block; width: 100%; height: auto; }
+        .tct-doodle.d1 { width: 58px; right: -20px; top: -24px; animation: tctSpin 9s linear infinite; }
+        .tct-doodle.d2 { width: 84px; left: -24px; top: -36px; transform: rotate(-10deg); animation: tctFloat 4s ease-in-out infinite; }
+        .tct-doodle.d3 { width: 76px; right: 30%; bottom: -34px; animation: tctFloat 5s ease-in-out infinite reverse; }
+        @keyframes tctSpin { to { transform: rotate(360deg); } }
+        @keyframes tctFloat { 50% { translate: 0 -8px; } }
+        @media (max-width: 860px) {
+            .tct { box-shadow: 5px 5px 0 #171717; }
+            .tct-doodle.d1 { width: 44px; right: -8px; } .tct-doodle.d2 { width: 60px; left: -8px; top: -30px; } .tct-doodle.d3 { width: 56px; right: 12px; bottom: -26px; }
+        }
+        @media (prefers-reduced-motion: reduce) { .tct-doodle { animation: none !important; } }
     </style>
 </head>
 
@@ -639,6 +694,22 @@
             </a>
         </div>
 
+        <div class="tct" data-tct>
+            <span class="tct-doodle d1" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M20 2c1.6 9.2 4 11.6 13.2 13.2C24 16.8 21.6 19.2 20 28.4 18.4 19.2 16 16.8 6.8 15.2 16 13.6 18.4 11.2 20 2z" fill="#f7e8ad" stroke="#171717" stroke-width="2.2" stroke-linejoin="round"/></svg></span>
+            <span class="tct-doodle d2" aria-hidden="true"><svg viewBox="0 0 76 60"><path d="M9 4h58a6 6 0 0 1 6 6v28a6 6 0 0 1-6 6H33l-15 12 2.5-12H9a6 6 0 0 1-6-6V10a6 6 0 0 1 6-6z" fill="#fff" stroke="#171717" stroke-width="2.4" stroke-linejoin="round"/><text x="38" y="31" text-anchor="middle" font-family="Caveat, Segoe Print, cursive" font-size="21" font-weight="700" fill="#4d8fe0">abc!</text></svg></span>
+            <span class="tct-doodle d3" aria-hidden="true"><svg viewBox="0 0 70 70"><g transform="rotate(-35 35 35)" stroke="#171717" stroke-width="2.4" stroke-linejoin="round"><rect x="6" y="27" width="42" height="16" rx="2" fill="#f7e8ad"/><rect x="6" y="27" width="9" height="16" rx="2" fill="#f4a7bd"/><path d="M48 27l16 8-16 8z" fill="#fff"/><path d="M58.5 32.3l5.5 2.7-5.5 2.7z" fill="#171717"/></g></svg></span>
+            <div>
+                <p class="tct-kick"><i></i><span data-tct-label>✍︎ English Writing Challenge</span></p>
+                <h3>Setiap Jumat, 18.00 WIB. <em>3 menit, 3 kata wajib.</em></h3>
+                <p>Satu prompt rahasia, tanpa AI, tanpa copy-paste. Latihan berpikir kritis sekaligus menulis dalam bahasa Inggris, dapat skor &amp; catatan grammar, dan Top 3 dipajang seminggu penuh.</p>
+            </div>
+            <div class="tct-side">
+                <div class="tct-clock" data-tct-clock aria-label="Hitung mundur ke tantangan berikutnya"></div>
+                <div class="tct-livebox">● Sedang berlangsung · tutup 20.00 WIB</div>
+                <a class="tct-btn" href="tantangan.html" data-tct-btn>Ikut tantangan →</a>
+            </div>
+        </div>
+
         <nav class="hx-route-strip hx-rv" aria-label="Alur belajar">
             <a href="tes-level.html" class="hx-stop"><small>01 · CEK</small><strong>Tes level</strong><span>Tahu posisimu sekarang dan topik yang perlu dibenahi.</span></a>
             <a href="belajar.html#materi" class="hx-stop"><small>02 · BELAJAR</small><strong>Materi &amp; kelas</strong><span>Belajar mandiri gratis, atau ikut kelas batch bulanan.</span></a>
@@ -749,6 +820,7 @@
             <a href="catatan.html">Catatan</a>
             <a href="belajar.html">Belajar</a>
             <a href="belajar.html#kelas">Kelas</a>
+            <a href="tantangan.html">Writing Challenge</a>
             <a href="#toko">Toko</a>
         </div>
     </div>
@@ -841,6 +913,29 @@
         }).join("");
         list.querySelectorAll(".hx-rv").forEach(watch);
     }).catch(function (err) { console.error("Supabase error:", err); fail(); });
+})();
+</script>
+
+<script>
+/* English Writing Challenge teaser: Jumat 18.00–20.00 WIB (11.00–13.00 UTC) */
+(function () {
+    var box = document.querySelector("[data-tct]"); if (!box) return;
+    var clock = box.querySelector("[data-tct-clock]"), label = box.querySelector("[data-tct-label]"), btn = box.querySelector("[data-tct-btn]");
+    function pad(n) { return String(n).padStart(2, "0"); }
+    function tick() {
+        var n = Date.now(), d = new Date(n), t = Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate(), 11);
+        t += ((5 - new Date(t).getUTCDay() + 7) % 7) * 864e5;
+        if (n > t + 72e5) t += 7 * 864e5;
+        var live = n >= t && n < t + 72e5;
+        box.classList.toggle("live", live);
+        label.textContent = live ? "Live sekarang ✦" : "✍︎ English Writing Challenge";
+        btn.textContent = live ? "Ikut sekarang →" : "Ikut tantangan →";
+        if (live) return;
+        var x = t - n;
+        clock.innerHTML = [[Math.floor(x / 864e5), "hari"], [Math.floor(x / 36e5) % 24, "jam"], [Math.floor(x / 6e4) % 60, "menit"], [Math.floor(x / 1e3) % 60, "detik"]]
+            .map(function (v) { return "<div><strong>" + pad(v[0]) + "</strong><span>" + v[1] + "</span></div>"; }).join("");
+    }
+    tick(); setInterval(tick, 1000);
 })();
 </script>
 

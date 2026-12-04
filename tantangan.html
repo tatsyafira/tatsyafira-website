@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>English Writing Challenge — Tatsyafira</title>
+    <meta name="description" content="English Writing Challenge dari Tatsyafira setiap Jumat 18.00 WIB. 3 menit, 1 prompt rahasia, 3 kata wajib. Top 3 dipajang seminggu penuh.">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Tatsyafira">
+    <meta property="og:title" content="English Writing Challenge — Tatsyafira">
+    <meta property="og:description" content="Setiap Jumat 18.00 WIB: 3 menit, 1 prompt rahasia, 3 kata wajib. Tanpa AI, tanpa copy-paste. Berani ikut?">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        :root {
+            --ivory: #fffdfa; --ink: #171717; --muted: #77736d; --line: #e5e1db;
+            --blue: #73a9ea; --blue-dark: #4d8fe0; --blue-pale: #eef6ff; --blue-soft: #dcecff;
+            --yellow: #f7e8ad; --pink: #f4dce6; --green: #e2eee5; --red: #e0566f;
+            --serif: "Playfair Display", Georgia, serif; --sans: "DM Sans", sans-serif; --hand: "Caveat", "Segoe Print", cursive;
+        }
+        .site-header { z-index: 100; }
+        .site-logo img { max-width: 180px; height: auto; }
+        .site-footer .footer-brand img { max-width: 180px; height: auto; }
+
+        .tc { position: relative; overflow: hidden; background: var(--ivory); color: var(--ink); font-family: var(--sans); }
+        .tc *, .tc *::before, .tc *::after { box-sizing: border-box; }
+        .tc a { color: inherit; text-decoration: none; }
+        .tc-wrap { width: 100%; max-width: 1120px; margin: 0 auto; padding: 0 5vw; }
+        .tc-kicker { display: inline-flex; align-items: center; gap: 12px; margin: 0 0 18px; color: var(--muted); font-size: 11px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; }
+        .tc-kicker::before { content: ""; width: 36px; height: 1px; background: var(--blue-dark); }
+        .tc-h2 { margin: 0; font-family: var(--serif); font-size: clamp(36px, 4.6vw, 58px); font-weight: 500; line-height: 1.02; letter-spacing: -1.5px; }
+        .tc-h2 em { font-weight: 400; color: var(--blue-dark); }
+        .tc-btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; padding: 16px 26px; border: 1px solid var(--ink); border-radius: 999px; background: var(--ink); color: #fff !important; font: 700 15px var(--sans); cursor: pointer; transition: transform .25s ease, background .25s ease, opacity .25s ease; }
+        .tc-btn:hover { transform: translateY(-2px); }
+        .tc-btn:disabled { opacity: .35; cursor: not-allowed; transform: none; }
+        .tc-btn--ghost { background: #fff; color: var(--ink) !important; border-color: var(--line); }
+        .tc-btn--ghost:hover { background: var(--blue-pale); border-color: var(--blue); }
+        .tc-btn--yellow { background: var(--yellow); border-color: var(--yellow); color: var(--ink) !important; }
+
+        /* ===== HERO ===== */
+        .tc-hero { position: relative; padding: 140px 0 40px;
+            background: radial-gradient(ellipse at 12% 15%, rgba(247,232,173,.55), transparent 38%), radial-gradient(ellipse at 88% 5%, rgba(220,236,255,.9), transparent 40%), var(--ivory); }
+        .tc-h1 { margin: 0; font-family: var(--serif); font-size: clamp(56px, 8.6vw, 120px); font-weight: 400; line-height: .92; letter-spacing: -3px; }
+        .tc-h1 em { color: var(--blue-dark); }
+        .tc-hero-lead { max-width: 600px; margin: 22px 0 0; color: #5f5b56; font-size: 18px; line-height: 1.7; }
+        .tc-facts { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
+        .tc-facts span { padding: 9px 15px; border: 1px solid var(--line); border-radius: 999px; background: rgba(255,255,255,.8); font-size: 13px; font-weight: 600; }
+        .tc-hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) 440px; gap: 50px; align-items: center; }
+        .tc-hero-lead--2 { margin-top: 14px !important; font-size: 16px !important; }
+        .tc-collage { position: relative; height: 640px; margin-top: 40px; }
+        .tc-pol { position: absolute; width: 46%; margin: 0; padding: 9px 9px 0; background: #fff; box-shadow: 0 18px 40px -14px rgba(23,23,23,.35); transform: rotate(var(--r)); transition: transform .4s ease; animation: tcDrop .8s cubic-bezier(.2,.8,.2,1.15) both; }
+        .tc-pol:nth-child(2) { animation-delay: .12s; } .tc-pol:nth-child(3) { animation-delay: .24s; } .tc-pol:nth-child(4) { animation-delay: .36s; }
+        .tc-pol:hover { transform: rotate(0deg) scale(1.05); z-index: 5; }
+        .tc-pol::before { content: ""; position: absolute; z-index: 1; top: -10px; left: 50%; width: 70px; height: 20px; margin-left: -35px; background: rgba(247,232,173,.85); transform: rotate(-3deg); }
+        .tc-pol img { display: block; width: 100%; aspect-ratio: 4 / 4.6; object-fit: cover; }
+        .tc-pol figcaption { padding: 6px 0 9px; font-family: var(--hand); font-size: 22px; text-align: center; color: var(--ink); }
+        @keyframes tcDrop { from { opacity: 0; transform: translateY(-20px) rotate(0deg); } }
+        .tc-collage-note { position: absolute; right: 0; top: -58px; margin: 0; font-family: var(--hand); font-size: 23px; line-height: 1.15; color: var(--blue-dark); text-align: right; transform: rotate(-4deg); }
+
+        .tc-why { padding: 100px 0 90px; background: var(--ivory); border-top: 1px solid var(--line); }
+        .tc-why-lead { max-width: 620px; margin: 18px 0 0; color: #5f5b56; font-size: 17px; line-height: 1.75; }
+        .tc-writers { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 46px; }
+        .tc-writer { padding: 28px 24px; border: 1px solid var(--line); border-radius: 24px; background: #fff; transition: transform .3s ease, box-shadow .3s ease; }
+        .tc-writer:hover { transform: translateY(-4px); box-shadow: 0 20px 40px -24px rgba(23,23,23,.3); }
+        .tc-writer-ini { display: grid; place-items: center; width: 52px; height: 52px; margin-bottom: 18px; border-radius: 50%; font-family: var(--serif); font-size: 18px; font-weight: 600; }
+        .tc-writer h3 { margin: 0 0 10px; font-family: var(--serif); font-size: 22px; font-weight: 500; line-height: 1.2; }
+        .tc-writer p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.7; }
+        .tc-writer p strong { color: var(--ink); }
+        .tc-benefits { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 50px; margin-top: 60px; padding: 46px; border-radius: 30px; background: #fbefb8; color: var(--ink); border: 2.5px solid var(--ink); box-shadow: 8px 8px 0 var(--ink); }
+        .tc-benefits h3 { margin: 0; font-family: var(--serif); font-size: 34px; font-weight: 500; line-height: 1.12; }
+        .tc-benefits h3 em { color: var(--blue-dark); font-weight: 400; }
+        .tc-benefits .tc-hand { margin: 14px 0 0; color: #c9566e; }
+        .tc-benefits ul { display: grid; grid-template-columns: 1fr 1fr; gap: 26px 34px; margin: 0; padding: 0; list-style: none; }
+        .tc-benefits li { display: flex; gap: 16px; color: #5f5b56; font-size: 14px; line-height: 1.65; }
+        .tc-benefits li span { flex: 0 0 auto; font-family: var(--serif); font-style: italic; font-size: 24px; color: var(--blue-dark); line-height: 1; }
+        .tc-benefits li b { display: block; margin-bottom: 4px; color: var(--ink); font-size: 16px; }
+
+        /* ===== STAGE (the main card) ===== */
+        .tc-stage-sec { padding: 30px 0 90px; }
+        .tc-stage { position: relative; min-height: 420px; padding: 52px; border-radius: 34px; background: radial-gradient(rgba(255,255,255,.18) 1.4px, transparent 1.6px) 0 0 / 18px 18px, linear-gradient(135deg, #5b97e6 0%, #3d72d6 100%); color: #fff; overflow: hidden; border: 2.5px solid var(--ink); box-shadow: 8px 8px 0 var(--ink); }
+        .tc-stage::before { content: ""; position: absolute; width: 520px; height: 520px; right: -160px; top: -260px; border-radius: 50%; background: radial-gradient(circle, rgba(247,232,173,.35), transparent 65%); pointer-events: none; }
+        .tc-stage::after { content: ""; position: absolute; width: 380px; height: 380px; left: -140px; bottom: -220px; border-radius: 50%; background: radial-gradient(circle, rgba(244,167,189,.35), transparent 65%); pointer-events: none; }
+        .tc-stage > * { position: relative; z-index: 1; }
+        .tc-pill { display: inline-flex; align-items: center; gap: 8px; padding: 7px 14px; border-radius: 999px; background: rgba(255,255,255,.18); font-size: 12px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; }
+        .tc-live { background: #fff; color: var(--red); border: 2px solid var(--ink); }
+        .tc-live i { width: 8px; height: 8px; border-radius: 50%; background: var(--red); animation: tcPulse 1.4s ease-in-out infinite; }
+        @keyframes tcPulse { 0%,100% { box-shadow: 0 0 0 0 rgba(224,86,111,.7); } 50% { box-shadow: 0 0 0 7px rgba(224,86,111,0); } }
+        .tc-stage h2 { margin: 20px 0 10px; font-family: var(--serif); font-size: clamp(32px, 4vw, 50px); font-weight: 500; line-height: 1.08; letter-spacing: -1px; }
+        .tc-stage h2 em { color: var(--yellow); font-weight: 400; }
+        .tc-stage p.sub { max-width: 560px; margin: 0; color: rgba(255,255,255,.9); font-size: 16px; line-height: 1.7; }
+        .tc-hand { font-family: var(--hand); color: var(--yellow); font-size: 24px; }
+
+        .tc-clock { display: flex; gap: 12px; margin: 34px 0 30px; }
+        .tc-clock div { min-width: 96px; padding: 18px 10px 14px; border-radius: 20px; background: #fff; color: var(--ink); border: 2.5px solid var(--ink); box-shadow: 4px 4px 0 var(--ink); text-align: center; transform: rotate(-2deg); }
+        .tc-clock div:nth-child(2) { background: var(--yellow); transform: rotate(2deg); } .tc-clock div:nth-child(3) { background: var(--pink); transform: rotate(-1deg); } .tc-clock div:nth-child(4) { background: #dff3e6; transform: rotate(2.5deg); }
+        .tc-clock strong { display: block; font-family: var(--serif); font-size: 52px; font-weight: 500; line-height: 1; font-variant-numeric: tabular-nums; }
+        .tc-clock span { display: block; margin-top: 8px; color: rgba(23,23,23,.6); font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; }
+        .tc-actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+        .tc-stage .tc-btn--ghost { background: transparent; color: #fff !important; border: 2px solid rgba(255,255,255,.7); }
+        .tc-stage .tc-btn--ghost:hover { background: rgba(255,255,255,.08); border-color: rgba(255,255,255,.5); }
+        .tc-stage .tc-btn:not(.tc-btn--ghost):not(.tc-btn--yellow) { background: #fff; color: var(--ink) !important; border-color: var(--ink); }
+        .tc-stage .tc-btn:not(.tc-btn--ghost), .tc-fun-btn { border: 2.5px solid var(--ink) !important; box-shadow: 4px 4px 0 var(--ink); }
+        .tc-stage .tc-btn:not(.tc-btn--ghost):hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--ink); }
+        .tc-stage .tc-form .tc-btn:not(.tc-btn--ghost) { background: var(--ink); color: #fff !important; border-color: var(--ink); }
+
+        /* ready */
+        .tc-ready { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 50px; align-items: start; }
+        .tc-form { padding: 28px; border-radius: 24px; background: var(--ivory); color: var(--ink); border: 2.5px solid var(--ink); box-shadow: 6px 6px 0 var(--ink); transform: rotate(1deg); }
+        .tc-form label { display: block; margin-bottom: 14px; font-size: 13px; font-weight: 700; }
+        .tc-form label small { color: var(--muted); font-weight: 500; }
+        .tc-form input { display: block; width: 100%; margin-top: 7px; padding: 13px 15px; border: 1px solid var(--line); border-radius: 14px; background: #fff; font: 500 15px var(--sans); color: var(--ink); outline: none; }
+        .tc-form input:focus { border-color: var(--blue); box-shadow: 0 0 0 4px rgba(115,169,234,.15); }
+        .tc-form .tc-btn { width: 100%; margin-top: 6px; }
+        .tc-form p { margin: 14px 0 0; color: var(--muted); font-size: 12px; line-height: 1.6; text-align: center; }
+        .tc-rules { margin: 26px 0 0; padding: 0; list-style: none; display: grid; gap: 12px; }
+        .tc-rules li { display: flex; gap: 14px; align-items: flex-start; color: rgba(255,255,255,.92); font-size: 15px; line-height: 1.55; }
+        .tc-rules li b { color: #fff; }
+        .tc-rules li span { flex: 0 0 34px; height: 34px; display: grid; place-items: center; border-radius: 50%; background: #fff; border: 2px solid var(--ink); font-size: 16px; }
+        .tc-meta { display: flex; flex-wrap: wrap; gap: 18px; margin-top: 18px; color: rgba(255,255,255,.85); font-size: 14px; }
+        .tc-meta b { color: #fff; font-variant-numeric: tabular-nums; }
+
+        /* writing */
+        .tc-write-top { display: flex; justify-content: space-between; gap: 30px; align-items: flex-start; }
+        .tc-prompt { margin: 14px 0 0; font-family: var(--serif); font-size: clamp(26px, 3vw, 38px); font-weight: 500; line-height: 1.2; letter-spacing: -.5px; }
+        .tc-ring { position: relative; flex: 0 0 112px; width: 112px; height: 112px; }
+        .tc-ring svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+        .tc-ring circle { fill: none; stroke-width: 7; }
+        .tc-ring .bg { stroke: rgba(255,255,255,.12); }
+        .tc-ring .fg { stroke: var(--yellow); stroke-linecap: round; transition: stroke-dashoffset .25s linear, stroke .3s ease; }
+        .tc-ring.hurry .fg { stroke: var(--red); }
+        .tc-ring strong { position: absolute; inset: 0; display: grid; place-items: center; font-family: var(--serif); font-size: 30px; font-weight: 500; font-variant-numeric: tabular-nums; }
+        .tc-vocab { display: flex; flex-wrap: wrap; gap: 10px; margin: 22px 0 18px; }
+        .tc-vocab span { display: inline-flex; align-items: center; gap: 8px; padding: 9px 16px; border-radius: 999px; border: 2px dashed rgba(255,255,255,.6); font-weight: 700; font-size: 15px; transition: .25s ease; }
+        .tc-vocab span::before { content: "○"; opacity: .6; }
+        .tc-vocab span.ok { border-style: solid; border-color: var(--ink); background: #dff3e6; color: var(--ink); box-shadow: 3px 3px 0 var(--ink); }
+        .tc-vocab span.ok::before { content: "✓"; opacity: 1; }
+        .tc-paper { position: relative; border-radius: 20px; background: var(--ivory); overflow: hidden; border: 2.5px solid var(--ink); box-shadow: 6px 6px 0 var(--ink);
+            background-image: linear-gradient(transparent 33px, rgba(77,143,224,.16) 34px); background-size: 100% 34px; background-position: 0 14px; }
+        .tc-paper::before { content: ""; position: absolute; left: 54px; top: 0; bottom: 0; width: 1.5px; background: rgba(224,86,111,.35); }
+        .tc-paper textarea { display: block; width: 100%; min-height: 272px; padding: 14px 24px 18px 72px; border: 0; background: transparent; resize: vertical; color: var(--ink); font: 500 18px/34px var(--sans); outline: none; }
+        .tc-write-foot { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-top: 18px; }
+        .tc-count { color: rgba(255,255,255,.85); font-size: 14px; }
+        .tc-count b { color: #fff; font-size: 18px; }
+
+        /* checking */
+        .tc-center { display: grid; place-items: center; min-height: 320px; text-align: center; }
+        .tc-spin { width: 54px; height: 54px; margin: 0 auto 22px; border-radius: 50%; border: 4px solid rgba(255,255,255,.12); border-top-color: var(--yellow); animation: tcSpin .9s linear infinite; }
+        @keyframes tcSpin { to { transform: rotate(360deg); } }
+
+        /* result */
+        .tc-result { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 50px; align-items: start; }
+        .tc-score { padding: 30px 26px; border-radius: 26px; background: var(--ivory); color: var(--ink); text-align: center; transform: rotate(-2deg); border: 2.5px solid var(--ink); box-shadow: 7px 7px 0 var(--ink); }
+        .tc-score small { color: var(--muted); font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; }
+        .tc-score strong { display: block; margin: 8px 0 2px; font-family: var(--serif); font-size: 96px; font-weight: 500; line-height: 1; letter-spacing: -3px; color: var(--blue-dark); }
+        .tc-score strong sub { font-size: 26px; letter-spacing: 0; color: var(--muted); vertical-align: baseline; }
+        .tc-score .rank { display: inline-block; margin-top: 14px; padding: 8px 16px; border-radius: 999px; background: var(--yellow); font-weight: 700; font-size: 14px; }
+        .tc-score p { margin: 14px 0 0; font-family: var(--hand); font-size: 24px; color: var(--muted); }
+        .tc-bars { display: grid; gap: 14px; margin: 24px 0 26px; }
+        .tc-bar { display: grid; grid-template-columns: 150px minmax(0, 1fr) 62px; gap: 14px; align-items: center; font-size: 14px; }
+        .tc-bar > span:first-child { color: rgba(255,255,255,.9); }
+        .tc-bar i { display: block; height: 10px; border-radius: 99px; background: rgba(255,255,255,.22); overflow: hidden; }
+        .tc-bar i b { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--yellow), #fff); }
+        .tc-bar > span:last-child { text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; }
+        .tc-bar.minus > span:last-child { color: #ffe1e7; }
+        .tc-fb { padding: 22px 24px; border-radius: 20px; background: rgba(23,23,23,.16); border: 1px solid rgba(255,255,255,.2); }
+        .tc-fb h4 { margin: 0 0 12px; font-size: 15px; }
+        .tc-fb ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; }
+        .tc-fb li { color: rgba(255,255,255,.92); font-size: 14px; line-height: 1.55; }
+        .tc-fb del { color: #ffe1e7; text-decoration-color: rgba(255,179,192,.7); }
+        .tc-fb ins { color: #c9f2d6; text-decoration: none; font-weight: 700; }
+        .tc-fb p { margin: 0; color: rgba(255,255,255,.9); font-size: 14px; }
+
+        /* ===== LIVE LEADERBOARD ===== */
+        .tc-board { margin-top: 18px; padding: 30px; border: 1px solid var(--line); border-radius: 28px; background: #fff; }
+        .tc-board-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin-bottom: 14px; }
+        .tc-board-head h3 { margin: 0; font-family: var(--serif); font-size: 26px; font-weight: 500; }
+        .tc-board-head span { color: var(--muted); font-size: 13px; }
+        .tc-board ol { margin: 0; padding: 0; list-style: none; counter-reset: r; }
+        .tc-board li { counter-increment: r; display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 12px 0; border-top: 1px solid var(--line); font-size: 15px; }
+        .tc-board li::before { content: counter(r); font-family: var(--serif); font-size: 20px; color: var(--muted); }
+        .tc-board li:nth-child(-n+3)::before { color: var(--blue-dark); font-weight: 600; }
+        .tc-board li b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .tc-board li span { font-weight: 700; font-variant-numeric: tabular-nums; }
+        .tc-board .empty { padding: 18px 0 4px; color: var(--muted); font-size: 14px; }
+
+        /* ===== HALL OF FAME ===== */
+        .tc-fame { padding: 90px 0; background: linear-gradient(180deg, var(--ivory), #f6f9ff); border-top: 1px solid var(--line); }
+        .tc-fame-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 30px; margin-bottom: 50px; }
+        .tc-fame-head p { max-width: 420px; margin: 0; color: var(--muted); font-size: 15px; line-height: 1.7; }
+        .tc-fame-head p q { color: var(--ink); font-family: var(--serif); font-style: italic; font-size: 17px; }
+        .tc-podium { display: grid; grid-template-columns: 1fr 1.1fr 1fr; gap: 18px; align-items: end; }
+        .tc-place { position: relative; padding: 30px 24px 26px; border-radius: 26px; background: #fff; border: 1px solid var(--line); text-align: center; }
+        .tc-place .medal { display: grid; place-items: center; width: 64px; height: 64px; margin: -62px auto 14px; border-radius: 50%; font-family: var(--serif); font-size: 28px; font-weight: 600; box-shadow: 0 0 0 6px #fff; }
+        .tc-place.p1 { order: 2; padding-top: 44px; background: radial-gradient(rgba(255,255,255,.18) 1.4px, transparent 1.6px) 0 0 / 18px 18px, linear-gradient(135deg, #5b97e6 0%, #3d72d6 100%); color: #fff; border: 2.5px solid var(--ink); box-shadow: 6px 6px 0 var(--ink); }
+        .tc-place.p1 .medal { background: var(--yellow); color: var(--ink); width: 76px; height: 76px; margin-top: -78px; box-shadow: 0 0 0 6px var(--ivory); }
+        .tc-place.p2 { order: 1; } .tc-place.p2 .medal { background: var(--blue-soft); color: var(--blue-dark); }
+        .tc-place.p3 { order: 3; } .tc-place.p3 .medal { background: var(--pink); color: #b4536c; }
+        .tc-place h4 { margin: 0; font-family: var(--serif); font-size: 26px; font-weight: 500; overflow-wrap: anywhere; }
+        .tc-place.p1 h4 { font-size: 32px; }
+        .tc-place .ig { display: inline-block; margin-top: 6px; color: var(--blue-dark); font-size: 13px; font-weight: 700; }
+        .tc-place.p1 .ig { color: var(--yellow); }
+        .tc-place .pts { display: block; margin-top: 14px; font-size: 13px; color: var(--muted); }
+        .tc-place.p1 .pts { color: rgba(255,255,255,.85); }
+        .tc-place .pts b { color: inherit; font-size: 18px; }
+        .tc-place.p1 .crown { display: block; margin-bottom: 4px; font-family: var(--hand); font-size: 24px; color: var(--yellow); }
+        .tc-fame-empty { padding: 50px 30px; border: 1.5px dashed var(--line); border-radius: 26px; text-align: center; color: var(--muted); }
+        .tc-fame-empty b { display: block; margin-bottom: 6px; font-family: var(--hand); font-size: 34px; font-weight: 600; color: var(--ink); }
+
+        /* ===== HOW SCORING WORKS ===== */
+        .tc-how { padding: 90px 0; }
+        .tc-how-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 44px; }
+        .tc-how-card { padding: 26px 22px; border-radius: 24px; border: 1px solid var(--line); background: #fff; }
+        .tc-how-card strong { display: block; font-family: var(--serif); font-size: 44px; font-weight: 500; line-height: 1; color: var(--blue-dark); }
+        .tc-how-card strong small { font-size: 16px; color: var(--muted); }
+        .tc-how-card h4 { margin: 14px 0 6px; font-size: 16px; }
+        .tc-how-card p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.6; }
+        .tc-how-card:nth-child(1) { background: var(--blue-pale); border-color: transparent; }
+        .tc-how-card:nth-child(2) { background: #fdf6dc; border-color: transparent; }
+        .tc-how-card:nth-child(3) { background: #fbeef3; border-color: transparent; }
+        .tc-how-card:nth-child(4) { background: #eef6f0; border-color: transparent; }
+        .tc-fine { max-width: 760px; margin: 34px 0 0; color: var(--muted); font-size: 13px; line-height: 1.8; }
+        .tc-fine b { color: var(--ink); }
+
+        /* ===== CTA ===== */
+        .tc-cta { padding: 20px 0 110px; text-align: center; }
+        .tc-cta p { margin: 0 0 10px; font-family: var(--hand); font-size: 26px; color: var(--muted); }
+        .tc-cta h2 { margin: 0 0 28px; font-family: var(--serif); font-size: clamp(34px, 4.6vw, 56px); font-weight: 500; letter-spacing: -1.5px; line-height: 1.05; }
+        .tc-cta h2 em { color: var(--blue-dark); font-weight: 400; }
+        .tc-cta .tc-actions { justify-content: center; }
+
+        /* ===== BUBBLES ===== */
+        .tc-fab { position: fixed; right: 22px; bottom: 22px; z-index: 90; display: none; align-items: center; gap: 10px; padding: 15px 22px; border: 2.5px solid var(--ink); border-radius: 999px; background: var(--yellow); color: var(--ink); font: 700 15px var(--sans); cursor: pointer; box-shadow: 4px 4px 0 var(--ink); animation: tcBob 3s ease-in-out infinite; }
+        .tc-fab.on { display: inline-flex; }
+        @keyframes tcBob { 50% { transform: translateY(-4px); } }
+        .tc-modal { position: fixed; inset: 0; z-index: 200; display: none; background: rgba(23,23,23,.5); backdrop-filter: blur(6px); }
+        .tc-modal.on { display: block; }
+        .tc-sheet { position: absolute; inset: 40px 40px 0; max-width: 1200px; margin: 0 auto; display: flex; flex-direction: column; border-radius: 30px 30px 0 0; background: var(--ivory); animation: tcUp .4s cubic-bezier(.2,.7,.2,1); }
+        @keyframes tcUp { from { transform: translateY(40px); opacity: 0; } }
+        .tc-sheet-head { display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 26px 34px 20px; border-bottom: 1px solid var(--line); }
+        .tc-sheet-head h3 { margin: 0; font-family: var(--serif); font-size: 30px; font-weight: 500; }
+        .tc-sheet-head h3 em { color: var(--blue-dark); font-weight: 400; }
+        .tc-sheet-head p { margin: 4px 0 0; color: var(--muted); font-size: 13px; }
+        .tc-x { flex: 0 0 44px; height: 44px; border: 1px solid var(--line); border-radius: 50%; background: #fff; font-size: 22px; cursor: pointer; }
+        .tc-bubbles { flex: 1; overflow-y: auto; padding: 30px 34px 60px; columns: 3 300px; column-gap: 22px; }
+        .tc-bub { break-inside: avoid; margin: 0 0 26px; animation: tcPop .5s cubic-bezier(.2,.9,.3,1.3) both; animation-delay: var(--d, 0s); }
+        @keyframes tcPop { from { opacity: 0; transform: scale(.85) translateY(10px); } }
+        .tc-bub-body { position: relative; padding: 20px 22px; border-radius: 22px 22px 22px 6px; background: #fff; border: 1px solid var(--line); font-size: 15px; line-height: 1.7; white-space: pre-wrap; overflow-wrap: anywhere; }
+        .tc-bub-body mark { padding: 0 3px; border-radius: 4px; background: var(--yellow); color: inherit; }
+        .tc-bub.me .tc-bub-body { background: var(--blue-pale); border-color: var(--blue); }
+        .tc-bub-who { display: flex; align-items: center; gap: 10px; margin-top: 10px; padding-left: 6px; font-size: 13px; }
+        .tc-bub-who i { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; font-style: normal; font-weight: 700; color: var(--ink); }
+        .tc-bub-who b { font-weight: 700; }
+        .tc-bub-who small { color: var(--muted); }
+        .tc-bub-who em { margin-left: auto; padding: 4px 10px; border-radius: 999px; background: var(--ink); color: #fff; font-style: normal; font-weight: 700; font-size: 12px; }
+        .tc-bub-who .you { padding: 2px 8px; border-radius: 999px; background: var(--blue-dark); color: #fff; font-size: 11px; font-weight: 700; }
+
+        .tc-toast { position: fixed; left: 50%; bottom: 30px; width: max-content; max-width: calc(100vw - 32px); text-align: center; z-index: 300; padding: 14px 22px; border-radius: 999px; background: var(--ink); color: #fff; font: 600 14px var(--sans); transform: translate(-50%, 20px); opacity: 0; pointer-events: none; transition: .3s ease; box-shadow: 0 10px 30px rgba(0,0,0,.25); }
+        .tc-toast.on { opacity: 1; transform: translate(-50%, 0); }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 980px) {
+            .tc-ready, .tc-result { grid-template-columns: 1fr; gap: 34px; }
+            .tc-score { max-width: 320px; }
+            .tc-how-grid { grid-template-columns: 1fr 1fr; }
+            .tc-hero-grid { grid-template-columns: 1fr; gap: 30px; }
+            .tc-collage { height: 0; padding-bottom: 62%; max-width: 620px; }
+            .tc-pol { width: 27%; }
+            .tc-pol:nth-child(1) { left: 0 !important; top: 6% !important; }
+            .tc-pol:nth-child(2) { left: 24% !important; top: 0 !important; }
+            .tc-pol:nth-child(3) { left: 48% !important; top: 8% !important; }
+            .tc-pol:nth-child(4) { left: 72% !important; top: 2% !important; }
+            .tc-collage-note { right: 0; top: auto; bottom: 0; }
+            .tc-collage { margin-top: 0; }
+            .tc-pol:nth-child(n) { top: 4% !important; }
+            .tc-writers { grid-template-columns: 1fr 1fr; }
+            .tc-benefits { grid-template-columns: 1fr; gap: 30px; }
+        }
+        @media (max-width: 760px) {
+            .tc-wrap { padding: 0 20px; }
+            .tc-hero { padding: 116px 0 26px; }
+            .tc-h1 { letter-spacing: -2px; }
+            .tc-hero-lead { font-size: 16px; }
+            .tc-stage { padding: 30px 20px; border-radius: 26px; min-height: 0; }
+            .tc-clock { gap: 8px; }
+            .tc-clock div { flex: 1; min-width: 0; padding: 14px 4px 10px; border-radius: 16px; }
+            .tc-clock strong { font-size: 34px; }
+            .tc-clock span { font-size: 9px; letter-spacing: 1px; }
+            .tc-actions .tc-btn { width: 100%; }
+            .tc-form { padding: 22px 18px; }
+            .tc-write-top { gap: 16px; }
+            .tc-ring { flex-basis: 76px; width: 76px; height: 76px; }
+            .tc-ring strong { font-size: 21px; }
+            .tc-paper::before { left: 30px; }
+            .tc-paper textarea { padding: 14px 16px 18px 42px; font-size: 16px; min-height: 240px; }
+            .tc-write-foot { flex-direction: column; align-items: stretch; }
+            .tc-write-foot .tc-btn { width: 100%; }
+            .tc-bar { grid-template-columns: 112px minmax(0, 1fr) 48px; gap: 10px; font-size: 13px; }
+            .tc-board { padding: 22px 18px; }
+            .tc-fame, .tc-how { padding: 70px 0; }
+            .tc-fame-head { flex-direction: column; align-items: flex-start; }
+            .tc-podium { grid-template-columns: 1fr; gap: 50px; margin-top: 30px; }
+            .tc-place.p1 { order: 1; } .tc-place.p2 { order: 2; } .tc-place.p3 { order: 3; }
+            .tc-how-grid { grid-template-columns: 1fr; }
+            .tc-collage { padding-bottom: 60%; }
+            .tc-pol { width: 26%; padding: 5px 5px 0; }
+            .tc-pol:nth-child(1) { left: 0 !important; } .tc-pol:nth-child(2) { left: 24.5% !important; } .tc-pol:nth-child(3) { left: 49% !important; } .tc-pol:nth-child(4) { left: 73.5% !important; }
+            .tc-pol::before { width: 44px; height: 14px; margin-left: -22px; top: -7px; }
+            .tc-pol figcaption { font-size: 14px; padding: 3px 0 5px; }
+            .tc-collage-note { font-size: 19px; }
+            .tc-why { padding: 70px 0; }
+            .tc-writers { grid-template-columns: 1fr; }
+            .tc-benefits { padding: 30px 22px; border-radius: 24px; }
+            .tc-benefits ul { grid-template-columns: 1fr; }
+            .tc-sheet { inset: 24px 0 0; border-radius: 24px 24px 0 0; }
+            .tc-sheet-head { padding: 20px 20px 16px; }
+            .tc-sheet-head h3 { font-size: 24px; }
+            .tc-bubbles { padding: 22px 18px 50px; }
+            .tc-fab { left: 16px; right: 16px; justify-content: center; }
+        }
+        @media (prefers-reduced-motion: reduce) { .tc-fab, .tc-bub, .tc-pol, .tc-live i { animation: none !important; } }
+        .tc-stage-holder { position: relative; }
+        .tc-doodle { position: absolute; z-index: 3; pointer-events: none; }
+        .tc-doodle svg { display: block; width: 100%; height: auto; }
+        .tc-doodle.d1 { width: 64px; right: -18px; top: -26px; animation: tcSpinSlow 9s linear infinite; }
+        .tc-doodle.d2 { width: 92px; left: -26px; top: -40px; transform: rotate(-10deg); animation: tcFloat 4s ease-in-out infinite; }
+        .tc-doodle.d3 { width: 84px; right: 6%; bottom: -40px; animation: tcFloat 5s ease-in-out infinite reverse; }
+        .tc-doodle.d4 { width: 96px; left: 8%; bottom: -16px; }
+        @keyframes tcSpinSlow { to { transform: rotate(360deg); } }
+        @keyframes tcFloat { 50% { translate: 0 -8px; } }
+        .tc-writer-ph { position: relative; overflow: hidden; display: grid; place-items: center; width: 100%; aspect-ratio: 4 / 3; margin-bottom: 18px; border-radius: 16px; border: 2px solid var(--ink); font-family: var(--serif); font-size: 34px; font-weight: 600; }
+        .tc-writer-ph img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 22%; }
+        .tc-writer { border-width: 2px; border-color: var(--ink); }
+        .tc-writer:hover { box-shadow: 6px 6px 0 var(--ink); }
+        .tc-credit { margin: 14px 0 0; color: #a9a49c; font-size: 11px; }
+        @media (max-width: 760px) {
+            .tc-doodle.d1 { width: 46px; right: -6px; top: -20px; }
+            .tc-doodle.d2 { width: 66px; left: -8px; top: -34px; }
+            .tc-doodle.d3 { width: 60px; bottom: -30px; }
+            .tc-doodle.d4 { display: none; }
+            .tc-stage { box-shadow: 5px 5px 0 var(--ink); }
+            .tc-form { transform: none; }
+            .tc-benefits { box-shadow: 5px 5px 0 var(--ink); }
+        }
+        @media (prefers-reduced-motion: reduce) { .tc-doodle { animation: none !important; } }
+    </style>
+</head>
+
+<body>
+
+<header class="site-header site-header-overlay">
+    <div class="header-inner">
+        <a href="index.html" class="site-logo"><img src="images/tatsyafira-logo.png" alt="Tatsyafira"></a>
+        <nav class="site-nav" aria-label="Main navigation">
+            <a href="index.html#about">Tentang</a>
+            <a href="catatan.html">Catatan</a>
+            <a href="belajar.html">Belajar</a>
+            <a href="index.html#toko">Toko</a>
+        </nav>
+    </div>
+</header>
+
+<main class="tc">
+
+    <section class="tc-hero">
+        <div class="tc-wrap tc-hero-grid">
+            <div>
+                <p class="tc-kicker">Setiap Jumat · 18.00 WIB</p>
+                <h1 class="tc-h1">English writing<br><em>challenge.</em></h1>
+                <p class="tc-hero-lead">Jujur deh, sekarang apa-apa tinggal tanya AI. Kita jadi makin jarang mikir sendiri, apalagi nulis dalam bahasa Inggris. Padahal <strong>berpikir kritis</strong> dan <strong>menulis dalam bahasa Inggris</strong>, dua hal itu yang bikin aku lolos ke banyak program dan beasiswa di luar negeri.</p>
+                <p class="tc-hero-lead tc-hero-lead--2">Waktu interview atau tes beasiswa nanti, nggak ada AI yang bisa nemenin kamu. Yang ada cuma kepalamu sendiri. Makanya challenge ini aku bikin: <strong>3 menit, 3 kata wajib, tanpa AI, tanpa copy-paste.</strong> Dalam 3 menit kamu dipaksa nangkep maksud prompt, nentuin sudut pandang, dan nyusun argumen sendiri. Itu latihan berpikir kritis yang beneran, biar otakmu tetap tajam dan nggak kena brain rot.</p>
+                <div class="tc-facts"><span>⏱ 3 menit</span><span>🗝 3 kata wajib</span><span>🚫 tanpa AI &amp; copy-paste</span><span>🏆 Top 3 dipajang seminggu</span></div>
+            </div>
+            <div class="tc-collage" aria-label="Foto perjalanan Tatsyafira">
+                <figure class="tc-pol" style="--r:-7deg;left:2%;top:0"><img src="images/norway.png" alt="Tatsyafira di Trondheim, Norwegia"><figcaption>Trondheim</figcaption></figure>
+                <figure class="tc-pol" style="--r:6deg;left:48%;top:4%"><img src="images/japan.png" alt="Tatsyafira di Paris"><figcaption>Paris</figcaption></figure>
+                <figure class="tc-pol" style="--r:4deg;left:4%;top:330px"><img src="images/germany.png" alt="Tatsyafira di Jerman"><figcaption>Jerman</figcaption></figure>
+                <figure class="tc-pol" style="--r:-5deg;left:52%;top:350px"><img src="images/turkey.png" alt="Tatsyafira di Istanbul"><figcaption>Istanbul</figcaption></figure>
+                <p class="tc-collage-note">semua ini berawal dari<br>esai &amp; bahasa Inggris ✦</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="tc-stage-sec">
+        <div class="tc-wrap">
+            <div class="tc-stage-holder">
+            <span class="tc-doodle d1" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M20 2c1.6 9.2 4 11.6 13.2 13.2C24 16.8 21.6 19.2 20 28.4 18.4 19.2 16 16.8 6.8 15.2 16 13.6 18.4 11.2 20 2z" fill="#f7e8ad" stroke="#171717" stroke-width="2.2" stroke-linejoin="round"/></svg></span>
+            <span class="tc-doodle d2" aria-hidden="true"><svg viewBox="0 0 76 60"><path d="M9 4h58a6 6 0 0 1 6 6v28a6 6 0 0 1-6 6H33l-15 12 2.5-12H9a6 6 0 0 1-6-6V10a6 6 0 0 1 6-6z" fill="#fff" stroke="#171717" stroke-width="2.4" stroke-linejoin="round"/><text x="38" y="31" text-anchor="middle" font-family="Caveat, Segoe Print, cursive" font-size="21" font-weight="700" fill="#4d8fe0">abc!</text></svg></span>
+            <span class="tc-doodle d3" aria-hidden="true"><svg viewBox="0 0 70 70"><g transform="rotate(-35 35 35)" stroke="#171717" stroke-width="2.4" stroke-linejoin="round"><rect x="6" y="27" width="42" height="16" rx="2" fill="#f7e8ad"/><rect x="6" y="27" width="9" height="16" rx="2" fill="#f4a7bd"/><path d="M48 27l16 8-16 8z" fill="#fff"/><path d="M58.5 32.3l5.5 2.7-5.5 2.7z" fill="#171717"/></g></svg></span>
+            <span class="tc-doodle d4" aria-hidden="true"><svg viewBox="0 0 86 26"><path d="M4 15c8-12 14 10 22-2s14 10 22-2 14 10 22-2 8 6 12 2" fill="none" stroke="#f4a7bd" stroke-width="5" stroke-linecap="round"/></svg></span>
+            <div class="tc-stage" id="tcStage" aria-live="polite">
+                <div class="tc-center"><div><div class="tc-spin"></div><p class="sub">Memuat tantangan…</p></div></div>
+            </div>
+            </div>
+            <div class="tc-board" id="tcBoard" hidden>
+                <div class="tc-board-head"><h3>Klasemen <em>live</em></h3><span id="tcBoardMeta">diperbarui otomatis</span></div>
+                <ol id="tcBoardList"></ol>
+            </div>
+        </div>
+    </section>
+
+    <section class="tc-fame" id="juara">
+        <div class="tc-wrap">
+            <div class="tc-fame-head">
+                <div>
+                    <p class="tc-kicker">Hall of fame</p>
+                    <h2 class="tc-h2">Juara <em>minggu ini.</em></h2>
+                </div>
+                <p id="tcFameInfo">Tiga penulis terbaik dari tantangan terakhir. Dipajang sampai tantangan berikutnya dimulai.</p>
+            </div>
+            <div id="tcFame">
+                <div class="tc-fame-empty"><b>Belum ada juara…</b>Jadilah yang pertama di tantangan Jumat ini!</div>
+            </div>
+        </div>
+    </section>
+
+    <section class="tc-how" id="penilaian">
+        <div class="tc-wrap">
+            <p class="tc-kicker">Cara penilaian</p>
+            <h2 class="tc-h2">Dinilai <em>otomatis,</em> adil untuk semua.</h2>
+            <div class="tc-how-grid">
+                <div class="tc-how-card"><strong>40<small> poin</small></strong><h4>Kata wajib</h4><p>Pakai ketiga kata wajib (bentuk lain seperti <em>-ed, -ing, -s</em> juga dihitung).</p></div>
+                <div class="tc-how-card"><strong>35<small> poin</small></strong><h4>Grammar &amp; ejaan</h4><p>Makin sedikit kesalahan per 100 kata, makin tinggi nilainya.</p></div>
+                <div class="tc-how-card"><strong>15<small> poin</small></strong><h4>Panjang tulisan</h4><p>Nilai penuh mulai 70 kata. Tulisan sangat pendek tidak bisa dapat nilai maksimal.</p></div>
+                <div class="tc-how-card"><strong>10<small> poin</small></strong><h4>Variasi kata</h4><p>Hindari mengulang kata yang sama. Pindah tab saat menulis: <b>−3 poin</b> per kali.</p></div>
+            </div>
+            <p class="tc-fine"><b>Privasi:</b> kamu cukup mengisi nama (Instagram opsional), tanpa login. Tulisan peserta hanya bisa dibaca oleh sesama peserta yang sudah mengirim, dan <b>semua tulisan dihapus otomatis pukul 20.00 WIB</b>. Yang tersisa hanya nama Top 3. Pemeriksaan grammar menggunakan layanan LanguageTool. Penilaian otomatis bersifat indikatif dan bukan pengganti penilaian guru.</p>
+        </div>
+    </section>
+
+    <section class="tc-why" id="kenapa-menulis">
+        <div class="tc-wrap">
+            <p class="tc-kicker">Kenapa menulis itu penting</p>
+            <h2 class="tc-h2">Kata-kata yang tepat <em>membuka pintu.</em></h2>
+            <p class="tc-why-lead">Banyak orang besar berangkat bukan dari koneksi atau uang, tapi dari kemampuan menyusun pikiran jadi tulisan yang bikin orang lain mau mendengar.</p>
+            <div class="tc-writers">
+                <article class="tc-writer">
+                    <div class="tc-writer-ph" style="background:#f4dce6"><span>MY</span><img src="images/tokoh-malala.jpg" alt="Malala Yousafzai" loading="lazy" onerror="this.remove()"></div>
+                    <h3>Malala Yousafzai</h3>
+                    <p>Umur 11 tahun, ia menulis catatan harian untuk BBC tentang hak anak perempuan untuk sekolah. Tulisan itu membawanya ke panggung dunia, <strong>Nobel Perdamaian di usia 17</strong>, lalu kuliah di Oxford.</p>
+                </article>
+                <article class="tc-writer">
+                    <div class="tc-writer-ph" style="background:#dcecff"><span>CA</span><img src="images/tokoh-adichie.jpg" alt="Chimamanda Ngozi Adichie" loading="lazy" onerror="this.remove()"></div>
+                    <h3>Chimamanda Ngozi Adichie</h3>
+                    <p>Meninggalkan Nigeria di usia 19 dengan <strong>beasiswa ke Amerika</strong>. Novel dan pidatonya dalam bahasa Inggris kini dibaca jutaan orang, sampai dikutip Beyoncé di salah satu lagunya.</p>
+                </article>
+                <article class="tc-writer">
+                    <div class="tc-writer-ph" style="background:#f7e8ad"><span>JK</span><img src="images/tokoh-rowling.jpg" alt="J.K. Rowling" loading="lazy" onerror="this.remove()"></div>
+                    <h3>J.K. Rowling</h3>
+                    <p>Menulis Harry Potter sebagai ibu tunggal yang hidup dari tunjangan pemerintah. Naskahnya <strong>ditolak 12 penerbit</strong> sebelum akhirnya terbit dan mengubah hidupnya.</p>
+                </article>
+                <article class="tc-writer">
+                    <div class="tc-writer-ph" style="background:#e2eee5"><span>BO</span><img src="images/tokoh-obama.jpg" alt="Barack Obama" loading="lazy" onerror="this.remove()"></div>
+                    <h3>Barack Obama</h3>
+                    <p>Jadi orang kulit hitam pertama yang memimpin <strong>Harvard Law Review</strong>, jurnal hukum paling bergengsi di Amerika. Memoarnya sudah terbit 13 tahun sebelum ia terpilih jadi presiden.</p>
+                </article>
+            </div>
+
+            <p class="tc-credit">Foto tokoh: Wikimedia Commons.</p>
+
+            <div class="tc-benefits">
+                <div class="tc-benefits-head">
+                    <h3>Yang kamu latih <em>setiap Jumat:</em></h3>
+                    <p class="tc-hand">bukan cuma soal skor ✦</p>
+                </div>
+                <ul>
+                    <li><span>01</span><div><b>Esai beasiswa</b>LPDP, Chevening, Fulbright, dan Erasmus+ meminta esai atau personal statement. Panitia membaca ribuan; yang menonjol adalah yang jelas dan jujur.</div></li>
+                    <li><span>02</span><div><b>Interview</b>Berpikir cepat dan menyusun argumen dalam bahasa Inggris, persis seperti menulis 3 menit dengan prompt yang belum pernah kamu lihat.</div></li>
+                    <li><span>03</span><div><b>TOEFL &amp; IELTS</b>Writing adalah seperempat dari skor totalmu, dan dikerjakan dengan waktu yang terbatas.</div></li>
+                    <li><span>04</span><div><b>Berpikir kritis</b>Menulis memaksa kamu memilih: apa poinnya, apa buktinya, kenapa penting. Kebiasaan ini nggak bisa diwakilkan ke AI.</div></li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section class="tc-cta">
+        <div class="tc-wrap">
+            <p>mau nulis lebih baik lagi?</p>
+            <h2>Latih dasarnya, <em>bukan cuma Jumat.</em></h2>
+            <div class="tc-actions">
+                <a class="tc-btn" href="tes-level.html">Cek level bahasa Inggrismu →</a>
+                <a class="tc-btn tc-btn--ghost" href="belajar.html#kelas">Lihat kelas grammar</a>
+            </div>
+        </div>
+    </section>
+
+    <button type="button" class="tc-fab" id="tcFab">💬 Lihat tulisan peserta lain</button>
+
+    <div class="tc-modal" id="tcModal" role="dialog" aria-modal="true" aria-labelledby="tcModalTitle">
+        <div class="tc-sheet">
+            <div class="tc-sheet-head">
+                <div><h3 id="tcModalTitle">Tulisan <em>minggu ini.</em></h3><p id="tcModalSub">Semua tulisan hilang otomatis pukul 20.00 WIB.</p></div>
+                <button type="button" class="tc-x" id="tcClose" aria-label="Tutup">×</button>
+            </div>
+            <div class="tc-bubbles" id="tcBubbles"></div>
+        </div>
+    </div>
+    <div class="tc-toast" id="tcToast" role="status"></div>
+
+</main>
+
+<footer class="site-footer">
+    <div class="footer-inner">
+        <div class="footer-brand">
+            <img src="images/tatsyafira-logo.png" alt="Tatsyafira">
+            <p>Menulis. Mengajar. Bertumbuh.</p>
+        </div>
+        <div class="footer-links">
+            <a href="catatan.html">Catatan</a>
+            <a href="belajar.html">Belajar</a>
+            <a href="tantangan.html">Writing Challenge</a>
+            <a href="index.html#toko">Toko</a>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <span>© 2026 Tatsyafira</span>
+        <span>Made with curiosity.</span>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2"></script>
+<script>
+(function () {
+    var SUPABASE_URL = "https://gtaljywggqalmfqizjhj.supabase.co";
+    var SUPABASE_KEY = "sb_publishable_Lvgk-7rPMaxhO7TAOdGp6Q_MWACHYtR";
+    var LS = "tatsyafira_tantangan_v1";
+    var GRACE = 25000;                    // ms setelah deadline: masih bisa kirim otomatis
+    var PAGE_URL = "https://tatsyafira.com/tantangan.html";
+
+    var stage = document.getElementById("tcStage"), board = document.getElementById("tcBoard"), boardList = document.getElementById("tcBoardList");
+    var fab = document.getElementById("tcFab"), modal = document.getElementById("tcModal"), bubbles = document.getElementById("tcBubbles");
+    var client = null, status = null, offset = 0, store = load(), timer = null, poll = null, submitting = false;
+
+    /* ---------- helpers ---------- */
+    function esc(v) { return String(v == null ? "" : v).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#039;" }[c]; }); }
+    function now() { return Date.now() + offset; }
+    function load() { try { return JSON.parse(localStorage.getItem(LS)) || {}; } catch (e) { return {}; } }
+    function save() { try { localStorage.setItem(LS, JSON.stringify(store)); } catch (e) {} }
+    function pad(n) { return String(n).padStart(2, "0"); }
+    function toast(msg) { var t = document.getElementById("tcToast"); t.textContent = msg; t.classList.add("on"); clearTimeout(t._h); t._h = setTimeout(function () { t.classList.remove("on"); }, 2600); }
+    function words(t) { return (t.match(/[A-Za-z]+(?:['’-][A-Za-z]+)*/g) || []).length; }
+    function stem(v) { v = v.toLowerCase(); return v.length > 5 ? v.replace(/(e|y|s)$/, "") : v; }
+    function usesWord(text, v) { return new RegExp("\\b" + stem(v), "i").test(text); }
+    function wib(iso) { return new Date(iso).toLocaleString("id-ID", { timeZone: "Asia/Jakarta", weekday: "long", day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" }) + " WIB"; }
+    function nextFriday() {   // cadangan bila database belum tersambung: Jumat 18.00 WIB = 11.00 UTC
+        var n = Date.now(), d = new Date(n), t = Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate(), 11);
+        t += ((5 - new Date(t).getUTCDay() + 7) % 7) * 864e5;
+        if (n > t + 72e5) t += 7 * 864e5;
+        return new Date(t).toISOString();
+    }
+    function calendarLink(iso) {
+        var s = new Date(iso), e = new Date(s.getTime() + 72e5);
+        var f = function (d) { return d.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, ""); };
+        return "https://calendar.google.com/calendar/render?action=TEMPLATE&text=" + encodeURIComponent("English Writing Challenge — Tatsyafira") +
+            "&dates=" + f(s) + "/" + f(e) + "&recur=" + encodeURIComponent("RRULE:FREQ=WEEKLY;BYDAY=FR") +
+            "&details=" + encodeURIComponent("3 menit, 1 prompt rahasia, 3 kata wajib. " + PAGE_URL) + "&location=" + encodeURIComponent(PAGE_URL);
+    }
+    function rpc(name, args) {
+        if (!client) return Promise.reject(new Error("offline"));
+        return client.rpc(name, args || {}).then(function (r) { if (r.error) throw new Error(r.error.message); return r.data; });
+    }
+    var AV = ["#dcecff", "#f7e8ad", "#f4dce6", "#e2eee5", "#e9e1f7", "#fde2cf"];
+    function avatar(name) { var h = 0; for (var i = 0; i < name.length; i++) h = (h * 31 + name.charCodeAt(i)) >>> 0; return AV[h % AV.length]; }
+
+    /* ---------- STATUS ---------- */
+    function refresh() {
+        return rpc("challenge_status").then(function (s) {
+            status = s; offset = new Date(s.now).getTime() - Date.now();
+            renderFame(s.winners);
+            route();
+        }).catch(function (e) {
+            console.warn("challenge_status:", e.message);
+            status = { open: false, next_opens_at: nextFriday(), offline: true };
+            route();
+        });
+    }
+
+    function route() {
+        if (status.open) {
+            if (store.key !== status.opens_at) { store = { key: status.opens_at, name: store.name, ig: store.ig }; save(); }
+            if (store.result) return showResult();
+            if (store.attempt) {
+                if (now() < new Date(store.deadline).getTime() + GRACE) return showWriting();
+                if (store.draft && words(store.draft) >= 10) return submit(true);
+                store.attempt = null; save();
+            }
+            return showReady();
+        }
+        return showClosed();
+    }
+
+    /* ---------- CLOSED: countdown ---------- */
+    function showClosed() {
+        stopLoops(); fab.classList.remove("on"); board.hidden = true;
+        var next = status.next_opens_at;
+        var lastName = store.result && store.key ? "<p class=\"tc-hand\" style=\"margin:0 0 6px\">skor terakhirmu: " + esc(store.result.score) + "/100 ✦</p>" : "";
+        stage.innerHTML = '<span class="tc-pill">✍︎ Tantangan berikutnya</span>' +
+            (next ? "<h2>Dibuka <em>" + esc(wib(next)) + ".</em></h2>" : "<h2>Tantangan berikutnya <em>segera diumumkan.</em></h2>") +
+            '<p class="sub">Siapkan kepala yang segar. Prompt baru terlihat saat tantangan dibuka, dan kamu hanya punya 3 menit sejak menekan <b>Mulai</b>.</p>' +
+            (next ? '<div class="tc-clock" id="tcClock"></div>' : '<div style="height:30px"></div>') + lastName +
+            '<div class="tc-actions">' + (next ? '<a class="tc-btn tc-btn--yellow" target="_blank" rel="noopener" href="' + esc(calendarLink(next)) + '">📅 Ingatkan aku tiap Jumat</a>' : "") +
+            '<a class="tc-btn tc-btn--ghost" target="_blank" rel="noopener" href="https://www.instagram.com/tatsyafira">Follow @tatsyafira</a></div>';
+        if (!next) return;
+        var target = new Date(next).getTime(), clock = document.getElementById("tcClock");
+        function tick() {
+            var d = Math.max(0, target - now());
+            if (d <= 0) { stopLoops(); return refresh(); }
+            var dd = Math.floor(d / 864e5), hh = Math.floor(d / 36e5) % 24, mm = Math.floor(d / 6e4) % 60, ss = Math.floor(d / 1e3) % 60;
+            clock.innerHTML = [[dd, "hari"], [hh, "jam"], [mm, "menit"], [ss, "detik"]].map(function (x) { return "<div><strong>" + pad(x[0]) + "</strong><span>" + x[1] + "</span></div>"; }).join("");
+        }
+        tick(); timer = setInterval(tick, 1000);
+    }
+
+    /* ---------- OPEN: ready to start ---------- */
+    function closesIn() { var d = Math.max(0, new Date(status.closes_at).getTime() - now()); return pad(Math.floor(d / 36e5)) + ":" + pad(Math.floor(d / 6e4) % 60) + ":" + pad(Math.floor(d / 1e3) % 60); }
+    function showReady() {
+        stopLoops(); fab.classList.remove("on");
+        stage.innerHTML = '<div class="tc-ready"><div>' +
+            '<span class="tc-pill tc-live"><i></i>Live sekarang</span>' +
+            "<h2>Tantangan Jumat ini <em>sudah dibuka.</em></h2>" +
+            '<p class="sub">Prompt dan kata wajib baru muncul setelah kamu menekan Mulai. Waktumu 3 menit, jadi pastikan kamu siap.</p>' +
+            '<div class="tc-meta"><span>Ditutup dalam <b id="tcCloses">' + closesIn() + "</b></span><span><b>" + (status.entries || 0) + "</b> tulisan masuk</span></div>" +
+            '<ul class="tc-rules">' +
+            "<li><span>⏱</span><div><b>3 menit</b> sejak kamu menekan Mulai. Tulisan terkirim otomatis saat waktu habis.</div></li>" +
+            "<li><span>🗝</span><div>Pakai <b>3 kata wajib</b> yang muncul bersama prompt.</div></li>" +
+            "<li><span>🚫</span><div><b>Tanpa AI &amp; copy-paste.</b> Paste dimatikan, dan pindah tab mengurangi poin.</div></li>" +
+            "<li><span>💬</span><div>Setelah mengirim, kamu bisa membaca tulisan peserta lain.</div></li></ul>" +
+            '</div><form class="tc-form" id="tcForm" novalidate>' +
+            '<label>Nama kamu<input id="tcName" maxlength="30" autocomplete="nickname" required value="' + esc(store.name || "") + '" placeholder="mis. Rina"></label>' +
+            '<label>Instagram <small>(opsional, untuk di-tag kalau juara)</small><input id="tcIg" maxlength="31" value="' + esc(store.ig || "") + '" placeholder="@username" autocapitalize="off"></label>' +
+            '<button class="tc-btn" type="submit">Mulai: 3 menit ⏱</button>' +
+            "<p>Nama &amp; tulisanmu terlihat oleh sesama peserta sampai 20.00 WIB, lalu dihapus otomatis.</p></form></div>";
+        document.getElementById("tcForm").addEventListener("submit", function (e) {
+            e.preventDefault();
+            var name = document.getElementById("tcName").value.trim(), ig = document.getElementById("tcIg").value.trim();
+            if (name.length < 2) { toast("Isi nama dulu ya (min. 2 huruf)"); return document.getElementById("tcName").focus(); }
+            if (ig && !/^@?[A-Za-z0-9._]{1,30}$/.test(ig)) { toast("Username Instagram tidak valid"); return document.getElementById("tcIg").focus(); }
+            var btn = this.querySelector("button"); btn.disabled = true; btn.textContent = "Membuka prompt…";
+            rpc("challenge_start").then(function (d) {
+                store.name = name; store.ig = ig; store.attempt = d.attempt_id; store.prompt = d.prompt; store.vocab = d.vocab;
+                store.deadline = d.deadline; store.draft = ""; store.tabs = 0; save();
+                showWriting();
+            }).catch(function (err) { toast(err.message || "Gagal membuka tantangan"); refresh(); });
+        });
+        var c = document.getElementById("tcCloses");
+        timer = setInterval(function () { if (now() > new Date(status.closes_at).getTime()) { stopLoops(); refresh(); } else c.textContent = closesIn(); }, 1000);
+        startBoard();
+    }
+
+    /* ---------- WRITING ---------- */
+    function showWriting() {
+        stopLoops(); fab.classList.remove("on"); board.hidden = true;
+        var C = 2 * Math.PI * 50;
+        stage.innerHTML = '<div class="tc-write-top"><div><span class="tc-pill">✍︎ Prompt kamu</span><p class="tc-prompt">' + esc(store.prompt) + "</p></div>" +
+            '<div class="tc-ring" id="tcRing"><svg viewBox="0 0 112 112"><circle class="bg" cx="56" cy="56" r="50"/><circle class="fg" id="tcArc" cx="56" cy="56" r="50" stroke-dasharray="' + C + '" stroke-dashoffset="0"/></svg><strong id="tcTime">3:00</strong></div></div>' +
+            '<div class="tc-vocab" id="tcVocab">' + store.vocab.map(function (v) { return "<span data-v=\"" + esc(v) + "\">" + esc(v) + "</span>"; }).join("") + "</div>" +
+            '<div class="tc-paper"><textarea id="tcText" spellcheck="false" autocorrect="off" autocapitalize="sentences" autocomplete="off" placeholder="Mulai menulis di sini…" aria-label="Tulisanmu">' + esc(store.draft || "") + "</textarea></div>" +
+            '<div class="tc-write-foot"><span class="tc-count"><b id="tcWords">0</b> kata · minimal 10</span><button class="tc-btn tc-btn--yellow" id="tcSend" type="button">Kirim tulisan →</button></div>';
+        var ta = document.getElementById("tcText"), send = document.getElementById("tcSend"), arc = document.getElementById("tcArc"), ring = document.getElementById("tcRing"), tl = document.getElementById("tcTime");
+        function update() {
+            var t = ta.value, n = words(t);
+            document.getElementById("tcWords").textContent = n;
+            send.disabled = n < 10;
+            document.querySelectorAll("#tcVocab span").forEach(function (s) { s.classList.toggle("ok", usesWord(t, s.dataset.v)); });
+        }
+        function block(e) { e.preventDefault(); toast("Copy-paste dimatikan ✋ Tulis sendiri ya!"); }
+        ta.addEventListener("paste", block); ta.addEventListener("drop", block);
+        ta.addEventListener("beforeinput", function (e) { if (e.inputType === "insertFromPaste" || e.inputType === "insertFromDrop" || e.inputType === "insertReplacementText") block(e); });
+        ta.addEventListener("input", function () { store.draft = ta.value; save(); update(); });
+        send.addEventListener("click", function () { submit(false); });
+        update(); ta.focus();
+        var deadline = new Date(store.deadline).getTime(), total = 180000;
+        function tick() {
+            var left = deadline - now();
+            if (left <= 0) { tl.textContent = "0:00"; return submit(true); }
+            var s = Math.ceil(left / 1000);
+            tl.textContent = Math.floor(s / 60) + ":" + pad(s % 60);
+            arc.setAttribute("stroke-dashoffset", C * (1 - Math.min(1, left / total)));
+            ring.classList.toggle("hurry", left < 30000);
+        }
+        tick(); timer = setInterval(tick, 250);
+    }
+    document.addEventListener("visibilitychange", function () {
+        if (!store.attempt || store.result || !document.getElementById("tcText")) return;
+        if (document.hidden) { store.tabs = (store.tabs || 0) + 1; save(); }
+        else toast("Pindah tab tercatat (−3 poin) 👀");
+    });
+
+    /* ---------- GRAMMAR CHECK (LanguageTool) ---------- */
+    var SKIP = ["TYPOGRAPHY", "STYLE", "REDUNDANCY", "PLAIN_ENGLISH", "CASUAL"];
+    function grammar(text) {
+        var ctl = window.AbortController ? new AbortController() : null;
+        if (ctl) setTimeout(function () { ctl.abort(); }, 9000);
+        return fetch("https://api.languagetool.org/v2/check", { method: "POST", body: new URLSearchParams({ text: text, language: "en-US" }), signal: ctl && ctl.signal })
+            .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+            .then(function (j) {
+                var m = (j.matches || []).filter(function (x) {
+                    var cat = x.rule && x.rule.category && x.rule.category.id;
+                    if (SKIP.indexOf(cat) !== -1) return false;
+                    var w = text.substr(x.offset, x.length);
+                    if (x.rule && x.rule.issueType === "misspelling" && /^[A-Z]/.test(w)) return false;   // nama orang/tempat
+                    return true;
+                });
+                return { count: m.length, list: m.slice(0, 8).map(function (x) { return { msg: x.shortMessage || x.message, bad: text.substr(x.offset, x.length), fix: (x.replacements && x.replacements[0] && x.replacements[0].value) || "" }; }) };
+            })
+            .catch(function () { return { count: 0, list: null }; });
+    }
+
+    /* ---------- SUBMIT ---------- */
+    function submit(auto) {
+        if (submitting) return; submitting = true; stopLoops();
+        var text = (store.draft || "").trim();
+        if (words(text) < 10) {
+            submitting = false; store.attempt = null; save();
+            stage.innerHTML = '<div class="tc-center"><div><span class="tc-pill">⏱ Waktu habis</span><h2>Tulisanmu <em>belum sampai 10 kata.</em></h2><p class="sub" style="margin:0 auto">Tidak apa-apa! Coba lagi selama tantangan masih dibuka.</p><div class="tc-actions" style="justify-content:center;margin-top:24px"><button class="tc-btn" id="tcAgain" type="button">Coba lagi</button></div></div></div>';
+            document.getElementById("tcAgain").onclick = function () { refresh(); };
+            return;
+        }
+        stage.innerHTML = '<div class="tc-center"><div><div class="tc-spin"></div><h2 style="font-size:30px">' + (auto ? "Waktu habis! " : "") + "Memeriksa <em>tulisanmu…</em></h2><p class=\"sub\">Menghitung grammar, kata wajib, dan variasi kata.</p></div></div>";
+        grammar(text).then(function (g) {
+            return rpc("challenge_submit", { p_attempt: store.attempt, p_name: store.name, p_instagram: store.ig || null, p_body: text, p_errors: g.count, p_tabs: store.tabs || 0 })
+                .then(function (res) { store.result = res; store.feedback = g.list; store.body = text; save(); submitting = false; showResult(); openBubbles(); });
+        }).catch(function (err) {
+            submitting = false;
+            var msg = err.message || "Gagal mengirim";
+            if (/sudah dikirim/i.test(msg) && store.result) return showResult();
+            store.attempt = null; save();
+            stage.innerHTML = '<div class="tc-center"><div><span class="tc-pill">Ups</span><h2>' + esc(msg) + '</h2><p class="sub" style="margin:0 auto">Tulisanmu masih tersimpan di bawah. Kamu bisa menyalinnya untuk dirimu sendiri.</p>' +
+                '<p style="max-width:560px;margin:18px auto;padding:16px;border-radius:14px;background:rgba(255,255,255,.07);color:rgba(255,255,255,.8);text-align:left;white-space:pre-wrap">' + esc(text) + '</p><button class="tc-btn" id="tcAgain" type="button">Kembali</button></div></div>';
+            document.getElementById("tcAgain").onclick = function () { refresh(); };
+        });
+    }
+
+    /* ---------- RESULT ---------- */
+    function showResult() {
+        stopLoops();
+        var r = store.result, fb = store.feedback;
+        var line = r.score >= 85 ? "luar biasa! ✦" : r.score >= 70 ? "keren banget!" : r.score >= 50 ? "bagus, terus latihan!" : "langkah pertama yang berani!";
+        var bars = [["Kata wajib", r.vocab, 40], ["Grammar & ejaan", r.grammar, 35], ["Panjang tulisan", r.length, 15], ["Variasi kata", r.variety, 10]].map(function (b) {
+            return '<div class="tc-bar"><span>' + b[0] + '</span><i><b style="width:' + Math.max(0, Math.min(100, b[1] / b[2] * 100)) + '%"></b></i><span>' + b[1] + "/" + b[2] + "</span></div>";
+        }).join("") + (r.penalty > 0 ? '<div class="tc-bar minus"><span>Pindah tab</span><i></i><span>−' + r.penalty + "</span></div>" : "");
+        var used = r.vocab_used || [];
+        var vocab = (store.vocab || []).map(function (v) { return '<span class="' + (used.indexOf(v) !== -1 ? "ok" : "") + '">' + esc(v) + "</span>"; }).join("");
+        var fbHtml = fb === null || fb === undefined ? "<p>Pemeriksaan grammar sedang tidak tersedia, jadi tulisanmu tidak dikurangi poin grammar.</p>" :
+            !fb.length ? "<p>Tidak ada kesalahan grammar yang terdeteksi. Rapi sekali! ✦</p>" :
+            "<ul>" + fb.map(function (x) { return "<li><del>" + esc(x.bad) + "</del>" + (x.fix ? " → <ins>" + esc(x.fix) + "</ins>" : "") + "<br><small>" + esc(x.msg) + "</small></li>"; }).join("") + "</ul>";
+        stage.innerHTML = '<div class="tc-result"><div class="tc-score"><small>Skor kamu</small><strong>' + esc(r.score) + "<sub>/100</sub></strong>" +
+            '<span class="rank">#' + esc(r.rank) + " dari " + esc(r.total) + " peserta</span><p>" + line + "</p></div>" +
+            '<div><span class="tc-pill">✓ Terkirim · ' + esc(r.words) + " kata</span><h2>Terima kasih sudah <em>berani menulis.</em></h2>" +
+            '<div class="tc-vocab">' + vocab + "</div>" +
+            '<div class="tc-bars">' + bars + "</div>" +
+            '<div class="tc-fb"><h4>Catatan grammar</h4>' + fbHtml + "</div>" +
+            '<div class="tc-actions" style="margin-top:24px"><button class="tc-btn tc-btn--yellow" id="tcSee" type="button">💬 Lihat tulisan peserta lain</button><button class="tc-btn tc-btn--ghost" id="tcShare" type="button">Bagikan skorku</button></div>' +
+            '<p class="sub" style="margin-top:16px;font-size:14px">Peringkat akhir diumumkan pukul 20.00 WIB di Hall of Fame di bawah.</p></div></div>';
+        document.getElementById("tcSee").onclick = openBubbles;
+        document.getElementById("tcShare").onclick = function () {
+            var t = "Aku dapat skor " + r.score + "/100 di English Writing Challenge Tatsyafira ✍️ Berani ikut? " + PAGE_URL;
+            if (navigator.share) navigator.share({ text: t }).catch(function () {});
+            else if (navigator.clipboard) navigator.clipboard.writeText(t).then(function () { toast("Teks disalin, tinggal tempel di story! 📋"); });
+        };
+        fab.classList.add("on");
+        startBoard();
+        timer = setInterval(function () { if (status && status.closes_at && now() > new Date(status.closes_at).getTime()) { stopLoops(); closeBubbles(); refresh(); } }, 5000);
+    }
+
+    /* ---------- LIVE BOARD ---------- */
+    function renderBoard(list) {
+        board.hidden = false;
+        boardList.innerHTML = list && list.length ? list.map(function (x) { return "<li><b>" + esc(x.name) + "</b><span>" + esc(x.score) + "</span></li>"; }).join("") :
+            '<li class="empty" style="display:block">Belum ada tulisan. Jadilah yang pertama! ✍︎</li>';
+        document.getElementById("tcBoardMeta").textContent = (status.entries || 0) + " peserta · diperbarui otomatis";
+    }
+    function startBoard() {
+        renderBoard(status.leaderboard);
+        clearInterval(poll);
+        poll = setInterval(function () {
+            rpc("challenge_status").then(function (s) {
+                status = s; offset = new Date(s.now).getTime() - Date.now();
+                if (!s.open) { stopLoops(); closeBubbles(); renderFame(s.winners); return route(); }
+                renderBoard(s.leaderboard);
+            }).catch(function () {});
+        }, 20000);
+    }
+    function stopLoops() { clearInterval(timer); clearInterval(poll); timer = poll = null; }
+
+    /* ---------- BUBBLES ---------- */
+    function highlight(body, vocab) {
+        var html = esc(body);
+        (vocab || []).forEach(function (v) { html = html.replace(new RegExp("\\b(" + stem(v) + "[a-z]*)", "gi"), "<mark>$1</mark>"); });
+        return html;
+    }
+    function openBubbles() {
+        if (!store.attempt) return;
+        modal.classList.add("on"); document.body.style.overflow = "hidden";
+        bubbles.innerHTML = '<div class="tc-center" style="min-height:200px"><div class="tc-spin" style="border-color:#e5e1db;border-top-color:#4d8fe0"></div></div>';
+        rpc("challenge_entries_live", { p_attempt: store.attempt }).then(function (list) {
+            document.getElementById("tcModalSub").textContent = list.length + " tulisan · semuanya hilang otomatis pukul 20.00 WIB";
+            bubbles.innerHTML = list.length ? list.map(function (x, i) {
+                return '<div class="tc-bub' + (x.me ? " me" : "") + '" style="--d:' + Math.min(i, 12) * 0.05 + 's"><div class="tc-bub-body">' + highlight(x.body, store.vocab) + "</div>" +
+                    '<div class="tc-bub-who"><i style="background:' + avatar(x.name) + '">' + esc(x.name.charAt(0).toUpperCase()) + "</i><div><b>" + esc(x.name) + "</b> " +
+                    (x.me ? '<span class="you">kamu</span>' : "") + "<br><small>#" + (i + 1) + " · " + esc(x.words) + " kata</small></div><em>" + esc(x.score) + "</em></div></div>";
+            }).join("") : '<p style="text-align:center;color:#77736d">Belum ada tulisan lain.</p>';
+        }).catch(function () { bubbles.innerHTML = '<p style="text-align:center;color:#77736d">Gagal memuat tulisan. Coba lagi sebentar.</p>'; });
+    }
+    function closeBubbles() { modal.classList.remove("on"); document.body.style.overflow = ""; }
+    fab.addEventListener("click", openBubbles);
+    document.getElementById("tcClose").addEventListener("click", closeBubbles);
+    modal.addEventListener("click", function (e) { if (e.target === modal) closeBubbles(); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeBubbles(); });
+
+    /* ---------- HALL OF FAME ---------- */
+    function renderFame(w) {
+        var box = document.getElementById("tcFame"), info = document.getElementById("tcFameInfo");
+        if (!w || !w.list || !w.list.length) return;
+        info.innerHTML = "Prompt: <q>" + esc(w.prompt) + "</q><br>" + esc(w.entries || 0) + " peserta · " + esc(new Date(w.opens_at).toLocaleDateString("id-ID", { timeZone: "Asia/Jakarta", weekday: "long", day: "numeric", month: "long" })) + ". Dipajang sampai tantangan berikutnya.";
+        box.innerHTML = '<div class="tc-podium">' + w.list.map(function (x) {
+            var ig = x.instagram ? '<a class="ig" target="_blank" rel="noopener" href="https://www.instagram.com/' + esc(x.instagram.replace(/^@/, "")) + '">' + esc(x.instagram) + "</a>" : "";
+            return '<div class="tc-place p' + x.rank + '"><div class="medal">' + x.rank + "</div>" + (x.rank === 1 ? '<span class="crown">juara minggu ini ✦</span>' : "") +
+                "<h4>" + esc(x.name) + "</h4>" + ig + '<span class="pts"><b>' + esc(x.score) + "</b> poin · " + esc(x.words) + " kata</span></div>";
+        }).join("") + "</div>";
+    }
+
+    /* ---------- BOOT ---------- */
+    if (window.supabase) client = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+    refresh();
+})();
+</script>
+
+</body>
+</html>
