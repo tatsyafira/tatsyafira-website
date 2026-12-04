@@ -4,12 +4,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>English Writing Challenge — Tatsyafira</title>
-    <meta name="description" content="English Writing Challenge dari Tatsyafira setiap Jumat 18.00 WIB. 3 menit, 1 prompt rahasia, 3 kata wajib. Top 3 dipajang seminggu penuh.">
+    <title>Weekly English Challenges — Tatsyafira</title>
+    <meta name="description" content="Weekly English Challenges dari Tatsyafira: Senin grammar, Rabu vocab, Jumat writing, setiap 18.00 WIB. Cepat, tanpa AI, dengan leaderboard tiap minggu.">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Tatsyafira">
-    <meta property="og:title" content="English Writing Challenge — Tatsyafira">
-    <meta property="og:description" content="Setiap Jumat 18.00 WIB: 3 menit, 1 prompt rahasia, 3 kata wajib. Tanpa AI, tanpa copy-paste. Berani ikut?">
+    <meta property="og:title" content="Weekly English Challenges — Tatsyafira">
+    <meta property="og:description" content="Senin grammar, Rabu vocab, Jumat writing. 18.00 WIB, tanpa AI, ada leaderboard tiap minggu. Berani ikut?">
     <meta name="twitter:card" content="summary_large_image">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -348,6 +348,165 @@
             .tc-benefits { box-shadow: 5px 5px 0 var(--ink); }
         }
         @media (prefers-reduced-motion: reduce) { .tc-doodle { animation: none !important; } }
+
+        /* =====================================================
+           WEEKLY HUB: calendar, cards, tabs, quiz
+        ====================================================== */
+        .tc-cal-sec { padding: 40px 0 30px; }
+        .tc-cal-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 30px; margin-bottom: 34px; }
+        .tc-cal-head .tc-hand { flex: 0 0 auto; white-space: nowrap; margin: 0; color: #c9566e; font-size: 26px; transform: rotate(-2deg); text-align: right; }
+        .tc-cal { position: relative; padding: 46px 34px 34px; border-radius: 30px; background: #fff; border: 2.5px solid var(--ink); box-shadow: 8px 8px 0 var(--ink);
+            background-image: linear-gradient(rgba(77,143,224,.09) 1px, transparent 1px), linear-gradient(90deg, rgba(77,143,224,.09) 1px, transparent 1px); background-size: 26px 26px; }
+        .tc-cal-rings { position: absolute; top: -16px; left: 40px; right: 40px; display: flex; justify-content: space-between; pointer-events: none; }
+        .tc-cal-rings i { width: 14px; height: 30px; border-radius: 8px; background: var(--ivory); border: 2.5px solid var(--ink); }
+        .tc-cal-top { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin-bottom: 22px; }
+        .tc-cal-top b { font-family: var(--serif); font-size: 28px; font-weight: 500; }
+        .tc-cal-top span { color: var(--muted); font-size: 13px; font-weight: 600; }
+        .tc-week { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 12px; }
+        .tc-day { position: relative; display: flex; flex-direction: column; align-items: center; gap: 6px; min-height: 196px; padding: 16px 8px 14px; border-radius: 20px; background: var(--ivory); border: 2px solid rgba(23,23,23,.12); text-align: center; }
+        .tc-day small { color: var(--muted); font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; }
+        .tc-day .num { position: relative; display: grid; place-items: center; width: 64px; height: 64px; font-family: var(--serif); font-size: 34px; font-weight: 500; line-height: 1; }
+        .tc-day .num svg { position: absolute; inset: -8px; width: calc(100% + 16px); height: calc(100% + 16px); overflow: visible; }
+        .tc-day .num svg path { fill: none; stroke-width: 4; stroke-linecap: round; stroke-dasharray: 260; stroke-dashoffset: 260; animation: tcDraw 1s ease forwards; animation-delay: var(--dl, .2s); }
+        @keyframes tcDraw { to { stroke-dashoffset: 0; } }
+        .tc-day .tag { display: inline-block; margin-top: auto; padding: 7px 10px; border-radius: 12px; border: 2px solid var(--ink); background: #fff; font-size: 12.5px; font-weight: 700; line-height: 1.25; box-shadow: 3px 3px 0 var(--ink); }
+        .tc-day .tag span { display: block; font-weight: 500; font-size: 11px; color: var(--muted); }
+        .tc-day .ico { font-size: 22px; line-height: 1; }
+        .tc-day.mark { border: 2.5px solid var(--ink); }
+        .tc-day.d-grammar { background: var(--blue-pale); } .tc-day.d-grammar .tag { background: var(--blue-soft); transform: rotate(-2deg); }
+        .tc-day.d-vocab { background: #fdf0f4; } .tc-day.d-vocab .tag { background: var(--pink); transform: rotate(2deg); }
+        .tc-day.d-writing { background: #fff9e3; } .tc-day.d-writing .tag { background: var(--yellow); transform: rotate(-1.5deg); }
+        .tc-day.d-rest .tag { border-style: dashed; box-shadow: none; color: var(--muted); font-weight: 600; }
+        .tc-day.d-class { background: #eef6f0; }
+        .tc-day.today::after { content: "hari ini"; position: absolute; top: -14px; left: 50%; transform: translateX(-50%) rotate(-4deg); padding: 2px 10px; border-radius: 999px; background: var(--ink); color: #fff; font: 700 11px var(--sans); white-space: nowrap; }
+        .tc-day .done { position: absolute; bottom: -12px; right: -8px; z-index: 2; padding: 1px 9px 2px; border-radius: 999px; border: 2px solid var(--ink); background: #dff3e6; font-family: var(--hand); font-size: 17px; line-height: 1.2; color: #2f6b45; transform: rotate(8deg); white-space: nowrap; }
+        .tc-stage { overflow: clip; }
+        .tc-week > .tc-day:nth-child(6) { grid-column: 6; grid-row: 1; }
+        .tc-week > .tc-day:nth-child(7) { grid-column: 7; grid-row: 1; }
+        .tc-day .live { position: absolute; top: 10px; right: 10px; width: 10px; height: 10px; border-radius: 50%; background: var(--red); animation: tcPulse 1.4s ease-in-out infinite; }
+        .tc-class-band { grid-column: 6 / span 2; grid-row: 1; align-self: end; position: relative; z-index: 2; margin: 0 6px 14px; padding: 10px 12px; border-radius: 14px; border: 2.5px solid var(--ink); background: #bfe3c9; box-shadow: 4px 4px 0 var(--ink); text-align: center; font-weight: 700; font-size: 14px; transform: rotate(-1deg); }
+        .tc-class-band span { display: block; font-weight: 500; font-size: 12px; color: rgba(23,23,23,.7); }
+        .tc-class-band::before { content: ""; position: absolute; top: -9px; left: 50%; width: 64px; height: 16px; margin-left: -32px; background: rgba(247,232,173,.9); transform: rotate(3deg); }
+        .tc-cal-foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px 30px; margin-top: 26px; }
+        .tc-cal-foot p { margin: 0; color: #5f5b56; font-size: 15px; line-height: 1.6; }
+        .tc-cal-foot p b { color: var(--ink); }
+        .tc-cal-foot .tc-hand { color: var(--blue-dark); font-size: 24px; }
+
+        /* challenge cards */
+        .tc-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; margin-top: 46px; }
+        .tc-card { position: relative; display: flex; flex-direction: column; padding: 26px 24px 24px; border-radius: 26px; border: 2.5px solid var(--ink); box-shadow: 6px 6px 0 var(--ink); background: #fff; transition: transform .25s ease, box-shadow .25s ease; }
+        .tc-card:hover { transform: translate(-2px, -2px); box-shadow: 8px 8px 0 var(--ink); }
+        .tc-card.k-grammar { background: var(--blue-pale); } .tc-card.k-vocab { background: #fdf0f4; } .tc-card.k-writing { background: #fff9e3; }
+        .tc-card-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+        .tc-card-ico { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 16px; border: 2.5px solid var(--ink); background: #fff; font-size: 24px; transform: rotate(-4deg); }
+        .tc-card-day { padding: 6px 12px; border-radius: 999px; background: var(--ink); color: #fff; font-size: 12px; font-weight: 700; }
+        .tc-card h3 { margin: 18px 0 6px; font-family: var(--serif); font-size: 28px; font-weight: 500; line-height: 1.1; }
+        .tc-card p { margin: 0; color: #5f5b56; font-size: 14.5px; line-height: 1.6; }
+        .tc-card ul { display: flex; flex-wrap: wrap; gap: 6px; margin: 16px 0 0; padding: 0; list-style: none; }
+        .tc-card li { padding: 5px 10px; border-radius: 999px; background: rgba(255,255,255,.85); border: 1px solid rgba(23,23,23,.15); font-size: 12px; font-weight: 600; }
+        .tc-card-foot { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: auto; padding-top: 20px; }
+        .tc-card-when { font-size: 13px; color: var(--muted); line-height: 1.4; }
+        .tc-card-when b { display: block; color: var(--ink); font-size: 15px; font-variant-numeric: tabular-nums; }
+        .tc-card-when.is-live b { color: var(--red); }
+        .tc-card .tc-btn { padding: 12px 18px; font-size: 14px; border: 2.5px solid var(--ink); box-shadow: 3px 3px 0 var(--ink); white-space: nowrap; }
+
+        /* stage tabs */
+        .tc-tabs { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 26px; }
+        .tc-tab { display: inline-flex; align-items: center; gap: 8px; padding: 11px 18px; border-radius: 999px; border: 2.5px solid var(--ink); background: #fff; color: var(--ink); font: 700 14px var(--sans); cursor: pointer; transition: transform .2s ease, box-shadow .2s ease, background .2s ease; }
+        .tc-tab:hover { transform: translateY(-2px); }
+        .tc-tab[aria-selected="true"] { background: var(--ink); color: #fff; box-shadow: 3px 3px 0 var(--blue); }
+        .tc-tab i { width: 8px; height: 8px; border-radius: 50%; background: var(--red); animation: tcPulse 1.4s ease-in-out infinite; }
+        .tc-tab small { font-weight: 500; opacity: .7; }
+
+        /* quiz */
+        .tq { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+        .tq-top { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+        .tq-score { font-weight: 700; font-variant-numeric: tabular-nums; }
+        .tq-score b { font-family: var(--serif); font-size: 26px; font-weight: 500; }
+        .tq-time { position: relative; height: 18px; margin: 22px 0 8px; border-radius: 99px; background: rgba(255,255,255,.2); border: 2px solid var(--ink); overflow: hidden; }
+        .tq-time i { position: absolute; inset: 0 auto 0 0; width: 100%; background: var(--yellow); border-radius: inherit; }
+        .tq-time.hurry i { background: #ff8fa3; }
+        .tq-sec { display: flex; justify-content: space-between; color: rgba(255,255,255,.85); font-size: 13px; font-weight: 600; }
+        .tq-sec b { font-variant-numeric: tabular-nums; color: #fff; }
+        .tq-kind { margin: 26px 0 0; color: var(--yellow); font-family: var(--hand); font-size: 26px; }
+        .tq-q { margin: 6px 0 30px; font-family: var(--serif); font-size: clamp(28px, 3.6vw, 44px); font-weight: 500; line-height: 1.25; letter-spacing: -.5px; }
+        .tq-q.word { font-size: clamp(44px, 6vw, 76px); letter-spacing: -1.5px; }
+        .tq-blank { display: inline-block; min-width: 3.2em; border-bottom: 4px solid var(--yellow); line-height: 1; }
+        .tq-opts { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+        .tq-opt { position: relative; display: flex; align-items: center; gap: 14px; min-height: 76px; padding: 14px 18px; border-radius: 20px; border: 2.5px solid var(--ink); box-shadow: 4px 4px 0 var(--ink); color: var(--ink); font: 700 19px var(--sans); text-align: left; cursor: pointer; transition: transform .15s ease, box-shadow .15s ease, opacity .2s ease; }
+        .tq-opt:nth-child(1) { background: #fff; } .tq-opt:nth-child(2) { background: var(--yellow); } .tq-opt:nth-child(3) { background: var(--pink); } .tq-opt:nth-child(4) { background: #dff3e6; }
+        .tq-opt:hover:not(:disabled) { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--ink); }
+        .tq-opt:active:not(:disabled) { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--ink); }
+        .tq-opt kbd { flex: 0 0 34px; height: 34px; display: grid; place-items: center; border-radius: 10px; background: var(--ink); color: #fff; font: 700 14px var(--sans); }
+        .tq-opt:disabled { cursor: default; }
+        .tq-opt.dim { opacity: .4; }
+        .tq-opt.right { background: #8ee0a8 !important; opacity: 1; }
+        .tq-opt.wrong { background: #ff9fb0 !important; opacity: 1; }
+        .tq-opt .pts { margin-left: auto; padding: 4px 10px; border-radius: 999px; background: var(--ink); color: #fff; font-size: 13px; animation: tcPop .4s cubic-bezier(.2,.9,.3,1.3) both; }
+        .tq-flash { margin: 18px 0 0; min-height: 34px; font-family: var(--hand); font-size: 28px; color: var(--yellow); text-align: center; }
+        .tq-count { display: grid; place-items: center; min-height: 340px; text-align: center; }
+        .tq-count strong { display: block; font-family: var(--serif); font-size: 140px; font-weight: 500; line-height: 1; color: var(--yellow); animation: tqBeat 1s ease infinite; }
+        @keyframes tqBeat { 0% { transform: scale(1.25); opacity: 0; } 30% { transform: scale(1); opacity: 1; } }
+        .tq-review { display: grid; gap: 12px; margin: 22px 0 0; padding: 0; list-style: none; }
+        .tq-review li { padding: 16px 18px; border-radius: 18px; background: var(--ivory); color: var(--ink); border: 2px solid var(--ink); font-size: 15px; line-height: 1.55; }
+        .tq-review li .q { font-weight: 600; }
+        .tq-review li .ans { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 6px; font-size: 14px; }
+        .tq-review li del { padding: 2px 8px; border-radius: 8px; background: #ffe1e7; color: #a23a52; }
+        .tq-review li ins { padding: 2px 8px; border-radius: 8px; background: #dff3e6; color: #2f6b45; text-decoration: none; font-weight: 700; }
+        .tq-review li small { display: block; color: #5f5b56; font-size: 13.5px; }
+        .tq-more { display: block; margin: 14px auto 0; background: none; border: 0; color: #fff; font: 700 14px var(--sans); text-decoration: underline; cursor: pointer; }
+        .tq-class { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px; margin-top: 22px; padding: 18px 20px; border-radius: 20px; background: #bfe3c9; color: var(--ink); border: 2.5px solid var(--ink); box-shadow: 4px 4px 0 var(--ink); }
+        .tq-class p { margin: 0; font-size: 15px; line-height: 1.5; }
+        .tq-class b { display: block; font-family: var(--serif); font-size: 20px; font-weight: 500; }
+        .tq-example { margin-top: 28px; padding: 20px 22px; max-width: 520px; border-radius: 20px; background: rgba(255,255,255,.14); border: 2px dashed rgba(255,255,255,.6); }
+        .tq-example small { display: block; margin-bottom: 6px; color: var(--yellow); font-family: var(--hand); font-size: 22px; }
+        .tq-example p { margin: 0; font-family: var(--serif); font-size: 22px; line-height: 1.35; }
+        .tq-example div { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+        .tq-example span { padding: 6px 12px; border-radius: 10px; background: #fff; color: var(--ink); border: 2px solid var(--ink); font-size: 14px; font-weight: 700; }
+
+        /* fame tabs */
+        .tc-fame .tc-tabs { margin: -20px 0 64px; }
+        .tc-how-sub { margin: 56px 0 0; font-family: var(--serif); font-size: 28px; font-weight: 500; }
+        .tc-how-sub em { color: var(--blue-dark); font-weight: 400; }
+        .tc-how-grid + .tc-how-sub { margin-top: 56px; }
+
+        @media (max-width: 980px) {
+            .tc-cards { grid-template-columns: 1fr; }
+            .tc-week { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+            .tc-class-band { grid-column: 2 / span 2; grid-row: 2; }
+            .tc-week > .tc-day:nth-child(6), .tc-week > .tc-day:nth-child(7) { grid-column: auto; grid-row: auto; }
+        }
+        @media (max-width: 760px) {
+            .tc-cal-head { flex-direction: column; align-items: flex-start; gap: 12px; }
+            .tc-cal-head .tc-hand { text-align: left; font-size: 22px; }
+            .tc-cal { padding: 34px 14px 20px; border-radius: 24px; box-shadow: 5px 5px 0 var(--ink); }
+            .tc-cal-rings { left: 22px; right: 22px; }
+            .tc-cal-top b { font-size: 22px; }
+            .tc-week { grid-template-columns: 1fr; gap: 8px; }
+            .tc-day { flex-direction: row; min-height: 0; padding: 10px 14px; gap: 12px; border-radius: 16px; }
+            .tc-day small { flex: 0 0 34px; text-align: left; }
+            .tc-day .num { width: 44px; height: 44px; font-size: 24px; }
+            .tc-day .ico { order: 3; }
+            .tc-day .tag { margin: 0 0 0 auto; order: 4; text-align: right; }
+            .tc-day.today::after { top: -10px; left: 64px; transform: rotate(-4deg); }
+            .tc-day .live { top: 8px; right: 8px; }
+            .tc-day .done { bottom: -9px; right: -4px; transform: rotate(4deg); }
+            .tc-day.d-class { display: none; }
+            .tc-class-band { grid-column: 1; grid-row: auto; margin: 6px 0 0; }
+            .tc-card { padding: 22px 20px 20px; }
+            .tc-card-foot { flex-direction: column; align-items: stretch; }
+            .tc-card .tc-btn { width: 100%; }
+            .tc-tabs { gap: 8px; }
+            .tc-tab { padding: 9px 13px; font-size: 13px; }
+            .tc-tab small { display: none; }
+            .tq-opts { grid-template-columns: 1fr; gap: 10px; }
+            .tq-opt { min-height: 58px; font-size: 17px; padding: 10px 14px; }
+            .tq-q { margin-bottom: 22px; }
+            .tq-count strong { font-size: 100px; }
+            .tq-count { min-height: 260px; }
+            .tc-fame .tc-tabs { margin: -14px 0 56px; }
+        }
+        @media (prefers-reduced-motion: reduce) { .tc-day .num svg path { animation: none; stroke-dashoffset: 0; } .tq-count strong { animation: none; } }
     </style>
 </head>
 
@@ -370,35 +529,86 @@
     <section class="tc-hero">
         <div class="tc-wrap tc-hero-grid">
             <div>
-                <p class="tc-kicker">Setiap Jumat · 18.00 WIB</p>
-                <h1 class="tc-h1">English writing<br><em>challenge.</em></h1>
-                <p class="tc-hero-lead">Jujur deh, sekarang apa-apa tinggal tanya AI. Kita jadi makin jarang mikir sendiri, apalagi nulis dalam bahasa Inggris. Padahal <strong>berpikir kritis</strong> dan <strong>menulis dalam bahasa Inggris</strong>, dua hal itu yang bikin aku lolos ke banyak program dan beasiswa di luar negeri.</p>
-                <p class="tc-hero-lead tc-hero-lead--2">Waktu interview atau tes beasiswa nanti, nggak ada AI yang bisa nemenin kamu. Yang ada cuma kepalamu sendiri. Makanya challenge ini aku bikin: <strong>3 menit, 3 kata wajib, tanpa AI, tanpa copy-paste.</strong> Dalam 3 menit kamu dipaksa nangkep maksud prompt, nentuin sudut pandang, dan nyusun argumen sendiri. Itu latihan berpikir kritis yang beneran, biar otakmu tetap tajam dan nggak kena brain rot.</p>
-                <div class="tc-facts"><span>⏱ 3 menit</span><span>🗝 3 kata wajib</span><span>🚫 tanpa AI &amp; copy-paste</span><span>🏆 Top 3 dipajang seminggu</span></div>
+                <p class="tc-kicker">Senin · Rabu · Jumat · 18.00 WIB</p>
+                <h1 class="tc-h1">Weekly English<br><em>challenges.</em></h1>
+                <p class="tc-hero-lead">Jujur deh, sekarang apa-apa tinggal tanya AI. Kita jadi makin jarang mikir sendiri, apalagi dalam bahasa Inggris. Padahal <strong>berpikir kritis</strong> dan <strong>bahasa Inggris yang kuat</strong>, dua hal itu yang bikin aku lolos ke banyak program dan beasiswa di luar negeri.</p>
+                <p class="tc-hero-lead tc-hero-lead--2">Waktu interview atau tes beasiswa nanti, nggak ada AI yang bisa nemenin kamu. Makanya tiap minggu ada tiga challenge: <strong>Senin grammar, Rabu vocab, Jumat writing.</strong> Waktunya mepet, jadi nggak sempat nanya AI. Kamu dipaksa mikir cepat dan nyusun jawaban sendiri, dan justru di situ otakmu terlatih. Sabtu dan Minggu, kita ketemu di kelas.</p>
+                <div class="tc-facts"><span>⚡ Grammar · 10 detik/soal</span><span>🔤 Vocab · 7 detik/soal</span><span>✍︎ Writing · 3 menit</span><span>🏆 3 leaderboard tiap minggu</span></div>
             </div>
             <div class="tc-collage" aria-label="Foto perjalanan Tatsyafira">
                 <figure class="tc-pol" style="--r:-7deg;left:2%;top:0"><img src="images/norway.png" alt="Tatsyafira di Trondheim, Norwegia"><figcaption>Trondheim</figcaption></figure>
                 <figure class="tc-pol" style="--r:6deg;left:48%;top:4%"><img src="images/japan.png" alt="Tatsyafira di Paris"><figcaption>Paris</figcaption></figure>
                 <figure class="tc-pol" style="--r:4deg;left:4%;top:330px"><img src="images/germany.png" alt="Tatsyafira di Jerman"><figcaption>Jerman</figcaption></figure>
                 <figure class="tc-pol" style="--r:-5deg;left:52%;top:350px"><img src="images/turkey.png" alt="Tatsyafira di Istanbul"><figcaption>Istanbul</figcaption></figure>
-                <p class="tc-collage-note">semua ini berawal dari<br>esai &amp; bahasa Inggris ✦</p>
+                <p class="tc-collage-note">semua ini berawal dari<br>latihan yang konsisten ✦</p>
             </div>
         </div>
     </section>
 
-    <section class="tc-stage-sec">
+    <section class="tc-cal-sec" id="jadwal">
         <div class="tc-wrap">
+            <div class="tc-cal-head">
+                <div>
+                    <p class="tc-kicker">Jadwal mingguan</p>
+                    <h2 class="tc-h2">Satu minggu <em>bareng Tatsyafira.</em></h2>
+                </div>
+                <p class="tc-hand">kunci sukses? latihan sedikit,<br>tapi konsisten tiap minggu ✦</p>
+            </div>
+
+            <div class="tc-cal" aria-label="Kalender challenge minggu ini">
+                <div class="tc-cal-rings" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+                <div class="tc-cal-top"><b id="tcCalRange">Minggu ini</b><span>semua jam dalam WIB</span></div>
+                <div class="tc-week" id="tcWeek"></div>
+                <div class="tc-cal-foot">
+                    <p><b>3 challenge + 2 hari kelas</b> setiap minggu. Ikut satu dulu, nanti ketagihan.</p>
+                    <span class="tc-hand">see you on Monday! ✏️</span>
+                </div>
+            </div>
+
+            <div class="tc-cards" id="tcCards">
+                <article class="tc-card k-grammar" data-k="grammar">
+                    <div class="tc-card-top"><span class="tc-card-ico">⚡</span><span class="tc-card-day">Senin · 18.00</span></div>
+                    <h3>Grammar challenge</h3>
+                    <p>Kalimat pendek, empat pilihan, 10 detik. Pilih bentuk yang tepat secepat mungkin. Makin cepat benar, makin besar poinnya.</p>
+                    <ul><li>25 soal</li><li>10 detik/soal</li><li>±5 menit</li></ul>
+                    <div class="tc-card-foot"><span class="tc-card-when" data-when>…</span><button class="tc-btn" type="button" data-go>Lihat</button></div>
+                </article>
+                <article class="tc-card k-vocab" data-k="vocab">
+                    <div class="tc-card-top"><span class="tc-card-ico">🔤</span><span class="tc-card-day">Rabu · 18.00</span></div>
+                    <h3>Vocab challenge</h3>
+                    <p>Sinonim, lawan kata, dan kata yang pas di kalimat. Cuma 7 detik per soal, jadi kamu harus benar-benar hafal artinya.</p>
+                    <ul><li>20 soal</li><li>7 detik/soal</li><li>±3 menit</li></ul>
+                    <div class="tc-card-foot"><span class="tc-card-when" data-when>…</span><button class="tc-btn" type="button" data-go>Lihat</button></div>
+                </article>
+                <article class="tc-card k-writing" data-k="writing">
+                    <div class="tc-card-top"><span class="tc-card-ico">✍︎</span><span class="tc-card-day">Jumat · 18.00</span></div>
+                    <h3>Writing challenge</h3>
+                    <p>Satu prompt rahasia dan tiga kata wajib. Tulis jawabanmu dalam 3 menit, tanpa AI dan tanpa copy-paste.</p>
+                    <ul><li>1 prompt</li><li>3 kata wajib</li><li>3 menit</li></ul>
+                    <div class="tc-card-foot"><span class="tc-card-when" data-when>…</span><button class="tc-btn" type="button" data-go>Lihat</button></div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <section class="tc-stage-sec" id="main">
+        <div class="tc-wrap">
+            <div class="tc-tabs" role="tablist" aria-label="Pilih challenge" id="tcTabs">
+                <button class="tc-tab" role="tab" type="button" data-k="grammar">⚡ Grammar <small>Senin</small></button>
+                <button class="tc-tab" role="tab" type="button" data-k="vocab">🔤 Vocab <small>Rabu</small></button>
+                <button class="tc-tab" role="tab" type="button" data-k="writing">✍︎ Writing <small>Jumat</small></button>
+            </div>
             <div class="tc-stage-holder">
             <span class="tc-doodle d1" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M20 2c1.6 9.2 4 11.6 13.2 13.2C24 16.8 21.6 19.2 20 28.4 18.4 19.2 16 16.8 6.8 15.2 16 13.6 18.4 11.2 20 2z" fill="#f7e8ad" stroke="#171717" stroke-width="2.2" stroke-linejoin="round"/></svg></span>
             <span class="tc-doodle d2" aria-hidden="true"><svg viewBox="0 0 76 60"><path d="M9 4h58a6 6 0 0 1 6 6v28a6 6 0 0 1-6 6H33l-15 12 2.5-12H9a6 6 0 0 1-6-6V10a6 6 0 0 1 6-6z" fill="#fff" stroke="#171717" stroke-width="2.4" stroke-linejoin="round"/><text x="38" y="31" text-anchor="middle" font-family="Caveat, Segoe Print, cursive" font-size="21" font-weight="700" fill="#4d8fe0">abc!</text></svg></span>
             <span class="tc-doodle d3" aria-hidden="true"><svg viewBox="0 0 70 70"><g transform="rotate(-35 35 35)" stroke="#171717" stroke-width="2.4" stroke-linejoin="round"><rect x="6" y="27" width="42" height="16" rx="2" fill="#f7e8ad"/><rect x="6" y="27" width="9" height="16" rx="2" fill="#f4a7bd"/><path d="M48 27l16 8-16 8z" fill="#fff"/><path d="M58.5 32.3l5.5 2.7-5.5 2.7z" fill="#171717"/></g></svg></span>
             <span class="tc-doodle d4" aria-hidden="true"><svg viewBox="0 0 86 26"><path d="M4 15c8-12 14 10 22-2s14 10 22-2 14 10 22-2 8 6 12 2" fill="none" stroke="#f4a7bd" stroke-width="5" stroke-linecap="round"/></svg></span>
             <div class="tc-stage" id="tcStage" aria-live="polite">
-                <div class="tc-center"><div><div class="tc-spin"></div><p class="sub">Memuat tantangan…</p></div></div>
+                <div class="tc-center"><div><div class="tc-spin"></div><p class="sub">Memuat challenge…</p></div></div>
             </div>
             </div>
             <div class="tc-board" id="tcBoard" hidden>
-                <div class="tc-board-head"><h3>Klasemen <em>live</em></h3><span id="tcBoardMeta">diperbarui otomatis</span></div>
+                <div class="tc-board-head"><h3 id="tcBoardTitle">Klasemen <em>live</em></h3><span id="tcBoardMeta">diperbarui otomatis</span></div>
                 <ol id="tcBoardList"></ol>
             </div>
         </div>
@@ -411,10 +621,15 @@
                     <p class="tc-kicker">Hall of fame</p>
                     <h2 class="tc-h2">Juara <em>minggu ini.</em></h2>
                 </div>
-                <p id="tcFameInfo">Tiga penulis terbaik dari tantangan terakhir. Dipajang sampai tantangan berikutnya dimulai.</p>
+                <p id="tcFameInfo">Tiga peserta terbaik dari tiap challenge. Dipajang sampai challenge berikutnya dimulai.</p>
+            </div>
+            <div class="tc-tabs" role="tablist" aria-label="Pilih leaderboard" id="tcFameTabs">
+                <button class="tc-tab" role="tab" type="button" data-k="grammar">⚡ Grammar</button>
+                <button class="tc-tab" role="tab" type="button" data-k="vocab">🔤 Vocab</button>
+                <button class="tc-tab" role="tab" type="button" data-k="writing">✍︎ Writing</button>
             </div>
             <div id="tcFame">
-                <div class="tc-fame-empty"><b>Belum ada juara…</b>Jadilah yang pertama di tantangan Jumat ini!</div>
+                <div class="tc-fame-empty"><b>Belum ada juara…</b>Jadilah yang pertama minggu ini!</div>
             </div>
         </div>
     </section>
@@ -423,13 +638,21 @@
         <div class="tc-wrap">
             <p class="tc-kicker">Cara penilaian</p>
             <h2 class="tc-h2">Dinilai <em>otomatis,</em> adil untuk semua.</h2>
+            <h3 class="tc-how-sub">Grammar &amp; vocab: <em>cepat dan tepat.</em></h3>
+            <div class="tc-how-grid">
+                <div class="tc-how-card"><strong>1000<small> poin</small></strong><h4>Benar &amp; kilat</h4><p>Jawaban benar dalam sekejap dapat poin penuh.</p></div>
+                <div class="tc-how-card"><strong>500<small> poin</small></strong><h4>Benar tapi mepet</h4><p>Poin turun pelan-pelan seiring waktu. Benar di detik terakhir tetap dapat 500.</p></div>
+                <div class="tc-how-card"><strong>0<small> poin</small></strong><h4>Salah atau habis</h4><p>Waktunya dihitung di server, jadi tidak bisa diakali dari browser.</p></div>
+                <div class="tc-how-card"><strong>1×<small> main</small></strong><h4>Sekali per minggu</h4><p>Urutan soal &amp; pilihan diacak per orang. Setelah selesai, ada pembahasan soal yang salah.</p></div>
+            </div>
+            <h3 class="tc-how-sub">Writing: <em>isi, bukan cuma panjang.</em></h3>
             <div class="tc-how-grid">
                 <div class="tc-how-card"><strong>40<small> poin</small></strong><h4>Kata wajib</h4><p>Pakai ketiga kata wajib (bentuk lain seperti <em>-ed, -ing, -s</em> juga dihitung).</p></div>
                 <div class="tc-how-card"><strong>35<small> poin</small></strong><h4>Grammar &amp; ejaan</h4><p>Makin sedikit kesalahan per 100 kata, makin tinggi nilainya.</p></div>
                 <div class="tc-how-card"><strong>15<small> poin</small></strong><h4>Panjang tulisan</h4><p>Nilai penuh mulai 70 kata. Tulisan sangat pendek tidak bisa dapat nilai maksimal.</p></div>
                 <div class="tc-how-card"><strong>10<small> poin</small></strong><h4>Variasi kata</h4><p>Hindari mengulang kata yang sama. Pindah tab saat menulis: <b>−3 poin</b> per kali.</p></div>
             </div>
-            <p class="tc-fine"><b>Privasi:</b> kamu cukup mengisi nama (Instagram opsional), tanpa login. Tulisan peserta hanya bisa dibaca oleh sesama peserta yang sudah mengirim, dan <b>semua tulisan dihapus otomatis pukul 20.00 WIB</b>. Yang tersisa hanya nama Top 3. Pemeriksaan grammar menggunakan layanan LanguageTool. Penilaian otomatis bersifat indikatif dan bukan pengganti penilaian guru.</p>
+            <p class="tc-fine"><b>Privasi:</b> kamu cukup mengisi nama (Instagram opsional), tanpa login. Setelah challenge ditutup pukul 20.00 WIB, <b>semua jawaban dan tulisan peserta dihapus otomatis</b>. Yang tersisa hanya nama Top 3. Pemeriksaan grammar pada writing menggunakan layanan LanguageTool. Penilaian otomatis bersifat indikatif dan bukan pengganti penilaian guru.</p>
         </div>
     </section>
 
@@ -465,14 +688,14 @@
 
             <div class="tc-benefits">
                 <div class="tc-benefits-head">
-                    <h3>Yang kamu latih <em>setiap Jumat:</em></h3>
+                    <h3>Yang kamu latih <em>setiap minggu:</em></h3>
                     <p class="tc-hand">bukan cuma soal skor ✦</p>
                 </div>
                 <ul>
                     <li><span>01</span><div><b>Esai beasiswa</b>LPDP, Chevening, Fulbright, dan Erasmus+ meminta esai atau personal statement. Panitia membaca ribuan; yang menonjol adalah yang jelas dan jujur.</div></li>
-                    <li><span>02</span><div><b>Interview</b>Berpikir cepat dan menyusun argumen dalam bahasa Inggris, persis seperti menulis 3 menit dengan prompt yang belum pernah kamu lihat.</div></li>
-                    <li><span>03</span><div><b>TOEFL &amp; IELTS</b>Writing adalah seperempat dari skor totalmu, dan dikerjakan dengan waktu yang terbatas.</div></li>
-                    <li><span>04</span><div><b>Berpikir kritis</b>Menulis memaksa kamu memilih: apa poinnya, apa buktinya, kenapa penting. Kebiasaan ini nggak bisa diwakilkan ke AI.</div></li>
+                    <li><span>02</span><div><b>Interview</b>Berpikir cepat dan menyusun argumen dalam bahasa Inggris, persis seperti menjawab soal 10 detik atau menulis 3 menit dengan prompt yang belum pernah kamu lihat.</div></li>
+                    <li><span>03</span><div><b>TOEFL &amp; IELTS</b>Grammar dan vocab adalah fondasi semua section, dan writing adalah seperempat dari skor totalmu.</div></li>
+                    <li><span>04</span><div><b>Berpikir kritis</b>Memilih jawaban dalam hitungan detik dan menyusun argumen sendiri adalah kebiasaan yang nggak bisa diwakilkan ke AI.</div></li>
                 </ul>
             </div>
         </div>
@@ -480,11 +703,11 @@
 
     <section class="tc-cta">
         <div class="tc-wrap">
-            <p>mau nulis lebih baik lagi?</p>
-            <h2>Latih dasarnya, <em>bukan cuma Jumat.</em></h2>
+            <p>mau latihan lebih dalam?</p>
+            <h2>Challenge di hari kerja, <em>kelas di akhir pekan.</em></h2>
             <div class="tc-actions">
-                <a class="tc-btn" href="tes-level.html">Cek level bahasa Inggrismu →</a>
-                <a class="tc-btn tc-btn--ghost" href="belajar.html#kelas">Lihat kelas grammar</a>
+                <a class="tc-btn" href="belajar.html#kelas">Lihat kelas weekend →</a>
+                <a class="tc-btn tc-btn--ghost" href="tes-level.html">Cek level bahasa Inggrismu</a>
             </div>
         </div>
     </section>
@@ -513,7 +736,7 @@
         <div class="footer-links">
             <a href="catatan.html">Catatan</a>
             <a href="belajar.html">Belajar</a>
-            <a href="tantangan.html">Writing Challenge</a>
+            <a href="tantangan.html">Weekly Challenges</a>
             <a href="index.html#toko">Toko</a>
         </div>
     </div>
@@ -528,37 +751,47 @@
 (function () {
     var SUPABASE_URL = "https://gtaljywggqalmfqizjhj.supabase.co";
     var SUPABASE_KEY = "sb_publishable_Lvgk-7rPMaxhO7TAOdGp6Q_MWACHYtR";
-    var LS = "tatsyafira_tantangan_v1";
+    var LS = "tatsyafira_tantangan_v1", QLS = "tatsyafira_quiz_v1";
     var GRACE = 25000;                    // ms setelah deadline: masih bisa kirim otomatis
     var PAGE_URL = "https://tatsyafira.com/tantangan.html";
 
+    var KINDS = {
+        grammar: { name: "Grammar challenge", short: "Grammar", icon: "⚡", day: "Senin", dow: 1, by: "MO", n: 25, s: 10, color: "#4d8fe0" },
+        vocab:   { name: "Vocab challenge", short: "Vocab", icon: "🔤", day: "Rabu", dow: 3, by: "WE", n: 20, s: 7, color: "#e0566f" },
+        writing: { name: "Writing challenge", short: "Writing", icon: "✍︎", day: "Jumat", dow: 5, by: "FR", color: "#e0a800" }
+    };
+
     var stage = document.getElementById("tcStage"), board = document.getElementById("tcBoard"), boardList = document.getElementById("tcBoardList");
     var fab = document.getElementById("tcFab"), modal = document.getElementById("tcModal"), bubbles = document.getElementById("tcBubbles");
-    var client = null, status = null, offset = 0, store = load(), timer = null, poll = null, submitting = false;
+    var client = null, status = null, qstatus = null, offset = 0, store = load(LS), qstore = load(QLS), timer = null, poll = null, submitting = false;
+    var view = null, fameView = null, qrun = null;
 
     /* ---------- helpers ---------- */
     function esc(v) { return String(v == null ? "" : v).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#039;" }[c]; }); }
     function now() { return Date.now() + offset; }
-    function load() { try { return JSON.parse(localStorage.getItem(LS)) || {}; } catch (e) { return {}; } }
+    function load(k) { try { return JSON.parse(localStorage.getItem(k)) || {}; } catch (e) { return {}; } }
     function save() { try { localStorage.setItem(LS, JSON.stringify(store)); } catch (e) {} }
+    function qsave() { try { localStorage.setItem(QLS, JSON.stringify(qstore)); } catch (e) {} }
     function pad(n) { return String(n).padStart(2, "0"); }
+    function fmt(n) { return Number(n || 0).toLocaleString("id-ID"); }
     function toast(msg) { var t = document.getElementById("tcToast"); t.textContent = msg; t.classList.add("on"); clearTimeout(t._h); t._h = setTimeout(function () { t.classList.remove("on"); }, 2600); }
     function words(t) { return (t.match(/[A-Za-z]+(?:['’-][A-Za-z]+)*/g) || []).length; }
     function stem(v) { v = v.toLowerCase(); return v.length > 5 ? v.replace(/(e|y|s)$/, "") : v; }
     function usesWord(text, v) { return new RegExp("\\b" + stem(v), "i").test(text); }
     function wib(iso) { return new Date(iso).toLocaleString("id-ID", { timeZone: "Asia/Jakarta", weekday: "long", day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" }) + " WIB"; }
-    function nextFriday() {   // cadangan bila database belum tersambung: Jumat 18.00 WIB = 11.00 UTC
-        var n = Date.now(), d = new Date(n), t = Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate(), 11);
-        t += ((5 - new Date(t).getUTCDay() + 7) % 7) * 864e5;
+    function nextDow(dow) {   // cadangan bila database belum tersambung: hari X 18.00 WIB = 11.00 UTC
+        var n = now(), d = new Date(n), t = Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate(), 11);
+        t += ((dow - new Date(t).getUTCDay() + 7) % 7) * 864e5;
         if (n > t + 72e5) t += 7 * 864e5;
         return new Date(t).toISOString();
     }
-    function calendarLink(iso) {
-        var s = new Date(iso), e = new Date(s.getTime() + 72e5);
+    function nextFriday() { return nextDow(5); }
+    function calendarLink(iso, k) {
+        var K = KINDS[k || "writing"], s = new Date(iso), e = new Date(s.getTime() + 72e5);
         var f = function (d) { return d.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, ""); };
-        return "https://calendar.google.com/calendar/render?action=TEMPLATE&text=" + encodeURIComponent("English Writing Challenge — Tatsyafira") +
-            "&dates=" + f(s) + "/" + f(e) + "&recur=" + encodeURIComponent("RRULE:FREQ=WEEKLY;BYDAY=FR") +
-            "&details=" + encodeURIComponent("3 menit, 1 prompt rahasia, 3 kata wajib. " + PAGE_URL) + "&location=" + encodeURIComponent(PAGE_URL);
+        return "https://calendar.google.com/calendar/render?action=TEMPLATE&text=" + encodeURIComponent(K.name + " — Tatsyafira") +
+            "&dates=" + f(s) + "/" + f(e) + "&recur=" + encodeURIComponent("RRULE:FREQ=WEEKLY;BYDAY=" + K.by) +
+            "&details=" + encodeURIComponent(K.name + " tiap " + K.day + " 18.00 WIB. " + PAGE_URL) + "&location=" + encodeURIComponent(PAGE_URL);
     }
     function rpc(name, args) {
         if (!client) return Promise.reject(new Error("offline"));
@@ -566,21 +799,127 @@
     }
     var AV = ["#dcecff", "#f7e8ad", "#f4dce6", "#e2eee5", "#e9e1f7", "#fde2cf"];
     function avatar(name) { var h = 0; for (var i = 0; i < name.length; i++) h = (h * 31 + name.charCodeAt(i)) >>> 0; return AV[h % AV.length]; }
+    function stopLoops() { clearInterval(timer); clearInterval(poll); timer = poll = null; if (qrun) { cancelAnimationFrame(qrun.raf); clearTimeout(qrun.to); qrun = null; } }
 
-    /* ---------- STATUS ---------- */
-    function refresh() {
-        return rpc("challenge_status").then(function (s) {
-            status = s; offset = new Date(s.now).getTime() - Date.now();
-            renderFame(s.winners);
-            route();
-        }).catch(function (e) {
-            console.warn("challenge_status:", e.message);
-            status = { open: false, next_opens_at: nextFriday(), offline: true };
-            route();
+    /* ---------- per-challenge info (open / next) ---------- */
+    function info(k) {
+        if (k === "writing") {
+            if (!status) return { open: false, next: nextDow(5) };
+            return { open: !!status.open, next: status.next_opens_at || (status.offline ? nextDow(5) : null), closes: status.closes_at, count: status.entries };
+        }
+        var s = qstatus && qstatus[k];
+        if (!s) return { open: false, next: nextDow(KINDS[k].dow) };
+        return { open: !!s.open, next: s.next_opens_at, closes: s.closes_at, count: s.players };
+    }
+    function pickDefault() {
+        var best = null, bt = Infinity;
+        ["grammar", "vocab", "writing"].forEach(function (k) {
+            var i = info(k);
+            if (i.open && bt > -1) { best = k; bt = -1; }
+            else if (bt > -1 && i.next && new Date(i.next).getTime() < bt) { best = k; bt = new Date(i.next).getTime(); }
         });
+        return best || "grammar";
+    }
+    function until(iso) {
+        var d = Math.max(0, new Date(iso).getTime() - now());
+        var dd = Math.floor(d / 864e5), hh = Math.floor(d / 36e5) % 24, mm = Math.floor(d / 6e4) % 60, ss = Math.floor(d / 1e3) % 60;
+        return dd ? dd + " hari " + hh + " jam" : hh ? hh + " jam " + pad(mm) + " mnt" : pad(mm) + ":" + pad(ss);
     }
 
+    /* ---------- STATUS ---------- */
+    function refreshAll() {
+        var a = rpc("challenge_status").then(function (s) { status = s; offset = new Date(s.now).getTime() - Date.now(); })
+            .catch(function (e) { console.warn("challenge_status:", e.message); status = { open: false, next_opens_at: nextFriday(), offline: true }; });
+        var b = rpc("quiz_status").then(function (s) { qstatus = s; offset = new Date(s.now).getTime() - Date.now(); })
+            .catch(function (e) { console.warn("quiz_status:", e.message); qstatus = null; });
+        return Promise.all([a, b]).then(function () {
+            renderWeek(); renderCards();
+            if (!fameView) fameView = pickDefault();
+            renderFame();
+            setView(view || pickDefault(), true);
+        });
+    }
+    function refresh() { return refreshAll(); }
+
+    function setView(k, keepScroll) {
+        stopLoops(); board.hidden = true; fab.classList.remove("on");
+        view = k;
+        document.querySelectorAll("#tcTabs .tc-tab").forEach(function (t) {
+            var on = t.dataset.k === k; t.setAttribute("aria-selected", on);
+            var live = info(t.dataset.k).open, dot = t.querySelector("i");
+            if (live && !dot) t.insertAdjacentHTML("afterbegin", "<i></i>"); else if (!live && dot) dot.remove();
+        });
+        if (k === "writing") route(); else qRoute(k);
+    }
+    document.querySelectorAll("#tcTabs .tc-tab").forEach(function (t) { t.addEventListener("click", function () { if (qrun && qrun.playing) return toast("Selesaikan dulu challenge-nya ya ⚡"); setView(t.dataset.k); }); });
+    document.querySelectorAll("#tcFameTabs .tc-tab").forEach(function (t) { t.addEventListener("click", function () { fameView = t.dataset.k; renderFame(); }); });
+
+    /* ---------- CALENDAR ---------- */
+    var CIRCLE = "M40 7C62 4 76 20 74 40C72 61 52 75 31 72C11 69 3 52 6 33C9 17 24 6 46 9";
+    function renderWeek() {
+        var box = document.getElementById("tcWeek"); if (!box) return;
+        var t = new Date(now() + 7 * 36e5);                       // "jam dinding" WIB
+        var todayDow = t.getUTCDay() || 7;                          // 1 = Senin … 7 = Minggu
+        var monday = Date.UTC(t.getUTCFullYear(), t.getUTCMonth(), t.getUTCDate()) - (todayDow - 1) * 864e5;
+        var plan = { 1: "grammar", 2: "rest", 3: "vocab", 4: "rest", 5: "writing", 6: "class", 7: "class" };
+        var names = ["", "Sen", "Sel", "Rab", "Kam", "Jum", "Sab", "Min"];
+        var html = "";
+        for (var d = 1; d <= 7; d++) {
+            var day = new Date(monday + (d - 1) * 864e5), p = plan[d], k = KINDS[p];
+            var cls = "tc-day d-" + p + (k ? " mark" : "") + (d === todayDow ? " today" : "");
+            var extra = "";
+            if (k) {
+                var i = info(p);
+                if (i.open) extra = '<i class="live" title="Live sekarang"></i>';
+                else if (d < todayDow || (d === todayDow && t.getUTCHours() >= 20)) extra = '<span class="done">selesai ✓</span>';
+            }
+            html += '<div class="' + cls + '"><small>' + names[d] + '</small><span class="num">' + day.getUTCDate() +
+                (k ? '<svg viewBox="0 0 80 80" preserveAspectRatio="none" aria-hidden="true"><path d="' + CIRCLE + '" stroke="' + k.color + '" style="--dl:' + (0.2 + d * 0.15) + 's"/></svg>' : "") + "</span>" +
+                (k ? '<span class="ico">' + k.icon + '</span><span class="tag">' + k.short + "<span>18.00–20.00</span></span>" :
+                    p === "rest" ? '<span class="tag">' + (d === 2 ? "review ✦" : "istirahat ☕") + "</span>" : "") + extra + "</div>";
+        }
+        html += '<div class="tc-class-band">Kelas Tatsyafira 💬<span>Sabtu &amp; Minggu, live bareng aku</span></div>';
+        box.innerHTML = html;
+        var a = new Date(monday), b = new Date(monday + 6 * 864e5), opt = { timeZone: "UTC", day: "numeric", month: "short" };
+        document.getElementById("tcCalRange").textContent = a.toLocaleDateString("id-ID", opt) + " – " + b.toLocaleDateString("id-ID", { timeZone: "UTC", day: "numeric", month: "short", year: "numeric" });
+    }
+
+    /* ---------- CARDS ---------- */
+    function renderCards() {
+        document.querySelectorAll("#tcCards .tc-card").forEach(function (c) {
+            var k = c.dataset.k, i = info(k), when = c.querySelector("[data-when]"), btn = c.querySelector("[data-go]");
+            if (i.open) {
+                when.className = "tc-card-when is-live"; when.innerHTML = "<b>● Live sekarang</b>sampai 20.00 WIB";
+                btn.textContent = k === "writing" ? "Mulai menulis →" : "Main sekarang →"; btn.className = "tc-btn tc-btn--yellow";
+            } else {
+                when.className = "tc-card-when"; when.innerHTML = i.next ? "<b>" + until(i.next) + "</b>lagi dibuka" : "<b>Segera</b>diumumkan";
+                btn.textContent = "Lihat"; btn.className = "tc-btn tc-btn--ghost";
+            }
+        });
+    }
+    document.querySelectorAll("#tcCards [data-go]").forEach(function (b) {
+        b.addEventListener("click", function () {
+            var k = b.closest(".tc-card").dataset.k;
+            if (!(qrun && qrun.playing)) setView(k);
+            document.getElementById("main").scrollIntoView({ behavior: "smooth", block: "start" });
+        });
+    });
+    setInterval(function () {
+        renderCards();
+        ["grammar", "vocab", "writing"].forEach(function (k) {     // challenge yang baru dibuka/tutup → muat ulang status
+            var i = info(k);
+            if ((!i.open && i.next && now() >= new Date(i.next).getTime() && now() - new Date(i.next).getTime() < 3000) ||
+                (i.open && i.closes && now() >= new Date(i.closes).getTime() && now() - new Date(i.closes).getTime() < 3000)) {
+                if (!(qrun && qrun.playing) && !submitting && !(view === "writing" && store.attempt && !store.result)) refreshAll();
+            }
+        });
+    }, 1000);
+
+    /* =====================================================
+       WRITING (Jumat)
+    ====================================================== */
     function route() {
+        if (view !== "writing") return;
         if (status.open) {
             if (store.key !== status.opens_at) { store = { key: status.opens_at, name: store.name, ig: store.ig }; save(); }
             if (store.result) return showResult();
@@ -594,45 +933,49 @@
         return showClosed();
     }
 
-    /* ---------- CLOSED: countdown ---------- */
-    function showClosed() {
-        stopLoops(); fab.classList.remove("on"); board.hidden = true;
-        var next = status.next_opens_at;
-        var lastName = store.result && store.key ? "<p class=\"tc-hand\" style=\"margin:0 0 6px\">skor terakhirmu: " + esc(store.result.score) + "/100 ✦</p>" : "";
-        stage.innerHTML = '<span class="tc-pill">✍︎ Tantangan berikutnya</span>' +
-            (next ? "<h2>Dibuka <em>" + esc(wib(next)) + ".</em></h2>" : "<h2>Tantangan berikutnya <em>segera diumumkan.</em></h2>") +
-            '<p class="sub">Siapkan kepala yang segar. Prompt baru terlihat saat tantangan dibuka, dan kamu hanya punya 3 menit sejak menekan <b>Mulai</b>.</p>' +
-            (next ? '<div class="tc-clock" id="tcClock"></div>' : '<div style="height:30px"></div>') + lastName +
-            '<div class="tc-actions">' + (next ? '<a class="tc-btn tc-btn--yellow" target="_blank" rel="noopener" href="' + esc(calendarLink(next)) + '">📅 Ingatkan aku tiap Jumat</a>' : "") +
-            '<a class="tc-btn tc-btn--ghost" target="_blank" rel="noopener" href="https://www.instagram.com/tatsyafira">Follow @tatsyafira</a></div>';
-        if (!next) return;
-        var target = new Date(next).getTime(), clock = document.getElementById("tcClock");
+    function clockHtml() { return '<div class="tc-clock" id="tcClock"></div>'; }
+    function runClock(target, done) {
+        var clock = document.getElementById("tcClock");
         function tick() {
             var d = Math.max(0, target - now());
-            if (d <= 0) { stopLoops(); return refresh(); }
+            if (d <= 0) { stopLoops(); return done(); }
             var dd = Math.floor(d / 864e5), hh = Math.floor(d / 36e5) % 24, mm = Math.floor(d / 6e4) % 60, ss = Math.floor(d / 1e3) % 60;
             clock.innerHTML = [[dd, "hari"], [hh, "jam"], [mm, "menit"], [ss, "detik"]].map(function (x) { return "<div><strong>" + pad(x[0]) + "</strong><span>" + x[1] + "</span></div>"; }).join("");
         }
         tick(); timer = setInterval(tick, 1000);
     }
 
+    /* ---------- CLOSED: countdown ---------- */
+    function showClosed() {
+        stopLoops(); fab.classList.remove("on"); board.hidden = true;
+        var next = status.next_opens_at || (status.offline ? nextFriday() : null);
+        var lastName = store.result && store.key ? "<p class=\"tc-hand\" style=\"margin:0 0 6px\">skor terakhirmu: " + esc(store.result.score) + "/100 ✦</p>" : "";
+        stage.innerHTML = '<span class="tc-pill">✍︎ Writing challenge berikutnya</span>' +
+            (next ? "<h2>Dibuka <em>" + esc(wib(next)) + ".</em></h2>" : "<h2>Writing challenge berikutnya <em>segera diumumkan.</em></h2>") +
+            '<p class="sub">Siapkan kepala yang segar. Prompt baru terlihat saat challenge dibuka, dan kamu hanya punya 3 menit sejak menekan <b>Mulai</b>.</p>' +
+            (next ? clockHtml() : '<div style="height:30px"></div>') + lastName +
+            '<div class="tc-actions">' + (next ? '<a class="tc-btn tc-btn--yellow" target="_blank" rel="noopener" href="' + esc(calendarLink(next, "writing")) + '">📅 Ingatkan aku tiap Jumat</a>' : "") +
+            '<a class="tc-btn tc-btn--ghost" target="_blank" rel="noopener" href="https://www.instagram.com/tatsyafira">Follow @tatsyafira</a></div>';
+        if (next) runClock(new Date(next).getTime(), refresh);
+    }
+
     /* ---------- OPEN: ready to start ---------- */
-    function closesIn() { var d = Math.max(0, new Date(status.closes_at).getTime() - now()); return pad(Math.floor(d / 36e5)) + ":" + pad(Math.floor(d / 6e4) % 60) + ":" + pad(Math.floor(d / 1e3) % 60); }
+    function closesIn(iso) { var d = Math.max(0, new Date(iso).getTime() - now()); return pad(Math.floor(d / 36e5)) + ":" + pad(Math.floor(d / 6e4) % 60) + ":" + pad(Math.floor(d / 1e3) % 60); }
     function showReady() {
         stopLoops(); fab.classList.remove("on");
         stage.innerHTML = '<div class="tc-ready"><div>' +
             '<span class="tc-pill tc-live"><i></i>Live sekarang</span>' +
-            "<h2>Tantangan Jumat ini <em>sudah dibuka.</em></h2>" +
+            "<h2>Writing challenge <em>sudah dibuka.</em></h2>" +
             '<p class="sub">Prompt dan kata wajib baru muncul setelah kamu menekan Mulai. Waktumu 3 menit, jadi pastikan kamu siap.</p>' +
-            '<div class="tc-meta"><span>Ditutup dalam <b id="tcCloses">' + closesIn() + "</b></span><span><b>" + (status.entries || 0) + "</b> tulisan masuk</span></div>" +
+            '<div class="tc-meta"><span>Ditutup dalam <b id="tcCloses">' + closesIn(status.closes_at) + "</b></span><span><b>" + (status.entries || 0) + "</b> tulisan masuk</span></div>" +
             '<ul class="tc-rules">' +
             "<li><span>⏱</span><div><b>3 menit</b> sejak kamu menekan Mulai. Tulisan terkirim otomatis saat waktu habis.</div></li>" +
             "<li><span>🗝</span><div>Pakai <b>3 kata wajib</b> yang muncul bersama prompt.</div></li>" +
             "<li><span>🚫</span><div><b>Tanpa AI &amp; copy-paste.</b> Paste dimatikan, dan pindah tab mengurangi poin.</div></li>" +
             "<li><span>💬</span><div>Setelah mengirim, kamu bisa membaca tulisan peserta lain.</div></li></ul>" +
             '</div><form class="tc-form" id="tcForm" novalidate>' +
-            '<label>Nama kamu<input id="tcName" maxlength="30" autocomplete="nickname" required value="' + esc(store.name || "") + '" placeholder="mis. Rina"></label>' +
-            '<label>Instagram <small>(opsional, untuk di-tag kalau juara)</small><input id="tcIg" maxlength="31" value="' + esc(store.ig || "") + '" placeholder="@username" autocapitalize="off"></label>' +
+            '<label>Nama kamu<input id="tcName" maxlength="30" autocomplete="nickname" required value="' + esc(store.name || qstore.name || "") + '" placeholder="mis. Rina"></label>' +
+            '<label>Instagram <small>(opsional, untuk di-tag kalau juara)</small><input id="tcIg" maxlength="31" value="' + esc(store.ig || qstore.ig || "") + '" placeholder="@username" autocapitalize="off"></label>' +
             '<button class="tc-btn" type="submit">Mulai: 3 menit ⏱</button>' +
             "<p>Nama &amp; tulisanmu terlihat oleh sesama peserta sampai 20.00 WIB, lalu dihapus otomatis.</p></form></div>";
         document.getElementById("tcForm").addEventListener("submit", function (e) {
@@ -645,10 +988,10 @@
                 store.name = name; store.ig = ig; store.attempt = d.attempt_id; store.prompt = d.prompt; store.vocab = d.vocab;
                 store.deadline = d.deadline; store.draft = ""; store.tabs = 0; save();
                 showWriting();
-            }).catch(function (err) { toast(err.message || "Gagal membuka tantangan"); refresh(); });
+            }).catch(function (err) { toast(err.message || "Gagal membuka challenge"); refresh(); });
         });
         var c = document.getElementById("tcCloses");
-        timer = setInterval(function () { if (now() > new Date(status.closes_at).getTime()) { stopLoops(); refresh(); } else c.textContent = closesIn(); }, 1000);
+        timer = setInterval(function () { if (now() > new Date(status.closes_at).getTime()) { stopLoops(); refresh(); } else c.textContent = closesIn(status.closes_at); }, 1000);
         startBoard();
     }
 
@@ -717,7 +1060,7 @@
         var text = (store.draft || "").trim();
         if (words(text) < 10) {
             submitting = false; store.attempt = null; save();
-            stage.innerHTML = '<div class="tc-center"><div><span class="tc-pill">⏱ Waktu habis</span><h2>Tulisanmu <em>belum sampai 10 kata.</em></h2><p class="sub" style="margin:0 auto">Tidak apa-apa! Coba lagi selama tantangan masih dibuka.</p><div class="tc-actions" style="justify-content:center;margin-top:24px"><button class="tc-btn" id="tcAgain" type="button">Coba lagi</button></div></div></div>';
+            stage.innerHTML = '<div class="tc-center"><div><span class="tc-pill">⏱ Waktu habis</span><h2>Tulisanmu <em>belum sampai 10 kata.</em></h2><p class="sub" style="margin:0 auto">Tidak apa-apa! Coba lagi selama challenge masih dibuka.</p><div class="tc-actions" style="justify-content:center;margin-top:24px"><button class="tc-btn" id="tcAgain" type="button">Coba lagi</button></div></div></div>';
             document.getElementById("tcAgain").onclick = function () { refresh(); };
             return;
         }
@@ -759,34 +1102,37 @@
             '<p class="sub" style="margin-top:16px;font-size:14px">Peringkat akhir diumumkan pukul 20.00 WIB di Hall of Fame di bawah.</p></div></div>';
         document.getElementById("tcSee").onclick = openBubbles;
         document.getElementById("tcShare").onclick = function () {
-            var t = "Aku dapat skor " + r.score + "/100 di English Writing Challenge Tatsyafira ✍️ Berani ikut? " + PAGE_URL;
-            if (navigator.share) navigator.share({ text: t }).catch(function () {});
-            else if (navigator.clipboard) navigator.clipboard.writeText(t).then(function () { toast("Teks disalin, tinggal tempel di story! 📋"); });
+            share("Aku dapat skor " + r.score + "/100 di English Writing Challenge Tatsyafira ✍️ Berani ikut? " + PAGE_URL);
         };
         fab.classList.add("on");
         startBoard();
         timer = setInterval(function () { if (status && status.closes_at && now() > new Date(status.closes_at).getTime()) { stopLoops(); closeBubbles(); refresh(); } }, 5000);
     }
+    function share(t) {
+        if (navigator.share) navigator.share({ text: t }).catch(function () {});
+        else if (navigator.clipboard) navigator.clipboard.writeText(t).then(function () { toast("Teks disalin, tinggal tempel di story! 📋"); });
+    }
 
     /* ---------- LIVE BOARD ---------- */
-    function renderBoard(list) {
+    function renderBoard(list, count, unit, title) {
         board.hidden = false;
-        boardList.innerHTML = list && list.length ? list.map(function (x) { return "<li><b>" + esc(x.name) + "</b><span>" + esc(x.score) + "</span></li>"; }).join("") :
-            '<li class="empty" style="display:block">Belum ada tulisan. Jadilah yang pertama! ✍︎</li>';
-        document.getElementById("tcBoardMeta").textContent = (status.entries || 0) + " peserta · diperbarui otomatis";
+        document.getElementById("tcBoardTitle").innerHTML = esc(title) + " · <em>live</em>";
+        boardList.innerHTML = list && list.length ? list.map(function (x) { return "<li><b>" + esc(x.name) + "</b><span>" + fmt(x.score) + "</span></li>"; }).join("") :
+            '<li class="empty" style="display:block">Belum ada peserta. Jadilah yang pertama! ✦</li>';
+        document.getElementById("tcBoardMeta").textContent = (count || 0) + " " + unit + " · diperbarui otomatis";
     }
     function startBoard() {
-        renderBoard(status.leaderboard);
+        renderBoard(status.leaderboard, status.entries, "peserta", "Klasemen writing");
         clearInterval(poll);
         poll = setInterval(function () {
             rpc("challenge_status").then(function (s) {
+                if (view !== "writing") return;
                 status = s; offset = new Date(s.now).getTime() - Date.now();
-                if (!s.open) { stopLoops(); closeBubbles(); renderFame(s.winners); return route(); }
-                renderBoard(s.leaderboard);
+                if (!s.open) { stopLoops(); closeBubbles(); return refreshAll(); }
+                renderBoard(s.leaderboard, s.entries, "peserta", "Klasemen writing");
             }).catch(function () {});
         }, 20000);
     }
-    function stopLoops() { clearInterval(timer); clearInterval(poll); timer = poll = null; }
 
     /* ---------- BUBBLES ---------- */
     function highlight(body, vocab) {
@@ -813,21 +1159,249 @@
     modal.addEventListener("click", function (e) { if (e.target === modal) closeBubbles(); });
     document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeBubbles(); });
 
+    /* =====================================================
+       GRAMMAR (Senin) & VOCAB (Rabu)
+    ====================================================== */
+    var QTYPE = { syn: "Sinonim", ant: "Lawan kata", fill: "Pilih kata yang tepat" };
+    function qs(k) { return qstore[k] || (qstore[k] = {}); }
+
+    function qRoute(k) {
+        if (view !== k) return;
+        var s = qstatus && qstatus[k], st = qs(k);
+        if (s && s.open) {
+            if (st.round !== s.opens_at) { qstore[k] = st = { round: s.opens_at }; qsave(); }
+            if (st.result) return qResult(k);
+            if (st.player) return qPlay(k, true);
+            return qReady(k);
+        }
+        return qClosed(k);
+    }
+
+    function qExample(k) {
+        return k === "grammar" ?
+            '<div class="tq-example"><small>contoh soal ✦</small><p>Right now, we <span class="tq-blank">&nbsp;</span> dinner together.</p><div><span>are having</span><span>have</span><span>had</span><span>having</span></div></div>' :
+            '<div class="tq-example"><small>contoh soal ✦</small><p>Sinonim dari <b>enormous</b></p><div><span>huge</span><span>tiny</span><span>fragile</span><span>ancient</span></div></div>';
+    }
+
+    function qClosed(k) {
+        stopLoops(); board.hidden = true;
+        var K = KINDS[k], s = qstatus && qstatus[k], next = (s && s.next_opens_at) || (!qstatus ? nextDow(K.dow) : null);
+        var last = qs(k).result ? '<p class="tc-hand" style="margin:0 0 6px">skor terakhirmu: ' + fmt(qs(k).result.score) + " poin ✦</p>" : "";
+        stage.innerHTML = '<span class="tc-pill">' + K.icon + " " + K.name + " berikutnya</span>" +
+            (next ? "<h2>Dibuka <em>" + esc(wib(next)) + ".</em></h2>" : "<h2>" + K.name + " berikutnya <em>segera diumumkan.</em></h2>") +
+            '<p class="sub">' + K.n + " soal, " + K.s + " detik per soal. Soalnya pendek, tapi kamu harus cepat: makin cepat benar, makin besar poinnya.</p>" +
+            (next ? clockHtml() : '<div style="height:30px"></div>') + last +
+            '<div class="tc-actions">' + (next ? '<a class="tc-btn tc-btn--yellow" target="_blank" rel="noopener" href="' + esc(calendarLink(next, k)) + '">📅 Ingatkan aku tiap ' + K.day + "</a>" : "") +
+            '<a class="tc-btn tc-btn--ghost" target="_blank" rel="noopener" href="https://www.instagram.com/tatsyafira">Follow @tatsyafira</a></div>' + qExample(k);
+        if (next) runClock(new Date(next).getTime(), refreshAll);
+    }
+
+    function qReady(k) {
+        stopLoops();
+        var K = KINDS[k], s = qstatus[k];
+        stage.innerHTML = '<div class="tc-ready"><div>' +
+            '<span class="tc-pill tc-live"><i></i>Live sekarang</span>' +
+            "<h2>" + K.name + " <em>sudah dibuka.</em></h2>" +
+            '<p class="sub">Soal muncul satu per satu setelah kamu menekan Mulai. Siapkan jari, fokus, dan jangan pindah tab.</p>' +
+            '<div class="tc-meta"><span>Ditutup dalam <b id="tcCloses">' + closesIn(s.closes_at) + "</b></span><span><b>" + (s.players || 0) + "</b> sudah main</span></div>" +
+            '<ul class="tc-rules">' +
+            "<li><span>" + K.icon + "</span><div><b>" + (s.total || K.n) + " soal, " + (s.seconds || K.s) + " detik per soal.</b> Waktu habis = 0 poin.</div></li>" +
+            "<li><span>🏃</span><div>Benar &amp; cepat = <b>sampai 1000 poin</b>. Benar di detik terakhir tetap dapat 500.</div></li>" +
+            "<li><span>☝️</span><div><b>Sekali main</b> per minggu. Urutan soal dan pilihan diacak untuk tiap orang.</div></li>" +
+            "<li><span>📖</span><div>Setelah selesai, kamu dapat <b>pembahasan</b> soal yang salah.</div></li></ul>" +
+            '</div><form class="tc-form" id="tqForm" novalidate>' +
+            '<label>Nama kamu<input id="tqName" maxlength="30" autocomplete="nickname" required value="' + esc(qstore.name || store.name || "") + '" placeholder="mis. Rina"></label>' +
+            '<label>Instagram <small>(opsional, untuk di-tag kalau juara)</small><input id="tqIg" maxlength="31" value="' + esc(qstore.ig || store.ig || "") + '" placeholder="@username" autocapitalize="off"></label>' +
+            '<button class="tc-btn" type="submit">Mulai ' + K.short.toLowerCase() + " challenge " + K.icon + "</button>" +
+            "<p>Nama &amp; skormu tampil di klasemen sampai 20.00 WIB. Hanya Top 3 yang disimpan.</p></form></div>";
+        document.getElementById("tqForm").addEventListener("submit", function (e) {
+            e.preventDefault();
+            var name = document.getElementById("tqName").value.trim(), ig = document.getElementById("tqIg").value.trim();
+            if (name.length < 2) { toast("Isi nama dulu ya (min. 2 huruf)"); return document.getElementById("tqName").focus(); }
+            if (ig && !/^@?[A-Za-z0-9._]{1,30}$/.test(ig)) { toast("Username Instagram tidak valid"); return document.getElementById("tqIg").focus(); }
+            var btn = this.querySelector("button"); btn.disabled = true; btn.textContent = "Menyiapkan soal…";
+            rpc("quiz_join", { p_kind: k, p_name: name, p_instagram: ig || null }).then(function (d) {
+                qstore.name = name; qstore.ig = ig;
+                var st = qs(k); st.player = d.player_id; st.total = d.total; st.seconds = d.seconds; st.closes = d.closes_at; st.score = 0; st.log = []; qsave();
+                qCountdown(k);
+            }).catch(function (err) { btn.disabled = false; btn.textContent = "Mulai " + K.short.toLowerCase() + " challenge " + K.icon; toast(err.message || "Gagal memulai"); });
+        });
+        var c = document.getElementById("tcCloses");
+        timer = setInterval(function () { if (now() > new Date(s.closes_at).getTime()) { stopLoops(); refreshAll(); } else c.textContent = closesIn(s.closes_at); }, 1000);
+        qBoard(k);
+    }
+
+    function qCountdown(k) {
+        stopLoops(); board.hidden = true;
+        qrun = { playing: true };
+        var n = 3;
+        function step() {
+            if (!qrun) return;
+            if (n === 0) { qrun = null; return qPlay(k); }
+            stage.innerHTML = '<div class="tq-count"><div><span class="tc-pill">' + KINDS[k].icon + " Siap-siap…</span><strong>" + n + "</strong></div></div>";
+            n--; qrun.to = setTimeout(step, 800);
+        }
+        step();
+    }
+
+    function qPlay(k, resume) {
+        stopLoops(); board.hidden = true;
+        var st = qs(k);
+        qrun = { playing: true };
+        rpc("quiz_next", { p_player: st.player }).then(function (q) {
+            if (view !== k) return;
+            if (q.finished) return qFinish(k);
+            qrun = { playing: true, q: q, k: k, answered: false };
+            var K = KINDS[k], word = q.qtype === "syn" || q.qtype === "ant";
+            var prompt = word ? esc(q.prompt) : esc(q.prompt).replace(/_{3,}/, '<span class="tq-blank">&nbsp;</span>');
+            stage.innerHTML = '<div class="tq" id="tq">' +
+                '<div class="tq-top"><span class="tc-pill">' + K.icon + " Soal " + (q.index + 1) + "/" + q.total + '</span><span class="tq-score"><b id="tqScore">' + fmt(q.score) + "</b> poin</span></div>" +
+                '<div class="tq-time" id="tqTime"><i id="tqBar"></i></div><div class="tq-sec"><span>' + (QTYPE[q.qtype] || "Lengkapi kalimat") + '</span><span><b id="tqSec">' + q.seconds + "</b> detik</span></div>" +
+                (word ? '<p class="tq-kind">' + (q.qtype === "syn" ? "artinya sama dengan…" : "kebalikannya adalah…") + "</p>" : "") +
+                '<h2 class="tq-q' + (word ? " word" : "") + '">' + prompt + "</h2>" +
+                '<div class="tq-opts">' + q.options.map(function (o, i) { return '<button class="tq-opt" type="button" data-i="' + i + '"><kbd>' + "ABCD"[i] + "</kbd><span>" + esc(o) + "</span></button>"; }).join("") + "</div>" +
+                '<p class="tq-flash" id="tqFlash"></p></div>';
+            var el = document.getElementById("tq");
+            el.addEventListener("contextmenu", function (e) { e.preventDefault(); });
+            el.addEventListener("copy", function (e) { e.preventDefault(); toast("Copy dimatikan ✋"); });
+            el.querySelectorAll(".tq-opt").forEach(function (b) { b.addEventListener("click", function () { qAnswer(k, +b.dataset.i); }); });
+            var total = q.seconds * 1000, end = performance.now() + Math.min(total, q.remaining_ms);
+            var bar = document.getElementById("tqBar"), sec = document.getElementById("tqSec"), tbox = document.getElementById("tqTime");
+            function frame() {
+                if (!qrun || qrun.q !== q || qrun.answered) return;
+                var left = end - performance.now();
+                bar.style.width = Math.max(0, left / total * 100) + "%";
+                sec.textContent = Math.max(0, Math.ceil(left / 1000));
+                tbox.classList.toggle("hurry", left < 3000);
+                if (left <= 0) return qAnswer(k, null);
+                qrun.raf = requestAnimationFrame(frame);
+            }
+            frame();
+        }).catch(function (err) { qrun = null; qError(k, err); });
+    }
+
+    function qAnswer(k, choice) {
+        if (!qrun || !qrun.q || qrun.answered) return;
+        qrun.answered = true; cancelAnimationFrame(qrun.raf);
+        var q = qrun.q, st = qs(k), btns = stage.querySelectorAll(".tq-opt");
+        btns.forEach(function (b) { b.disabled = true; if (+b.dataset.i !== choice) b.classList.add("dim"); });
+        if (choice === null) document.getElementById("tqFlash").textContent = "waktu habis! ⏰";
+        rpc("quiz_answer", { p_player: st.player, p_index: q.index, p_choice: choice }).then(function (r) {
+            var right = btns[r.answer_index];
+            right.classList.remove("dim"); right.classList.add("right");
+            if (r.correct) right.insertAdjacentHTML("beforeend", '<span class="pts">+' + r.points + "</span>");
+            else if (choice !== null) btns[choice].classList.add("wrong");
+            document.getElementById("tqScore").textContent = fmt(r.score);
+            document.getElementById("tqFlash").textContent = r.correct ? (r.points >= 900 ? "kilat! ⚡" : r.points >= 700 ? "mantap! ✦" : "benar! ✓") : choice === null ? "waktu habis! ⏰" : "yah, kurang tepat";
+            st.score = r.score; if (r.finished) { st.rank = r.rank; st.players = r.players; } qsave();
+            qrun.to = setTimeout(function () { qrun = null; if (r.finished) qFinish(k); else qPlay(k); }, r.correct ? 900 : 1500);
+        }).catch(function (err) {
+            if (/sudah dijawab/i.test(err.message)) { qrun = null; return qPlay(k); }
+            qrun = null; qError(k, err);
+        });
+    }
+
+    function qError(k, err) {
+        stage.innerHTML = '<div class="tc-center"><div><span class="tc-pill">Ups</span><h2>' + esc(err.message || "Koneksi terputus") + '</h2><p class="sub" style="margin:0 auto">Tenang, skormu tersimpan. Coba lanjutkan lagi.</p><div class="tc-actions" style="justify-content:center;margin-top:24px"><button class="tc-btn" id="tqRetry" type="button">Lanjutkan</button></div></div></div>';
+        document.getElementById("tqRetry").onclick = function () {
+            if (/tidak ditemukan|ditutup/i.test(err.message || "")) { delete qs(k).player; qsave(); return refreshAll(); }
+            qPlay(k);
+        };
+    }
+
+    function qFinish(k) {
+        stopLoops();
+        var st = qs(k);
+        stage.innerHTML = '<div class="tc-center"><div><div class="tc-spin"></div><h2 style="font-size:30px">Menghitung <em>skormu…</em></h2></div></div>';
+        rpc("quiz_review", { p_player: st.player }).then(function (list) {
+            var ok = list.filter(function (x) { return x.ok; }).length, score = list.reduce(function (a, x) { return a + (x.points || 0); }, 0);
+            st.result = { score: score, correct: ok, total: list.length || st.total, rank: st.rank, players: st.players };
+            st.review = list.filter(function (x) { return !x.ok; }).map(function (x) { return { p: x.prompt, t: x.qtype, a: x.answer, y: x.yours, e: x.explain }; });
+            qsave(); qResult(k);
+        }).catch(function (err) { qError(k, err); });
+    }
+
+    function qResult(k) {
+        stopLoops();
+        var K = KINDS[k], st = qs(k), r = st.result, rev = st.review || [];
+        var pct = r.total ? r.correct / r.total : 0;
+        var line = pct >= .9 ? "luar biasa! ✦" : pct >= .7 ? "keren banget!" : pct >= .5 ? "bagus, terus latihan!" : "langkah pertama yang berani!";
+        function qtext(x) {
+            var w = x.t === "syn" || x.t === "ant";
+            return w ? (x.t === "syn" ? "Sinonim dari " : "Lawan kata dari ") + "<b>" + esc(x.p) + "</b>" : esc(x.p).replace(/_{3,}/, "<b>" + esc(x.a) + "</b>");
+        }
+        var items = rev.map(function (x, i) {
+            return '<li' + (i >= 5 ? ' class="more" hidden' : "") + '><div class="q">' + qtext(x) + '</div><div class="ans">' + (x.y ? "<del>" + esc(x.y) + "</del>" : "<del>tidak dijawab</del>") + "<ins>" + esc(x.a) + "</ins></div><small>" + esc(x.e) + "</small></li>";
+        }).join("");
+        stage.innerHTML = '<div class="tc-result"><div class="tc-score"><small>Skor kamu</small><strong>' + fmt(r.score) + "</strong>" +
+            '<p style="margin:2px 0 0;font-family:var(--sans);font-size:15px;color:var(--ink)"><b>' + r.correct + "/" + r.total + "</b> benar</p>" +
+            (r.rank ? '<span class="rank">#' + esc(r.rank) + " dari " + esc(r.players) + " peserta</span>" : "") + "<p>" + line + "</p></div>" +
+            '<div><span class="tc-pill">✓ ' + K.name + " selesai</span><h2>" + (rev.length ? "Ini yang perlu <em>kamu ulang.</em>" : "Sempurna, <em>semua benar!</em>") + "</h2>" +
+            (rev.length ? '<p class="sub">Baca pembahasannya pelan-pelan. Kesalahan yang dipahami jarang terulang.</p><ul class="tq-review">' + items + "</ul>" +
+                (rev.length > 5 ? '<button class="tq-more" id="tqMore" type="button">Lihat ' + (rev.length - 5) + " pembahasan lagi</button>" : "") :
+                '<p class="sub">Tidak ada satu pun yang salah. Ajak temanmu ikut minggu depan!</p>') +
+            '<div class="tq-class"><p><b>Mau paham lebih dalam?</b>Materi ini kita bahas tuntas di kelas weekend.</p><a class="tc-btn" href="belajar.html#kelas">Lihat kelas →</a></div>' +
+            '<div class="tc-actions" style="margin-top:20px"><button class="tc-btn tc-btn--yellow" id="tqShare" type="button">Bagikan skorku</button><a class="tc-btn tc-btn--ghost" href="#juara">Lihat hall of fame</a></div>' +
+            '<p class="sub" style="margin-top:16px;font-size:14px">Peringkat akhir diumumkan pukul 20.00 WIB.</p></div></div>';
+        var more = document.getElementById("tqMore");
+        if (more) more.onclick = function () { stage.querySelectorAll(".tq-review li.more").forEach(function (li) { li.hidden = false; }); more.remove(); };
+        document.getElementById("tqShare").onclick = function () {
+            share("Aku dapat " + fmt(r.score) + " poin (" + r.correct + "/" + r.total + " benar) di " + K.name + " Tatsyafira " + K.icon + " Berani ikut? " + PAGE_URL);
+        };
+        if (qstatus && qstatus[k] && qstatus[k].open) qBoard(k);
+    }
+
+    function qBoard(k) {
+        var s = qstatus[k], title = "Klasemen " + KINDS[k].short.toLowerCase();
+        renderBoard(s.leaderboard, s.players, "peserta", title);
+        clearInterval(poll);
+        poll = setInterval(function () {
+            rpc("quiz_status").then(function (q) {
+                if (view !== k || (qrun && qrun.playing)) return;
+                qstatus = q; offset = new Date(q.now).getTime() - Date.now();
+                if (!q[k].open) { stopLoops(); return refreshAll(); }
+                renderBoard(q[k].leaderboard, q[k].players, "peserta", title);
+            }).catch(function () {});
+        }, 20000);
+    }
+
+    document.addEventListener("keydown", function (e) {
+        if (!qrun || !qrun.q || qrun.answered || e.metaKey || e.ctrlKey || e.altKey) return;
+        var i = "1234".indexOf(e.key); if (i < 0) i = "abcd".indexOf(e.key.toLowerCase());
+        if (i >= 0) { e.preventDefault(); qAnswer(qrun.k, i); }
+    });
+    document.addEventListener("visibilitychange", function () {
+        if (!document.hidden && qrun && qrun.q && !qrun.answered) toast("Waktunya tetap jalan walau kamu pindah tab ⏱");
+    });
+
     /* ---------- HALL OF FAME ---------- */
-    function renderFame(w) {
-        var box = document.getElementById("tcFame"), info = document.getElementById("tcFameInfo");
-        if (!w || !w.list || !w.list.length) return;
-        info.innerHTML = "Prompt: <q>" + esc(w.prompt) + "</q><br>" + esc(w.entries || 0) + " peserta · " + esc(new Date(w.opens_at).toLocaleDateString("id-ID", { timeZone: "Asia/Jakarta", weekday: "long", day: "numeric", month: "long" })) + ". Dipajang sampai tantangan berikutnya.";
+    function renderFame() {
+        var k = fameView || "grammar", K = KINDS[k];
+        document.querySelectorAll("#tcFameTabs .tc-tab").forEach(function (t) { t.setAttribute("aria-selected", t.dataset.k === k); });
+        var box = document.getElementById("tcFame"), infoEl = document.getElementById("tcFameInfo");
+        var w = k === "writing" ? status && status.winners : qstatus && qstatus[k] && qstatus[k].winners;
+        if (!w || !w.list || !w.list.length) {
+            infoEl.textContent = "Tiga peserta terbaik dari tiap challenge. Dipajang sampai challenge berikutnya dimulai.";
+            box.innerHTML = '<div class="tc-fame-empty"><b>Belum ada juara…</b>Jadilah yang pertama di ' + K.name + " hari " + K.day + "!</div>";
+            return;
+        }
+        var date = esc(new Date(w.opens_at).toLocaleDateString("id-ID", { timeZone: "Asia/Jakarta", weekday: "long", day: "numeric", month: "long" }));
+        infoEl.innerHTML = (k === "writing" && w.prompt ? "Prompt: <q>" + esc(w.prompt) + "</q><br>" : "") +
+            esc((k === "writing" ? w.entries : w.players) || 0) + " peserta · " + date + ". Dipajang sampai challenge berikutnya.";
         box.innerHTML = '<div class="tc-podium">' + w.list.map(function (x) {
             var ig = x.instagram ? '<a class="ig" target="_blank" rel="noopener" href="https://www.instagram.com/' + esc(x.instagram.replace(/^@/, "")) + '">' + esc(x.instagram) + "</a>" : "";
+            var pts = k === "writing" ? "<b>" + esc(x.score) + "</b> poin · " + esc(x.words) + " kata" : "<b>" + fmt(x.score) + "</b> poin · " + esc(x.correct) + " benar";
             return '<div class="tc-place p' + x.rank + '"><div class="medal">' + x.rank + "</div>" + (x.rank === 1 ? '<span class="crown">juara minggu ini ✦</span>' : "") +
-                "<h4>" + esc(x.name) + "</h4>" + ig + '<span class="pts"><b>' + esc(x.score) + "</b> poin · " + esc(x.words) + " kata</span></div>";
+                "<h4>" + esc(x.name) + "</h4>" + ig + '<span class="pts">' + pts + "</span></div>";
         }).join("") + "</div>";
     }
 
     /* ---------- BOOT ---------- */
     if (window.supabase) client = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-    refresh();
+    var hash = (location.hash || "").replace("#", "");
+    if (KINDS[hash]) { view = hash; fameView = hash; }
+    renderWeek(); renderCards();
+    refreshAll();
 })();
 </script>
 

@@ -344,7 +344,7 @@
             .bj-story-visual .bj-score strong { font-size: 46px; }
             .bj-prep-cta .bj-btn, #test-prep .bj-head .bj-btn { width: 100%; }
         }
-        /* ---- English Writing Challenge teaser ---- */
+        /* ---- Weekly challenges teaser ---- */
         .tct { position: relative; overflow: hidden; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 40px; align-items: center; margin: 60px 0 0; padding: 44px 48px; border-radius: 30px; background: #171717; color: #fff; font-family: "DM Sans", sans-serif; text-align: left; }
         .tct::before { content: ""; position: absolute; width: 440px; height: 440px; right: -140px; top: -230px; border-radius: 50%; background: radial-gradient(circle, rgba(247,232,173,.28), transparent 65%); pointer-events: none; }
         .tct > * { position: relative; }
@@ -387,6 +387,10 @@
         .tct-livebox { background: #fff; color: #e0566f; border: 2.5px solid #171717; box-shadow: 3px 3px 0 #171717; }
         a.tct-btn { border: 2.5px solid #171717; box-shadow: 4px 4px 0 #171717; }
         a.tct-btn:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 #171717; }
+        .tct-week { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+        .tct-week span { padding: 6px 11px; border-radius: 999px; background: #fff; color: #171717; border: 2px solid #171717; font: 700 12px "DM Sans", sans-serif; }
+        .tct-week span.next { background: #f7e8ad; box-shadow: 2px 2px 0 #171717; }
+        .tct-week span.cls { background: #bfe3c9; }
         .tct-doodle { position: absolute; z-index: 2; pointer-events: none; }
         .tct-doodle svg { display: block; width: 100%; height: auto; }
         .tct-doodle.d1 { width: 58px; right: -20px; top: -24px; animation: tctSpin 9s linear infinite; }
@@ -715,14 +719,15 @@
             <span class="tct-doodle d2" aria-hidden="true"><svg viewBox="0 0 76 60"><path d="M9 4h58a6 6 0 0 1 6 6v28a6 6 0 0 1-6 6H33l-15 12 2.5-12H9a6 6 0 0 1-6-6V10a6 6 0 0 1 6-6z" fill="#fff" stroke="#171717" stroke-width="2.4" stroke-linejoin="round"/><text x="38" y="31" text-anchor="middle" font-family="Caveat, Segoe Print, cursive" font-size="21" font-weight="700" fill="#4d8fe0">abc!</text></svg></span>
             <span class="tct-doodle d3" aria-hidden="true"><svg viewBox="0 0 70 70"><g transform="rotate(-35 35 35)" stroke="#171717" stroke-width="2.4" stroke-linejoin="round"><rect x="6" y="27" width="42" height="16" rx="2" fill="#f7e8ad"/><rect x="6" y="27" width="9" height="16" rx="2" fill="#f4a7bd"/><path d="M48 27l16 8-16 8z" fill="#fff"/><path d="M58.5 32.3l5.5 2.7-5.5 2.7z" fill="#171717"/></g></svg></span>
             <div>
-                <p class="tct-kick"><i></i><span data-tct-label>✍︎ English Writing Challenge</span></p>
-                <h3>Setiap Jumat, 18.00 WIB. <em>3 menit, 3 kata wajib.</em></h3>
-                <p>Satu prompt rahasia, tanpa AI, tanpa copy-paste. Latihan berpikir kritis sekaligus menulis dalam bahasa Inggris, dapat skor &amp; catatan grammar, dan Top 3 dipajang seminggu penuh.</p>
+                <p class="tct-kick"><i></i><span data-tct-label>Weekly English Challenges</span></p>
+                <h3>Tiga challenge tiap minggu. <em>Berani ikut semua?</em></h3>
+                <p>Grammar kilat, vocab 7 detik, dan writing 3 menit. Semuanya tanpa AI, jam 18.00 WIB, dan ada leaderboard tiap minggu. Latihan berpikir cepat sekaligus mengasah bahasa Inggrismu.</p>
+                <div class="tct-week" aria-label="Jadwal mingguan"><span data-d="1">⚡ Sen · Grammar</span><span data-d="3">🔤 Rab · Vocab</span><span data-d="5">✍︎ Jum · Writing</span><span class="cls">💬 Sab–Min · Kelas</span></div>
             </div>
             <div class="tct-side">
-                <div class="tct-clock" data-tct-clock aria-label="Hitung mundur ke tantangan berikutnya"></div>
+                <div class="tct-clock" data-tct-clock aria-label="Hitung mundur ke challenge berikutnya"></div>
                 <div class="tct-livebox">● Sedang berlangsung · tutup 20.00 WIB</div>
-                <a class="tct-btn" href="tantangan.html" data-tct-btn>Ikut tantangan →</a>
+                <a class="tct-btn" href="tantangan.html" data-tct-btn>Lihat jadwal →</a>
             </div>
         </div>
         </div>
@@ -833,7 +838,7 @@
             <a href="catatan.html">Catatan</a>
             <a href="belajar.html">Belajar</a>
             <a href="belajar.html#kelas">Kelas</a>
-            <a href="tantangan.html">Writing Challenge</a>
+            <a href="tantangan.html">Weekly Challenges</a>
             <a href="index.html#toko">Toko</a>
         </div>
     </div>
@@ -902,21 +907,29 @@
 </script>
 
 <script>
-/* English Writing Challenge teaser: Jumat 18.00–20.00 WIB (11.00–13.00 UTC) */
+/* Weekly challenges teaser: Senin grammar, Rabu vocab, Jumat writing · 18.00–20.00 WIB (11.00–13.00 UTC) */
 (function () {
     var box = document.querySelector("[data-tct]"); if (!box) return;
     var clock = box.querySelector("[data-tct-clock]"), label = box.querySelector("[data-tct-label]"), btn = box.querySelector("[data-tct-btn]");
+    var K = { 1: ["grammar", "⚡ Grammar · Senin"], 3: ["vocab", "🔤 Vocab · Rabu"], 5: ["writing", "✍︎ Writing · Jumat"] };
     function pad(n) { return String(n).padStart(2, "0"); }
-    function tick() {
-        var n = Date.now(), d = new Date(n), t = Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate(), 11);
-        t += ((5 - new Date(t).getUTCDay() + 7) % 7) * 864e5;
+    function next(dow, n) {
+        var d = new Date(n), t = Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate(), 11);
+        t += ((dow - new Date(t).getUTCDay() + 7) % 7) * 864e5;
         if (n > t + 72e5) t += 7 * 864e5;
-        var live = n >= t && n < t + 72e5;
+        return t;
+    }
+    function tick() {
+        var n = Date.now(), best = null;
+        [1, 3, 5].forEach(function (dow) { var t = next(dow, n); if (!best || t < best.t) best = { t: t, dow: dow }; });
+        var live = n >= best.t && n < best.t + 72e5, k = K[best.dow];
         box.classList.toggle("live", live);
-        label.textContent = live ? "Live sekarang ✦" : "✍︎ English Writing Challenge";
-        btn.textContent = live ? "Ikut sekarang →" : "Ikut tantangan →";
+        label.textContent = live ? "Live sekarang: " + k[1].split(" · ")[0] + " ✦" : "Berikutnya: " + k[1];
+        btn.textContent = live ? "Ikut sekarang →" : "Lihat jadwal →";
+        btn.setAttribute("href", "tantangan.html#" + k[0]);
+        box.querySelectorAll(".tct-week [data-d]").forEach(function (s) { s.classList.toggle("next", +s.dataset.d === best.dow); });
         if (live) return;
-        var x = t - n;
+        var x = best.t - n;
         clock.innerHTML = [[Math.floor(x / 864e5), "hari"], [Math.floor(x / 36e5) % 24, "jam"], [Math.floor(x / 6e4) % 60, "menit"], [Math.floor(x / 1e3) % 60, "detik"]]
             .map(function (v) { return "<div><strong>" + pad(v[0]) + "</strong><span>" + v[1] + "</span></div>"; }).join("");
     }
