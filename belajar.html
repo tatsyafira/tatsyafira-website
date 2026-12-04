@@ -404,6 +404,20 @@
         }
         @media (prefers-reduced-motion: reduce) { .tct-doodle { animation: none !important; } }
     </style>
+    <style id="mobile-nav-fix">
+        /* Menu atas tetap lengkap di HP (Tentang · Catatan · Belajar · Toko) */
+        @media (max-width: 760px) {
+            .site-header .header-inner { display: flex !important; align-items: center; justify-content: space-between; gap: 10px; padding-left: 16px; padding-right: 16px; }
+            .site-header .site-logo { flex: 0 1 auto; min-width: 0; }
+            .site-header .site-logo img { max-height: 30px; width: auto; }
+            .site-header .site-nav { display: flex !important; position: static !important; transform: none !important; visibility: visible !important; opacity: 1 !important; flex-direction: row !important; gap: clamp(9px, 3vw, 16px) !important; background: none !important; width: auto !important; height: auto !important; padding: 0 !important; margin: 0 !important; }
+            .site-header .site-nav a { display: inline-block !important; font-size: 13.5px !important; white-space: nowrap; padding: 6px 0 !important; margin: 0 !important; }
+        }
+        @media (max-width: 350px) {
+            .site-header .site-nav a { font-size: 12.5px !important; }
+            .site-header .site-logo img { max-height: 26px; }
+        }
+    </style>
 </head>
 
 <body>
