@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tracker — Circle of Hope · Tatsyafira</title>
+    <meta name="description" content="Semua progres belajarmu di satu tempat: skor mock, bab yang sudah selesai, topik terlemah, dan jam belajar minggu ini.">
+    <meta name="robots" content="noindex">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="hope-circle.css">
+    <style>
+        .tk-main { padding: 40px 0 90px; display: grid; gap: 34px; }
+        .tk-sec { display: grid; gap: 16px; }
+        .tk-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px; }
+        .tk-head p { margin: 0; }
+        .tk-grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+        .tk-grid4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+        .tk-card { padding: 22px; }
+        .tk-card h3 { margin: 0 0 6px; }
+        .tk-card p { margin: 0; }
+
+        /* account */
+        .tk-acc { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 18px; align-items: center; }
+        .tk-acc form { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+        .tk-acc label { width: 100%; font-weight: 700; }
+        .tk-input { flex: 1 1 220px; min-height: 48px; padding: 0 14px; border: 2.5px solid var(--ink); border-radius: 14px; background: #fff; color: var(--ink); font: 600 16px var(--sans); }
+        .tk-input.code { flex: 0 1 190px; letter-spacing: 6px; font-size: 22px; text-align: center; }
+        .tk-msg { min-height: 22px; margin: 10px 0 0 !important; font-weight: 700; }
+        .tk-msg.bad { color: var(--rose-ink); } .tk-msg.ok { color: var(--green-ink); }
+        .tk-acc-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+        .tk-cloud { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; }
+
+        /* target */
+        .tk-target { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 20px; align-items: stretch; }
+        .tk-big { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; margin: 8px 0 4px; }
+        .tk-big b { font: 500 64px/1 var(--serif); letter-spacing: -2px; }
+        .tk-big span { font-weight: 700; color: var(--muted); }
+        .tk-rows { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+        .tk-row { display: grid; grid-template-columns: 96px minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 12px 14px; border: 2px solid var(--ink); border-radius: 14px; background: #fff; }
+        .tk-row b { font-weight: 700; }
+        .tk-row .hc-bar { height: 14px; position: relative; }
+        .tk-row .hc-bar s { position: absolute; top: -4px; bottom: -4px; width: 0; border-left: 2.5px dashed var(--ink); }
+        .tk-row .v { font-weight: 700; white-space: nowrap; text-align: right; min-width: 92px; }
+        .tk-ok { color: var(--green-ink); } .tk-gap { color: var(--rose-ink); }
+
+        /* charts */
+        .tk-charts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+        .tk-chart { position: relative; padding: 16px 16px 10px; border: 2.5px solid var(--ink); border-radius: 18px; background: #fff; }
+        .tk-chart h3 { margin: 0; font: 700 16px var(--sans); }
+        .tk-chart p.sub { margin: 2px 0 6px; color: var(--muted); font-size: 14px; }
+        .tk-chart svg { display: block; width: 100%; height: auto; overflow: visible; }
+        .tk-chart svg text { font: 600 11px var(--sans); fill: var(--muted); }
+        .tk-chart svg .tgt { font-weight: 700; fill: var(--ink); }
+        .tk-chart svg circle { cursor: pointer; }
+        .tk-chart svg circle:focus { outline: none; stroke: var(--ink); stroke-width: 3; }
+        .tk-empty { display: grid; place-items: center; min-height: 140px; padding: 14px; border: 2px dashed var(--line); border-radius: 14px; color: var(--muted); text-align: center; font-size: 15px; }
+        .tk-tip { position: absolute; z-index: 5; pointer-events: none; padding: 8px 10px; border: 2px solid var(--ink); border-radius: 10px; background: var(--ivory); box-shadow: 3px 3px 0 var(--ink); font: 600 13px/1.35 var(--sans); white-space: nowrap; transform: translate(-50%, calc(-100% - 12px)); }
+        .tk-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+        .tk-table th, .tk-table td { padding: 8px 10px; border-bottom: 1px solid var(--line); text-align: left; }
+        .tk-table th { font-weight: 700; }
+
+        /* time */
+        .tk-week { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px; align-items: end; height: 120px; margin-top: 14px; }
+        .tk-day { display: grid; grid-template-rows: 1fr auto; gap: 6px; height: 100%; text-align: center; font-size: 13px; font-weight: 700; color: var(--muted); }
+        .tk-day i { align-self: end; display: block; min-height: 3px; border: 2px solid var(--ink); border-radius: 6px 6px 3px 3px; background: var(--blue); }
+        .tk-day.today { color: var(--ink); }
+        .tk-day.today i { background: var(--yellow); }
+
+        /* lists */
+        .tk-courses { display: grid; gap: 14px; }
+        .tk-course summary { display: grid !important; grid-template-columns: minmax(0, 1fr) minmax(90px, 200px) auto auto; gap: 14px; align-items: center; }
+        .tk-course summary .n { font-weight: 700; white-space: nowrap; }
+        .tk-items { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 8px; margin: 0; padding: 0; list-style: none; }
+        .tk-items li { background: #fff; display: flex; gap: 10px; align-items: flex-start; padding: 9px 11px; border: 2px solid var(--line); border-radius: 12px; font-size: 15px; line-height: 1.35; }
+        .tk-items li.done { border-color: var(--ink); background: var(--green); }
+        .tk-items li.try { border-color: var(--ink); background: var(--yellow); }
+        .tk-items li .s { flex: none; min-width: 42px; font-weight: 700; }
+        .tk-next { margin: 0 0 12px; font-weight: 700; }
+        .tk-weak { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; counter-reset: w; }
+        .tk-weak li { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 12px 14px; border: 2px solid var(--ink); border-radius: 14px; background: #fff; }
+        .tk-weak li::before { counter-increment: w; content: counter(w); display: grid; place-items: center; width: 30px; height: 30px; border: 2px solid var(--ink); border-radius: 50%; background: var(--pink); font-weight: 700; }
+        .tk-weak small { display: block; color: var(--muted); font-size: 14px; }
+        .tk-hist { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+        .tk-hist li { display: flex; justify-content: space-between; gap: 12px; padding: 10px 12px; border-bottom: 1px dashed var(--line); font-size: 15px; }
+        .tk-hist time { flex: none; color: var(--muted); font-size: 14px; }
+
+        @media (max-width: 860px) {
+            .tk-grid4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .tk-grid2, .tk-target, .tk-charts, .tk-acc { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 520px) {
+            .tk-main { padding-top: 28px; gap: 28px; }
+            .tk-card { padding: 18px; }
+            .tk-big b { font-size: 52px; }
+            .tk-row { grid-template-columns: 78px minmax(0, 1fr); }
+            .tk-row .v { grid-column: 1 / -1; text-align: left; }
+            .tk-course summary { grid-template-columns: minmax(0, 1fr) auto auto; row-gap: 10px; }
+            .tk-course summary .hc-bar { grid-column: 1 / -1; grid-row: 2; }
+            .tk-items { grid-template-columns: 1fr; }
+            .tk-weak li { grid-template-columns: auto minmax(0, 1fr); }
+            .tk-weak li .hc-btn { grid-column: 1 / -1; }
+        }
+    </style>
+</head>
+<body class="hc">
+
+<header class="site-header site-header-overlay">
+    <div class="header-inner">
+        <a href="index.html" class="site-logo"><img src="images/tatsyafira-logo.png" alt="Tatsyafira"></a>
+        <nav class="site-nav" aria-label="Main navigation">
+            <a href="index.html#about">Tentang</a>
+            <a href="catatan.html">Catatan</a>
+            <a href="belajar.html">Belajar</a>
+            <a href="index.html#toko">Toko</a>
+        </nav>
+    </div>
+</header>
+
+<main id="main">
+    <section class="hc-hero">
+        <div class="hc-wrap">
+            <p class="hc-kicker">Circle of Hope · Tracker</p>
+            <h1 class="hc-h1">Tracker</h1>
+            <p class="hc-lead">Skor mock, bab yang sudah selesai, topik yang masih lemah, dan jam belajar minggu ini. Semuanya tercatat sendiri setiap kamu belajar di website ini.</p>
+        </div>
+    </section>
+
+    <nav class="hc-subnav" aria-label="Circle of Hope">
+        <div class="hc-wrap"><ul>
+            <li><a href="circleofhope.html">Circle of Hope</a></li>
+            <li><a href="peta-mimpi.html">Strategy</a></li>
+            <li><a href="trackerku.html" aria-current="page">Tracker</a></li>
+            <li><a href="peluang.html">Opportunities</a></li>
+            <li><a href="tantangan.html">Weekly Challenge</a></li>
+            <li><a href="tes-level.html">Tes level gratis</a></li>
+        </ul></div>
+    </nav>
+
+    <div class="hc-wrap tk-main">
+        <section class="hc-card tk-card tk-acc" id="tkAccount" aria-labelledby="tkAccTitle"></section>
+        <section class="tk-sec" id="tkTarget" aria-labelledby="tkTargetTitle"></section>
+        <section class="tk-sec hc-band" style="--band:var(--blue-pale)" id="tkWeek" aria-labelledby="tkWeekTitle"></section>
+        <section class="tk-sec" id="tkWeak" aria-labelledby="tkWeakTitle"></section>
+        <section class="tk-sec" id="tkCourses" aria-labelledby="tkCoursesTitle"></section>
+        <section class="tk-sec" id="tkHistory" aria-labelledby="tkHistTitle"></section>
+    </div>
+</main>
+
+<footer class="site-footer">
+    <div class="footer-inner">
+        <div class="footer-brand">
+            <img src="images/tatsyafira-logo.png" alt="Tatsyafira">
+            <p>Menulis. Mengajar. Bertumbuh.</p>
+        </div>
+        <div class="footer-links">
+            <a href="catatan.html">Catatan</a>
+            <a href="belajar.html">Belajar</a>
+            <a href="tantangan.html">Weekly Challenges</a>
+            <a href="peta-mimpi.html">Strategy</a>
+            <a href="trackerku.html">Tracker</a>
+            <a href="index.html#toko">Toko</a>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <span>© 2026 Tatsyafira</span>
+        <span>Made with curiosity.</span>
+    </div>
+</footer>
+
+<script src="hc-track.js" data-page="trackerku"></script>
+<script src="hc-catalog.js"></script>
+<script src="hope-data.js"></script>
+<script>
+(function () {
+    "use strict";
+    var C = window.HC_CATALOG, T = window.HCT;
+    function $(id) { return document.getElementById(id); }
+    function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+    function pct(a, b) { return b ? Math.round(a / b * 100) : 0; }
+    var MON = ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des"];
+    function dshort(s) { var d = new Date(s); return d.getDate() + " " + MON[d.getMonth()]; }
+    function band(x) { return x == null ? "–" : (Math.round(x * 2) / 2).toFixed(1); }
+    var SEC_NAME = { reading: "Reading", listening: "Listening", writing: "Writing", speaking: "Speaking" };
+    var PAGE_NAME = { "learn-12-tenses": "Learn 12 Tenses", "learn-conditional": "Learn Conditionals", "learn-subject-verb": "Learn Subject–Verb Agreement", "learn-preposition": "Learn Prepositions",
+        "learn-vocab": "Learn Vocab", "grammar-practice": "Grammar Practice", "grammar-test": "Grammar Test", "vocabulary-practice": "Vocabulary Practice", "vocabulary-test": "Vocabulary Test", "improv-speaking": "Improv Speaking", "tes-level": "Tes level", "ielts-mock-test": "IELTS Mock", "toefl-mock-test": "TOEFL Mock" };
+    var TOPIC_LINK = { "Tenses": "learn-12-tenses.html", "Conditionals": "learn-conditional.html", "Prepositions": "learn-preposition.html",
+        "Subject–Verb Agreement": "learn-subject-verb.html", "Subject-Verb Agreement": "learn-subject-verb.html", "Active–Passive Voice": "grammar-practice.html", "Active & Passive Voice": "grammar-practice.html", "Passive Voice": "grammar-practice.html" };
+
+    /* ---------------- account ---------------- */
+    // login lives in the shared header now; this card only nudges guests
+    function renderAccount() {
+        var el = $("tkAccount");
+        if (T.hasSession()) { el.style.display = "none"; return; }
+        el.style.display = "";
+        el.innerHTML = '<div><p class="hc-hand" style="margin:0 0 4px">belum masuk</p><h2 class="hc-h3" id="tkAccTitle">Progresmu baru tersimpan di perangkat ini</h2>' +
+            '<p class="hc-note" style="margin-top:6px">Masuk dengan email supaya tidak hilang dan bisa dibuka di HP atau laptop lain. Tanpa password.</p></div>' +
+            '<div class="tk-acc-actions"><button type="button" class="hc-btn" data-hc-login>Masuk / Daftar</button></div>';
+    }
+
+    /* ---------------- data helpers ---------------- */
+    function plan() { return T.read("tatsyafira_petamimpi_v1", null); }
+    function toeflBand(s) { return s >= 114 ? 6 : s >= 107 ? 5.5 : s >= 95 ? 5 : s >= 86 ? 4.5 : s >= 72 ? 4 : s >= 58 ? 3.5 : 3; }
+    function target() {
+        var p = plan(), m;
+        if (!p) return null;
+        var id = p.target || "", lbl = (p.out && (p.out.target + " " + p.out.test)) || "";
+        if ((m = id.match(/^ielts-([\d.]+)/)) || (p.goal !== "english" && p.goal !== "work" && (m = lbl.match(/IELTS\s*([\d.]+)/i)))) return { exam: "ielts", score: +m[1], label: "IELTS " + (+m[1]).toFixed(1) };
+        if ((m = id.match(/^toefl-(\d+)/)) || (p.goal !== "english" && p.goal !== "work" && (m = lbl.match(/TOEFL[^\d]*(\d{2,3})/i)))) return { exam: "toefl", score: toeflBand(+m[1]), label: "TOEFL iBT " + m[1] + " (≈ band " + toeflBand(+m[1]).toFixed(1) + ")" };
+        if (/IELTS/i.test(lbl)) return { exam: "ielts", score: 6.5, label: "IELTS 6.5", guess: true };
+        if (/TOEFL/i.test(lbl)) return { exam: "toefl", score: 4, label: "TOEFL ≈ band 4.0", guess: true };
+        return null;
+    }
+    function isDone(rec) {
+        if (rec == null) return false;
+        if (typeof rec === "number") return rec >= 0.6;
+        if (typeof rec !== "object") return !!rec;
+        return !!(rec.done || (typeof rec.best === "number" && rec.best >= 0.6) || Object.keys(rec).some(function (k) { return k !== "seen" && rec[k] === true; }));
+    }
+    function recPct(rec) { return typeof rec === "number" ? Math.round(rec * 100) : rec && typeof rec.best === "number" ? Math.round(rec.best * 100) : null; }
+
+    // all mock results (history + latest saved), per section
+    function mockPoints(exam) {
+        var E = C.exam[exam], snap = T.read(E.mockKey, {}), pts = {}, seen = {};
+        ["reading", "listening", "writing", "speaking"].forEach(function (s) { pts[s] = []; });
+        T.events().filter(function (e) { return e.kind === "mock" && e.page === exam + "-mock-test" && typeof e.score === "number"; }).forEach(function (e) {
+            var mid = e.detail && e.detail.mock, k = mid + "|" + e.item + "|" + ((e.detail && e.detail.date) || e.at.slice(0, 10)) + "|" + e.score;
+            if (seen[k] || !pts[e.item]) return; seen[k] = 1;
+            pts[e.item].push({ at: e.detail && e.detail.date && e.detail.date !== e.at.slice(0, 10) ? e.detail.date + "T12:00:00" : e.at, score: e.score, mock: mid });
+        });
+        Object.keys(snap).forEach(function (mid) {
+            Object.keys(snap[mid] || {}).forEach(function (s) {
+                var r = snap[mid][s];
+                if (!r || typeof r.band !== "number" || !pts[s]) return;
+                var k = mid + "|" + s + "|" + r.date + "|" + r.band;
+                if (seen[k]) return; seen[k] = 1;
+                pts[s].push({ at: r.date + "T12:00:00", score: r.band, mock: mid });
+            });
+        });
+        Object.keys(pts).forEach(function (s) { pts[s].sort(function (a, b) { return a.at < b.at ? -1 : 1; }); });
+        return pts;
+    }
+    function overall(exam, vals) {
+        if (vals.some(function (v) { return v == null; })) return null;
+        var m = vals.reduce(function (a, b) { return a + b; }, 0) / 4;
+        if (exam === "ielts") { var f = m - Math.floor(m); return Math.floor(m) + (f >= 0.75 ? 1 : f >= 0.25 ? 0.5 : 0); }
+        return Math.round(m * 2) / 2;
+    }
+
+    /* ---------------- target & scores ---------------- */
+    var examSel = null;
+    try { examSel = localStorage.getItem("hc_tk_exam"); } catch (e) {}
+    function renderTarget() {
+        var tg = target(), exam = examSel || (tg && tg.exam) || "ielts", E = C.exam[exam];
+        var goal = tg && tg.exam === exam ? tg.score : exam === "ielts" ? 6.5 : 4.5;
+        var pts = mockPoints(exam), secs = ["reading", "listening", "writing", "speaking"];
+        var latest = secs.map(function (s) { var p = pts[s]; return p.length ? p[p.length - 1].score : null; });
+        var ov = overall(exam, latest), anyMock = latest.some(function (x) { return x != null; });
+        var name = exam === "ielts" ? "IELTS" : "TOEFL";
+
+        var rows = secs.map(function (s, i) {
+            var v = latest[i], best = pts[s].reduce(function (a, p) { return Math.max(a, p.score); }, 0);
+            var gap = v == null ? null : Math.round((goal - v) * 2) / 2;
+            return '<li class="tk-row"><b>' + SEC_NAME[s] + '</b><div class="hc-bar" role="img" aria-label="' + SEC_NAME[s] + ": " + (v == null ? "belum ada skor" : band(v) + " dari target " + band(goal)) + '"><i style="width:' + (v == null ? 0 : pct(v, E.max)) + '%"></i><s style="left:' + pct(goal, E.max) + '%"></s></div>' +
+                '<span class="v">' + (v == null ? '<span class="hc-note">belum ada</span>' : band(v) + (gap <= 0 ? ' <span class="tk-ok">✓ sesuai target</span>' : ' <span class="tk-gap">−' + gap.toFixed(1) + "</span>")) +
+                (best && best > v ? '<br><small class="hc-note">terbaik ' + band(best) + "</small>" : "") + "</span></li>";
+        }).join("");
+
+        var lowest = null;
+        secs.forEach(function (s, i) { if (latest[i] != null && (lowest == null || latest[i] < latest[lowest])) lowest = i; });
+        var verdict = !anyMock ? "Belum ada mock test. Kerjakan satu mock lengkap untuk melihat posisimu sekarang."
+            : ov == null ? "Selesaikan keempat bagian dalam satu mock untuk mendapat skor overall."
+                : ov >= goal && latest[lowest] < goal ? "Overall sudah di target. Tapi " + SEC_NAME[secs[lowest]] + " masih " + band(latest[lowest]) + "; banyak kampus & beasiswa juga minta nilai minimum per bagian, jadi naikkan itu dulu."
+                    : ov >= goal ? "Kamu sudah di target! Jaga dengan 1 mock tiap 2 minggu."
+                    : "Kurang " + (goal - ov).toFixed(1) + " lagi. Fokus dulu di " + SEC_NAME[secs[lowest]] + ", bagian terendahmu.";
+
+        var charts = secs.map(function (s) { return '<div class="tk-chart"><h3>' + SEC_NAME[s] + '</h3><p class="sub">band per mock · garis putus = target ' + band(goal) + "</p>" + chart(pts[s], goal, E.max, name + " " + SEC_NAME[s]) + "</div>"; }).join("");
+        var tableRows = [];
+        secs.forEach(function (s) { pts[s].forEach(function (p) { tableRows.push([p.at, SEC_NAME[s], "Mock " + p.mock, band(p.score)]); }); });
+        tableRows.sort(function (a, b) { return a[0] < b[0] ? 1 : -1; });
+
+        $("tkTarget").innerHTML =
+            '<div class="tk-head"><div><p class="hc-kicker">Menuju target</p><h2 class="hc-h2" id="tkTargetTitle">' + name + ' <em>' + (tg && tg.exam === exam ? esc(tg.label.replace(/^(IELTS|TOEFL iBT)\s*/, "")) : "target " + band(goal)) + ".</em></h2></div>" +
+            '<div class="hc-chips" role="group" aria-label="Pilih tes"><button type="button" class="hc-chip" data-ex="ielts" aria-pressed="' + (exam === "ielts") + '">IELTS</button><button type="button" class="hc-chip" data-ex="toefl" aria-pressed="' + (exam === "toefl") + '">TOEFL</button></div></div>' +
+            (!tg ? '<p class="hc-note" style="margin:0">Belum ada target dari Strategy, jadi Tracker memakai ' + name + " " + band(goal) + '. <a href="peta-mimpi.html">Atur targetmu di Strategy →</a></p>' : tg.exam !== exam ? '<p class="hc-note" style="margin:0">Target Strategy: ' + esc(tg.label) + ". Di sini dipakai " + name + " " + band(goal) + " sebagai patokan.</p>" : "") +
+            '<div class="tk-target"><div class="hc-card hc-card--blue tk-card"><p style="font-weight:700">Perkiraan skor overall sekarang</p>' +
+            '<div class="tk-big"><b>' + (ov == null ? "–" : band(ov)) + "</b><span>target " + band(goal) + "</span></div>" +
+            "<p>" + esc(verdict) + '</p><div class="pm-actions" style="display:flex;flex-wrap:wrap;gap:10px;margin-top:16px"><a class="hc-btn hc-btn--sm" href="' + exam + '-mock-test.html">Kerjakan mock →</a>' +
+            (lowest != null ? '<a class="hc-btn hc-btn--light hc-btn--sm" href="' + exam + "-" + secs[lowest] + '.html">Latihan ' + SEC_NAME[secs[lowest]] + "</a>" : "") + "</div></div>" +
+            '<ul class="tk-rows" aria-label="Skor terakhir per bagian">' + rows + "</ul></div>" +
+            '<div class="tk-charts">' + charts + "</div>" +
+            (tableRows.length ? '<details class="hc-more"><summary>Lihat semua skor mock sebagai tabel</summary><div><table class="tk-table"><thead><tr><th>Tanggal</th><th>Bagian</th><th>Mock</th><th>Band</th></tr></thead><tbody>' +
+                tableRows.map(function (r) { return "<tr><td>" + dshort(r[0]) + "</td><td>" + r[1] + "</td><td>" + esc(r[2]) + "</td><td>" + r[3] + "</td></tr>"; }).join("") + "</tbody></table></div></details>" : "");
+
+        $("tkTarget").querySelectorAll("[data-ex]").forEach(function (b) {
+            b.onclick = function () { examSel = b.dataset.ex; try { localStorage.setItem("hc_tk_exam", examSel); } catch (e) {} renderTarget(); renderWeak(); renderCourses(); };
+        });
+        bindCharts($("tkTarget"));
+    }
+
+    // single-series line chart with a dashed target line
+    function chart(points, goal, max, label) {
+        if (!points.length) return '<div class="tk-empty">Belum ada skor. Kerjakan bagian ini di mock test.</div>';
+        var W = 320, H = 150, L = 30, R = 12, Tp = 14, B = 26;
+        var lo = Math.max(0, Math.floor(Math.min(goal, points.reduce(function (a, p) { return Math.min(a, p.score); }, max)) - 1));
+        var hi = Math.min(max, Math.ceil(Math.max(goal, points.reduce(function (a, p) { return Math.max(a, p.score); }, 0)) + 0.5));
+        if (hi - lo < 2) lo = Math.max(0, hi - 2);
+        function x(i) { return points.length === 1 ? L + (W - L - R) / 2 : L + i * (W - L - R) / (points.length - 1); }
+        function y(v) { return Tp + (hi - v) * (H - Tp - B) / (hi - lo); }
+        var grid = "", step = hi - lo > 4 ? 1 : 0.5;
+        for (var v = lo; v <= hi + 1e-9; v += step) grid += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + y(v) + '" y2="' + y(v) + '" stroke="#e5e1db" stroke-width="1"/>' + (v % 1 === 0 ? '<text x="' + (L - 8) + '" y="' + (y(v) + 4) + '" text-anchor="end">' + v + "</text>" : "");
+        var path = points.map(function (p, i) { return (i ? "L" : "M") + x(i).toFixed(1) + " " + y(p.score).toFixed(1); }).join(" ");
+        var dots = points.map(function (p, i) {
+            var t = dshort(p.at) + " · Mock " + p.mock + " · band " + band(p.score);
+            return '<circle cx="' + x(i).toFixed(1) + '" cy="' + y(p.score).toFixed(1) + '" r="5.5" fill="#2f6fc4" stroke="#fff" stroke-width="2" tabindex="0" role="img" aria-label="' + esc(t) + '" data-tip="' + esc(t) + '"/>';
+        }).join("");
+        var xl = '<text x="' + x(0) + '" y="' + (H - 6) + '" text-anchor="' + (points.length === 1 ? "middle" : "start") + '">' + dshort(points[0].at) + "</text>" +
+            (points.length > 1 ? '<text x="' + x(points.length - 1) + '" y="' + (H - 6) + '" text-anchor="end">' + dshort(points[points.length - 1].at) + "</text>" : "");
+        return '<svg viewBox="0 0 ' + W + " " + H + '" role="group" aria-label="' + esc(label) + ": " + points.length + " skor, terakhir " + band(points[points.length - 1].score) + '">' + grid +
+            '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + y(goal) + '" y2="' + y(goal) + '" stroke="#171717" stroke-width="2" stroke-dasharray="6 5"/>' +
+            '<path d="' + path + '" fill="none" stroke="#2f6fc4" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>' + dots + xl + "</svg>";
+    }
+    function bindCharts(root) {
+        root.querySelectorAll(".tk-chart").forEach(function (box) {
+            var tip = null;
+            function show(c) {
+                if (!tip) { tip = document.createElement("div"); tip.className = "tk-tip"; tip.setAttribute("aria-hidden", "true"); box.appendChild(tip); }
+                var r = c.getBoundingClientRect(), b = box.getBoundingClientRect();
+                tip.textContent = c.dataset.tip; tip.hidden = false;
+                var left = r.left + r.width / 2 - b.left;
+                tip.style.left = Math.max(tip.offsetWidth / 2 + 4, Math.min(b.width - tip.offsetWidth / 2 - 4, left)) + "px";
+                tip.style.top = (r.top - b.top) + "px";
+            }
+            function hide() { if (tip) tip.hidden = true; }
+            box.querySelectorAll("circle[data-tip]").forEach(function (c) {
+                c.addEventListener("pointerenter", function () { show(c); });
+                c.addEventListener("pointerleave", hide);
+                c.addEventListener("focus", function () { show(c); });
+                c.addEventListener("blur", hide);
+                c.addEventListener("click", function () { show(c); });
+            });
+        });
+    }
+
+    /* ---------------- this week ---------------- */
+    function renderWeek() {
+        var p = plan(), hoursGoal = (p && p.hours) || 6;
+        var ws = T.weekStart(), days = [], secs = T.studySeconds(T.day(ws));
+        for (var i = 0; i < 7; i++) { var d = new Date(ws); d.setDate(d.getDate() + i); days.push(T.day(d)); }
+        var mins = days.map(function (d) { return Math.round((secs[d] || 0) / 60); });
+        var total = mins.reduce(function (a, b) { return a + b; }, 0), maxM = Math.max(30, Math.max.apply(null, mins));
+        var today = T.day();
+
+        // weekly streak: weeks in a row with any study
+        var all = T.studySeconds(), active = {};
+        Object.keys(all).forEach(function (d) { if (all[d] >= 60) active[T.day(T.weekStart(new Date(d + "T12:00:00")))] = 1; });
+        T.events().forEach(function (e) { active[T.day(T.weekStart(new Date(e.at)))] = 1; });
+        var streak = 0, w = new Date(ws);
+        if (!active[T.day(w)]) w.setDate(w.getDate() - 7);
+        while (active[T.day(w)]) { streak++; w.setDate(w.getDate() - 7); }
+
+        var evWeek = T.events().filter(function (e) { return Date.parse(e.at) >= +ws; });
+        var lessons = evWeek.filter(function (e) { return e.kind === "lesson" || e.kind === "vocab"; }).length;
+        var practice = evWeek.filter(function (e) { return e.kind === "practice" || e.kind === "test" || e.kind === "writing" || e.kind === "speaking" || e.kind === "challenge"; }).length;
+        var mocks = evWeek.filter(function (e) { return e.kind === "mock"; }).length;
+
+        // missions from Strategy
+        var mis = "";
+        if (p && p.out && p.out.focus && window.HC) {
+            var list = HC.missions(p.out.focus, p.hours), wk = ws.getFullYear() + "-" + (ws.getMonth() + 1) + "-" + ws.getDate();
+            var manual = p.checks && p.checks.week === wk ? p.checks.done : [];
+            var doneN = 0;
+            mis = list.map(function (m, i) {
+                var a = T.missionAuto(m), done = manual.indexOf(i) >= 0 || !!(a && a.done);
+                if (done) doneN++;
+                return '<li class="hc-mission' + (done ? " done" : "") + '"><span aria-hidden="true" style="font-size:20px;line-height:1">' + (done ? "✅" : "⬜") + '</span><div><span class="t" style="font-weight:600">' + esc(m.t) + '</span><span class="sr-only">' + (done ? " (selesai)" : " (belum)") + '</span><span class="meta">' +
+                    (a ? '<span class="hc-tag hc-tag--auto">' + (a.done ? "✓ tercatat otomatis" : a.have + "/" + a.need + " · tercatat otomatis") + "</span>" : '<span class="hc-tag">centang di Strategy</span>') +
+                    (m.link && !done ? ' <a href="' + m.link + '">Buka →</a>' : "") + "</span></div></li>";
+            }).join("");
+            mis = '<div class="hc-card tk-card"><div class="tk-head"><h3 class="hc-h3">Target minggu ini</h3><span class="hc-tag">' + doneN + "/" + list.length + ' selesai</span></div><ul class="hc-missions" style="margin-top:14px">' + mis + "</ul></div>";
+        } else {
+            mis = '<div class="hc-card hc-card--yellow tk-card"><h3 class="hc-h3">Belum ada target mingguan</h3><p style="margin:8px 0 16px">Buat Strategy dulu: pilih targetmu, lalu Tracker menunjukkan target tiap minggu dan mencentangnya sendiri saat kamu selesai.</p><a class="hc-btn hc-btn--sm" href="peta-mimpi.html">Buat Strategy →</a></div>';
+        }
+
+        $("tkWeek").innerHTML =
+            '<div class="tk-head"><div><p class="hc-kicker">Minggu ini · ' + dshort(ws) + " – " + dshort(days[6] + "T12:00:00") + '</p><h2 class="hc-h2" id="tkWeekTitle">Waktu <em>belajarmu.</em></h2></div>' +
+            (streak ? '<span class="hc-tag" style="font-size:15px">🔥 ' + streak + " minggu berturut-turut</span>" : "") + "</div>" +
+            '<div class="tk-grid4 hc-rainbow">' +
+            '<div class="hc-stat"><b>' + (total >= 60 ? Math.floor(total / 60) + " j " + (total % 60) + " m" : total + " m") + "</b>dari target " + hoursGoal + " jam</div>" +
+            '<div class="hc-stat"><b>' + lessons + "</b>hari belajar bab</div>" +
+            '<div class="hc-stat"><b>' + practice + "</b>latihan & tes</div>" +
+            '<div class="hc-stat"><b>' + mocks + "</b>bagian mock</div></div>" +
+            '<div class="tk-grid2"><div class="hc-card tk-card"><h3 class="hc-h3">Menit per hari</h3>' +
+            '<div class="hc-bar" style="margin-top:12px" role="img" aria-label="' + total + " dari " + hoursGoal * 60 + ' menit target minggu ini"><i style="width:' + Math.min(100, pct(total, hoursGoal * 60)) + '%"></i></div>' +
+            '<p class="hc-note" style="margin-top:6px">' + pct(total, hoursGoal * 60) + "% dari target mingguan" + (p && p.hours ? " di Strategy" : " (atur di Strategy)") + "</p>" +
+            '<div class="tk-week">' + days.map(function (d, i) {
+                return '<div class="tk-day' + (d === today ? " today" : "") + '" title="' + mins[i] + ' menit"><i style="height:' + Math.max(2, Math.round(mins[i] / maxM * 100)) + '%"></i><span>' + ["Sen", "Sel", "Rab", "Kam", "Jum", "Sab", "Min"][i] + '<span class="sr-only">: ' + mins[i] + " menit</span></span></div>";
+            }).join("") + "</div>" +
+            '<p class="hc-note" style="margin-top:10px">Dihitung dari waktu aktif di halaman belajar website ini (bukan saat layar diam).</p></div>' + mis + "</div>";
+    }
+
+    /* ---------------- weakest topics ---------------- */
+    function renderWeak() {
+        var out = {}, tg = target(), exam = examSel || (tg && tg.exam) || "ielts";
+        function add(name, p, src, link, label) { if (p == null || p >= 70) return; if (!out[name] || out[name].p > p) out[name] = { name: name, p: p, src: src, link: link, label: label }; }
+        var lv = T.read("tatsyafira_level_v1", null);
+        if (lv && lv.topics) Object.keys(lv.topics).forEach(function (k) { add(k, lv.topics[k], "Tes level " + dshort(lv.date), TOPIC_LINK[k] || "grammar-practice.html", "Pelajari"); });
+        var gp = T.read("hc_gp_v1", null);
+        if (gp && gp.last && gp.last.cats) Object.keys(gp.last.cats).forEach(function (k) { var c = gp.last.cats[k]; add(k.replace("Active–Passive Voice", "Active & Passive Voice"), pct(c[0], c[1]), "Grammar Practice " + dshort(gp.last.date) + " · " + c[0] + "/" + c[1] + " benar", TOPIC_LINK[k] || "grammar-practice.html", "Pelajari"); });
+        var tsts = T.read("hc_tests_v1", {});
+        ["grammar-test", "vocabulary-practice", "vocabulary-test"].forEach(function (pg) {
+            var t = tsts[pg], vocab = /vocab/.test(pg);
+            if (!t || !t.last || !t.last.cats) return;
+            Object.keys(t.last.cats).forEach(function (k) {
+                var c = t.last.cats[k], name = vocab ? "Vocab · " + k : k.replace("Subject-Verb", "Subject–Verb").replace(/^Passive Voice$/, "Active & Passive Voice");
+                var words = vocab && c[2] && c[2].length ? " · ulangi: " + c[2].slice(0, 4).join(", ") : "";
+                add(name, pct(c[0], c[1]), PAGE_NAME[pg] + " " + dshort(t.last.date) + " · " + c[0] + "/" + c[1] + " benar" + words, vocab ? "vocabulary-practice.html" : TOPIC_LINK[k] || "grammar-practice.html", vocab ? "Latihan" : "Pelajari");
+            });
+        });
+        C.exam[exam].sections.forEach(function (s) {
+            var prog = T.read(s.key, {});
+            s.items.forEach(function (it) { if (it.np) return; var p = recPct(prog[it.id]); if (p != null && p < 60) add(SEC_NAME[s.section] + " · " + it.t, p, exam.toUpperCase() + " " + SEC_NAME[s.section] + " · nilai terbaik " + p + "%", s.id + ".html", "Ulangi"); });
+        });
+        var pts = mockPoints(exam), goal = tg && tg.exam === exam ? tg.score : exam === "ielts" ? 6.5 : 4.5;
+        Object.keys(pts).forEach(function (s) { var p = pts[s]; if (!p.length) return; var v = p[p.length - 1].score; if (goal - v >= 0.5) add(exam.toUpperCase() + " " + SEC_NAME[s], Math.round(v / goal * 100), "Mock terakhir band " + band(v) + " · target " + band(goal), exam + "-" + s + ".html", "Latihan"); });
+        var list = Object.keys(out).map(function (k) { return out[k]; }).sort(function (a, b) { return a.p - b.p; }).slice(0, 6);
+        $("tkWeak").innerHTML = '<div class="tk-head"><div><p class="hc-kicker">Fokus berikutnya</p><h2 class="hc-h2" id="tkWeakTitle">Topik yang <em>masih lemah.</em></h2></div></div>' +
+            (list.length ? '<ol class="tk-weak">' + list.map(function (w) {
+                return '<li><div><b>' + esc(w.name) + " · " + w.p + "%</b><small>" + esc(w.src) + '</small></div><a class="hc-btn hc-btn--light hc-btn--sm" href="' + w.link + '">' + w.label + " →</a></li>";
+            }).join("") + "</ol>" :
+                '<div class="tk-empty">Belum ada topik lemah yang tercatat. Kerjakan <a href="tes-level.html">tes level gratis</a> atau <a href="grammar-practice.html">Grammar Practice</a> supaya Tracker tahu bagian mana yang perlu diperkuat.</div>');
+    }
+
+    /* ---------------- done vs not yet ---------------- */
+    function course(title, done, total, sub, inner, open) {
+        return '<details class="hc-more tk-course"' + (open ? " open" : "") + '><summary><span><b>' + esc(title) + "</b>" + (sub ? '<br><small class="hc-note">' + sub + "</small>" : "") + "</span>" +
+            '<span class="hc-bar" role="img" aria-label="' + done + " dari " + total + '"><i style="width:' + pct(done, total) + '%"></i></span><span class="n">' + done + "/" + total + "</span></summary><div>" + inner + "</div></details>";
+    }
+    function items(list) { return '<ul class="tk-items">' + list.map(function (x) { return '<li class="' + x.c + '"><span class="s">' + x.s + "</span><span>" + esc(x.t) + "</span></li>"; }).join("") + "</ul>"; }
+    function renderCourses() {
+        var tg = target(), exam = examSel || (tg && tg.exam) || "ielts", h = "";
+        var E = C.exam[exam];
+        E.sections.forEach(function (s) {
+            var prog = T.read(s.key, {}), list = [], done = 0, n = 0, next = null;
+            s.items.forEach(function (it) {
+                if (it.np) return;
+                n++;
+                var r = prog[it.id], ok = isDone(r), p = recPct(r);
+                if (ok) done++; else if (!next) next = it.t;
+                list.push({ c: ok ? "done" : r != null ? "try" : "", s: ok ? "✓" + (p != null ? " " + p + "%" : "") : p != null ? p + "%" : r != null ? "…" : "belum", t: it.t });
+            });
+            h += course(exam.toUpperCase() + " " + SEC_NAME[s.section], done, n, next ? "Berikutnya: " + esc(next) : "Semua latihan selesai ✦",
+                (next ? '<p class="tk-next"><a href="' + s.id + '.html">Lanjut ke ' + esc(next) + " →</a></p>" : "") + items(list));
+        });
+        var snap = T.read(E.mockKey, {}), mlist = [], mdone = 0;
+        for (var i = 1; i <= E.mocks; i++) {
+            var r = snap[i] || snap[String(i)] || {}, k = ["reading", "listening", "writing", "speaking"].filter(function (x) { return r[x]; }).length;
+            if (k === 4) mdone++;
+            mlist.push({ c: k === 4 ? "done" : k ? "try" : "", s: k === 4 ? "✓" : k ? k + "/4" : "belum", t: "Mock Test " + i });
+        }
+        h += course(exam.toUpperCase() + " Mock Tests", mdone, E.mocks, "Satu mock = 4 bagian", items(mlist));
+
+        var learn = "";
+        C.learn.forEach(function (L) {
+            var v = T.read(L.key, null), list = [], done = 0, total = L.items ? L.items.length : L.total, next = null, extra = "";
+            if (L.type === "array") { var arr = Array.isArray(v) ? v : []; L.items.forEach(function (t, i) { var ok = arr[i] === true; if (ok) done++; else if (!next) next = t; list.push({ c: ok ? "done" : "", s: ok ? "✓" : "belum", t: t }); }); }
+            if (L.type === "count") { var c = +v || 0; L.items.forEach(function (t, i) { var ok = i < c; if (ok) done++; else if (!next) next = t; list.push({ c: ok ? "done" : "", s: ok ? "✓" : "belum", t: t }); }); }
+            if (L.type === "prep") {
+                var d = (v && v.done) || {};
+                L.items.forEach(function (t, i) { var q = d[i + 1]; if (q === 1) done++; else if (!next) next = t; list.push({ c: q === 1 ? "done" : q === 0 ? "try" : "", s: q === 1 ? "✓" : q === 0 ? "ulang" : "belum", t: t }); });
+                if (v && v.typed) extra = '<p class="hc-note">Final practice: terbaik ' + v.typed.best + "/" + v.typed.max + ".</p>";
+            }
+            if (L.type === "set") {
+                done = Array.isArray(v) ? v.length : 0;
+                learn += course(L.name, done, total, done ? "Kata yang sudah kamu tandai \"learned\"" : "Belum ada kata yang ditandai", '<p class="tk-next"><a href="' + L.id + '.html">Buka Learn Vocab →</a></p>');
+                return;
+            }
+            learn += course(L.name, done, total, next ? "Berikutnya: " + esc(next) : "Semua bab selesai ✦", (next ? '<p class="tk-next"><a href="' + L.id + '.html">Lanjut ke ' + esc(next) + " →</a></p>" : "") + extra + items(list));
+        });
+        var gp = T.read("hc_gp_v1", null), lv = T.read("tatsyafira_level_v1", null);
+        function card(title, body, link, btn) { return '<div class="hc-card tk-card"><h3 class="hc-h3">' + title + "</h3>" + body + '<a class="hc-btn hc-btn--light hc-btn--sm" style="margin-top:14px" href="' + link + '">' + btn + " →</a></div>"; }
+        function scoreCard(title, rec, link, fresh) {
+            return card(title, rec && rec.last ? "<p>Terakhir <b>" + rec.last.score + "/" + rec.last.max + "</b> (" + dshort(rec.last.date) + ") · terbaik " + rec.best + " · " + rec.attempts + "× dikerjakan.</p>" : "<p>Belum pernah. " + fresh + "</p>", link, rec ? "Kerjakan lagi" : "Mulai");
+        }
+        var tsts = T.read("hc_tests_v1", {}), sp = T.read("hc_speak_v1", null), spN = sp && sp.done ? Object.keys(sp.done).length : 0;
+        var tests = '<h3 class="hc-h3" style="margin-top:10px">Tes & latihan</h3><div class="tk-grid2 hc-rainbow">' +
+            card("Tes level", lv ? "<p><b>" + esc(lv.level) + " · " + esc(lv.name) + "</b> (" + lv.score + "/" + lv.total + ") pada " + dshort(lv.date) + '.</p><p class="hc-note" style="margin-top:6px">' + ((Date.now() - Date.parse(lv.date)) / 864e5 > 30 ? "Sudah lebih dari sebulan. Saatnya tes ulang untuk melihat kemajuanmu." : "Tes ulang tiap akhir bulan supaya rencanamu tetap akurat.") + "</p>" : "<p>Belum pernah. 20 soal, ±10 menit.</p>", "tes-level.html", lv ? "Tes ulang" : "Mulai tes level") +
+            scoreCard("Grammar Practice", gp, "grammar-practice.html", "40 soal campuran.") +
+            scoreCard("Grammar Test", tsts["grammar-test"], "grammar-test.html", "50 soal: tenses, conditionals, passive, prepositions.") +
+            scoreCard("Vocabulary Practice", tsts["vocabulary-practice"], "vocabulary-practice.html", "40 soal kosakata akademik.") +
+            scoreCard("Vocabulary Test", tsts["vocabulary-test"], "vocabulary-test.html", "50 soal kosakata akademik.") +
+            card("Improv Speaking", spN ? "<p><b>" + spN + (sp.total ? "/" + sp.total : "") + "</b> pertanyaan sudah kamu jawab sampai timer habis. Terakhir " + dshort(sp.last) + ".</p>" : "<p>Belum ada. Putar roda, jawab pertanyaannya, biarkan timer habis.</p>", "improv-speaking.html", spN ? "Latihan lagi" : "Mulai") +
+            "</div>";
+
+        $("tkCourses").innerHTML = '<div class="tk-head"><div><p class="hc-kicker">Sudah & belum</p><h2 class="hc-h2" id="tkCoursesTitle">Checklist <em>belajarmu.</em></h2></div><p class="hc-note">Ketuk untuk melihat daftarnya.</p></div>' +
+            '<h3 class="hc-h3">' + exam.toUpperCase() + ' <span class="hc-note" style="font:500 15px var(--sans)">(Full Access)</span></h3><div class="tk-courses hc-rainbow">' + h + "</div>" +
+            '<h3 class="hc-h3" style="margin-top:10px">Grammar & vocab</h3><div class="tk-courses hc-rainbow">' + learn + "</div>" + tests;
+    }
+
+    /* ---------------- history ---------------- */
+    function describe(e) {
+        var where = PAGE_NAME[e.page] || (e.page || "").replace(/-/g, " ").replace(/\b(ielts|toefl)\b/g, function (m) { return m.toUpperCase(); }).replace(/\b\w/g, function (m) { return m.toUpperCase(); });
+        if (e.kind === "mock") return where + " " + (e.detail && e.detail.mock) + " · " + SEC_NAME[e.item] + " band " + band(e.score);
+        if (e.kind === "lesson") return where + " · " + e.score + (e.max ? "/" + e.max : "") + " bab selesai";
+        if (e.kind === "vocab") return "Learn Vocab · " + e.score + " kata dipelajari";
+        if (e.kind === "level") return "Tes level · " + (e.detail && e.detail.level) + " " + (e.item || "") + " (" + e.score + "/" + e.max + ")";
+        if (e.kind === "speaking" && e.page === "improv-speaking") return "Improv Speaking · pertanyaan #" + e.item + " dijawab";
+        if (e.kind === "test") return where + " · " + e.score + "/" + e.max + " benar";
+        if (e.kind === "challenge") return "Weekly Challenge " + ({ grammar: "Grammar", vocab: "Vocab", writing: "Writing" }[e.item] || "") + " · " + (e.item === "writing" ? "skor " + e.score : e.score + "/" + e.max + " benar") + (e.detail && e.detail.rank ? " · #" + e.detail.rank : "");
+        var title = e.item;
+        C.exam.ielts.sections.concat(C.exam.toefl.sections).forEach(function (s) { if (s.id === e.page) s.items.forEach(function (it) { if (it.id === e.item) title = it.t; }); });
+        return where + " · " + title + (e.score != null ? " · " + e.score + "%" : e.detail && e.detail.done ? " · selesai ✓" : "");
+    }
+    function renderHistory() {
+        var ev = T.events().slice().sort(function (a, b) { return a.at < b.at ? 1 : -1; }).slice(0, 12);
+        $("tkHistory").innerHTML = '<div class="tk-head"><div><p class="hc-kicker">Terbaru</p><h2 class="hc-h2" id="tkHistTitle">Yang baru <em>kamu kerjakan.</em></h2></div></div>' +
+            (ev.length ? '<ul class="tk-hist">' + ev.map(function (e) { return "<li><span>" + esc(describe(e)) + '</span><time datetime="' + esc(e.at) + '">' + dshort(e.at) + "</time></li>"; }).join("") + "</ul>" +
+                '<p class="hc-note">Riwayat mulai tercatat sejak Tracker aktif. Progres lama (bab yang sudah selesai, skor terbaik) tetap terhitung di checklist.</p>'
+                : '<div class="tk-empty">Belum ada riwayat. Mulai dari <a href="belajar.html">halaman Belajar</a>, nanti semuanya muncul di sini.</div>');
+    }
+
+    function render() { renderTarget(); renderWeek(); renderWeak(); renderCourses(); renderHistory(); }
+
+    renderAccount();
+    render();
+    T.onChange(function () { renderAccount(); render(); });
+    if (T.hasSession()) T.sync().then(function () { render(); });
+})();
+</script>
+</body>
+</html>

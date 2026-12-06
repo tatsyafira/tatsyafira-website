@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Opportunities — Circle of Hope · Tatsyafira</title>
+    <meta name="description" content="Beasiswa, exchange, dan festival pemuda yang sering tidak diketahui: status, deadline, dan link resminya. Pilih satu, jadikan target di Strategy.">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Tatsyafira">
+    <meta property="og:title" content="Opportunities — Circle of Hope">
+    <meta property="og:description" content="21 beasiswa, exchange, dan program pemuda dengan status dan deadline terbaru.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="hope-circle.css">
+    <style>
+        .op-main { padding: 44px 0 90px; }
+        .op-filters { display: grid; gap: 16px; margin-bottom: 22px; }
+        .op-filters fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
+        .op-filters legend { margin-bottom: 10px; padding: 0; font-weight: 700; }
+        .op-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin: 6px 0 22px; }
+        .op-bar p { margin: 0; font-weight: 700; }
+        .op-bar label { display: inline-flex; align-items: center; gap: 10px; font-weight: 700; }
+        .op-bar select { min-height: 44px; padding: 0 12px; border: 2px solid var(--ink); border-radius: 12px; background: #fff; color: var(--ink); font: 600 15px var(--sans); }
+        .op-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 22px; margin: 0; padding: 0; list-style: none; }
+        .op-card { display: flex; flex-direction: column; height: 100%; padding: 22px; }
+        .op-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+        .op-dest { color: var(--muted); font-size: 14px; font-weight: 700; }
+        .op-card h2 { margin: 14px 0 4px; font: 600 23px/1.2 var(--serif); }
+        .op-kind { margin: 0 0 12px; color: var(--muted); font-size: 15px; }
+        .op-when { margin: 0 0 18px; padding: 10px 12px; border: 2px dashed var(--line); border-radius: 12px; font-size: 15px; font-weight: 700; }
+        .op-when.soon { border-style: solid; border-color: var(--rose-ink); color: var(--rose-ink); }
+        .op-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: auto; }
+        .op-empty { padding: 24px; border: 2px dashed var(--ink); border-radius: 20px; background: #fff; text-align: center; }
+        .op-foot { margin-top: 36px; }
+        @media (max-width: 760px) {
+            .op-main { padding: 30px 0 70px; }
+            .op-grid { grid-template-columns: 1fr; gap: 16px; }
+            .op-actions .hc-btn { flex: 1 1 auto; }
+            .op-filters .hc-chips { flex-wrap: nowrap; overflow-x: auto; padding: 2px 2px 8px; margin: 0 -16px; padding-left: 16px; padding-right: 16px; scrollbar-width: none; }
+            .op-filters .hc-chips::-webkit-scrollbar { display: none; }
+            .op-filters .hc-chip { flex: none; }
+        }
+    </style>
+</head>
+<body class="hc">
+
+<header class="site-header site-header-overlay">
+    <div class="header-inner">
+        <a href="index.html" class="site-logo"><img src="images/tatsyafira-logo.png" alt="Tatsyafira"></a>
+        <nav class="site-nav" aria-label="Main navigation">
+            <a href="index.html#about">Tentang</a>
+            <a href="catatan.html">Catatan</a>
+            <a href="belajar.html">Belajar</a>
+            <a href="index.html#toko">Toko</a>
+        </nav>
+    </div>
+</header>
+
+<main id="main">
+    <section class="hc-hero">
+        <div class="hc-wrap">
+            <p class="hc-kicker">Circle of Hope · Opportunities</p>
+            <h1 class="hc-h1">Opportunities</h1>
+            <p class="hc-lead">Beasiswa, exchange, dan program yang lagi buka, lengkap dengan status dan deadline-nya. Pilih satu, lalu jadikan target di Strategy supaya langsung dapat rencananya.</p>
+            <p class="hc-hand" style="margin:16px 0 0;transform:rotate(-2deg)" id="opChecked"></p>
+        </div>
+    </section>
+
+    <nav class="hc-subnav" aria-label="Circle of Hope">
+        <div class="hc-wrap"><ul>
+            <li><a href="circleofhope.html">Circle of Hope</a></li>
+            <li><a href="peta-mimpi.html">Strategy</a></li>
+            <li><a href="trackerku.html">Tracker</a></li>
+            <li><a href="peluang.html" aria-current="page">Opportunities</a></li>
+            <li><a href="tantangan.html">Weekly Challenge</a></li>
+            <li><a href="tes-level.html">Tes level gratis</a></li>
+        </ul></div>
+    </nav>
+
+    <section class="op-main">
+        <div class="hc-wrap">
+            <div class="op-filters">
+                <fieldset><legend>Status</legend><div class="hc-chips" id="opStatus"></div></fieldset>
+                <fieldset><legend>Jenis</legend><div class="hc-chips" id="opType"></div></fieldset>
+            </div>
+            <div class="op-bar">
+                <p id="opCount" aria-live="polite"></p>
+                <label for="opSort">Urutkan
+                    <select id="opSort"><option value="deadline">Deadline terdekat</option><option value="status">Yang sedang buka dulu</option><option value="name">Nama A–Z</option></select>
+                </label>
+            </div>
+            <ul class="op-grid" id="opList"></ul>
+            <p class="hc-note op-foot">Tanggal berubah setiap tahun. Status di halaman ini dicek manual oleh tim Tatsyafira; selalu konfirmasi di situs resmi sebelum mendaftar. Ada peluang yang belum masuk? Kirim DM ke @tatsyafira.</p>
+        </div>
+    </section>
+</main>
+
+<footer class="site-footer">
+    <div class="footer-inner">
+        <div class="footer-brand">
+            <img src="images/tatsyafira-logo.png" alt="Tatsyafira">
+            <p>Menulis. Mengajar. Bertumbuh.</p>
+        </div>
+        <div class="footer-links">
+            <a href="catatan.html">Catatan</a>
+            <a href="belajar.html">Belajar</a>
+            <a href="tantangan.html">Weekly Challenges</a>
+            <a href="peta-mimpi.html">Strategy</a>
+            <a href="trackerku.html">Tracker</a>
+            <a href="index.html#toko">Toko</a>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <span>© 2026 Tatsyafira</span>
+        <span>Made with curiosity.</span>
+    </div>
+</footer>
+
+<script src="hope-data.js"></script>
+<script>
+(function () {
+    "use strict";
+    var LS = "tatsyafira_peluang_v1";
+    var STATUS = [["Semua", "Semua status"], ["Buka", "● Buka"], ["Segera", "🔜 Segera"], ["Cek", "? Cek"], ["Pantau", "👁 Pantau"], ["Tutup", "✕ Tutup"], ["Jeda", "‖ Jeda"]];
+    var TINT = { S1: "var(--blue-soft)", S2: "var(--yellow)", Exchange: "var(--lilac)", Pendek: "var(--pink)", SMA: "var(--green)" };
+    var SYM = { Buka: "●", Segera: "🔜", Cek: "?", Pantau: "👁", Tutup: "✕", Jeda: "‖" };
+    var TYPES = [["Semua", "Semua jenis"], ["S1", "S1"], ["S2", "S2 / S3"], ["Exchange", "Exchange"], ["Pendek", "Program pendek"], ["SMA", "SMA"]];
+    var ORDER = { Buka: 0, Segera: 1, Cek: 2, Pantau: 3, Tutup: 4, Jeda: 5 };
+    var st = { status: "Semua", type: "Semua", sort: "deadline" };
+    try { var saved = JSON.parse(localStorage.getItem(LS)); if (saved) st = Object.assign(st, saved); } catch (e) {}
+    function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+    document.getElementById("opChecked").textContent = "dicek terakhir " + HC.OPP_CHECKED + " ✦";
+
+    function chips(el, list, key) {
+        el.innerHTML = list.map(function (c) { return '<button type="button" class="hc-chip" aria-pressed="' + (st[key] === c[0]) + '" data-v="' + c[0] + '">' + esc(c[1]) + "</button>"; }).join("");
+        el.onclick = function (e) {
+            var b = e.target.closest(".hc-chip"); if (!b) return;
+            st[key] = b.dataset.v; persist(); chips(el, list, key); render();
+        };
+    }
+    function persist() { try { localStorage.setItem(LS, JSON.stringify(st)); } catch (e) {} }
+
+    function render() {
+        var today = new Date(); today.setHours(0, 0, 0, 0);
+        var items = HC.OPPORTUNITIES.filter(function (o) {
+            return (st.status === "Semua" || o.status === st.status) && (st.type === "Semua" || o.type === st.type);
+        });
+        function due(o) { return o.sort ? HC.dl(o.sort) : null; }
+        items.sort(function (a, b) {
+            if (st.sort === "name") return a.name.localeCompare(b.name);
+            if (st.sort === "status") return ORDER[a.status] - ORDER[b.status] || a.name.localeCompare(b.name);
+            var da = due(a), db = due(b);   // deadline terdekat; yang sudah lewat & tanpa tanggal di belakang
+            var ka = da && da >= today ? +da : Infinity, kb = db && db >= today ? +db : Infinity;
+            return ka - kb || ORDER[a.status] - ORDER[b.status];
+        });
+        document.getElementById("opCount").textContent = items.length + " peluang ditemukan";
+        var list = document.getElementById("opList");
+        if (!items.length) { list.innerHTML = '<li class="op-empty">Tidak ada peluang dengan filter ini. Coba pilih "Semua status".</li>'; return; }
+        list.innerHTML = items.map(function (o) {
+            var d = due(o), days = d ? Math.round((d - today) / 864e5) : null;
+            var soon = (o.status === "Buka" || o.status === "Segera") && days != null && days >= 0 && days <= 45;
+            return '<li><article class="hc-card op-card" style="background:' + (TINT[o.type] || "#fff") + '">' +
+                '<div class="op-top"><span class="hc-tag hc-st-' + o.status + '">' + SYM[o.status] + " " + o.status + '</span><span class="op-dest">' + esc(o.dest) + "</span></div>" +
+                "<h2>" + esc(o.name) + "</h2>" +
+                '<p class="op-kind">' + esc(o.kind) + " · " + esc(o.fund) + "</p>" +
+                '<p class="op-when' + (soon ? " soon" : "") + '">' + (soon ? "⏳ " + (days === 0 ? "Hari ini" : days + " hari lagi") + " · " : "") + esc(o.when) + "</p>" +
+                '<div class="op-actions">' +
+                (o.target ? '<a class="hc-btn hc-btn--sm" href="peta-mimpi.html?target=' + encodeURIComponent(o.target) + '">Jadikan targetku →</a>' : "") +
+                '<a class="hc-btn hc-btn--light hc-btn--sm" href="' + esc(o.url) + '" target="_blank" rel="noopener">Situs resmi ↗<span class="sr-only"> (tab baru)</span></a>' +
+                "</div></article></li>";
+        }).join("");
+    }
+
+    chips(document.getElementById("opStatus"), STATUS, "status");
+    chips(document.getElementById("opType"), TYPES, "type");
+    var sort = document.getElementById("opSort");
+    sort.value = st.sort;
+    sort.addEventListener("change", function () { st.sort = sort.value; persist(); render(); });
+    render();
+})();
+</script>
+</body>
+</html>

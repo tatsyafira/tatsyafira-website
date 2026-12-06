@@ -1,0 +1,792 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Circle of Hope · Tatsyafira</title>
+    <meta name="description" content="Circle of Hope by Tatsyafira: strategy, tracker, dan leaderboard untuk kamu yang lagi ngejar beasiswa, exchange, atau skor IELTS/TOEFL.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="hope-circle.css">
+    <style>
+        .rk-hero { padding-bottom: 36px; }
+        .rk-hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 24px; align-items: end; }
+        .rk-hero .hc-lead b { color: var(--ink); }
+        .rk-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+        .rk-note { margin: 0; transform: rotate(-4deg); text-align: right; }
+        .rk-main { display: grid; gap: 44px; padding: 40px 0 90px; }
+        .rk-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 10px 18px; margin-bottom: 16px; }
+        .rk-head .hc-h2 { font-size: clamp(28px, 3.6vw, 40px); }
+        .rk-head .hc-kicker { margin-bottom: 8px; }
+
+        /* steps */
+        .rk-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin: 0; padding: 0; list-style: none; }
+        .rk-step { position: relative; display: flex; flex-direction: column; gap: 6px; padding: 22px 20px 20px; border: var(--b); border-radius: 22px; background: #fff; box-shadow: var(--sh-sm); }
+        .rk-step .n { display: grid; place-items: center; width: 40px; height: 40px; margin-bottom: 6px; border: 2.5px solid var(--ink); border-radius: 50%; background: var(--yellow); font: 600 20px var(--serif); }
+        .rk-step h3 { margin: 0; font: 600 21px/1.2 var(--serif); }
+        .rk-step p { margin: 0 0 12px; color: var(--muted); font-size: 15px; line-height: 1.5; }
+        .rk-step .hc-btn { margin-top: auto; align-self: flex-start; }
+        .rk-step.done { background: var(--green); box-shadow: none; }
+        .rk-step.done .n { background: var(--mint); font: 700 18px var(--sans); }
+        .rk-step.done p { color: #3f4a42; }
+        .rk-step.now { background: var(--yellow); }
+        .rk-step.now .n { background: #fff; }
+
+        /* overview */
+        .rk-two { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: 18px; }
+        .rk-card { display: flex; flex-direction: column; gap: 6px; }
+        .rk-card .hc-h3 { font-size: 24px; }
+        .rk-card .lbl { margin: 0; font-weight: 700; font-size: 14px; letter-spacing: 1px; text-transform: uppercase; color: var(--muted); }
+        .rk-card .big { margin: 4px 0 0; font: 500 clamp(26px, 3vw, 34px)/1.15 var(--serif); }
+        .rk-card .sub { margin: 0; color: #4c4842; font-size: 15px; line-height: 1.55; }
+        .rk-card .hc-btn { align-self: flex-start; margin-top: 14px; }
+        .rk-time { display: flex; align-items: baseline; gap: 8px; margin: 4px 0 2px; }
+        .rk-time b { font: 500 46px/1 var(--serif); }
+        .rk-days { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; margin: 14px 0 4px; padding: 0; list-style: none; }
+        .rk-days li { display: grid; justify-items: center; gap: 5px; font-size: 12px; font-weight: 700; color: var(--muted); }
+        .rk-days i { display: block; width: 100%; max-width: 34px; aspect-ratio: 1; border: 2px solid var(--ink); border-radius: 50%; background: #fff; }
+        .rk-days li.on i { background: var(--blue); }
+        .rk-days li.today { color: var(--ink); }
+        .rk-days li.today i { box-shadow: 0 0 0 3px var(--yellow); }
+
+        /* missions */
+        .rk-mis { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+        .rk-mis li { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 12px 14px; border: 2px solid var(--ink); border-radius: 16px; background: #fff; }
+        .rk-mis li.done { background: var(--green); }
+        .rk-mis li.done .t { text-decoration: line-through; text-decoration-thickness: 2px; }
+        .rk-mis input { width: 26px; height: 26px; margin: 0; accent-color: var(--ink); cursor: pointer; }
+        .rk-mis .auto { display: grid; place-items: center; width: 26px; height: 26px; border: 2px solid var(--ink); border-radius: 7px; background: #fff; font-size: 14px; font-weight: 700; }
+        .rk-mis li.done .auto { background: var(--ink); color: #fff; }
+        .rk-mis label, .rk-mis .t { font-weight: 600; line-height: 1.4; }
+        .rk-mis small { display: block; margin-top: 2px; color: var(--muted); font-size: 13px; font-weight: 500; }
+        .rk-mis .hc-btn { white-space: nowrap; }
+
+        /* challenges */
+        .rk-ch { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin: 0; padding: 0; list-style: none; }
+        .rk-ch a { display: flex; flex-direction: column; gap: 4px; height: 100%; padding: 18px; border: var(--b); border-radius: 20px; background: #fff; color: var(--ink) !important; text-decoration: none !important; box-shadow: var(--sh-sm); transition: transform .15s ease, box-shadow .15s ease; }
+        .rk-ch a:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--ink); }
+        .rk-ch .d { font-weight: 700; font-size: 13px; letter-spacing: 1px; text-transform: uppercase; color: var(--muted); }
+        .rk-ch b { font: 600 21px/1.2 var(--serif); }
+        .rk-ch span.s { margin-top: 8px; align-self: flex-start; }
+        .rk-ch a.today { background: var(--yellow); }
+        .rk-ch a.did { background: var(--green); }
+
+        /* everything */
+        .rk-all { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; margin: 0; padding: 0; list-style: none; }
+        .rk-all a { display: flex; gap: 14px; align-items: flex-start; height: 100%; padding: 18px; border: 2px solid var(--ink); border-radius: 18px; background: #fff; color: var(--ink) !important; text-decoration: none !important; }
+        .rk-all a:hover { background: var(--blue-pale); }
+        .rk-all .e { display: none !important; flex: none; display: grid; place-items: center; width: 44px; height: 44px; border: 2px solid var(--ink); border-radius: 14px; font-size: 22px; }
+        .rk-all b { display: block; font-size: 16px; }
+        .rk-all small { display: block; margin-top: 2px; color: var(--muted); font-size: 14px; line-height: 1.4; }
+
+        /* first visit: the big question */
+        .rk-bubble { position: relative; display: inline-block; max-width: 640px; margin: 0 0 22px; padding: 18px 24px; border: var(--b); border-radius: 28px; background: #fff; box-shadow: var(--sh-sm); font: 500 clamp(24px, 3.2vw, 36px)/1.2 var(--serif); letter-spacing: -.5px; }
+        .rk-bubble em { color: var(--blue-dark); }
+        .rk-bubble::after { content: ""; position: absolute; left: 42px; bottom: -16px; width: 26px; height: 26px; background: #fff; border-right: var(--b); border-bottom: var(--b); transform: rotate(45deg) skew(8deg, 8deg); }
+        .rk-dreams { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin: 26px 0 0; padding: 0; list-style: none; }
+        .rk-dreams a { display: flex; flex-direction: column; gap: 6px; height: 100%; padding: 18px; border: var(--b); border-radius: 22px; background: #fff; color: var(--ink) !important; text-decoration: none !important; box-shadow: var(--sh-sm); transition: transform .15s ease, box-shadow .15s ease, background .15s; }
+        .rk-dreams a:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--ink); background: var(--yellow); }
+        .rk-dreams .e { display: none; }
+        .rk-dreams b { font: 600 19px/1.2 var(--serif); }
+        .rk-dreams span.h { color: var(--muted); font-size: 14px; line-height: 1.4; }
+        .rk-dreams .go { margin-top: auto; padding-top: 8px; font-weight: 700; font-size: 14px; }
+        .rk-small { margin: 18px 0 0; color: var(--muted); font-size: 15px; }
+
+        /* the dream, always visible */
+        .rk-dream { position: relative; padding: 26px 28px; overflow: hidden; }
+        .rk-dream .hc-hand { margin: 0 0 8px; font: 700 12px var(--sans); letter-spacing: 2px; text-transform: uppercase; color: var(--blue-ink); }
+        .rk-dream h2 { display: flex; gap: 12px; align-items: flex-start; margin: 0; font: 500 clamp(26px, 3.4vw, 40px)/1.12 var(--serif); letter-spacing: -.5px; }
+        .rk-dream h2 .e { display: none; }
+        .rk-dream-meta { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 0; padding: 0; list-style: none; }
+        .rk-dream-meta li { padding: 6px 12px; border: 2px solid var(--ink); border-radius: 999px; background: #fff; font-size: 14px; font-weight: 700; }
+        .rk-dream-meta li.hot { background: var(--ink); color: #fff; }
+        .rk-route { display: grid; grid-auto-columns: minmax(0, 1fr); grid-auto-flow: column; gap: 0; margin: 26px 0 6px; padding: 0; list-style: none; }
+        .rk-route li { position: relative; display: flex; flex-direction: column; gap: 4px; padding: 30px 10px 0 0; font-size: 14px; line-height: 1.35; }
+        .rk-route li::before { content: ""; position: absolute; top: 9px; left: 0; right: 0; height: 4px; background: #fff; border-top: 2px solid var(--ink); border-bottom: 2px solid var(--ink); }
+        .rk-route li:first-child::before { border-left: 2px solid var(--ink); border-radius: 4px 0 0 4px; }
+        .rk-route li:last-child::before { border-right: 2px solid var(--ink); border-radius: 0 4px 4px 0; }
+        .rk-route li.past::before { background: var(--ink); }
+        .rk-route li.now::before { background: linear-gradient(90deg, var(--ink) var(--p, 0%), #fff var(--p, 0%)); }
+        .rk-route li .dot { position: absolute; top: 0; left: 0; width: 22px; height: 22px; border: 2.5px solid var(--ink); border-radius: 50%; background: #fff; }
+        .rk-route li.past .dot { background: var(--ink); }
+        .rk-route li.now .dot { background: var(--yellow); box-shadow: 0 0 0 4px rgba(247, 232, 173, .7); }
+        .rk-route b { font-size: 15px; }
+        .rk-route small { color: var(--muted); }
+        .rk-route .here { align-self: flex-start; margin-top: 4px; padding: 2px 9px; border: 2px solid var(--ink); border-radius: 999px; background: var(--yellow); font-weight: 700; font-size: 12px; }
+        .rk-route li.goal .dot { display: grid; place-items: center; width: 26px; height: 26px; top: -2px; background: var(--pink); font-size: 13px; }
+        .rk-phase { margin: 18px 0 0; padding: 14px 16px; border: 2px dashed var(--ink); border-radius: 16px; background: rgba(255, 255, 255, .7); font-size: 15px; line-height: 1.5; }
+        .rk-dream .acts { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+
+        .rk-guest { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px 18px; }
+        .rk-guest p { margin: 0; max-width: 640px; }
+
+        @media (max-width: 860px) {
+            .rk-dreams { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .rk-route { grid-auto-flow: row; grid-auto-columns: auto; }
+            .rk-route li { padding: 0 0 18px 36px; }
+            .rk-route li::before { top: 0; bottom: 0; left: 9px; right: auto; width: 4px; height: auto; border: 0; border-left: 2px solid var(--ink); border-right: 2px solid var(--ink); border-radius: 0 !important; }
+            .rk-route li:first-child::before { top: 11px; border-top: 0; }
+            .rk-route li:last-child::before { display: none; }
+            .rk-route li.now::before { background: linear-gradient(180deg, var(--ink) var(--p, 0%), #fff var(--p, 0%)); }
+            .rk-route li .dot { top: 0; }
+            .rk-steps, .rk-ch { grid-template-columns: 1fr; }
+            .rk-two { grid-template-columns: 1fr; }
+            .rk-hero-grid { grid-template-columns: 1fr; }
+            .rk-note { display: none; }
+        }
+        @media (max-width: 520px) {
+            .rk-main { gap: 36px; padding-top: 28px; }
+            .rk-mis li { grid-template-columns: auto minmax(0, 1fr); }
+            .rk-mis .hc-btn { grid-column: 2; justify-self: start; }
+            .rk-cta .hc-btn { flex: 1 1 100%; }
+            .rk-step { padding: 18px; }
+            .rk-dreams { grid-template-columns: 1fr; }
+            .rk-dreams a { flex-direction: row; flex-wrap: wrap; align-items: center; column-gap: 12px; }
+            .rk-dreams span.h { flex-basis: 100%; }
+            .rk-dreams .go { display: none; }
+            .rk-dream { padding: 22px 18px; }
+        }
+
+        /* ---------- Circle of Hope intro ---------- */
+        .co-dm { display: grid; gap: 12px; justify-items: start; margin: 4px 0 26px; padding: 0; list-style: none; }
+        .co-dm li { position: relative; max-width: 560px; padding: 14px 20px; border: var(--b); border-radius: 24px 24px 24px 6px; background: #fff; box-shadow: var(--sh-sm); font: 500 clamp(19px, 2.3vw, 24px)/1.35 var(--serif); }
+        .co-dm li:nth-child(2) { margin-left: clamp(18px, 6vw, 70px); background: var(--blue-soft); }
+        .co-dm small { display: block; margin-bottom: 2px; font: 700 12px var(--sans); letter-spacing: 1px; text-transform: uppercase; color: var(--muted); }
+        .co-sign { margin: 10px 0 0; font: 600 30px/1 var(--hand); transform: rotate(-2deg); display: inline-block; }
+        .co-vals { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin: 0; padding: 0; list-style: none; }
+        .co-vals li { display: flex; flex-direction: column; gap: 8px; padding: 24px 22px; border: var(--b); border-radius: 24px; box-shadow: var(--sh-sm); }
+        .co-vals .n { display: flex; align-items: center; gap: 10px; font: 700 13px var(--sans); letter-spacing: 1px; text-transform: uppercase; }
+        .co-vals .n i { display: grid; place-items: center; width: 46px; height: 46px; border: 2.5px solid var(--ink); border-radius: 50%; background: #fff; font-style: normal; font-size: 22px; }
+        .co-vals h3 { margin: 4px 0 0; font: 600 25px/1.15 var(--serif); }
+        .co-vals p { margin: 0; color: #3d3a35; font-size: 16px; line-height: 1.55; }
+        .co-vals a { margin-top: auto; padding-top: 8px; font-weight: 700; }
+        .co-mini .co-vals li { padding: 18px; box-shadow: none; }
+        .co-mini .co-vals h3 { font-size: 20px; }
+        .co-mini .co-vals p { font-size: 15px; }
+        .rk-dreams.hc-rainbow > li, .rk-all.hc-rainbow > li { background: transparent !important; }
+        .rk-dreams.hc-rainbow a, .rk-all.hc-rainbow a { background: var(--tint) !important; }
+        .rk-dreams.hc-rainbow a:hover, .rk-all.hc-rainbow a:hover { background: #fff !important; }
+
+        /* ---------- dream ladder: year → month → week → today ---------- */
+        .co-ladder { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin: 20px 0 0; padding: 0; list-style: none; counter-reset: l; }
+        .co-ladder li { display: flex; flex-direction: column; gap: 4px; padding: 14px; border: 2px solid var(--ink); border-radius: 16px; background: #fff; font-size: 15px; line-height: 1.45; }
+        .co-ladder li:nth-child(2) { background: var(--yellow); }
+        .co-ladder li:nth-child(3) { background: var(--pink); }
+        .co-ladder li:nth-child(4) { background: var(--ink); color: #fff; }
+        .co-ladder li:nth-child(4) .k, .co-ladder li:nth-child(4) small { color: #d8d3cb; }
+        .co-ladder li:nth-child(4) a { color: #fff; }
+        .co-ladder .k { font: 700 12px var(--sans); letter-spacing: 1px; text-transform: uppercase; color: var(--muted); }
+        .co-ladder b { font-size: 16px; }
+        .co-ladder small { color: var(--muted); font-size: 13px; }
+        .co-ladder a { margin-top: auto; padding-top: 4px; font-weight: 700; font-size: 14px; }
+
+        /* ---------- Teman seperjalanan ---------- */
+        .co-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 14px; }
+        .co-tabs button { min-height: 40px; padding: 0 16px; border: 2px solid var(--ink); border-radius: 999px; background: #fff; color: var(--ink); font: 700 14px var(--sans); cursor: pointer; }
+        .co-tabs button[aria-pressed="true"] { background: var(--ink); color: #fff; }
+        .co-lb { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+        .co-lb li { display: grid; grid-template-columns: 34px 44px minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 12px 14px; border: 2px solid var(--ink); border-radius: 18px; background: #fff; }
+        .co-lb li.me { background: var(--blue-soft); box-shadow: var(--sh-sm); }
+        .co-lb .r { font: 600 20px var(--serif); text-align: center; }
+        .co-lb li:nth-child(1) .r, .co-lb li:nth-child(2) .r, .co-lb li:nth-child(3) .r { display: grid; place-items: center; width: 34px; height: 34px; border: 2px solid var(--ink); border-radius: 50%; font: 700 15px var(--sans); }
+        .co-lb li:nth-child(1) .r { background: #f6d365; } .co-lb li:nth-child(2) .r { background: #e4e4e4; } .co-lb li:nth-child(3) .r { background: #f0c4a4; }
+        .co-lb .av { display: grid; place-items: center; width: 44px; height: 44px; border: 2px solid var(--ink); border-radius: 50%; font: 700 18px var(--sans); }
+        .co-lb .who b { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .co-lb .who small { display: block; color: var(--muted); font-size: 13px; line-height: 1.35; }
+        .co-lb .who em { font-style: normal; display: inline-block; margin-top: 3px; padding: 1px 8px; border: 1.5px solid var(--ink); border-radius: 999px; background: #fff; color: var(--ink); font-size: 12px; font-weight: 700; }
+        .co-lb .st { text-align: right; white-space: nowrap; }
+        .co-lb .st b { display: block; font: 600 20px var(--serif); }
+        .co-lb .st small { color: var(--muted); font-size: 13px; font-weight: 600; }
+        .co-lb-empty { padding: 22px; border: 2px dashed var(--ink); border-radius: 18px; background: rgba(255, 255, 255, .6); text-align: center; }
+        .co-join { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px 18px; margin-top: 16px; padding: 18px 20px; border: var(--b); border-radius: 20px; background: #fff; }
+        .co-join p { margin: 0; max-width: 620px; font-size: 15px; line-height: 1.55; }
+        .co-join.in { background: transparent; border-style: dashed; }
+        .co-join .linkbtn { padding: 0; border: 0; background: none; color: var(--ink); font: 700 14px var(--sans); text-decoration: underline; cursor: pointer; }
+
+        @media (max-width: 1060px) { .co-vals { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+        @media (max-width: 860px) {
+            .co-vals { grid-template-columns: 1fr; }
+            .co-ladder { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        }
+        @media (max-width: 520px) {
+            .co-ladder { grid-template-columns: 1fr; }
+            .co-lb li { grid-template-columns: 28px 38px minmax(0, 1fr); padding: 12px; }
+            .co-lb .av { width: 38px; height: 38px; font-size: 16px; }
+            .co-lb .st { grid-column: 3; text-align: left; display: flex; gap: 8px; align-items: baseline; }
+            .co-lb .st b { display: inline; font-size: 17px; }
+        }
+
+        /* ---------- landing ---------- */
+        .co-hero { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: 40px; align-items: center; }
+        .co-hero .hc-kicker { margin-bottom: 14px; }
+        .co-hero h1 { margin: 0; font: 500 clamp(40px, 5.6vw, 74px)/1.05 var(--serif); letter-spacing: -1.5px; }
+        .co-hero h1 em { color: var(--blue-dark); }
+        .co-tagline { display: inline-block; margin: 18px 0 0; padding: 6px 14px; border: 2px solid var(--ink); border-radius: 999px; background: #fff; font: 700 14px var(--sans); }
+        .co-logo { justify-self: center; width: min(400px, 80vw); height: auto; }
+                        .co-hero-mini { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+        .co-hero-mini img { width: auto; height: 26px; }
+
+        .co-probs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin: 22px 0 0; padding: 0; list-style: none; }
+        .co-probs li { position: relative; padding: 26px 22px 22px; border: var(--b); border-radius: 22px; background: #fff; box-shadow: var(--sh-sm); }
+        
+        .co-probs .tag { position: absolute; top: -16px; left: 16px; padding: 3px 12px; border: 2px solid var(--ink); background: var(--pink); font: 700 12px var(--sans); letter-spacing: 1px; text-transform: uppercase; border-radius: 999px; }
+        .co-probs .face { display: none; }
+        .co-probs h3 { margin: 0 0 6px; font: 600 22px/1.2 var(--serif); }
+        .co-probs p { margin: 0; color: #4c4842; font-size: 15.5px; line-height: 1.55; }
+        .co-arrow { margin: 26px 0 0; text-align: center; font: 600 30px/1.1 var(--hand); }
+
+        .co-how { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; margin: 0; padding: 0; list-style: none; counter-reset: h; }
+        .co-how li { position: relative; padding: 0 22px 0 0; }
+        .co-how li::before { counter-increment: h; content: counter(h); display: grid; place-items: center; width: 52px; height: 52px; margin-bottom: 14px; border: var(--b); border-radius: 50%; background: var(--blue); color: #fff; font: 600 24px var(--serif); box-shadow: 3px 3px 0 var(--ink); }
+        .co-how li:not(:last-child)::after { content: ""; position: absolute; top: 25px; left: 66px; right: 14px; border-top: 3px dashed var(--ink); }
+        .co-how h3 { margin: 0 0 6px; font: 600 22px/1.2 var(--serif); }
+        .co-how p { margin: 0; color: #4c4842; font-size: 15.5px; line-height: 1.55; }
+        .co-how .mini { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+        .co-how .mini span { padding: 3px 10px; border: 1.5px solid var(--ink); border-radius: 999px; background: #fff; font-size: 13px; font-weight: 700; }
+
+        .co-note { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 22px; align-items: start; padding: 28px; border: var(--b); border-radius: 26px; background: #fff; box-shadow: var(--sh); }
+        .co-note .pic { display: grid; place-items: center; width: 74px; height: 74px; border: var(--b); border-radius: 50%; background: var(--pink); font: 600 34px var(--hand); }
+        .co-note p { margin: 0 0 12px; font-size: 17px; line-height: 1.65; }
+        .co-note .co-sign { margin: 0; font-size: 30px; }
+
+        .co-final { padding: 34px 28px; border: var(--b); border-radius: 28px; background: var(--blue-soft); box-shadow: var(--sh); text-align: center; }
+        .co-final .rk-bubble { margin-left: auto; margin-right: auto; text-align: left; }
+        .co-final .rk-dreams { text-align: left; }
+        .co-final .hc-lead { margin: 6px auto 0; }
+        .co-final .rk-small { margin-top: 20px; }
+        @media (max-width: 860px) {
+            .co-hero { grid-template-columns: 1fr; gap: 10px; }
+            .co-logo { grid-row: 1; justify-self: start; width: min(230px, 60vw); margin-bottom: 18px; }
+            .co-probs, .co-how { grid-template-columns: 1fr; gap: 22px; }
+            .co-probs li { transform: none !important; }
+            .co-how li { padding: 0 0 0 70px; }
+            .co-how li::before { position: absolute; left: 0; top: 0; }
+            .co-how li:not(:last-child)::after { top: 58px; bottom: -18px; left: 25px; right: auto; border-top: 0; border-left: 3px dashed var(--ink); }
+            .co-note { grid-template-columns: 1fr; padding: 22px; }
+            .co-final { padding: 26px 16px; }
+        }
+
+
+        /* section heads: English name + one plain line */
+        .rk-head .desc { margin: 10px 0 0; max-width: 640px; color: #4c4842; font-size: 16px; line-height: 1.55; }
+
+        /* from Syafira, with photo */
+        .co-founder { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 0; overflow: hidden; padding: 0; }
+        .co-founder figure { position: relative; margin: 0; min-height: 360px; border-right: var(--b); background: var(--blue-soft); }
+        .co-founder figure img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 30%; }
+        .co-founder figcaption { position: absolute; left: 14px; bottom: 14px; padding: 5px 12px; border: 2px solid var(--ink); border-radius: 999px; background: #fff; font: 700 13px var(--sans); }
+        .co-founder .txt { padding: 32px 34px; }
+        .co-founder .txt p { margin: 0 0 14px; font-size: 17px; line-height: 1.7; }
+        .co-founder .txt .co-sign { margin: 6px 0 0; font: 600 38px/1 var(--hand); }
+        .co-founder .who { display: block; margin-top: 4px; color: var(--muted); font-size: 14px; }
+        .co-founder .trail { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 0; padding: 0; list-style: none; }
+        .co-founder .trail li { padding: 4px 12px; border: 2px solid var(--ink); border-radius: 999px; background: #fff; font-size: 13px; font-weight: 700; }
+
+        /* community: real people */
+        .co-people { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin: 0; padding: 0; list-style: none; }
+        .co-person { display: flex; flex-direction: column; border: var(--b); border-radius: 22px; background: #fff; box-shadow: var(--sh-sm); overflow: hidden; }
+        .co-person .ph { position: relative; aspect-ratio: 4 / 5; border-bottom: var(--b); background: var(--tint, var(--blue-soft)); }
+        .co-person .ph img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+        .co-person .ph b { position: absolute; inset: 0; display: grid; place-items: center; font: 500 64px var(--serif); color: var(--ink); }
+        .co-person .bd { display: flex; flex-direction: column; gap: 4px; padding: 16px 18px 18px; }
+        .co-person .bd strong { font: 600 19px/1.2 var(--serif); }
+        .co-person .bd small { color: var(--muted); font-size: 13px; font-weight: 700; letter-spacing: .5px; }
+        .co-person .bd q { margin-top: 6px; color: #3d3a35; font-size: 15px; line-height: 1.5; quotes: "“" "”"; }
+        .co-person.join { justify-content: center; gap: 10px; padding: 24px 22px; border-style: dashed; box-shadow: none; background: rgba(255, 255, 255, .7); }
+        .co-person.join strong { font: 600 21px/1.2 var(--serif); }
+        .co-person.join p { margin: 0; color: #4c4842; font-size: 15px; line-height: 1.55; }
+        .co-person.join a { font-weight: 700; }
+        .co-person.join.wide { grid-column: span 3; padding: 32px; }
+        .co-person.join.wide p { max-width: 520px; }
+        .co-faces { display: flex; margin: 6px 0 4px; }
+        .co-faces i { width: 52px; height: 52px; margin-right: -10px; border: 2px dashed var(--ink); border-radius: 50%; background: var(--tint); }
+        @media (max-width: 1060px) { .co-person.join.wide { grid-column: span 1; } }
+        @media (max-width: 1060px) { .co-people { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+        @media (max-width: 860px) {
+            .co-founder { grid-template-columns: 1fr; }
+            .co-founder figure { min-height: 0; aspect-ratio: 4 / 4.2; border-right: 0; border-bottom: var(--b); }
+            .co-founder .txt { padding: 24px 20px; }
+        }
+        @media (max-width: 520px) { .co-people { grid-template-columns: 1fr 1fr; gap: 12px; } .co-person .bd { padding: 12px; } .co-person .bd q { display: none; } .co-person.join { grid-column: 1 / -1; } }
+    </style>
+</head>
+<body class="hc">
+
+<header class="site-header site-header-overlay">
+    <div class="header-inner">
+        <a href="index.html" class="site-logo"><img src="images/tatsyafira-logo.png" alt="Tatsyafira"></a>
+        <nav class="site-nav" aria-label="Main navigation">
+            <a href="index.html#about">Tentang</a>
+            <a href="catatan.html">Catatan</a>
+            <a href="belajar.html">Belajar</a>
+            <a href="index.html#toko">Toko</a>
+        </nav>
+    </div>
+</header>
+
+<main id="main">
+    <section class="hc-hero rk-hero" aria-labelledby="rkTitle">
+        <div class="hc-wrap rk-hero-grid">
+            <div id="rkHero"></div>
+            
+        </div>
+    </section>
+
+    <nav class="hc-subnav" aria-label="Circle of Hope">
+        <div class="hc-wrap"><ul>
+            <li><a href="circleofhope.html" aria-current="page">Circle of Hope</a></li>
+            <li><a href="peta-mimpi.html">Strategy</a></li>
+            <li><a href="trackerku.html">Tracker</a></li>
+            <li><a href="peluang.html">Opportunities</a></li>
+            <li><a href="tantangan.html">Weekly Challenge</a></li>
+            <li><a href="tes-level.html">Tes level gratis</a></li>
+        </ul></div>
+    </nav>
+
+    <div class="hc-wrap rk-main">
+        <section id="coValues" aria-labelledby="coValTitle">
+            <div class="rk-head"><div><p class="hc-kicker" id="coValKick">Gratis</p><h2 class="hc-h2" id="coValTitle">Features</h2><p class="desc">Empat hal yang bisa kamu pakai di sini.</p></div></div>
+            <ul class="co-vals">
+                <li style="background:var(--blue-soft)"><span class="n">01</span><h3>Strategy</h3>
+                    <p>Tujuan besarmu dipecah jadi target tahunan, bulanan, mingguan, sampai yang perlu dikerjakan hari ini.</p>
+                    <a href="#mulai" data-co-start>Susun strategi →</a></li>
+                <li style="background:var(--yellow)"><span class="n">02</span><h3>Tracker</h3>
+                    <p>Progres belajar, skor tes, dan jam belajar tercatat otomatis. Nggak perlu bikin spreadsheet sendiri.</p>
+                    <a href="trackerku.html">Buka tracker →</a></li>
+                <li style="background:var(--pink)"><span class="n">03</span><h3>Leaderboard</h3>
+                    <p>Lihat ranking progres kamu dan teman-teman lain minggu ini.</p>
+                    <a href="#teman">Lihat leaderboard →</a></li>
+                <li style="background:var(--green)"><span class="n">04</span><h3>Opportunities</h3>
+                    <p>Beasiswa, exchange, dan program yang lagi buka, lengkap dengan deadline-nya.</p>
+                    <a href="peluang.html">Lihat yang lagi buka →</a></li>
+            </ul>
+        </section>
+        <section id="coProblem" aria-labelledby="coProbTitle">
+            <div class="rk-head"><div><p class="hc-kicker">Why Circle of Hope</p><h2 class="hc-h2" id="coProbTitle">Pertanyaan yang paling sering <em>masuk ke DM-ku.</em></h2></div></div>
+            <ul class="co-dm" aria-label="Pertanyaan yang sering masuk ke DM Syafira">
+                <li><small>DM masuk</small>“Kak, aku punya mimpi besar, tapi harus mulai dari mana?”</li>
+                <li><small>DM masuk</small>“Pengen ikut Erasmus, pengen daftar beasiswa… tapi dari mana dulu, ya?”</li>
+            </ul>
+            <ul class="co-probs">
+                <li><span class="tag">Masalah #1</span><span class="face" aria-hidden="true">🤯</span><h3>Nggak tahu mulai dari mana</h3><p>Tahu mau ke mana, tapi nggak tahu langkah pertamanya apa.</p></li>
+                <li><span class="tag">Masalah #2</span><span class="face" aria-hidden="true">🗂️</span><h3>Infonya tercecer</h3><p>Deadline di Instagram, syarat di website kampus, progres di Excel. Gampang ada yang kelewat.</p></li>
+                <li><span class="tag">Masalah #3</span><span class="face" aria-hidden="true">🫥</span><h3>Belajar sendirian</h3><p>Semangat di awal, terus pelan-pelan berhenti karena nggak ada yang bareng.</p></li>
+            </ul>
+        </section>
+        <section id="coHow" aria-labelledby="coHowTitle">
+            <div class="rk-head"><div><p class="hc-kicker">Mulai dalam 2 menit</p><h2 class="hc-h2" id="coHowTitle">How it works</h2><p class="desc">Pilih tujuan, dapat strategi, lalu kerjakan sedikit-sedikit tiap minggu.</p></div></div>
+            <ol class="co-how">
+                <li><h3>Pilih tujuan</h3><p>Kuliah S1/S2/S3, exchange, skor IELTS/TOEFL, atau kerja di luar negeri. Jawab beberapa pertanyaan, sekitar 2 menit.</p></li>
+                <li><h3>Dapat strategy</h3><p>Target bertahap sampai hari H, lengkap dengan deadline beasiswa dan skor yang dibutuhkan.</p>
+                    <div class="mini" aria-hidden="true"><span>tahunan</span><span>bulanan</span><span>mingguan</span><span>hari ini</span></div></li>
+                <li><h3>Kerjakan &amp; pantau</h3><p>Progres tercatat di tracker. Ikut Weekly Challenge dan lihat posisimu di leaderboard.</p></li>
+            </ol>
+        </section>
+        <section id="coNote" aria-labelledby="coNoteTitle">
+            <div class="rk-head"><div><p class="hc-kicker">Made by Syafira</p><h2 class="hc-h2" id="coNoteTitle">Kenapa aku <em>bikin ini.</em></h2></div></div>
+            <div class="hc-card co-founder">
+                <figure><img src="images/japan.png" alt="Syafira di Paris" width="800" height="1000" loading="lazy"><figcaption>Syafira · Paris</figcaption></figure>
+                <div class="txt">
+                    <p>Hampir tiap hari ada yang DM nanya harus mulai dari mana. Jawabannya panjang dan beda-beda tiap orang, jadi susah dijawab lewat chat.</p>
+                    <p>Dulu aku juga bingung. Yang bikin jalan ternyata bukan bakat, tapi punya rencana yang jelas dan teman yang ngejar hal yang sama. Di sini aku kumpulin cara yang aku pakai sendiri waktu daftar program-program ini, supaya kamu nggak mulai dari nol.</p>
+                    <p class="co-sign">Syafira</p><span class="who">Founder Circle of Hope · penulis <i>Lima Tanya</i></span>
+                    <ul class="trail" aria-label="Program yang pernah Syafira ikuti"><li>KL-YES · Colorado</li><li>Erasmus+ · Jerman</li><li>ISFiT 2025 · Norwegia</li><li>SEF 2026 · Oxford</li></ul>
+                </div>
+            </div>
+        </section>
+        <section id="coPeople" aria-labelledby="coPeopleTitle"></section>
+        <section id="mulai" aria-labelledby="coStartTitle"></section>
+        <section id="rkDream" aria-labelledby="rkDreamTitle"></section>
+        <section id="rkSteps" aria-labelledby="rkStepsTitle"></section>
+        <section id="rkNow" aria-labelledby="rkNowTitle"></section>
+        <section id="rkMissions" aria-labelledby="rkMisTitle"></section>
+        <section id="teman" class="hc-band" style="--band:#fff6d8" aria-labelledby="coLbTitle">
+            <div class="rk-head"><div><p class="hc-kicker">Minggu ini · reset tiap Senin</p><h2 class="hc-h2" id="coLbTitle">Leaderboard</h2><p class="desc">Ranking progres kamu dan teman-teman lain, dihitung dari menit belajar minggu ini.</p></div><span class="hc-note" id="coLbNote"></span></div>
+            <div id="coBoard"></div>
+        </section>
+        <section id="rkChallenge" aria-labelledby="rkChTitle"></section>
+        <section id="coAll" aria-labelledby="rkAllTitle">
+            <div class="rk-head"><div><p class="hc-kicker">Shortcut</p><h2 class="hc-h2" id="rkAllTitle">All features</h2><p class="desc">Langsung ke halaman yang kamu butuhkan.</p></div></div>
+            <ul class="rk-all hc-rainbow">
+                <li><a href="belajar.html"><span class="e" style="background:#fff" aria-hidden="true">📚</span><span><b>Belajar</b><small>Grammar, vocab, IELTS, TOEFL, dan bahasa Jerman</small></span></a></li>
+                <li><a href="tes-level.html"><span class="e" style="background:#fff" aria-hidden="true">🎯</span><span><b>Tes level</b><small>20 soal, ±10 menit. Tahu mulai dari mana</small></span></a></li>
+                <li><a href="trackerku.html"><span class="e" style="background:#fff" aria-hidden="true">📈</span><span><b>Tracker</b><small>Skor, checklist bab, topik yang masih lemah</small></span></a></li>
+                <li><a href="peta-mimpi.html"><span class="e" style="background:#fff" aria-hidden="true">🗺️</span><span><b>Strategy</b><small>Target tahunan sampai harian</small></span></a></li>
+                <li><a href="tantangan.html"><span class="e" style="background:#fff" aria-hidden="true">🏆</span><span><b>Weekly Challenge</b><small>Senin, Rabu, Jumat · 18.00–20.00 WIB</small></span></a></li>
+                <li><a href="peluang.html"><span class="e" style="background:#fff" aria-hidden="true">✈️</span><span><b>Opportunities</b><small>Beasiswa, Erasmus+, dan program yang lagi buka</small></span></a></li>
+            </ul>
+        </section>
+    </div>
+</main>
+
+<footer class="site-footer">
+    <div class="footer-inner">
+        <div class="footer-brand">
+            <img src="images/tatsyafira-logo.png" alt="Tatsyafira">
+            <p>Menulis. Mengajar. Bertumbuh.</p>
+        </div>
+        <div class="footer-links">
+            <a href="circleofhope.html">Circle of Hope</a>
+            <a href="belajar.html">Belajar</a>
+            <a href="tantangan.html">Weekly Challenges</a>
+            <a href="catatan.html">Catatan</a>
+            <a href="index.html#toko">Toko</a>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <span>© 2026 Tatsyafira</span>
+        <span>Made with curiosity.</span>
+    </div>
+</footer>
+
+<script src="hc-track.js" data-page="circleofhope"></script>
+<script src="hope-data.js"></script>
+<script>
+(function () {
+    "use strict";
+    var T = window.HCT;
+    var PLAN = "tatsyafira_petamimpi_v1";
+    var DAYN = ["Sen", "Sel", "Rab", "Kam", "Jum", "Sab", "Min"];
+    var MON = ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des"];
+    var PAGE_NAME = { "learn-12-tenses": "Learn 12 Tenses", "learn-conditional": "Learn Conditionals", "learn-subject-verb": "Learn Subject–Verb Agreement",
+        "learn-preposition": "Learn Prepositions", "learn-vocab": "Learn Vocab", "grammar-practice": "Grammar Practice", "grammar-test": "Grammar Test",
+        "vocabulary-practice": "Vocabulary Practice", "vocabulary-test": "Vocabulary Test", "improv-speaking": "Improv Speaking", "tes-level": "Tes level" };
+    function $(id) { return document.getElementById(id); }
+    function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+    function read(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } }
+    function plan() { var p = read(PLAN); return p && p.done ? p : null; }
+    function email() { var s = read("sb-gtaljywggqalmfqizjhj-auth-token"); return s && s.user ? s.user.email : null; }
+    function name() { var p = read("hc_profile_v1") || {}, e = email(); return p.name || (e ? e.split("@")[0] : ""); }
+    function ago(iso) {
+        var d = Math.floor((Date.now() - Date.parse(iso)) / 864e5);
+        return d <= 0 ? "hari ini" : d === 1 ? "kemarin" : d < 7 ? d + " hari lalu" : new Date(iso).getDate() + " " + MON[new Date(iso).getMonth()];
+    }
+    function fmtMin(m) { return m >= 60 ? Math.floor(m / 60) + " j " + (m % 60) + " m" : m + " m"; }
+    function weekKey() { var w = HC.weekStart(); return w.getFullYear() + "-" + (w.getMonth() + 1) + "-" + w.getDate(); }
+    function targetLine(p) {
+        if (!p || !p.out) return "";
+        var t = [p.out.target, p.out.test].filter(Boolean).join(" ");
+        var end = p.out.end ? new Date(p.out.end + "T12:00:00") : null;
+        return (t || (p.out.summary || []).join(" · ")) + (end ? " · " + MON[end.getMonth()] + " " + end.getFullYear() : "");
+    }
+
+    var DREAMS = [
+        { id: "study", e: "🎓", t: "Kuliah di luar negeri", h: "S1, S2, atau S3, dengan beasiswa" },
+        { id: "exchange", e: "✈️", t: "Exchange & program pendek", h: "Erasmus+, IISMA, summer school, KL-YES" },
+        { id: "english", e: "📈", t: "Naikkan bahasa Inggrisku", h: "Target level atau skor IELTS / TOEFL" },
+        { id: "work", e: "💼", t: "Kerja di luar negeri", h: "Mis. perawat ke Jerman, bahasa Jerman sampai B2" }
+    ];
+    var ABOUT = /[?&]tentang\b/.test(location.search);
+    function landing() { return ABOUT || !plan(); }
+    function hero() {
+        var p = plan(), n = name(), h;
+        if (landing()) {
+            h = '<div class="co-hero"><div><p class="hc-kicker">Komunitas dari Tatsyafira · gratis</p>' +
+                '<h1 id="rkTitle">Susun strategi, <em>kejar bareng.</em></h1>' +
+                '<p class="hc-lead">Komunitas belajar untuk kamu yang lagi ngejar beasiswa, exchange, atau skor IELTS/TOEFL. Susun strategi, pantau progres, dan belajar bareng teman-teman lain.</p>' +
+                '<span class="co-tagline">Strategy · Tracker · Leaderboard · Opportunities</span>' +
+                '<div class="rk-cta"><a class="hc-btn" href="#mulai">Mulai susun strategi</a>' +
+                (p ? '<a class="hc-btn hc-btn--light" href="circleofhope.html">Ke dashboard →</a>' : '<a class="hc-btn hc-btn--light" href="#coProblem">Lihat dulu ↓</a>') + "</div>" +
+                (email() || p ? "" : '<p class="rk-small">Sudah gabung? <a href="#masuk" data-hc-login>Masuk</a></p>') +
+                '</div><img class="co-logo" src="images/coh-logo.svg" alt="Logo Circle of Hope by Tatsyafira" width="430" height="248"></div>';
+        } else if (email()) {
+            h = '<div class="co-hero-mini"><img src="images/coh-monogram.svg" alt="" width="82" height="26"><p class="hc-kicker" style="margin:0">Circle of Hope</p></div>' +
+                '<h1 class="hc-h1" id="rkTitle" style="font-size:clamp(42px,6vw,76px)">Halo, <em>' + esc(n) + ".</em></h1>" +
+                '<p class="hc-lead">Strategi, target minggu ini, dan progresmu. <a href="circleofhope.html?tentang">Apa itu Circle of Hope?</a></p>';
+        } else {
+            h = '<div class="co-hero-mini"><img src="images/coh-monogram.svg" alt="" width="82" height="26"><p class="hc-kicker" style="margin:0">Circle of Hope</p></div>' +
+                '<h1 class="hc-h1" id="rkTitle" style="font-size:clamp(42px,6vw,76px)">Strategimu <em>sudah jadi.</em></h1>' +
+                '<p class="hc-lead">Simpan ke akunmu supaya rute dan progresmu tidak hilang, bisa dibuka dari HP atau laptop mana pun, dan kamu bisa ikut leaderboard. Tanpa password.</p>' +
+                '<div class="rk-cta"><button type="button" class="hc-btn" data-hc-login>Simpan ke akunku</button></div>';
+        }
+        $("rkHero").innerHTML = h;
+    }
+
+    // two page layouts: the landing (introduce first, then start) and the member dashboard
+    var LAYOUT = {
+        land: ["coProblem", "coNote", "coValues", "coHow", "coPeople", "teman", "mulai"],
+        member: ["rkDream", "rkSteps", "rkNow", "rkMissions", "teman", "rkChallenge", "coPeople", "coAll"]
+    };
+    var ALL = ["coProblem", "coValues", "coHow", "coNote", "coPeople", "mulai", "rkDream", "rkSteps", "rkNow", "rkMissions", "teman", "rkChallenge", "coAll"];
+    function layout() {
+        var land = landing(), order = LAYOUT[land ? "land" : "member"], box = document.querySelector(".rk-main");
+        ALL.forEach(function (id) { if (order.indexOf(id) < 0) $(id).hidden = true; });
+        order.forEach(function (id) { box.appendChild($(id)); });
+        $("teman").hidden = false; $("coPeople").hidden = false;
+        ["coProblem", "coValues", "coHow", "coNote", "coAll"].forEach(function (id) { if (order.indexOf(id) >= 0) $(id).hidden = false; });
+        var vals = $("coValues");
+        vals.classList.toggle("co-mini", !land);
+    }
+
+    function start() {
+        var el = $("mulai");
+        if (!landing()) { el.hidden = true; return; }
+        el.hidden = false;
+        el.innerHTML = '<div class="co-final"><p class="rk-bubble">Punya mimpi besar…<br><em>tapi bingung mulai dari mana?</em></p>' +
+            '<h2 class="hc-h2" id="coStartTitle" style="margin-top:6px">Pilih <em>tujuanmu.</em></h2>' +
+            '<p class="hc-lead">Jawab beberapa pertanyaan (sekitar 2 menit, gratis), lalu kamu dapat strategi sampai hari H dan target untuk minggu ini.</p>' +
+            '<ul class="rk-dreams hc-rainbow">' + DREAMS.map(function (d) {
+                return '<li><a href="peta-mimpi.html?goal=' + d.id + '"><span class="e" aria-hidden="true">' + d.e + "</span><b>" + d.t + '</b><span class="h">' + d.h + '</span><span class="go" aria-hidden="true">Mulai →</span></a></li>';
+            }).join("") + "</ul>" +
+            (email() ? "" : '<p class="rk-small">Sudah punya akun atau rencana di HP lain? <a href="#masuk" data-hc-login>Masuk di sini</a>.</p>') + "</div>";
+    }
+
+    function missionState() {
+        var p = plan();
+        if (!p || !p.out || !p.out.focus || !window.HC) return null;
+        var list = HC.missions(p.out.focus, p.hours), wk = weekKey();
+        var manual = p.checks && p.checks.week === wk ? p.checks.done : [];
+        var st = list.map(function (m, i) { var a = T.missionAuto(m); return { m: m, i: i, a: a, done: manual.indexOf(i) >= 0 || !!(a && a.done) }; });
+        return { list: st, doneN: st.filter(function (x) { return x.done; }).length };
+    }
+    var MONTH_LONG = ["Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September", "Oktober", "November", "Desember"];
+    function ladder(p, ph, curI, end) {
+        var now = new Date(), yr = new Date(now); yr.setFullYear(yr.getFullYear() + 1);
+        var cur = ph[curI];
+        var inYear = ph.filter(function (x) { return new Date(x.to + "T23:59:59") >= now && new Date(x.from + "T00:00:00") <= yr; }).map(function (x) { return x.name; });
+        var yearTxt = inYear.join(" → ") + (end && end <= yr ? " → ★ " + (p.out.goal === "study" || p.out.goal === "exchange" ? "daftar & lolos" : "target tercapai") : "");
+        var ms = missionState(), next = ms ? ms.list.filter(function (x) { return !x.done; })[0] : null;
+        var perDay = Math.max(15, Math.round((p.hours || 3) * 60 / 6 / 5) * 5);
+        return '<ol class="co-ladder" aria-label="Strategi: target tahunan sampai harian">' +
+            '<li><span class="k">Setahun ke depan</span><b>' + esc(yearTxt || cur.name) + "</b><small>" + inYear.length + " fase dalam strategimu</small></li>" +
+            '<li><span class="k">Bulan ini · ' + MONTH_LONG[now.getMonth()] + "</span><b>Fase " + esc(cur.name) + "</b>" + (cur.check ? "<small>Selesai kalau: " + esc(cur.check) + "</small>" : "") + "</li>" +
+            '<li><span class="k">Minggu ini</span><b>' + (ms ? ms.doneN + " dari " + ms.list.length + " target selesai" : "Target minggu ini") + '</b><a href="#rkMissions">Lihat target ↓</a></li>' +
+            '<li><span class="k">Hari ini</span><b>' + (next ? esc(next.m.t) : ms ? "Target minggu ini beres" : "Belajar ±" + perDay + " menit") + "</b>" +
+            "<small>" + (next ? "±" + next.m.min + " menit" : "Ulangi topik yang masih lemah ±" + perDay + " menit") + "</small>" +
+            (next && next.m.link ? '<a href="' + esc(next.m.link) + '">Kerjakan sekarang →</a>' : '<a href="trackerku.html">Lihat topik lemah →</a>') + "</li></ol>";
+    }
+
+    function dream() {
+        var p = plan(), el = $("rkDream");
+        if (!p) { el.hidden = true; return; }
+        el.hidden = false;
+        var o = p.out || {}, now = new Date(), end = o.end ? new Date(o.end + "T12:00:00") : null;
+        var weeksLeft = end ? Math.max(0, Math.ceil((end - now) / 6048e5)) : null;
+        var title = o.dream || (o.summary || []).join(" · ") || "Tujuanmu";
+        var meta = [];
+        if (o.target) meta.push("Target " + o.target + (o.test && String(o.target).indexOf(o.test) < 0 ? " " + o.test : ""));
+        if (end) meta.push((o.goal === "study" || o.goal === "exchange" ? "Deadline " : "Sampai ") + end.getDate() + " " + MON[end.getMonth()] + " " + end.getFullYear());
+        var h = '<div class="hc-card hc-card--blue rk-dream"><p class="hc-hand">Tujuanmu</p><h2 id="rkDreamTitle"><span class="e" aria-hidden="true">' + esc(o.ico || "✦") + "</span><span>" + esc(title) + "</span></h2>" +
+            '<ul class="rk-dream-meta">' + meta.map(function (m) { return "<li>" + esc(m) + "</li>"; }).join("") + (weeksLeft != null ? '<li class="hot">' + (weeksLeft > 8 ? "± " + weeksLeft + " minggu lagi" : weeksLeft > 0 ? "tinggal " + weeksLeft + " minggu!" : "sudah sampai waktunya") + "</li>" : "") + "</ul>";
+        var ph = (o.phases || []).filter(function (x) { return x.from && x.to; });
+        if (ph.length) {
+            var curI = -1;
+            ph.forEach(function (x, i) { var f = new Date(x.from + "T00:00:00"), t = new Date(x.to + "T23:59:59"); if (now >= f && now <= t && curI < 0) curI = i; });
+            if (curI < 0) curI = now < new Date(ph[0].from) ? 0 : ph.length - 1;
+            h += '<ol class="rk-route" aria-label="Fase menuju tujuanmu">' + ph.map(function (x, i) {
+                var f = new Date(x.from + "T00:00:00"), t = new Date(x.to + "T23:59:59");
+                var state = i < curI ? "past" : i === curI ? "now" : "";
+                var pc = i === curI ? Math.max(4, Math.min(100, Math.round((now - f) / (t - f) * 100))) : 0;
+                return '<li class="' + state + '"' + (i === curI ? ' style="--p:' + pc + '%" aria-current="step"' : "") + '><span class="dot" aria-hidden="true"></span><b>' + esc(x.name) + "</b><small>" + f.getDate() + " " + MON[f.getMonth()] + " – " + t.getDate() + " " + MON[t.getMonth()] + " " + String(t.getFullYear()).slice(2) + "</small>" +
+                    (i === curI ? '<span class="here">kamu di sini</span>' : i < curI ? '<span class="sr-only">(sudah lewat)</span>' : "") + "</li>";
+            }).join("") + '<li class="goal"><span class="dot" aria-hidden="true">★</span><b>' + esc(o.goal === "study" || o.goal === "exchange" ? "Lolos!" : "Tercapai!") + "</b><small>" + (end ? MON[end.getMonth()] + " " + end.getFullYear() : "") + "</small></li></ol>";
+            h += ladder(p, ph, curI, end);
+        } else {
+            h += '<p class="rk-phase">Buka Strategy sekali lagi supaya semua fasemu muncul di sini.</p>';
+        }
+        h += '<div class="acts"><a class="hc-btn hc-btn--sm" href="peta-mimpi.html">Lihat strategi lengkap →</a><a class="hc-btn hc-btn--light hc-btn--sm" href="peta-mimpi.html?goal=' + esc(o.goal || p.goal || "study") + '">Ubah tujuan</a></div></div>';
+        el.innerHTML = h;
+    }
+
+    function steps() {
+        var evs = T.events(), p = plan(), last = read("hc_last_v1");
+        var s1 = !!p, s2 = !!email(), s3 = evs.length > 0 || !!last;
+        if (!s1 || (s1 && s2 && s3)) { $("rkSteps").hidden = true; return; }
+        $("rkSteps").hidden = false;
+        var now = !s2 ? 2 : 3;
+        function step(i, done, title, text, doneText, btn) {
+            return '<li class="rk-step' + (done ? " done" : i === now ? " now" : "") + '"><span class="n" aria-hidden="true">' + (done ? "✓" : i) + "</span>" +
+                "<h3>" + title + (done ? '<span class="sr-only"> (sudah)</span>' : "") + "</h3><p>" + (done ? doneText : text) + "</p>" + (done ? "" : btn) + "</li>";
+        }
+        $("rkSteps").innerHTML = '<div class="rk-head"><div><p class="hc-kicker">Langkah awal</p><h2 class="hc-h2" id="rkStepsTitle">Progress</h2><p class="desc">Tiga langkah supaya strategimu mulai jalan.</p></div></div><ol class="rk-steps">' +
+            step(1, s1, "Pilih tujuan", "", "Sudah. Strategimu ada di atas.", "") +
+            step(2, s2, "Simpan ke akunmu", "Masuk dengan email supaya rute dan progresmu aman di HP atau laptop mana pun.", "Masuk sebagai " + esc(email() || "") + ".", '<button type="button" class="hc-btn hc-btn--sm" data-hc-login>Masuk / Daftar</button>') +
+            step(3, s3, "Selesaikan target pertama", "Mulai dari target pertama di bawah, atau tes level 10 menit kalau belum tahu levelmu.", "Sudah mulai.", '<a class="hc-btn hc-btn--sm' + (now === 3 ? "" : " hc-btn--light") + '" href="tes-level.html">Tes level →</a>') +
+            "</ol>";
+    }
+
+    function firstMission() {
+        var p = plan();
+        if (!p || !p.out || !p.out.focus || !window.HC) return null;
+        return HC.missions(p.out.focus, p.hours).filter(function (m) { var a = T.missionAuto(m); return m.link && !(a && a.done); })[0] || null;
+    }
+    function now() {
+        var last = read("hc_last_v1"), evs = T.events();
+        if (!plan() && !last && !evs.length) { $("rkNow").hidden = true; return; }
+        $("rkNow").hidden = false;
+        var cont;
+        if (last && last.url) {
+            var title = PAGE_NAME[last.page] || last.title || last.page;
+            var lastEv = evs.filter(function (e) { return e.page === last.page; }).sort(function (a, b) { return a.at < b.at ? 1 : -1; })[0];
+            var detail = lastEv && lastEv.score != null ? (lastEv.kind === "lesson" ? lastEv.score + (lastEv.max ? " dari " + lastEv.max : "") + " bab selesai" : lastEv.max ? "Skor terakhir " + lastEv.score + "/" + lastEv.max : "") : "";
+            cont = '<div class="hc-card hc-card--yellow rk-card"><p class="lbl">Lanjutkan</p><p class="big">' + esc(title) + '</p><p class="sub">Terakhir dibuka ' + ago(last.at) + (detail ? " · " + esc(detail) : "") + "</p>" +
+                '<a class="hc-btn" href="' + esc(last.url) + '">Lanjutkan →</a></div>';
+        } else if (firstMission()) {
+            var fm = firstMission();
+            cont = '<div class="hc-card hc-card--yellow rk-card"><p class="lbl">Target pertama</p><p class="big">' + esc(fm.t) + '</p><p class="sub">±' + fm.min + ' menit. Mulai dari sini.</p>' +
+                '<a class="hc-btn" href="' + esc(fm.link) + '">Mulai sekarang →</a></div>';
+} else {
+            cont = '<div class="hc-card hc-card--yellow rk-card"><p class="lbl">Mulai dari sini</p><p class="big">Tes level gratis</p><p class="sub">20 soal, ±10 menit. Hasilnya menunjukkan levelmu dan topik grammar yang perlu kamu pelajari dulu.</p>' +
+                '<a class="hc-btn" href="tes-level.html">Mulai tes level →</a></div>';
+        }
+        var ws = T.weekStart(), days = [], today = T.day();
+        for (var i = 0; i < 7; i++) { var d = new Date(ws); d.setDate(d.getDate() + i); days.push(T.day(d)); }
+        var secs = T.studySeconds(days[0], days[6]) || {}, total = 0;
+        var mins = days.map(function (d) { var m = Math.round((secs[d] || 0) / 60); total += m; return m; });
+        var p = plan(), goal = p && p.hours ? p.hours : 3;
+        var pc = Math.min(100, Math.round(total / (goal * 60) * 100));
+        var week = '<div class="hc-card hc-card--blue rk-card"><p class="lbl">Minggu ini</p>' +
+            '<p class="rk-time"><b>' + fmtMin(total) + "</b><span>dari " + goal + " jam</span></p>" +
+            '<div class="hc-bar" role="img" aria-label="' + pc + '% dari target belajar minggu ini"><i style="width:' + pc + '%"></i></div>' +
+            '<ul class="rk-days">' + days.map(function (d, i) {
+                return '<li class="' + (mins[i] > 0 ? "on" : "") + (d === today ? " today" : "") + '"><i aria-hidden="true"></i>' + DAYN[i] + '<span class="sr-only">: ' + mins[i] + " menit</span></li>";
+            }).join("") + "</ul>" +
+            '<p class="sub" style="font-size:14px">' + (p && p.hours ? "Target dari Strategy." : "Atur target jam belajar di Strategy.") + ' <a href="trackerku.html">Buka tracker →</a></p></div>';
+        $("rkNow").innerHTML = '<h2 class="sr-only" id="rkNowTitle">Lanjutkan dan minggu ini</h2><div class="rk-two">' + cont + week + "</div>";
+    }
+
+    function missions() {
+        var p = plan(), el = $("rkMissions");
+        if (!p) { el.hidden = true; return; }
+        el.hidden = false;
+        if (!p.out || !p.out.focus || !window.HC) {
+            el.innerHTML = '<div class="rk-head"><div><p class="hc-kicker">Minggu ini</p><h2 class="hc-h2" id="rkMisTitle">Weekly goals</h2><p class="desc">Belum ada target. Susun strategimu dulu.</p></div></div>' +
+                '<div class="hc-card rk-guest"><p>Susun strategimu dulu. Setelah itu kamu dapat 2 sampai 5 target kecil tiap minggu, dan yang bisa dicek otomatis langsung tercentang begitu selesai.</p><a class="hc-btn" href="peta-mimpi.html">Susun strategi →</a></div>';
+            return;
+        }
+        var list = HC.missions(p.out.focus, p.hours), wk = weekKey();
+        var manual = p.checks && p.checks.week === wk ? p.checks.done : [];
+        var doneN = 0;
+        var items = list.map(function (m, i) {
+            var a = T.missionAuto(m), done = manual.indexOf(i) >= 0 || !!(a && a.done);
+            if (done) doneN++;
+            var mark = a ? '<span class="auto" aria-hidden="true">' + (done ? "✓" : "") + "</span>" :
+                '<input type="checkbox" id="rkM' + i + '" data-i="' + i + '"' + (done ? " checked" : "") + ">";
+            var label = a ? '<span class="t">' + esc(m.t) + "</span>" : '<label for="rkM' + i + '"><span class="t">' + esc(m.t) + "</span></label>";
+            var note = a ? (a.done ? "Selesai, tercatat otomatis" : "Tercatat otomatis · " + a.have + "/" + a.need) : "Centang sendiri kalau sudah";
+            return '<li class="' + (done ? "done" : "") + '">' + mark + "<div>" + label + "<small>" + note + " · ±" + m.min + " menit</small></div>" +
+                (m.link && !done ? '<a class="hc-btn hc-btn--light hc-btn--sm" href="' + esc(m.link) + '">Kerjakan →</a>' : "<span></span>") + "</li>";
+        }).join("");
+        el.innerHTML = '<div class="rk-head"><div><p class="hc-kicker">Minggu ini</p><h2 class="hc-h2" id="rkMisTitle">Weekly goals</h2><p class="desc">' + (doneN === list.length ? "Semua target minggu ini sudah beres." : "Target kecil dari strategimu. Yang bisa dicek otomatis langsung tercentang.") + "</p></div>" +
+            '<span class="hc-tag" style="font-size:15px">' + doneN + "/" + list.length + " selesai</span></div><ul class=\"rk-mis\">" + items + "</ul>";
+        el.querySelectorAll("input[data-i]").forEach(function (c) {
+            c.addEventListener("change", function () {
+                var cur = read(PLAN) || {}, i = +c.dataset.i;
+                cur.checks = cur.checks && cur.checks.week === wk ? cur.checks : { week: wk, done: [] };
+                cur.checks.done = cur.checks.done.filter(function (x) { return x !== i; });
+                if (c.checked) cur.checks.done.push(i);
+                try { localStorage.setItem(PLAN, JSON.stringify(cur)); } catch (e) {}
+                missions();
+                var again = $("rkM" + i); if (again) again.focus();
+            });
+        });
+    }
+
+    function challenge() {
+        var ws = +T.weekStart(), evs = T.events().filter(function (e) { return e.kind === "challenge" && Date.parse(e.at) >= ws; });
+        var todayIdx = (new Date().getDay() + 6) % 7;
+        var CH = [{ k: "grammar", d: 0, day: "Senin", t: "Grammar", x: "25 soal, adu cepat & tepat", bg: "var(--blue-soft)" }, { k: "vocab", d: 2, day: "Rabu", t: "Vocab", x: "20 kata, makin cepat makin tinggi", bg: "var(--lilac)" }, { k: "writing", d: 4, day: "Jumat", t: "Writing", x: "Tulis 3 menit, dinilai otomatis", bg: "var(--peach)" }];
+        $("rkChallenge").innerHTML = '<div class="rk-head"><div><p class="hc-kicker">Senin · Rabu · Jumat</p><h2 class="hc-h2" id="rkChTitle">Weekly Challenge</h2><p class="desc">Kuis singkat tiga kali seminggu, 18.00–20.00 WIB. Skornya masuk leaderboard challenge.</p></div><a href="tantangan.html">Leaderboard challenge →</a></div><ul class="rk-ch">' +
+            CH.map(function (c) {
+                var did = evs.some(function (e) { return e.item === c.k; }), isToday = todayIdx === c.d;
+                var st = did ? '<span class="hc-tag s" style="background:#fff">✓ Sudah ikut</span>' : isToday ? '<span class="hc-tag s" style="background:var(--ink);color:#fff">Hari ini, 18.00–20.00 WIB</span>' : todayIdx > c.d ? '<span class="hc-tag s">Terlewat, coba minggu depan</span>' : '<span class="hc-tag s">' + c.day + ", 18.00 WIB</span>";
+                return '<li><a class="' + (did ? "did" : isToday ? "today" : "") + '" style="background:' + (did ? "var(--green)" : isToday ? "var(--yellow)" : c.bg) + '" href="tantangan.html#' + c.k + '"><span class="d">' + c.day + "</span><b>" + c.t + "</b><span>" + c.x + "</span>" + st + "</a></li>";
+            }).join("") + "</ul>";
+    }
+
+    /* ---------- Teman seperjalanan (weekly community board) ---------- */
+    var GOALS = { study: { t: "Kuliah di luar negeri", c: "var(--blue-soft)" }, exchange: { t: "Exchange", c: "var(--lilac)" }, english: { t: "Bahasa Inggris", c: "var(--yellow)" }, work: { t: "Kerja di luar negeri", c: "var(--peach)" } };
+    var board = { rows: null, err: false, loading: false, only: false, at: 0 };
+    function loadBoard(force) {
+        if (board.loading || (!force && board.rows && Date.now() - board.at < 60000)) return;
+        board.loading = true;
+        T.circle.list().then(function (r) { board.rows = r; board.err = false; }).catch(function () { board.err = true; })
+            .then(function () { board.loading = false; board.at = Date.now(); drawBoard(); });
+    }
+    function drawBoard() {
+        var el = $("coBoard"), p = plan(), myGoal = p && p.out ? p.out.goal || p.goal : null;
+        var joined = T.circle.joined(), me = joined ? T.circle.preview() : null;
+        var rows = (board.rows || []).slice();
+        if (me && !rows.some(function (r) { return r.name === me.name; })) rows.push(me);
+        rows.sort(function (a, b) { return b.minutes - a.minutes || b.days - a.days || b.streak - a.streak; });
+        if (board.only && myGoal) rows = rows.filter(function (r) { return r.goal === myGoal; });
+        var h = "";
+        if (myGoal) h += '<div class="co-tabs" role="group" aria-label="Filter leaderboard"><button type="button" data-only="0" aria-pressed="' + !board.only + '">Semua</button><button type="button" data-only="1" aria-pressed="' + board.only + '">Tujuan sama: ' + esc((GOALS[myGoal] || {}).t || "") + "</button></div>";
+        if (!board.rows && board.err) {
+            h += '<div class="co-lb-empty">Leaderboard belum bisa dimuat. Cek koneksi internetmu, lalu <button type="button" class="hc-btn hc-btn--sm hc-btn--light" data-co-reload>coba lagi</button></div>';
+        } else if (!board.rows) {
+            h += '<div class="co-lb-empty">Memuat leaderboard…</div>';
+        } else if (!rows.length) {
+            h += '<div class="co-lb-empty"><b>Belum ada yang gabung minggu ini' + (board.only ? " dengan mimpi yang sama" : "") + ".</b><br>Jadi yang pertama, nanti teman lain menyusul.</div>";
+        } else {
+            h += '<ol class="co-lb">' + rows.slice(0, 30).map(function (r, i) {
+                var g = GOALS[r.goal] || { t: "", c: "#fff" }, mine = me && r.name === me.name;
+                return '<li class="' + (mine ? "me" : "") + '"><span class="r">' + (i + 1) + '</span><span class="av" style="background:' + g.c + '" aria-hidden="true">' + esc(String(r.name || "?").charAt(0).toUpperCase()) + "</span>" +
+                    '<span class="who"><b>' + esc(r.name) + (mine ? " (kamu)" : "") + "</b><small>" + esc(r.dream || g.t || "Belum ada strategi") + "</small>" + (r.phase ? "<em>Fase " + esc(r.phase) + "</em>" : "") + "</span>" +
+                    '<span class="st"><b>' + fmtMin(r.minutes || 0) + "</b><small>" + (r.days || 0) + "/7 hari" + (r.streak > 1 ? " · 🔥 " + r.streak : "") + "</small></span></li>";
+            }).join("") + "</ol>";
+        }
+        if (!email()) {
+            h += '<div class="co-join"><p><b>Mau masuk leaderboard?</b> Masuk dulu. Yang tampil cuma nama panggilan, tujuan, fase sekarang, dan menit belajar minggu ini.</p><button type="button" class="hc-btn hc-btn--sm" data-hc-login>Masuk / Daftar</button></div>';
+        } else if (!joined) {
+            h += '<div class="co-join"><p><b>Join leaderboard?</b> Yang tampil: nama panggilan' + (name() ? " (<b>" + esc(name()) + "</b>)" : "") + ", tujuan, fase sekarang, menit belajar, dan hari aktif. Email nggak pernah ditampilkan, dan kamu bisa keluar kapan saja.</p>" +
+                '<button type="button" class="hc-btn hc-btn--sm" data-co-join>Join leaderboard</button></div>';
+        } else {
+            h += '<div class="co-join in"><p>Kamu tampil sebagai <b>' + esc(me ? me.name : name()) + "</b>. Angkanya ikut naik setiap kamu belajar di website ini.</p>" +
+                '<button type="button" class="linkbtn" data-co-leave>Keluar dari leaderboard</button></div>';
+        }
+        h += '<p class="hc-note" role="status" id="coMsg" style="margin-top:10px"></p>';
+        el.innerHTML = h;
+    }
+    function boardMsg(t) { var m = $("coMsg"); if (m) m.textContent = t; }
+    document.addEventListener("click", function (e) {
+        var t = e.target.closest("[data-only],[data-co-join],[data-co-leave],[data-co-reload],[data-co-start]");
+        if (!t) return;
+        if (t.hasAttribute("data-co-start")) {
+            var target = landing() ? null : "peta-mimpi.html";
+            if (target) { e.preventDefault(); location.href = target; }
+            return;
+        }
+        if (t.hasAttribute("data-only")) { board.only = t.dataset.only === "1"; drawBoard(); return; }
+        if (t.hasAttribute("data-co-reload")) { board.rows = null; drawBoard(); loadBoard(true); return; }
+        if (t.hasAttribute("data-co-join") && !name()) { T.login("name"); return; }
+        var on = t.hasAttribute("data-co-join");
+        t.disabled = true;
+        T.circle.join(on).then(function () { drawBoard(); loadBoard(true); boardMsg(on ? "Kamu sudah masuk leaderboard minggu ini." : "Kamu sudah keluar dari leaderboard."); })
+            .catch(function () { t.disabled = false; boardMsg("Belum tersambung ke server. Coba lagi sebentar lagi."); });
+    });
+
+
+    /* ---------- Community: real people inside Circle of Hope ----------
+       Add alumni here. photo goes in /images, e.g. images/coh-nadia.jpg
+       { name: "Nadia", role: "Erasmus+ 2025 · Jerman", photo: "images/coh-nadia.jpg", quote: "Kalimat singkat dari mereka." } */
+    var PEOPLE = [];
+    var TINTS = ["var(--blue-soft)", "var(--yellow)", "var(--pink)", "var(--green)", "var(--lilac)", "var(--peach)"];
+    function people() {
+        var el = $("coPeople"), list = PEOPLE.slice(0, 7);
+        var cards = list.map(function (p, i) {
+            return '<li class="co-person"><div class="ph" style="--tint:' + TINTS[i % TINTS.length] + '">' +
+                (p.photo ? '<img src="' + esc(p.photo) + '" alt="' + esc(p.name) + '" loading="lazy">' : "<b aria-hidden=\"true\">" + esc(String(p.name).charAt(0)) + "</b>") +
+                '</div><div class="bd"><strong>' + esc(p.name) + "</strong><small>" + esc(p.role || "") + "</small>" + (p.quote ? "<q>" + esc(p.quote) + "</q>" : "") + "</div></li>";
+        }).join("");
+        var join = '<li class="co-person join' + (list.length ? "" : " wide") + '">' + (list.length ? "" : '<div class="co-faces" aria-hidden="true">' + TINTS.slice(0, 5).map(function (t) { return '<i style="--tint:' + t + '"></i>'; }).join("") + "</div>") + '<strong>' + (list.length ? "Kamu juga bisa ada di sini." : "Foto teman-teman alumni segera di sini.") + "</strong>" +
+            "<p>Alumni kelas Kak Syafira dan teman-teman yang sudah lolos program akan berbagi cerita dan ikut bantu jawab pertanyaan.</p>" +
+            '<p>Pernah ikut kelasku? <a href="https://www.instagram.com/tatsyafira" target="_blank" rel="noopener">DM aku di Instagram</a>.</p></li>';
+        el.innerHTML = '<div class="rk-head"><div><p class="hc-kicker">Orang-orang di dalamnya</p><h2 class="hc-h2" id="coPeopleTitle">Community</h2>' +
+            '<p class="desc">Circle of Hope bukan cuma website. Ada Kak Syafira, alumni kelasnya, dan teman-teman yang lagi ngejar hal yang sama.</p></div></div>' +
+            '<ul class="co-people">' +
+            '<li class="co-person"><div class="ph" style="--tint:var(--blue-soft)"><img src="images/japan.png" alt="Syafira" loading="lazy"></div>' +
+            '<div class="bd"><strong>Syafira</strong><small>Founder · Erasmus+, ISFiT, SEF Oxford</small><q>Mimpi yang dulu terasa mustahil bisa jadi kenyataan, kalau kita rancang strateginya.</q></div></li>' +
+            cards + join + "</ul>";
+    }
+    function render() { hero(); layout(); start(); people(); if (!landing()) { dream(); steps(); now(); missions(); challenge(); } drawBoard(); loadBoard(); }
+    render();
+    T.onChange(render);
+    if (T.hasSession()) T.sync().then(render);
+    window.addEventListener("pageshow", function (e) { if (e.persisted) render(); });
+})();
+</script>
+</body>
+</html>

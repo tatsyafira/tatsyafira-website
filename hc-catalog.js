@@ -1,0 +1,531 @@
+/* Daftar semua bab & latihan, dipakai Trackerku untuk menghitung yang sudah dan belum. */
+window.HC_CATALOG = {
+ "learn": [
+  {
+   "id": "learn-12-tenses",
+   "name": "Learn 12 Tenses",
+   "key": "tatsyafira_12_tenses_mastery_v2",
+   "type": "array",
+   "items": [
+    "Foundation",
+    "Present Simple",
+    "Present Continuous",
+    "Present Perfect",
+    "Present Perfect Continuous",
+    "Past Simple",
+    "Past Continuous",
+    "Past Perfect",
+    "Past Perfect Continuous",
+    "Future with WILL",
+    "Future Continuous",
+    "Future Perfect",
+    "Future Perfect Continuous"
+   ],
+   "topic": "Tenses"
+  },
+  {
+   "id": "learn-conditional",
+   "name": "Learn Conditionals",
+   "key": "tatsyafira_conditionals_mastery_v1",
+   "type": "array",
+   "items": [
+    "What Are Conditional Sentences?",
+    "Open and Unreal Conditions",
+    "The Four Common Conditional Patterns",
+    "Zero Conditional",
+    "First Conditional",
+    "Present Tense with Future Meaning",
+    "Other Results in First Conditional",
+    "Will in the If-Clause",
+    "Second Conditional",
+    "Past Form Does Not Always Mean Past Time",
+    "Theoretical Future Possibility",
+    "Second Conditional Is Not Simply \"Impossible\"",
+    "Would in the If-Clause",
+    "Could and Might in Second Conditional",
+    "If I Were You",
+    "Third Conditional",
+    "Meaning and Use",
+    "Third Conditional and Regret",
+    "Could Have and Might Have",
+    "Would Have in the If-Clause",
+    "Comparing the Four Conditionals",
+    "Mixed Conditionals",
+    "Unless",
+    "Unless and Negative Conditions",
+    "As Long As / So Long As",
+    "Provided / Providing",
+    "In Case vs If",
+    "Suppose / Supposing",
+    "What If?",
+    "Formal Conditional: Should",
+    "Formal Conditional: Were",
+    "Formal Conditional: Had",
+    "Functions of Conditional Sentences",
+    "Conditional Sentences and Modal Verbs",
+    "Common Mistakes",
+    "Conditional Timeline",
+    "Conditional Master Formula",
+    "Conditional Sentences: Important Note",
+    "Final Summary"
+   ],
+   "topic": "Conditionals"
+  },
+  {
+   "id": "learn-subject-verb",
+   "name": "Learn Subject–Verb Agreement",
+   "key": "tatsyafira_sva_mastery_v3",
+   "type": "count",
+   "items": [
+    "What Is Subject–Verb Agreement?",
+    "Step 1 — Find The Subject",
+    "Step 2 — Make The Verb Match",
+    "Be / Have / Do",
+    "Auxiliaries & Modals",
+    "Common Agreement Patterns",
+    "The \"Of\" Trap",
+    "Or / Nor",
+    "Quantifiers",
+    "Uncountable Nouns",
+    "Special Cases",
+    "The 5-Step Exam Method",
+    "Common Mistakes"
+   ],
+   "topic": "Subject–Verb Agreement"
+  },
+  {
+   "id": "learn-preposition",
+   "name": "Learn Prepositions",
+   "key": "hc_prep_v1",
+   "type": "prep",
+   "items": [
+    "What Is a Preposition?",
+    "Prepositions of Place",
+    "Position vs Movement",
+    "AT, ON, and IN for Place",
+    "AT, ON, and IN for Time",
+    "Time Expressions Without a Preposition",
+    "IN + Length of Time",
+    "DURING vs FOR",
+    "THROUGHOUT, ALL THROUGH, and OVER",
+    "FOR vs SINCE",
+    "AGO vs BEFORE",
+    "BEFORE vs AFTER",
+    "UNTIL / TILL vs BY",
+    "FROM, TO, UNTIL, and BETWEEN",
+    "THROUGH vs ACROSS vs ALONG",
+    "TO vs TOWARDS",
+    "NEAR, CLOSE TO, BY, and NEXT TO",
+    "IN FRONT OF, BEHIND, and OPPOSITE",
+    "BETWEEN vs AMONG",
+    "ABOVE vs OVER",
+    "BELOW vs UNDER",
+    "Other Prepositions of Place",
+    "Prepositions for Other Meanings",
+    "WITH vs WITHOUT",
+    "WITH vs BY — Means and Method",
+    "BY + Means of Transport",
+    "AS vs LIKE",
+    "EXCEPT, APART FROM, and BUT",
+    "Preposition + Gerund",
+    "Preposition + That-Clause and Wh-Clause",
+    "Prepositions at the End of a Sentence",
+    "Preposition vs Adverb",
+    "Common Prepositional Expressions",
+    "IN TIME vs ON TIME",
+    "IN THE END vs AT THE END",
+    "IN THE WAY vs ON THE WAY",
+    "Verb + Preposition",
+    "Phrasal Verb vs Prepositional Verb",
+    "Adjective + Preposition",
+    "Noun + Preposition",
+    "Common Compound Prepositional Expressions",
+    "Because of, Due to, Thanks to, and For",
+    "Prepositions of Contrast",
+    "Prepositions of Means, Method, and Agent",
+    "Prepositions and Abstract Relationships",
+    "Prepositions of Place Can Have Abstract Meanings",
+    "Prepositions + Noun / Pronoun / Gerund",
+    "Prepositions and Articles",
+    "Common Preposition Patterns",
+    "Common Mistakes for Indonesian Learners",
+    "Quick Reference: Prepositions of Place",
+    "Quick Reference: Prepositions of Time",
+    "Quick Reference: Other Common Prepositions",
+    "The Most Important Principle"
+   ],
+   "topic": "Prepositions"
+  },
+  {
+   "id": "learn-vocab",
+   "name": "Learn Vocab",
+   "key": "tatsyafiraLearnedVocabulary",
+   "type": "set",
+   "total": 1340
+  }
+ ],
+ "exam": {
+  "ielts": {
+   "mockKey": "tatsyafira_mock_ielts_v1",
+   "mocks": 10,
+   "max": 9,
+   "sections": [
+    {
+     "id": "ielts-reading",
+     "section": "reading",
+     "key": "tatsyafira_ielts_reading_progress_v1",
+     "items": [
+      {
+       "id": "overview",
+       "t": "Overview"
+      },
+      {
+       "id": "multiple-choice",
+       "t": "Multiple Choice"
+      },
+      {
+       "id": "tfng",
+       "t": "True / False / Not Given"
+      },
+      {
+       "id": "ynng",
+       "t": "Yes / No / Not Given"
+      },
+      {
+       "id": "matching-headings",
+       "t": "Matching Headings"
+      },
+      {
+       "id": "matching-information",
+       "t": "Matching Information"
+      },
+      {
+       "id": "matching-features",
+       "t": "Matching Features"
+      },
+      {
+       "id": "sentence-endings",
+       "t": "Sentence Endings"
+      },
+      {
+       "id": "sentence-completion",
+       "t": "Sentence Completion"
+      },
+      {
+       "id": "summary-table",
+       "t": "Summary / Note / Table"
+      },
+      {
+       "id": "diagram-label",
+       "t": "Diagram Labels"
+      },
+      {
+       "id": "short-answer",
+       "t": "Short Answer"
+      }
+     ]
+    },
+    {
+     "id": "ielts-listening",
+     "section": "listening",
+     "key": "tatsyafira_ielts_listening_progress_v1",
+     "items": [
+      {
+       "id": "overview",
+       "t": "Overview"
+      },
+      {
+       "id": "form-completion",
+       "t": "Form Completion"
+      },
+      {
+       "id": "multiple-choice",
+       "t": "Multiple Choice"
+      },
+      {
+       "id": "matching",
+       "t": "Matching"
+      },
+      {
+       "id": "map-labelling",
+       "t": "Map / Plan Labelling"
+      },
+      {
+       "id": "table-completion",
+       "t": "Note / Table Completion"
+      },
+      {
+       "id": "sentence-completion",
+       "t": "Sentence Completion"
+      },
+      {
+       "id": "flow-chart",
+       "t": "Flow-chart / Summary"
+      },
+      {
+       "id": "short-answer",
+       "t": "Short Answer"
+      }
+     ]
+    },
+    {
+     "id": "ielts-writing",
+     "section": "writing",
+     "key": "tatsyafira_ielts_writing_progress_v1",
+     "items": [
+      {
+       "id": "overview",
+       "t": "Overview",
+       "np": 1
+      },
+      {
+       "id": "line-graph",
+       "t": "Line Graph"
+      },
+      {
+       "id": "bar-chart",
+       "t": "Bar Chart"
+      },
+      {
+       "id": "pie-chart",
+       "t": "Pie Charts"
+      },
+      {
+       "id": "table",
+       "t": "Table"
+      },
+      {
+       "id": "process",
+       "t": "Process Diagram"
+      },
+      {
+       "id": "maps",
+       "t": "Maps"
+      },
+      {
+       "id": "formal-letter",
+       "t": "Formal Letter"
+      },
+      {
+       "id": "informal-letter",
+       "t": "Informal Letter"
+      },
+      {
+       "id": "opinion-essay",
+       "t": "Opinion Essay"
+      },
+      {
+       "id": "discussion-essay",
+       "t": "Discussion Essay"
+      },
+      {
+       "id": "advantages-essay",
+       "t": "Advantages / Disadvantages"
+      },
+      {
+       "id": "problem-solution",
+       "t": "Problem / Solution"
+      },
+      {
+       "id": "two-part",
+       "t": "Two-part Question"
+      }
+     ]
+    },
+    {
+     "id": "ielts-speaking",
+     "section": "speaking",
+     "key": "tatsyafira_ielts_speaking_progress_v1",
+     "items": [
+      {
+       "id": "overview",
+       "t": "Overview",
+       "np": 1
+      },
+      {
+       "id": "part1",
+       "t": "Part 1 · Interview"
+      },
+      {
+       "id": "part2",
+       "t": "Part 2 · Long Turn"
+      },
+      {
+       "id": "part3",
+       "t": "Part 3 · Discussion"
+      },
+      {
+       "id": "fluency",
+       "t": "Fluency & Coherence"
+      },
+      {
+       "id": "pronunciation",
+       "t": "Pronunciation"
+      },
+      {
+       "id": "mock",
+       "t": "Full Mock Test"
+      }
+     ]
+    }
+   ]
+  },
+  "toefl": {
+   "mockKey": "tatsyafira_mock_toefl_v1",
+   "mocks": 10,
+   "max": 6,
+   "sections": [
+    {
+     "id": "toefl-reading",
+     "section": "reading",
+     "key": "tatsyafira_toefl_reading_progress_v1",
+     "items": [
+      {
+       "id": "toefl-overview",
+       "t": "Overview"
+      },
+      {
+       "id": "complete-the-words",
+       "t": "Complete the Words"
+      },
+      {
+       "id": "daily-life",
+       "t": "Read in Daily Life"
+      },
+      {
+       "id": "academic-passage-new",
+       "t": "Read an Academic Passage"
+      },
+      {
+       "id": "full-module-2026",
+       "t": "Full Module (2026)"
+      },
+      {
+       "id": "factual",
+       "t": "Factual & Negative Factual"
+      },
+      {
+       "id": "vocab-reference",
+       "t": "Vocabulary & Reference"
+      },
+      {
+       "id": "sentence-simplification",
+       "t": "Sentence Simplification"
+      },
+      {
+       "id": "inference-purpose",
+       "t": "Inference & Rhetorical Purpose"
+      },
+      {
+       "id": "insert-text",
+       "t": "Insert Text"
+      },
+      {
+       "id": "prose-summary",
+       "t": "Prose Summary"
+      },
+      {
+       "id": "full-practice-set",
+       "t": "Full Practice Set"
+      }
+     ]
+    },
+    {
+     "id": "toefl-listening",
+     "section": "listening",
+     "key": "tatsyafira_toefl_listening_progress_v1",
+     "items": [
+      {
+       "id": "listening-overview",
+       "t": "Overview"
+      },
+      {
+       "id": "choose-response",
+       "t": "Choose a Response"
+      },
+      {
+       "id": "short-conversation",
+       "t": "Conversation"
+      },
+      {
+       "id": "announcement",
+       "t": "Announcement"
+      },
+      {
+       "id": "academic-talk",
+       "t": "Academic Talk"
+      },
+      {
+       "id": "full-module-2026",
+       "t": "Full Module (2026)"
+      },
+      {
+       "id": "classic-conversation",
+       "t": "Classic Conversation"
+      },
+      {
+       "id": "classic-lecture",
+       "t": "Classic Lecture"
+      }
+     ]
+    },
+    {
+     "id": "toefl-writing",
+     "section": "writing",
+     "key": "tatsyafira_toefl_writing_progress_v1",
+     "items": [
+      {
+       "id": "writing-overview",
+       "t": "Overview",
+       "np": 1
+      },
+      {
+       "id": "build-a-sentence",
+       "t": "Build a Sentence"
+      },
+      {
+       "id": "write-an-email",
+       "t": "Write an Email"
+      },
+      {
+       "id": "academic-discussion",
+       "t": "Academic Discussion"
+      },
+      {
+       "id": "full-writing-section",
+       "t": "Full Section (2026)"
+      }
+     ]
+    },
+    {
+     "id": "toefl-speaking",
+     "section": "speaking",
+     "key": "tatsyafira_toefl_speaking_progress_v1",
+     "items": [
+      {
+       "id": "speaking-overview",
+       "t": "Overview",
+       "np": 1
+      },
+      {
+       "id": "listen-and-repeat",
+       "t": "Listen and Repeat"
+      },
+      {
+       "id": "take-an-interview",
+       "t": "Take an Interview"
+      },
+      {
+       "id": "full-speaking-section",
+       "t": "Full Section (2026)"
+      },
+      {
+       "id": "pronunciation-drill",
+       "t": "Pronunciation"
+      }
+     ]
+    }
+   ]
+  }
+ }
+};

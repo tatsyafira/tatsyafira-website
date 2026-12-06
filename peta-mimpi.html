@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Strategy — Circle of Hope · Tatsyafira</title>
+    <meta name="description" content="Punya mimpi besar tapi bingung mulai dari mana? Pilih mimpimu, dan Strategy memecahnya jadi rencana per tahun, bulan, dan minggu sesuai levelmu. Gratis.">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Tatsyafira">
+    <meta property="og:title" content="Strategy — Circle of Hope">
+    <meta property="og:description" content="Mimpi besar, langkah minggu ini. Rencana kuliah, exchange, atau naik level bahasa Inggris yang realistis dan terukur.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="hope-circle.css">
+    <style>
+        .pm-hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 40px; align-items: end; }
+        .pm-note { margin: 0; transform: rotate(-3deg); text-align: right; }
+        .pm-wizard { padding: 48px 0 90px; }
+        .pm-q { max-width: 860px; margin: 0 auto; }
+        .pm-progress { display: flex; align-items: center; gap: 14px; margin-bottom: 26px; }
+        .pm-progress .hc-bar { flex: 1; height: 12px; }
+        .pm-progress span { flex: none; color: var(--muted); font-size: 14px; font-weight: 700; }
+        .pm-q h2 { margin-bottom: 8px; }
+        .pm-help { margin: 0 0 24px; color: var(--muted); font-size: 16px; line-height: 1.6; }
+        .pm-nav { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 28px; }
+        .pm-group-label { margin: 22px 0 10px; font-weight: 700; }
+        .pm-select { width: 100%; max-width: 360px; min-height: 48px; padding: 0 14px; border: 2px solid var(--ink); border-radius: 14px; background: #fff; color: var(--ink); font: 500 16px var(--sans); }
+        .pm-empty { padding: 18px; border: 2px dashed var(--ink); border-radius: 16px; background: #fff; }
+
+        .pm-summary { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 26px; }
+        .pm-summary p { margin: 0; color: var(--muted); font-size: 15px; }
+        .pm-summary b { color: var(--ink); }
+        .pm-grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: 28px; align-items: start; }
+        .pm-verdict { position: relative; }
+        .pm-verdict .hc-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .pm-sticker { position: absolute; top: -17px; right: 18px; padding: 2px 14px 4px; border: 2px solid var(--ink); border-radius: 999px; background: var(--mint); font: 600 21px var(--hand); transform: rotate(4deg); white-space: nowrap; }
+        .pm-sticker.wait { background: var(--pink); }
+        .pm-verdict h2 { margin: 12px 0 10px; font: 600 clamp(24px, 3vw, 30px)/1.15 var(--serif); }
+        .pm-verdict p { margin: 0 0 10px; line-height: 1.65; }
+        .pm-tip { margin: 14px 0 0 !important; padding: 12px 14px; border: 2px solid var(--ink); border-radius: 14px; background: var(--blue-pale); font-size: 15px; }
+        .pm-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 18px; }
+        .pm-week-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; flex-wrap: wrap; margin-bottom: 4px; }
+        .pm-hours { display: flex; justify-content: space-between; gap: 10px; margin: 14px 0 16px; padding: 12px 14px; border: 2px solid var(--ink); border-radius: 14px; background: var(--yellow); font-size: 15px; }
+        .pm-first { margin-top: 28px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; }
+        .pm-first p { margin: 0; }
+        .pm-first .hc-hand { margin-bottom: 4px; color: var(--ink); }
+        .pm-section { margin-top: 46px; }
+        .pm-section > .hc-h2 { margin-bottom: 20px; font-size: clamp(28px, 3.6vw, 40px); }
+        .pm-cp { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+        .pm-cp > div { padding: 16px; border: 2px solid var(--ink); border-radius: 16px; background: var(--ivory); }
+        .pm-cp b { display: block; font: 600 20px var(--serif); }
+        .pm-cp small { color: var(--muted); }
+        .pm-cp ul { margin: 8px 0 0; padding-left: 18px; line-height: 1.6; font-size: 15px; }
+        .pm-prio { margin: 0; padding: 0; list-style: none; counter-reset: p; }
+        .pm-prio li { display: grid; grid-template-columns: 34px 1fr; gap: 12px; padding: 10px 0; border-bottom: 2px dashed var(--line); counter-increment: p; }
+        .pm-prio li::before { content: counter(p); display: grid; place-items: center; width: 32px; height: 32px; border: 2px solid var(--ink); border-radius: 50%; font-weight: 700; }
+        .pm-prio li:first-child::before { background: var(--yellow); }
+        .pm-port { display: grid; gap: 10px; }
+        .pm-port div { display: grid; grid-template-columns: 150px 1fr; gap: 12px; align-items: start; }
+        .pm-classes li { margin-bottom: 6px; }
+        .pm-disclaimer { margin-top: 30px; }
+
+        @media (max-width: 900px) {
+            .pm-hero-grid { grid-template-columns: 1fr; gap: 14px; }
+            .pm-note { text-align: left; }
+            .pm-grid { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 760px) {
+            .pm-wizard { padding: 32px 0 70px; }
+            .pm-cp { grid-template-columns: 1fr; }
+            .pm-port div { grid-template-columns: 1fr; gap: 4px; }
+            .pm-nav .hc-btn { flex: 1; }
+            .pm-first .hc-btn { width: 100%; }
+            .pm-actions .hc-btn { flex: 1 1 auto; }
+        }
+    </style>
+</head>
+<body class="hc">
+
+<header class="site-header site-header-overlay">
+    <div class="header-inner">
+        <a href="index.html" class="site-logo"><img src="images/tatsyafira-logo.png" alt="Tatsyafira"></a>
+        <nav class="site-nav" aria-label="Main navigation">
+            <a href="index.html#about">Tentang</a>
+            <a href="catatan.html">Catatan</a>
+            <a href="belajar.html">Belajar</a>
+            <a href="index.html#toko">Toko</a>
+        </nav>
+    </div>
+</header>
+
+<main id="main">
+    <section class="hc-hero">
+        <div class="hc-wrap pm-hero-grid">
+            <div>
+                <p class="hc-kicker">Circle of Hope · Strategy · gratis</p>
+                <h1 class="hc-h1">Strategy</h1>
+                <p class="hc-lead">Jawab beberapa pertanyaan, lalu tujuanmu dipecah jadi target tahun ini, bulan ini, dan minggu ini, sesuai level dan waktu belajarmu.</p>
+            </div>
+            <p class="hc-hand pm-note">± 2 menit · tanpa daftar akun ✦</p>
+        </div>
+    </section>
+
+    <nav class="hc-subnav" aria-label="Circle of Hope">
+        <div class="hc-wrap"><ul>
+            <li><a href="circleofhope.html">Circle of Hope</a></li>
+            <li><a href="peta-mimpi.html" aria-current="page">Strategy</a></li>
+            <li><a href="trackerku.html">Tracker</a></li>
+            <li><a href="peluang.html">Opportunities</a></li>
+            <li><a href="tantangan.html">Weekly Challenge</a></li>
+            <li><a href="tes-level.html">Tes level gratis</a></li>
+        </ul></div>
+    </nav>
+
+    <section class="pm-wizard">
+        <div class="hc-wrap" id="pmApp" aria-live="polite">
+            <noscript><p class="hc-card">Strategy butuh JavaScript. Aktifkan JavaScript di browsermu, lalu muat ulang halaman ini.</p></noscript>
+        </div>
+    </section>
+</main>
+
+<div class="hc-toast" id="pmToast" role="status" aria-live="polite"></div>
+
+<footer class="site-footer">
+    <div class="footer-inner">
+        <div class="footer-brand">
+            <img src="images/tatsyafira-logo.png" alt="Tatsyafira">
+            <p>Menulis. Mengajar. Bertumbuh.</p>
+        </div>
+        <div class="footer-links">
+            <a href="catatan.html">Catatan</a>
+            <a href="belajar.html">Belajar</a>
+            <a href="tantangan.html">Weekly Challenges</a>
+            <a href="peta-mimpi.html">Strategy</a>
+            <a href="trackerku.html">Tracker</a>
+            <a href="index.html#toko">Toko</a>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <span>© 2026 Tatsyafira</span>
+        <span>Made with curiosity.</span>
+    </div>
+</footer>
+
+<script src="hc-track.js" data-page="peta-mimpi"></script>
+<script src="hope-data.js"></script>
+<script>
+(function () {
+    "use strict";
+    var LS = "tatsyafira_petamimpi_v1";
+    var app = document.getElementById("pmApp");
+    var S = load() || {};
+    var stepIdx = 0, showResult = false;
+
+    function load() { try { return JSON.parse(localStorage.getItem(LS)); } catch (e) { return null; } }
+    function save() { try { localStorage.setItem(LS, JSON.stringify(S)); } catch (e) {} }
+    function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+    function toast(t) { var el = document.getElementById("pmToast"); el.textContent = t; el.classList.add("on"); clearTimeout(toast.t); toast.t = setTimeout(function () { el.classList.remove("on"); }, 2600); }
+
+    var GOALS = [
+        { id: "study", ico: "🎓", name: "Kuliah di luar negeri", hint: "S1, S2, atau S3 dengan beasiswa" },
+        { id: "exchange", ico: "✈️", name: "Exchange & program pendek", hint: "Pertukaran semester, summer/winter school, festival pemuda, pertukaran SMA" },
+        { id: "english", ico: "📈", name: "Naikkan bahasa Inggrisku", hint: "Target level atau skor IELTS/TOEFL" },
+        { id: "work", ico: "💼", name: "Kerja di luar negeri", hint: "Mis. perawat ke Jerman, dengan bahasa Jerman sampai B2" }
+    ];
+    var DEGREES = [["S1", "S1 (Sarjana)", "Lulus SMA atau sedang kuliah awal"], ["S2", "S2 (Master)", "Sudah atau hampir lulus S1"], ["S3", "S3 (PhD)", "Sudah punya S2 atau ingin riset"]];
+    var XKINDS = [["exchange", "Exchange semester", "1 semester di kampus luar negeri"], ["short", "Program pendek", "Fellowship, winter school, festival pemuda"], ["highschool", "Pertukaran SMA", "Untuk siswa SMA (mis. KL-YES)"]];
+    var LEVELS_EN = [
+        [0, "A1 · Pemula", "Bisa perkenalan diri dan kalimat sangat sederhana"],
+        [1, "A2 · Dasar", "Paham kalimat sehari-hari, masih sering bingung tenses"],
+        [2, "B1 · Menengah", "Bisa cerita pengalaman dan memberi pendapat sederhana"],
+        [3, "B2 · Menengah atas", "Bisa diskusi, baca artikel, menulis esai cukup rapi"],
+        [4, "C1 · Mahir", "Lancar untuk kuliah dan kerja profesional"]
+    ];
+    var LEVELS_DE = [[-1, "Belum pernah belajar", "Mulai dari nol"]].concat(LEVELS_EN.slice(0, 4).map(function (l) { return [l[0], l[1].replace("·", "· Deutsch"), l[2]]; }));
+    var HOURS = [[3, "3 jam", "±30 menit sehari"], [6, "6 jam", "±1 jam, 6 hari seminggu"], [10, "10 jam", "±1,5 jam sehari"], [15, "15 jam", "±2 jam sehari, mode serius"]];
+
+    function steps() {
+        var s = ["goal"];
+        if (S.goal === "study") s.push("degree", "field", "country", "program");
+        if (S.goal === "exchange") s.push("xkind", "program");
+        if (S.goal === "english" || S.goal === "work") s.push("target");
+        s.push("level", "hours");
+        if (S.goal === "english" || S.goal === "work") s.push("when");
+        return s;
+    }
+
+    function programsFor() {
+        return HC.PROGRAMS.filter(function (p) {
+            if (S.goal === "study") return p.group === "study" && p.degrees.indexOf(S.degree) >= 0 && (!S.country || S.country === "Semua" || p.country === S.country || p.country === "Mana saja");
+            if (S.goal === "exchange") return p.group === S.xkind;
+            return false;
+        }).sort(function (a, b) { return (a.country === S.country ? 0 : 1) - (b.country === S.country ? 0 : 1); });
+    }
+    function countriesFor() {
+        var seen = {};
+        HC.PROGRAMS.forEach(function (p) { if (p.group === "study" && p.degrees.indexOf(S.degree) >= 0 && p.country !== "Mana saja") seen[p.country] = 1; });
+        return Object.keys(seen).concat(["Semua"]);
+    }
+
+    /* ---------- Render pertanyaan ---------- */
+    function opt(val, cur, title, sub, ico) {
+        return '<button type="button" class="hc-option" role="radio" aria-checked="' + (String(val) === String(cur)) + '" data-v="' + esc(val) + '">' +
+            (ico ? '<span class="ico" aria-hidden="true">' + ico + "</span>" : "") + "<b>" + esc(title) + "</b>" + (sub ? "<span>" + esc(sub) + "</span>" : "") + "</button>";
+    }
+    function question(key) {
+        switch (key) {
+            case "goal": return { h: 'Apa <em>tujuanmu?</em>', help: "Pilih satu dulu. Kamu bisa ganti kapan saja.", key: "goal",
+                body: GOALS.map(function (g) { return opt(g.id, S.goal, g.name, g.hint, g.ico); }).join("") };
+            case "degree": return { h: 'Jenjang yang kamu <em>tuju?</em>', help: "", key: "degree", body: DEGREES.map(function (d) { return opt(d[0], S.degree, d[1], d[2]); }).join("") };
+            case "field": return { h: 'Bidang yang kamu <em>minati?</em>', help: "Dipakai untuk saran portofolio dan pengalaman yang perlu kamu kumpulkan.", key: "field",
+                body: Object.keys(HC.FIELDS).map(function (k) { return opt(k, S.field, HC.FIELDS[k].label, HC.FIELDS[k].programs); }).join("") };
+            case "country": return { h: 'Negara <em>impianmu?</em>', help: "Hanya negara yang punya beasiswa " + S.degree + " di daftar kami. LPDP (bisa ke mana saja) selalu ikut muncul.", key: "country",
+                body: countriesFor().map(function (c) { return opt(c, S.country, c === "Semua" ? "Belum tahu / semua negara" : c, ""); }).join("") };
+            case "xkind": return { h: 'Program seperti <em>apa?</em>', help: "", key: "xkind", body: XKINDS.map(function (x) { return opt(x[0], S.xkind, x[1], x[2]); }).join("") };
+            case "program": var list = programsFor();
+                return { h: 'Pilih <em>targetmu.</em>', help: "Deadline bertanda (perkiraan) mengikuti pola tahun lalu. Lihat semua di halaman Opportunities.", key: "program",
+                    body: list.length ? list.map(function (p) {
+                        return opt(p.id, S.program, p.name, p.country + " · syarat ±" + HC.CEFR[p.targetCefr - 1] + " (" + p.test + ") · deadline " + HC.fmt(HC.dl(p.deadline)) + (p.est ? " (perkiraan)" : ""));
+                    }).join("") : '<div class="pm-empty">Belum ada program yang cocok. Coba pilih negara lain.</div>' };
+            case "target": var langs = HC.LANG_TARGETS.filter(function (t) { return t.lang === (S.goal === "work" ? "de" : "en"); });
+                return { h: S.goal === "work" ? 'Target bahasa <em>Jerman-mu?</em>' : 'Target bahasa <em>Inggrismu?</em>',
+                    help: S.goal === "work" ? "Untuk kerja (mis. perawat), umumnya dibutuhkan B1–B2 plus pengakuan ijazah. Cek syarat resmi profesimu." : "Pilih level, atau skor tes kalau kamu butuh sertifikat.", key: "target",
+                    body: langs.map(function (t) { return opt(t.id, S.target, t.label, t.test ? "Butuh skor resmi " + t.test : "Level CEFR"); }).join("") };
+            case "level": var L = S.goal === "work" ? LEVELS_DE : LEVELS_EN;
+                return { h: S.goal === "work" ? 'Level bahasa Jerman-mu <em>sekarang?</em>' : 'Level bahasa Inggrismu <em>sekarang?</em>',
+                    help: S.goal === "work" ? "" : 'Belum yakin? <a href="tes-level.html">Tes level gratis 10 menit</a>, lalu kembali ke sini. Atau pilih "Belum tahu" dan kami anggap A2 dulu.', key: "level",
+                    body: L.map(function (l) { return opt(l[0], S.levelKnown === false ? "" : S.level, l[1], l[2]); }).join("") + (S.goal === "work" ? "" : opt("unknown", S.levelKnown === false ? "unknown" : "", "Belum tahu", "Kami anggap A2 dulu. Tes level gratis kapan saja.")) };
+            case "hours": return { h: 'Berapa jam per minggu <em>bisa belajar?</em>', help: "Jujur saja. Rencana yang realistis lebih baik daripada rencana yang ditinggal di minggu kedua.", key: "hours",
+                body: HOURS.map(function (h) { return opt(h[0], S.hours, h[1], h[2]); }).join("") };
+            case "when": var months = [], d = new Date(); d.setDate(1);
+                for (var i = 2; i <= 36; i++) { var m = new Date(d.getFullYear(), d.getMonth() + i, 1); months.push('<option value="' + m.getFullYear() + "-" + (m.getMonth() + 1) + '"' + (S.when === m.getFullYear() + "-" + (m.getMonth() + 1) ? " selected" : "") + ">" + HC.fmtM(m) + "</option>"); }
+                var quick = [[3, "3 bulan lagi"], [6, "6 bulan lagi"], [12, "1 tahun lagi"], [24, "2 tahun lagi"]].map(function (q) {
+                    var m = new Date(d.getFullYear(), d.getMonth() + q[0], 1); var v = m.getFullYear() + "-" + (m.getMonth() + 1);
+                    return opt(v, S.when, q[1], HC.fmtM(m));
+                }).join("") + opt("none", S.when || "none", "Belum tahu", "Kami sarankan tanggal yang realistis");
+                return { h: 'Kapan kamu mau <em>mencapainya?</em>', help: "Misalnya untuk daftar kerja, kuliah, atau tes resmi.", key: "when",
+                    body: quick, extra: '<p class="pm-group-label"><label for="pmMonth">Atau pilih bulan tertentu</label></p><select class="pm-select" id="pmMonth"><option value="">Pilih bulan…</option>' + months.join("") + "</select>" };
+        }
+    }
+
+    function answered(key) {
+        if (key === "level") return S.level != null;
+        if (key === "when") return !!S.when;
+        return S[key] != null && S[key] !== "";
+    }
+
+    function renderStep(focus) {
+        var st = steps(); stepIdx = Math.min(stepIdx, st.length - 1);
+        var key = st[stepIdx], q = question(key);
+        var pct = Math.round(stepIdx / st.length * 100);
+        app.innerHTML = '<div class="pm-q">' +
+            '<div class="pm-progress"><div class="hc-bar" role="progressbar" aria-label="Kemajuan pertanyaan" aria-valuemin="0" aria-valuemax="' + st.length + '" aria-valuenow="' + stepIdx + '"><i style="width:' + pct + '%"></i></div><span>Langkah ' + (stepIdx + 1) + " dari " + st.length + "</span></div>" +
+            '<h2 class="hc-h2" id="pmQ" tabindex="-1">' + q.h + "</h2>" + (q.help ? '<p class="pm-help">' + q.help + "</p>" : '<p class="pm-help"></p>') +
+            '<div class="hc-options" role="radiogroup" aria-labelledby="pmQ">' + q.body + "</div>" + (q.extra || "") +
+            '<div class="pm-nav">' + (stepIdx > 0 ? '<button type="button" class="hc-btn hc-btn--light" id="pmBack">← Kembali</button>' : "<span></span>") +
+            '<button type="button" class="hc-btn" id="pmNext"' + (answered(key) ? "" : " disabled") + ">" + (stepIdx === st.length - 1 ? "Lihat rencanaku →" : "Lanjut →") + "</button></div></div>";
+        if (focus) document.getElementById("pmQ").focus();
+
+        app.querySelectorAll(".hc-option").forEach(function (b) {
+            b.addEventListener("click", function () { choose(key, b.dataset.v); });
+        });
+        var sel = document.getElementById("pmMonth");
+        if (sel) sel.addEventListener("change", function () { if (sel.value) { S.when = sel.value; save(); renderStep(); } });
+        var back = document.getElementById("pmBack");
+        if (back) back.addEventListener("click", function () { stepIdx--; renderStep(true); });
+        document.getElementById("pmNext").addEventListener("click", next);
+    }
+
+    function choose(key, v) {
+        if (key === "goal" && S.goal !== v) { var keep = { goal: v, hours: S.hours, level: S.level, levelKnown: S.levelKnown }; if (v === "work" || S.goal === "work") { keep.level = null; keep.levelKnown = null; } S = keep; }
+        else if (key === "level") { if (v === "unknown") { S.level = 1; S.levelKnown = false; } else { S.level = +v; S.levelKnown = true; } }
+        else if (key === "hours") S.hours = +v;
+        else if (key === "degree") { S.degree = v; if (!progOk()) { S.country = null; S.program = null; } }
+        else if (key === "country") { S.country = v; if (!progOk()) S.program = null; }
+        else if (key === "xkind") { if (S.xkind !== v) S.program = null; S.xkind = v; }
+        else if (key === "when") S.when = v;
+        else S[key] = v;
+        S.extraYears = 0;
+        save();
+        renderStep();
+        setTimeout(next, 220);   // langsung lanjut, tombol Kembali tetap ada
+    }
+    function progOk() {   // program yang sudah dipilih masih cocok dengan jenjang/negara?
+        if (!S.program) return false;
+        return programsFor().some(function (p) { return p.id === S.program; });
+    }
+    function next() {
+        var st = steps();
+        if (!answered(st[stepIdx])) return;
+        if (stepIdx < st.length - 1) { stepIdx++; renderStep(true); }
+        else { showResult = true; S.done = true; S.since = new Date().toISOString(); save(); renderResult(true); }
+    }
+
+    /* ---------- Hasil ---------- */
+    function weekKey() { var w = HC.weekStart(); return w.getFullYear() + "-" + (w.getMonth() + 1) + "-" + w.getDate(); }
+
+    function since() { var d = S.since ? new Date(S.since) : new Date(); return isNaN(d) ? new Date() : d; }
+    function dreamLine(r) {
+        if (S.goal === "study") return "Kuliah " + S.degree + (r.prog.country && r.prog.country !== "Mana saja" ? " di " + r.prog.country : " di luar negeri") + " lewat " + r.prog.name;
+        if (S.goal === "exchange") return ((XKINDS.filter(function (x) { return x[0] === S.xkind; })[0] || ["", "Program"])[1]) + ": " + r.prog.name + (r.prog.country && r.prog.country !== "Mana saja" ? " (" + r.prog.country + ")" : "");
+        if (S.goal === "work") return "Kerja di Jerman, bahasa Jerman " + r.target;
+        return "Bahasa Inggris " + r.target;
+    }
+    function compute() {
+        var r = { lines: [] };
+        if (S.goal === "study" || S.goal === "exchange") {
+            var p = HC.planProgram({ today: since(), programId: S.program, cefrIndex: S.level, hoursPerWeek: S.hours, degree: S.goal === "study" ? S.degree : null, extraYears: S.extraYears || 0 });
+            var prog = p.program, yr = p.deadline.getFullYear();
+            r.kind = "program"; r.p = p; r.ok = p.realistic;
+            r.sticker = p.realistic && !S.extraYears ? "realistis ✓" : S.extraYears ? "lebih santai ✓" : "siklus berikutnya";
+            r.headline = p.realistic ? "Daftar " + prog.name + " " + yr + ". Ini realistis." : S.extraYears ? "Targetkan " + prog.name + " " + yr + ", lebih santai." : "Targetkan " + prog.name + " siklus " + yr + ".";
+            r.reason = p.realistic || S.extraYears
+                ? "Dengan " + S.hours + " jam/minggu kamu butuh ±" + p.needWeeks + " minggu (bahasa " + p.langWeeks + " + dokumen " + p.docsW + "). Waktumu " + p.weeksLeft + " minggu sampai deadline, jadi masih ada ruang " + Math.max(0, p.weeksLeft - p.needWeeks) + " minggu."
+                : "Kamu butuh ±" + p.needWeeks + " minggu (bahasa " + p.langWeeks + " + dokumen " + p.docsW + "), sedangkan deadline terdekat (" + HC.fmt(HC.dl(prog.deadline)) + ") terlalu cepat. Siklus berikutnya lebih aman.";
+            r.tip = !p.realistic && !S.extraYears && p.hoursForNearest <= 25 ? "Mau kejar siklus terdekat? Naikkan ke ±" + p.hoursForNearest + " jam/minggu."
+                : p.backup ? "Siapkan juga cadangan yang cocok dengan levelmu: " + p.backup.name + " (deadline " + HC.fmt(HC.dl(p.backup.deadline)) + (p.backup.est ? ", perkiraan" : "") + ")." : "Tetap siapkan satu program cadangan dari halaman Peluang.";
+            r.stats = [[p.weeksLeft, "minggu ke deadline"], [p.needWeeks, "minggu yang kamu butuh"], [p.targetLabel, p.exam ? "target (" + prog.test + ")" : "level yang disarankan"], [HC.fmt(p.deadline), "deadline" + (p.estimate ? " (perkiraan)" : "")]];
+            r.phases = p.phases;
+            r.focus = p.gap > 0 ? "lang" : p.exam ? "test" : "docs";
+            r.summary = [S.goal === "study" ? S.degree + " · " + HC.FIELDS[S.field].label : (XKINDS.filter(function (x) { return x[0] === S.xkind; })[0] || ["", ""])[1], prog.name + " (" + prog.country + ")"];
+            r.gap = p.gap; r.target = p.targetLabel; r.test = p.exam ? prog.test : ""; r.end = p.deadline; r.prog = prog;
+        } else {
+            var targetDate = S.when && S.when !== "none" ? new Date(+S.when.split("-")[0], +S.when.split("-")[1] - 1, 1) : null;
+            var l = HC.planLanguage({ today: since(), targetId: S.target, cefrIndex: S.level, hoursPerWeek: S.hours, targetDate: targetDate });
+            r.kind = "lang"; r.l = l; r.ok = l.verdict !== "move";
+            r.sticker = { realistic: "realistis ✓", raise: "bisa, kalau…", move: "geser tanggal", suggested: "target realistis" }[l.verdict];
+            r.headline = l.verdict === "realistic" ? l.target.label + " sebelum " + HC.fmtM(l.end) + ". Ini realistis."
+                : l.verdict === "raise" ? "Bisa, kalau belajar ±" + l.hoursNeeded + " jam/minggu."
+                    : l.verdict === "move" ? "Geser targetmu ke ±" + HC.fmtM(l.suggestedEnd) + "."
+                        : l.target.label + " bisa tercapai ±" + HC.fmtM(l.suggestedEnd) + ".";
+            r.reason = "Dari level " + (S.level < 0 ? "nol" : HC.CEFR[S.level]) + " ke " + l.target.label + " butuh ±" + l.hours + " jam belajar" + (l.target.test ? " (termasuk latihan mock " + l.target.test + ")" : "") + ". Dengan " + S.hours + " jam/minggu itu ±" + l.needWeeks + " minggu" +
+                (l.weeksLeft != null ? ", dan waktumu " + l.weeksLeft + " minggu." : ".");
+            r.tip = l.verdict === "raise" ? "Kalau " + l.hoursNeeded + " jam/minggu terlalu berat, pilih tanggal lain: dengan " + S.hours + " jam/minggu, targetmu realistis ±" + HC.fmtM(l.suggestedEnd) + "."
+                : l.verdict === "move" ? "Dengan " + S.hours + " jam/minggu kamu butuh ±" + l.needWeeks + " minggu. Menambah jam belajar juga mempercepat."
+                    : S.goal === "work" ? "Untuk kerja di Jerman, cek juga pengakuan ijazah (Anerkennung) profesimu di situs resmi make-it-in-germany.com."
+                        : "Cek levelmu lagi tiap akhir bulan dengan tes level gratis, supaya rencanamu tetap akurat.";
+            r.stats = [[l.needWeeks, "minggu yang kamu butuh"], [l.hours, "jam belajar total"], [l.weeksLeft != null ? l.weeksLeft : "–", "minggu sampai targetmu"], [HC.fmtM(l.verdict === "suggested" || l.verdict === "move" ? l.suggestedEnd : l.end), l.verdict === "suggested" || l.verdict === "move" ? "perkiraan tercapai" : "target tanggalmu"]];
+            r.phases = l.phases;
+            r.focus = S.goal === "work" ? "german" : l.gap > 0 ? "lang" : "test";
+            r.summary = [S.goal === "work" ? "Kerja di luar negeri" : "Naikkan bahasa Inggris", l.target.label];
+            r.gap = l.gap; r.target = l.target.label; r.test = l.target.test; r.end = l.verdict === "suggested" || l.verdict === "move" ? l.suggestedEnd : l.end;
+        }
+        r.missions = HC.missions(r.focus, S.hours);
+        return r;
+    }
+
+    function renderResult(focus) {
+        var r = compute(), wk = weekKey();
+        S.checks = S.checks && S.checks.week === wk ? S.checks : { week: wk, done: [] };
+        // what Tracker needs to know about this plan
+        var gl = GOALS.filter(function (g) { return g.id === S.goal; })[0] || {};
+        S.out = { dream: dreamLine(r), ico: gl.ico || "✦", goal: S.goal, headline: r.headline, sticker: r.sticker, since: since().toISOString().slice(0, 10),
+            phases: r.phases.map(function (ph) { return { name: ph.name, weeks: ph.weeks, from: new Date(ph.from).toISOString().slice(0, 10), to: new Date(ph.to).toISOString().slice(0, 10), check: ph.check || "" }; }),
+            focus: r.focus, missions: r.missions, summary: r.summary, test: r.test || (r.l && r.l.target.test) || "", target: r.target || (r.l && r.l.target.label) || "", end: r.end ? new Date(r.end).toISOString().slice(0, 10) : null };
+        save();
+        function autoOf(m) { return window.HCT ? HCT.missionAuto(m) : null; }
+        var levelTxt = S.level < 0 ? "mulai dari nol" : HC.CEFR[S.level] + (S.levelKnown === false ? " (perkiraan)" : "");
+        var now = new Date();
+        var mis = r.missions.map(function (m, i) {
+            var a = autoOf(m), done = S.checks.done.indexOf(i) >= 0 || !!(a && a.done);
+            return '<li class="hc-mission' + (done ? " done" : "") + '"><input type="checkbox" id="pmM' + i + '"' + (done ? " checked" : "") + (a && a.done ? " disabled" : "") + ' data-i="' + i + '"><label for="pmM' + i + '"><span class="t">' + esc(m.t) + '</span><span class="meta">' +
+                (a && a.done ? '<span class="hc-tag hc-tag--auto">✓ tercatat otomatis</span>' : a && a.need > 1 ? '<span class="hc-tag hc-tag--auto">' + a.have + "/" + a.need + "</span>" : "") + "±" + m.min + " menit" +
+                (m.link ? ' · <a href="' + m.link + '">Buka →</a>' : "") + "</span></label></li>";
+        }).join("");
+        var doneN = r.missions.filter(function (m, i) { var a = autoOf(m); return S.checks.done.indexOf(i) >= 0 || (a && a.done); }).length;
+        var phases = r.phases.map(function (ph, i) {
+            var cur = now >= ph.from && now < ph.to || (i === 0 && now < ph.from);
+            return '<li class="hc-phase' + (cur ? " now" : "") + '"' + (cur ? ' aria-current="step"' : "") + '><span class="n">' + (i + 1) + "</span><span><b>" + esc(ph.name) + "</b><small>" + HC.fmtS(ph.from) + " – " + HC.fmt(ph.to) + (cur ? " · sekarang" : "") + '</small></span><span class="hc-tag">' + ph.weeks + " mgg</span></li>";
+        }).join("");
+        var first = r.missions[0];
+
+        app.innerHTML =
+            '<div class="pm-summary"><p>Strategimu: <b>' + esc(r.summary.join(" · ")) + "</b> · level " + esc(levelTxt) + " · " + S.hours + ' jam/minggu</p>' +
+            '<button type="button" class="hc-btn hc-btn--light hc-btn--sm" id="pmEdit">Ubah jawaban</button></div>' +
+            '<div class="pm-grid">' +
+            '<div class="hc-card pm-verdict"><span class="pm-sticker' + (r.ok ? "" : " wait") + '">' + esc(r.sticker) + '</span><span class="hc-tag">Rekomendasi Syafira</span>' +
+            '<h2 id="pmHead" tabindex="-1">' + esc(r.headline) + "</h2><p>" + esc(r.reason) + "</p>" +
+            '<div class="hc-stats">' + r.stats.map(function (s) { return '<div class="hc-stat"><b>' + esc(s[0]) + "</b>" + esc(s[1]) + "</div>"; }).join("") + "</div>" +
+            '<p class="pm-tip">💡 ' + esc(r.tip) + "</p>" +
+            '<div class="pm-actions">' + (window.HCT && HCT.hasSession() ? '<button type="button" class="hc-btn" id="pmSave">Simpan rencanaku</button>' : '<button type="button" class="hc-btn" data-hc-login>Simpan ke akunku</button>') + '<a class="hc-btn hc-btn--light" href="circleofhope.html">Ke Circle of Hope →</a><button type="button" class="hc-btn hc-btn--light" id="pmShare">Salin untuk Instagram</button>' +
+            (r.kind === "program" ? '<button type="button" class="hc-link-btn" id="pmRelax">' + (S.extraYears ? "↩ Kembali ke siklus tercepat" : "Mau lebih santai? Mundur 1 tahun") + "</button>" : "") + "</div></div>" +
+
+            '<div class="hc-card"><div class="pm-week-head"><h3 class="hc-h3">Minggu ini</h3><span class="hc-note">' + HC.fmtS(HC.weekStart()) + " – " + HC.fmtS(HC.addWeeks(HC.weekStart(), 6 / 7)) + "</span></div>" +
+            '<div class="pm-hours"><b>Target: ' + S.hours + " jam belajar</b><span>" + doneN + " dari " + r.missions.length + " target selesai</span></div>" +
+            '<ul class="hc-missions">' + mis + "</ul>" +
+            '<p class="hc-note" style="margin:14px 0 0">Target bertanda <b>Buka →</b> tercentang sendiri saat kamu menyelesaikannya di website ini. Sisanya centang manual. Target baru muncul tiap Senin.</p></div>' +
+            "</div>" +
+
+            '<div class="hc-card hc-card--yellow pm-first"><div><p class="hc-hand">target pertama</p><p><b>' + esc(first.t) + "</b></p></div>" +
+            (first.link ? '<a class="hc-btn" href="' + first.link + '">Mulai sekarang →</a>' : "") + "</div>" +
+
+            '<div class="pm-section"><h2 class="hc-h2">Rute <em>tahun ini.</em></h2><ol class="hc-timeline">' + phases + "</ol></div>" +
+
+            '<div class="pm-section"><h2 class="hc-h2">Rencana <em>lengkap.</em></h2>' + details(r) + "</div>" +
+
+            '<p class="hc-note pm-disclaimer">Jam belajar per level adalah perkiraan awal Syafira (' + HC.SETTINGS.hoursPerLevel + " jam per level untuk bahasa Inggris, " + HC.SETTINGS.germanHoursPerLevel + " untuk bahasa Jerman). Deadline bertanda (perkiraan) mengikuti pola tahun lalu; selalu cek situs resminya. " + (window.HCT && HCT.hasSession() ? "Rencanamu tersimpan di akunmu dan muncul di Circle of Hope." : "Rencanamu baru tersimpan di perangkat ini. <a href=\"#masuk\" data-hc-login>Masuk</a> supaya tersimpan di akunmu.") + "</p>";
+
+        if (focus) document.getElementById("pmHead").focus();
+        app.querySelectorAll(".hc-mission input").forEach(function (c) {
+            c.addEventListener("change", function () {
+                var i = +c.dataset.i, d = S.checks.done.filter(function (x) { return x !== i; });
+                if (c.checked) d.push(i);
+                S.checks.done = d; save();
+                c.closest(".hc-mission").classList.toggle("done", c.checked);
+                var n = app.querySelectorAll(".hc-mission input:checked").length;
+                app.querySelector(".pm-hours span").textContent = n + " dari " + r.missions.length + " target selesai";
+                if (c.checked) toast(n === r.missions.length ? "Semua target minggu ini beres." : "Mantap! " + n + " dari " + r.missions.length + " selesai ✓");
+            });
+        });
+        document.getElementById("pmEdit").addEventListener("click", function () { showResult = false; stepIdx = 0; renderStep(true); });
+        var sv = document.getElementById("pmSave"); if (sv) sv.addEventListener("click", function () { save(); toast("Tersimpan ke akunmu ✓"); });
+        document.getElementById("pmShare").addEventListener("click", function () { copy(shareText(r)); });
+        var relax = document.getElementById("pmRelax");
+        if (relax) relax.addEventListener("click", function () { S.extraYears = S.extraYears ? 0 : 1; save(); renderResult(true); });
+    }
+
+    function details(r) {
+        var out = [];
+        var monthItems = r.focus === "german" ? ["Selesaikan 4 bab bahasa Jerman (1 per minggu)", "Kumpulkan 120 kata kerja & kata kerja profesi", "Cari tahu syarat pengakuan ijazah profesimu"]
+            : r.gap > 0 ? ["Kuasai dasar menuju " + r.target + ": 12 Tenses & Conditionals", "Ikut 8 Grammar & Vocab Challenge (Senin dan Rabu)", "Cek levelmu di akhir bulan dengan tes level gratis"]
+                : r.focus === "test" ? ["Kerjakan 2 mock test penuh dan catat skornya", "Ikut 4 Writing Jumat", "Daftar jadwal tes resmi " + (r.test || "")]
+                    : ["Tulis draft pertama esai (minimal 500 kata)", "Hubungi 2 calon pemberi rekomendasi", "Lengkapi daftar dokumen di bawah"];
+        out.push(sec("Bulan ini", "<ul>" + monthItems.map(li).join("") + "</ul>", true));
+
+        if (r.prog) out.push(sec("Dokumen & aplikasi yang perlu", "<ul>" + r.prog.docs.map(li).join("") + '</ul><p class="hc-note" style="margin:12px 0 0">Hanya daftar untuk dibaca, tidak perlu upload apa pun di sini. <a href="' + r.prog.url + '" target="_blank" rel="noopener">Situs resmi ' + esc(r.prog.name) + " ↗</a></p>"));
+
+        if (S.goal === "study") {
+            var F = HC.FIELDS[S.field];
+            var track = S.degree === "S1" ? "Lomba, organisasi, dan proyek sosial yang terkait jurusanmu." : S.degree === "S2" ? "Pengalaman kerja dan riset kecil yang bisa diceritakan dengan angka." : "Proposal riset, publikasi, dan kontak calon supervisor.";
+            var pri = [["Kunci target", "Pilih program (mis. " + F.programs.split(",")[0] + "), kampus, negara, dan " + r.prog.name + "."],
+                ["Bahasa Inggris", "Naik level dulu, lalu latihan menulis esai, mock interview, dan berpikir cepat dalam bahasa Inggris."],
+                ["Track record", track], ["Tes resmi", "Ambil " + r.prog.test + " setelah skor mock stabil di target."],
+                ["Esai & CV", "Tulis dari pengalaman nyatamu. Minimal 3 draft."], ["Rekomendasi & wawancara", "Minta rekomendasi 6 minggu sebelum deadline. Latihan wawancara 3 kali."]];
+            out.push(sec("Urutan prioritas: kerjakan dari atas", '<ol class="pm-prio">' + pri.map(function (p) { return "<li><span><b>" + esc(p[0]) + "</b><br>" + esc(p[1]) + "</span></li>"; }).join("") + "</ol>"));
+            out.push(sec("Portofolio & track record: mulai jauh hari", '<p class="hc-note" style="margin:0 0 12px">Pengalaman tidak bisa dibuat dalam seminggu. Saran untuk ' + esc(F.label) + ", " + esc(S.degree) + ":</p>" +
+                '<div class="pm-port">' + F[S.degree].map(function (t, i) { return '<div><span class="hc-tag">' + HC.PORTFOLIO_WHEN[i] + "</span><span>" + esc(t) + "</span></div>"; }).join("") + "</div>"));
+        }
+
+        var start = new Date();
+        var cps = [3, 6, 12].map(function (m) {
+            var items = m === 3 ? [r.gap > 0 ? "Level naik satu tingkat (cek di tes level)" : "Skor mock stabil di target", "Ikut 24+ Weekly Challenge", S.goal === "study" ? "1 kegiatan portofolio baru" : "Belajar rutin 12 minggu"]
+                : m === 6 ? [r.gap > 1 ? "Naik satu level lagi" : r.test ? "Mock " + r.test + " di target" : "Level target tercapai", S.goal === "study" || S.goal === "exchange" ? "Draft esai v1 selesai" : "Pakai bahasanya tiap hari (tulis/bicara)", S.goal === "study" ? "3 kampus/program final" : "Ulangi tes level"]
+                    : [r.prog ? "Dokumen lengkap" : "Target " + r.target + " tercapai", r.prog ? "Esai final + rekomendasi" : "Sertifikat/skor resmi (jika perlu)", r.prog ? "Aplikasi " + r.prog.name + " terkirim" : "Pasang target berikutnya"];
+            return "<div><b>" + m + ' bulan</b><small>' + HC.fmt(HC.addWeeks(start, m * 4.35)) + "</small><ul>" + items.map(li).join("") + "</ul></div>";
+        }).join("");
+        out.push(sec("Checkpoint 3, 6, dan 12 bulan", '<div class="pm-cp">' + cps + "</div>"));
+
+        var classes = [];
+        if (r.focus === "german") classes.push(['<a href="belajar-jerman.html">Kelas bahasa Jerman</a>', "belajar terarah sampai B2"]);
+        else {
+            if (r.gap > 0) classes.push(['<a href="belajar.html#kelas">Grammar Intensive</a>', "Rp 350.000 · mempercepat tahap naik level"]);
+            classes.push(['<a href="test-prep.html">Full Access</a>', "Rp 35.000 · 10 mock TOEFL iBT + 10 mock IELTS Academic, termasuk writing"]);
+            classes.push(['<a href="improv-speaking.html">Improv-Speaking</a>', "Rp 350.000 · untuk wawancara dan berpikir cepat"]);
+        }
+        out.push(sec("Mau lebih cepat? (opsional)", '<p class="hc-note" style="margin:0 0 10px">Rencana gratis di atas sudah lengkap. Kelas ini hanya jalan pintas kalau kamu butuh.</p><ul class="pm-classes">' + classes.map(function (c) { return "<li>" + c[0] + " · " + esc(c[1]) + "</li>"; }).join("") + "</ul>"));
+        return out.join("");
+    }
+    function sec(title, html, open) { return '<details class="hc-more"' + (open ? " open" : "") + "><summary>" + esc(title) + "</summary><div>" + html + "</div></details>"; }
+    function li(t) { return "<li>" + esc(t) + "</li>"; }
+
+    function shareText(r) {
+        return "Strategiku: " + r.headline + "\nMinggu ini: " + r.missions.map(function (m) { return m.t; }).join(" · ") +
+            "\n\nBikin punyamu gratis di tatsyafira.com/peta-mimpi.html · Circle of Hope by @tatsyafira";
+    }
+    function copy(t) {
+        function fallback() {
+            var ta = document.createElement("textarea"); ta.value = t; ta.setAttribute("readonly", ""); ta.style.position = "fixed"; ta.style.opacity = "0";
+            document.body.appendChild(ta); ta.select(); try { document.execCommand("copy"); toast("Tersalin ✓ Tempel di Instagram Story-mu."); } catch (e) { toast("Gagal menyalin. Coba tahan & salin manual."); } ta.remove();
+        }
+        if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(t).then(function () { toast("Tersalin ✓ Tempel di Instagram Story-mu."); }, fallback);
+        else fallback();
+    }
+
+    // after logging in from this page, show the account version of the buttons
+    if (window.HCT) HCT.onChange(function () { if (app.querySelector(".pm-summary")) renderResult(); });
+
+    /* ---------- Mulai ---------- */
+    var params = new URLSearchParams(location.search), tgt = params.get("target");
+    var tp = tgt && HC.PROGRAMS.filter(function (p) { return p.id === tgt; })[0];
+    if (tp) {   // dari halaman Peluang: "Jadikan targetku"
+        var keep = { hours: S.hours, level: S.level, levelKnown: S.levelKnown };
+        S = keep;
+        if (tp.group === "study") { S.goal = "study"; S.degree = tp.degrees.indexOf("S2") >= 0 ? "S2" : tp.degrees[0]; S.country = tp.country === "Mana saja" ? "Semua" : tp.country; }
+        else { S.goal = "exchange"; S.xkind = tp.group; }
+        S.program = tp.id; save();
+        var st = steps(); stepIdx = S.goal === "study" ? st.indexOf("degree") : st.indexOf("level");
+        renderStep();
+        toast("Target dipilih: " + tp.name + " ✓");
+    } else if (/^(study|exchange|english|work)$/.test(params.get("goal") || "")) {
+        var g = params.get("goal");
+        if (S.goal !== g) S = { goal: g, hours: S.hours, level: g === "work" || S.goal === "work" ? null : S.level, levelKnown: g === "work" || S.goal === "work" ? null : S.levelKnown };
+        S.done = false; stepIdx = 1; save();
+        history.replaceState(null, "", location.pathname);
+        renderStep();
+    } else if (S.done && steps().every(answered)) { if (!S.since) { S.since = new Date().toISOString(); save(); } renderResult(); }
+    else { renderStep(); }
+})();
+</script>
+</body>
+</html>

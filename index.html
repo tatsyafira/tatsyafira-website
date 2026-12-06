@@ -143,6 +143,9 @@
         .hx-about-copy p { margin: 0 0 20px; color: #5f5b56; font-size: 16px; line-height: 1.85; }
         .hx-about-copy p strong { color: var(--ink); font-weight: 600; }
         .hx-about-copy .hx-h2 { margin-bottom: 30px; }
+        .hx-about-social { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 14px; margin-top: 8px; }
+        .hx-about-social > span { color: var(--muted); font-size: 12px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; }
+        .hx-social-inline { margin-top: 0 !important; }
         .hx-sign { margin-top: 10px; font-family: var(--hand); font-size: 34px; color: var(--blue-dark); transform: rotate(-3deg); display: inline-block; }
 
         .hx-stats { display: grid; grid-template-columns: repeat(5, 1fr); margin-top: 90px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
@@ -257,6 +260,25 @@
         /* =====================================================
            DREAM WALL
         ===================================================== */
+        /* 03. Circle of Hope */
+        .hx-coh { background: #fff; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+        .hx-coh-grid { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: 72px; align-items: center; }
+        .hx-coh-photo { position: relative; margin: 0 0 40px; }
+        .hx-coh-photo img { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: center 30%; border: 2.5px solid var(--ink); border-radius: 24px; box-shadow: 8px 8px 0 #4d8fe0; }
+        .hx-coh-dm { position: absolute; right: -28px; bottom: -36px; max-width: 300px; margin: 0; padding: 14px 18px; border: 2.5px solid var(--ink); border-radius: 22px 22px 6px 22px; background: #fff; box-shadow: 4px 4px 0 var(--ink); font: 500 18px/1.4 var(--serif); }
+        .hx-coh-dm small { display: block; margin-bottom: 2px; font: 700 11px var(--sans); letter-spacing: 2px; text-transform: uppercase; color: var(--muted); }
+        .hx-coh-mark { display: block; width: 230px; height: auto; margin: 0 0 22px; }
+        .hx-coh-copy p { margin: 0 0 20px; color: #5f5b56; font-size: 16px; line-height: 1.85; }
+        .hx-coh-copy p strong { color: var(--ink); font-weight: 600; }
+        .hx-coh-copy .hx-h2 { margin-bottom: 24px; }
+        .hx-coh-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 6px 0 30px; padding: 0; list-style: none; }
+        .hx-coh-list li { padding: 14px 16px; border: 2px solid var(--ink); border-radius: 16px; background: #fff; }
+        .hx-coh-list li:nth-child(1) { background: #eaf2fd; } .hx-coh-list li:nth-child(2) { background: #fbf3d9; } .hx-coh-list li:nth-child(3) { background: #fbeef2; } .hx-coh-list li:nth-child(4) { background: #edf5ef; }
+        .hx-coh-list b { display: block; font-size: 15px; }
+        .hx-coh-list span { display: block; margin-top: 2px; color: #4c4842; font-size: 14px; line-height: 1.45; }
+        .hx-coh-ctas { display: flex; flex-wrap: wrap; gap: 12px; }
+        @media (max-width: 900px) { .hx-coh-grid { grid-template-columns: 1fr; gap: 48px; } .hx-coh-photo { max-width: 420px; } .hx-coh-dm { right: -8px; } }
+        @media (max-width: 520px) { .hx-coh-list { grid-template-columns: 1fr; } .hx-coh-dm { right: 8px; left: 24px; max-width: none; font-size: 16px; } .hx-coh-photo img { box-shadow: 6px 6px 0 #4d8fe0; } }
         .hx-dream-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
         .hx-wall { position: relative; padding: 60px 50px; border-radius: 6px; background:
             repeating-linear-gradient(180deg, transparent 0 43px, rgba(77,143,224,.16) 43px 44px), #fff; box-shadow: 0 30px 70px rgba(40,60,90,.12); transform: rotate(-1.5deg); }
@@ -554,7 +576,33 @@
 </section>
 
 <!-- =========================================================
-     02. ABOUT — PASSPORT
+     02. CIRCLE OF HOPE
+========================================================= -->
+<section class="hx-section hx-coh" id="circle-of-hope">
+    <div class="hx-wrap hx-coh-grid">
+        <figure class="hx-coh-photo hx-rv">
+            <img src="images/japan.png" alt="Syafira di Paris" width="800" height="1000" loading="lazy">
+            <p class="hx-coh-dm"><small>DM yang paling sering masuk</small>“Kak, aku punya mimpi besar, tapi harus mulai dari mana?”</p>
+        </figure>
+        <div class="hx-coh-copy hx-rv">
+            <p class="hx-kicker">02 — Circle of Hope</p>
+            <img class="hx-coh-mark" src="images/coh-logo-wide.svg" alt="Circle of Hope" width="300" height="48" loading="lazy">
+            <h2 class="hx-h2 hx-h2--sm">Semua mimpi bisa jadi <em>kenyataan,</em> kalau ada strateginya.</h2>
+            <p>Banyak teman-teman yang punya mimpi besar, tapi nggak tahu harus mulai dari mana. Dari perjalananku sendiri, aku melihat bahwa mimpi yang dulu terasa mustahil pun bisa jadi kenyataan saat kita <strong>merancang strateginya</strong>, lalu mengerjakannya sedikit demi sedikit.</p>
+            <p>Karena itu aku bikin <strong>Circle of Hope</strong>, komunitas gratis untuk kamu yang lagi ngejar beasiswa, exchange, atau skor IELTS/TOEFL. Di dalamnya ada aku, alumni kelasku, dan teman-teman yang mimpinya mirip.</p>
+            <ul class="hx-coh-list">
+                <li><b>Strategy</b><span>Mimpimu dipecah jadi target tahunan sampai harian.</span></li>
+                <li><b>Tracker</b><span>Progres dan skor tes tercatat otomatis.</span></li>
+                <li><b>Leaderboard</b><span>Lihat progresmu bareng teman-teman lain.</span></li>
+                <li><b>Opportunities</b><span>Beasiswa dan program yang lagi buka.</span></li>
+            </ul>
+            <div class="hx-coh-ctas"><a href="circleofhope.html?tentang" class="hx-btn">Kenalan dengan Circle of Hope →</a><a href="peta-mimpi.html" class="hx-btn hx-btn--ghost">Mulai susun strategi</a></div>
+        </div>
+    </div>
+</section>
+
+<!-- =========================================================
+     03. ABOUT — PASSPORT
 ========================================================= -->
 <section class="hx-section hx-about" id="about">
     <div class="hx-wrap">
@@ -580,11 +628,12 @@
             </div>
 
             <div class="hx-about-copy hx-rv">
-                <p class="hx-kicker">02 — Profil</p>
+                <p class="hx-kicker">03 — Profil</p>
                 <h2 class="hx-h2">Tentang <em>Tatsyafira.</em></h2>
                 <p>Lahir dan besar di Yogyakarta, saat ini aku sedang menjalani studiku di <strong>Business–Finance</strong>. Seorang <strong>pemikir, penulis buku best-seller <em>Lima Tanya yang Tertinggal Saat Ibu Pergi</em>, changemaker</strong>, dan <strong>a lifelong learner</strong>.</p>
                 <p>Perjalananku melihat dunia dimulai saat aku mengikuti <strong>KL-YES di Colorado, Amerika Serikat</strong>. Dari situ aku mulai percaya bahwa <strong>mimpi pantas untuk diraih</strong>: terpilih untuk <strong>Erasmus+ di Jerman</strong>, menjadi bagian dari <strong>ISFiT 2025 di Trondheim, Norwegia</strong> dan <strong>Oxford SEF 2026</strong>, hingga masuk <strong>Top 10 We Are Together Prize di Moscow</strong>. Di sepanjang perjalanan itu, aku juga membangun <strong>Impactional</strong>.</p>
                 <p><strong>I'm an aspiring financial analyst</strong>, dan berharap bisa membawa lebih banyak dampak lewat <strong>strategic approaches in finance and social impact.</strong></p>
+                <div class="hx-about-social"><span>Ikuti perjalananku</span><div class="ts-social hx-social-inline" aria-label="Media sosial Tatsyafira"><a href="https://www.instagram.com/tatsyafira" target="_blank" rel="noopener" aria-label="Instagram @tatsyafira"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.4" cy="6.6" r="1.2" fill="currentColor"/></svg></a><a href="https://www.tiktok.com/@tatsyafira" target="_blank" rel="noopener" aria-label="TikTok @tatsyafira"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.6 3c.4 2.3 1.8 3.8 4.1 4v3.1c-1.5.1-2.9-.4-4.1-1.2v6.3c0 3.6-2.6 5.8-5.7 5.8-3.4 0-5.6-2.6-5.6-5.6 0-3.4 3-6 6.5-5.5v3.2c-1.6-.4-3.4.6-3.4 2.3 0 1.4 1.1 2.5 2.5 2.5 1.5 0 2.6-1 2.6-2.9V3h3.1z"/></svg></a><a href="https://www.linkedin.com/in/tatjanasyafira/" target="_blank" rel="noopener" aria-label="LinkedIn Tatjana Syafira"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4.5 9h3.2v11H4.5zM6.1 3.6a1.9 1.9 0 1 1 0 3.8 1.9 1.9 0 0 1 0-3.8zM10 9h3.1v1.6c.5-.9 1.6-1.9 3.4-1.9 3.4 0 4 2.2 4 5.1V20h-3.2v-5.5c0-1.3 0-3-1.8-3s-2.2 1.4-2.2 2.9V20H10z"/></svg></a></div></div>
             </div>
         </div>
 
@@ -596,30 +645,17 @@
             <div class="hx-stat"><strong data-count="27" data-unit="negara">0</strong><span>🌍 Sudah dijelajahi</span></div>
         </div>
 
-        <div class="hx-board hx-rv" aria-label="Papan keberangkatan: program internasional Tatsyafira">
-            <div class="hx-board-head">
-                <span>✈ Keberangkatan · Departures</span>
-                <span>Dari: Yogyakarta (YOG)</span>
-            </div>
-            <div class="hx-board-row hx-board-cols" aria-hidden="true"><span>Tujuan</span><span>Program</span><span>Status</span></div>
-            <div class="hx-board-row" style="--i:0"><span class="dst">Colorado, USA</span><span>KL-YES Exchange</span><span class="st ok">Tiba ✓</span></div>
-            <div class="hx-board-row" style="--i:1"><span class="dst">Jerman</span><span>Erasmus+</span><span class="st ok">Tiba ✓</span></div>
-            <div class="hx-board-row" style="--i:2"><span class="dst">Trondheim, Norwegia</span><span>ISFiT 2025</span><span class="st ok">Tiba ✓</span></div>
-            <div class="hx-board-row" style="--i:3"><span class="dst">Moscow, Rusia</span><span>We Are Together Prize · Top 10</span><span class="st ok">Tiba ✓</span></div>
-            <div class="hx-board-row" style="--i:4"><span class="dst">Oxford, UK</span><span>Oxford SEF 2026</span><span class="st ok">Tiba ✓</span></div>
-            <div class="hx-board-row next" style="--i:5"><span class="dst">???</span><span>Tujuan berikutnya</span><span class="st go">Boarding</span></div>
-        </div>
     </div>
 </section>
 
 <!-- =========================================================
-     03. CATATAN — POSTCARDS (Supabase)
+     04. CATATAN — POSTCARDS (Supabase)
 ========================================================= -->
 <section class="hx-section hx-catatan" id="catatan">
     <div class="hx-wrap">
         <div class="hx-head hx-rv">
             <div>
-                <p class="hx-kicker">03 — Catatan</p>
+                <p class="hx-kicker">04 — Catatan</p>
                 <h2 class="hx-h2"><em>Catatan.</em></h2>
                 <p class="hx-lead">Isi hati dan kepala Tatsyafira.</p>
             </div>
@@ -642,7 +678,7 @@
     <div class="hx-wrap">
         <div class="hx-head hx-rv">
             <div>
-                <p class="hx-kicker">04 — Belajar bareng Tatsyafira</p>
+                <p class="hx-kicker">05 — Belajar bareng Tatsyafira</p>
                 <h2 class="hx-h2">Bahasa Inggris, <em>sampai berani dipakai.</em></h2>
                 <p class="hx-lead">Bahasa Inggris yang membawaku ke banyak tempat. Sekarang giliranmu: mulai dari tahu level-mu dulu.</p>
             </div>
@@ -755,7 +791,7 @@
             <span class="hx-wall-sign">— Syafira kecil</span>
         </div>
         <div class="hx-rv">
-            <p class="hx-kicker">05 — Untuk aku dan kamu di masa depan</p>
+            <p class="hx-kicker">06 — Untuk aku dan kamu di masa depan</p>
             <h2 class="hx-h2 hx-h2--sm">Dulu aku menulis <em>mimpi-mimpi</em> yang terasa mustahil.</h2>
             <p class="hx-lead">Waktu kecil, aku menulis mimpi-mimpiku di dinding kamar. Rasanya naif sekali: anak kecil dari sebuah desa di kabupaten bermimpi melihat pencakar langit New York, pegunungan Alpen di Swiss, atau Big Ben di London.</p>
             <p class="hx-lead">Sekarang di awal 20-an, semuanya menjadi kenyataan. Halaman ini untuk kamu yang merasa mimpimu terlalu jauh.</p>
@@ -771,7 +807,7 @@
     <div class="hx-wrap">
         <div class="hx-head hx-rv">
             <div>
-                <p class="hx-kicker">06 — Toko</p>
+                <p class="hx-kicker">07 — Toko</p>
                 <h2 class="hx-h2">Karya <em>Tatsyafira.</em></h2>
                 <p class="hx-lead">Buku, merchandise, dan sedikit hal dari meja kerjaku yang ingin kubagikan ke kamu.</p>
             </div>
@@ -966,5 +1002,6 @@
 })();
 </script>
 
+<script src="hc-track.js" data-page="index"></script>
 </body>
 </html>

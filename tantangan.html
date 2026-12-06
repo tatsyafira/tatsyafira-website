@@ -1106,7 +1106,10 @@
         stage.innerHTML = '<div class="tc-center"><div><div class="tc-spin"></div><h2 style="font-size:30px">' + (auto ? "Waktu habis! " : "") + "Memeriksa <em>tulisanmu…</em></h2><p class=\"sub\">Menghitung grammar, kata wajib, dan variasi kata.</p></div></div>";
         grammar(text).then(function (g) {
             return rpc("challenge_submit", { p_attempt: store.attempt, p_name: store.name, p_instagram: store.ig || null, p_body: text, p_errors: g.count, p_tabs: store.tabs || 0 })
-                .then(function (res) { store.result = res; store.feedback = g.list; store.body = text; save(); submitting = false; showResult(); openBubbles(); });
+                .then(function (res) {
+                    store.result = res; store.feedback = g.list; store.body = text; save(); submitting = false; showResult(); openBubbles();
+                    if (window.HCT) HCT.event({ id: "challenge:writing:" + HCT.day(), kind: "challenge", page: "tantangan", item: "writing", score: res.score, max: 100, detail: { rank: res.rank || null } });
+                });
         }).catch(function (err) {
             submitting = false;
             var msg = err.message || "Gagal mengirim";
@@ -1357,6 +1360,7 @@
             st.result = { score: score, correct: ok, total: list.length || st.total, rank: st.rank, players: st.players };
             st.review = list.filter(function (x) { return !x.ok; }).map(function (x) { return { p: x.prompt, t: x.qtype, a: x.answer, y: x.yours, e: x.explain }; });
             qsave(); qResult(k);
+            if (window.HCT) HCT.event({ id: "challenge:" + k + ":" + st.player, kind: "challenge", page: "tantangan", item: k, score: ok, max: st.result.total, detail: { points: score, rank: st.rank || null } });
         }).catch(function (err) { qError(k, err); });
     }
 
@@ -1452,6 +1456,7 @@
     refreshAll();
 })();
 </script>
+<script src="hc-track.js" data-page="tantangan"></script>
 
 </body>
 </html>
