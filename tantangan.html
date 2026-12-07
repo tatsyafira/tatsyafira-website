@@ -28,7 +28,7 @@
         .site-logo img { max-width: 180px; height: auto; }
         .site-footer .footer-brand img { max-width: 180px; height: auto; }
 
-        .tc { position: relative; overflow: hidden; background: var(--ivory); color: var(--ink); font-family: var(--sans); }
+        .tc { position: relative; overflow: hidden; overflow: clip; background: var(--ivory); color: var(--ink); font-family: var(--sans); }
         .tc *, .tc *::before, .tc *::after { box-sizing: border-box; }
         .tc a { color: inherit; text-decoration: none; }
         .tc-wrap { width: 100%; max-width: 1120px; margin: 0 auto; padding: 0 5vw; }
@@ -82,7 +82,9 @@
         .tc-benefits li b { display: block; margin-bottom: 4px; color: var(--ink); font-size: 16px; }
 
         /* ===== STAGE (the main card) ===== */
-        .tc-stage-sec { padding: 30px 0 90px; }
+        .tc-stage-sec { padding: 30px 0 90px; scroll-margin-top: 90px; }
+        .tc-stage-sec.is-first { padding-top: 130px; }
+        .tc-stage-sec.is-first + .tc-hero { padding-top: 40px; }
         .tc-stage { position: relative; min-height: 420px; padding: 52px; border-radius: 34px; background: radial-gradient(rgba(255,255,255,.18) 1.4px, transparent 1.6px) 0 0 / 18px 18px, linear-gradient(135deg, #5b97e6 0%, #3d72d6 100%); color: #fff; overflow: hidden; border: 2.5px solid var(--ink); box-shadow: 8px 8px 0 var(--ink); }
         .tc-stage::before { content: ""; position: absolute; width: 520px; height: 520px; right: -160px; top: -260px; border-radius: 50%; background: radial-gradient(circle, rgba(247,232,173,.35), transparent 65%); pointer-events: none; }
         .tc-stage::after { content: ""; position: absolute; width: 380px; height: 380px; left: -140px; bottom: -220px; border-radius: 50%; background: radial-gradient(circle, rgba(244,167,189,.35), transparent 65%); pointer-events: none; }
@@ -284,6 +286,7 @@
         @media (max-width: 760px) {
             .tc-wrap { padding: 0 20px; }
             .tc-hero { padding: 116px 0 26px; }
+            .tc-stage-sec.is-first { padding-top: 104px; }
             .tc-h1 { letter-spacing: -2px; }
             .tc-hero-lead { font-size: 16px; }
             .tc-stage { padding: 30px 20px; border-radius: 26px; min-height: 0; }
@@ -872,7 +875,7 @@
         var b = rpc("quiz_status").then(function (s) { qstatus = s; offset = new Date(s.now).getTime() - Date.now(); })
             .catch(function (e) { console.warn("quiz_status:", e.message); qstatus = null; });
         return Promise.all([a, b]).then(function () {
-            renderWeek(); renderCards();
+            arrange(); renderWeek(); renderCards();
             if (!fameView) fameView = latestWinners() || pickDefault();
             renderFame();
             setView(view || pickDefault(), true);
@@ -940,7 +943,7 @@
         b.addEventListener("click", function () {
             var k = b.closest(".tc-card").dataset.k;
             if (!(qrun && qrun.playing)) setView(k);
-            document.getElementById("main").scrollIntoView({ behavior: "smooth", block: "start" });
+            goStage();
         });
     });
     setInterval(function () {
@@ -1446,6 +1449,23 @@
             '<article class="tc-show-paper">' + (w.prompt ? '<p class="tc-show-prompt">' + esc(w.prompt) + "</p>" : "") +
             '<div class="tc-show-body">' + highlight(cur.body, w.vocab).replace(/\n+/g, "<br><br>") + "</div>" +
             '<footer><span><b>' + esc(cur.name) + "</b>" + (cur.instagram ? " · " + esc(cur.instagram) : "") + '</span><span class="meta">' + esc(cur.score) + " poin · " + esc(cur.words) + " kata</span></footer></article></div>";
+    }
+
+    /* ---------- Saat ada challenge live: area main pindah ke paling atas ---------- */
+    var stageSec = document.getElementById("main"), juara = document.getElementById("juara");
+    function anyLive() { return ["grammar", "vocab", "writing"].some(function (k) { return info(k).open; }); }
+    function arrange() {
+        var top = stageSec.parentNode.firstElementChild;
+        if (anyLive()) { if (top !== stageSec) stageSec.parentNode.insertBefore(stageSec, top); stageSec.classList.add("is-first"); }
+        else if (stageSec.classList.contains("is-first")) { stageSec.classList.remove("is-first"); stageSec.parentNode.insertBefore(stageSec, juara); }
+    }
+    function goStage() {   // gulir ke tab challenge, di bawah bar atas yang menempel
+        function go(smooth) {
+            var bar = document.querySelector(".hcs-top, .site-header"), h = bar ? Math.max(0, bar.getBoundingClientRect().bottom) : 80;
+            var y = document.getElementById("tcTabs").getBoundingClientRect().top + window.pageYOffset - h - 14;
+            window.scrollTo({ top: Math.max(0, y), behavior: smooth ? "smooth" : "auto" });
+        }
+        go(true); setTimeout(function () { go(true); }, 450);   // ulangi setelah isi challenge selesai dimuat
     }
 
     /* ---------- BOOT ---------- */
