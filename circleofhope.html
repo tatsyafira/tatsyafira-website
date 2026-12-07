@@ -273,9 +273,9 @@
         .rk-head .desc { margin: 10px 0 0; max-width: 640px; color: #4c4842; font-size: 16px; line-height: 1.55; }
 
         /* from Syafira, with photo */
-        .co-founder { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 0; overflow: hidden; padding: 0; }
-        .co-founder figure { position: relative; margin: 0; min-height: 360px; border-right: var(--b); background: var(--blue-soft); }
-        .co-founder figure img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 30%; }
+        .co-founder { display: grid; grid-template-columns: minmax(0, .62fr) minmax(0, 1.38fr); gap: 0; overflow: hidden; padding: 0; }
+        .co-founder figure { position: relative; margin: 0; min-height: 340px; border-right: var(--b); background: var(--blue-soft); }
+        .co-founder figure img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 18%; }
         .co-founder figcaption { position: absolute; left: 14px; bottom: 14px; padding: 5px 12px; border: 2px solid var(--ink); border-radius: 999px; background: #fff; font: 700 13px var(--sans); }
         .co-founder .txt { padding: 32px 34px; }
         .co-founder .txt p { margin: 0 0 14px; font-size: 17px; line-height: 1.7; }
@@ -287,8 +287,8 @@
         /* community: real people */
         .co-people { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin: 0; padding: 0; list-style: none; }
         .co-person { display: flex; flex-direction: column; border: var(--b); border-radius: 22px; background: #fff; box-shadow: var(--sh-sm); overflow: hidden; }
-        .co-person .ph { position: relative; aspect-ratio: 4 / 5; border-bottom: var(--b); background: var(--tint, var(--blue-soft)); }
-        .co-person .ph img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+        .co-person .ph { position: relative; aspect-ratio: 1 / 1; border-bottom: var(--b); background: var(--tint, var(--blue-soft)); }
+        .co-person .ph img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 15%; }
         .co-person .ph b { position: absolute; inset: 0; display: grid; place-items: center; font: 500 64px var(--serif); color: var(--ink); }
         .co-person .bd { display: flex; flex-direction: column; gap: 4px; padding: 16px 18px 18px; }
         .co-person .bd strong { font: 600 19px/1.2 var(--serif); }
@@ -306,7 +306,7 @@
         @media (max-width: 1060px) { .co-people { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
         @media (max-width: 860px) {
             .co-founder { grid-template-columns: 1fr; }
-            .co-founder figure { min-height: 0; aspect-ratio: 4 / 4.2; border-right: 0; border-bottom: var(--b); }
+            .co-founder figure { min-height: 0; height: 240px; border-right: 0; border-bottom: var(--b); }
             .co-founder .txt { padding: 24px 20px; }
         }
         @media (max-width: 520px) { .co-people { grid-template-columns: 1fr 1fr; gap: 12px; } .co-person .bd { padding: 12px; } .co-person .bd q { display: none; } .co-person.join { grid-column: 1 / -1; } }
@@ -387,7 +387,7 @@
         <section id="coNote" aria-labelledby="coNoteTitle">
             <div class="rk-head"><div><p class="hc-kicker">Made by Syafira</p><h2 class="hc-h2" id="coNoteTitle">Kenapa aku <em>bikin ini.</em></h2></div></div>
             <div class="hc-card co-founder">
-                <figure><img src="images/japan.png" alt="Syafira di Paris" width="800" height="1000" loading="lazy"><figcaption>Syafira · Paris</figcaption></figure>
+                <figure><img src="images/syafira-oxford.jpg" alt="Syafira di Oxford" width="720" height="900" loading="lazy"><figcaption>Syafira · Oxford</figcaption></figure>
                 <div class="txt">
                     <p>Hampir tiap hari ada yang DM nanya harus mulai dari mana. Jawabannya panjang dan beda-beda tiap orang, jadi susah dijawab lewat chat.</p>
                     <p>Dulu aku juga bingung. Yang bikin jalan ternyata bukan bakat, tapi punya rencana yang jelas dan teman yang ngejar hal yang sama. Di sini aku kumpulin cara yang aku pakai sendiri waktu daftar program-program ini, supaya kamu nggak mulai dari nol.</p>
@@ -443,6 +443,7 @@
 
 <script src="hc-track.js" data-page="circleofhope"></script>
 <script src="hope-data.js"></script>
+<script src="hope-live.js"></script>
 <script>
 (function () {
     "use strict";
@@ -474,7 +475,7 @@
 
     var DREAMS = [
         { id: "study", e: "🎓", t: "Kuliah di luar negeri", h: "S1, S2, atau S3, dengan beasiswa" },
-        { id: "exchange", e: "✈️", t: "Exchange & program pendek", h: "Erasmus+, IISMA, summer school, KL-YES" },
+        { id: "exchange", e: "✈️", t: "Exchange, summer & magang", h: "Erasmus+, Global UGRAD, summer program, magang luar negeri" },
         { id: "english", e: "📈", t: "Naikkan bahasa Inggrisku", h: "Target level atau skor IELTS / TOEFL" },
         { id: "work", e: "💼", t: "Kerja di luar negeri", h: "Mis. perawat ke Jerman, bahasa Jerman sampai B2" }
     ];
@@ -564,7 +565,7 @@
         el.hidden = false;
         var o = p.out || {}, now = new Date(), end = o.end ? new Date(o.end + "T12:00:00") : null;
         var weeksLeft = end ? Math.max(0, Math.ceil((end - now) / 6048e5)) : null;
-        var title = o.dream || (o.summary || []).join(" · ") || "Tujuanmu";
+        var title = HC.cleanDream(o.dream) || (o.summary || []).join(" · ") || "Tujuanmu";
         var meta = [];
         if (o.target) meta.push("Target " + o.target + (o.test && String(o.target).indexOf(o.test) < 0 ? " " + o.test : ""));
         if (end) meta.push((o.goal === "study" || o.goal === "exchange" ? "Deadline " : "Sampai ") + end.getDate() + " " + MON[end.getMonth()] + " " + end.getFullYear());
@@ -724,7 +725,7 @@
             h += '<ol class="co-lb">' + rows.slice(0, 30).map(function (r, i) {
                 var g = GOALS[r.goal] || { t: "", c: "#fff" }, mine = me && r.name === me.name;
                 return '<li class="' + (mine ? "me" : "") + '"><span class="r">' + (i + 1) + '</span><span class="av" style="background:' + g.c + '" aria-hidden="true">' + esc(String(r.name || "?").charAt(0).toUpperCase()) + "</span>" +
-                    '<span class="who"><b>' + esc(r.name) + (mine ? " (kamu)" : "") + "</b><small>" + esc(r.dream || g.t || "Belum ada strategi") + "</small>" + (r.phase ? "<em>Fase " + esc(r.phase) + "</em>" : "") + "</span>" +
+                    '<span class="who"><b>' + esc(r.name) + (mine ? " (kamu)" : "") + "</b><small>" + esc(HC.cleanDream(r.dream) || g.t || "Belum ada strategi") + "</small>" + (r.phase ? "<em>Fase " + esc(r.phase) + "</em>" : "") + "</span>" +
                     '<span class="st"><b>' + fmtMin(r.minutes || 0) + "</b><small>" + (r.days || 0) + "/7 hari" + (r.streak > 1 ? " · 🔥 " + r.streak : "") + "</small></span></li>";
             }).join("") + "</ol>";
         }
@@ -777,7 +778,7 @@
         el.innerHTML = '<div class="rk-head"><div><p class="hc-kicker">Orang-orang di dalamnya</p><h2 class="hc-h2" id="coPeopleTitle">Community</h2>' +
             '<p class="desc">Circle of Hope bukan cuma website. Ada Kak Syafira, alumni kelasnya, dan teman-teman yang lagi ngejar hal yang sama.</p></div></div>' +
             '<ul class="co-people">' +
-            '<li class="co-person"><div class="ph" style="--tint:var(--blue-soft)"><img src="images/japan.png" alt="Syafira" loading="lazy"></div>' +
+            '<li class="co-person"><div class="ph" style="--tint:var(--blue-soft)"><img src="images/syafira-oxford.jpg" alt="Syafira" loading="lazy"></div>' +
             '<div class="bd"><strong>Syafira</strong><small>Founder · Erasmus+, ISFiT, SEF Oxford</small><q>Mimpi yang dulu terasa mustahil bisa jadi kenyataan, kalau kita rancang strateginya.</q></div></li>' +
             cards + join + "</ul>";
     }

@@ -339,7 +339,7 @@
         var phase = "", now = new Date();
         (o.phases || []).forEach(function (x) { if (!phase && x.from && x.to && now >= new Date(x.from + "T00:00:00") && now <= new Date(x.to + "T23:59:59")) phase = x.name; });
         return { name: String(prof.name).slice(0, 24), goal: /^(study|exchange|english|work)$/.test(o.goal || plan && plan.goal) ? (o.goal || plan.goal) : null,
-            dream: o.dream ? String(o.dream).slice(0, 90) : null, phase: phase ? String(phase).slice(0, 60) : null,
+            dream: o.dream ? String(o.dream).replace(/Exchange semester:\s*IISMA[^·]*/i, "Exchange semester").replace(/\bIISMA\b/gi, "Exchange").slice(0, 90) : null, phase: phase ? String(phase).slice(0, 60) : null,
             week_start: day(ws), minutes: Math.min(10080, Math.round(mins / 60)), days: days, streak: streak };
     }
     function pushCircle(sb, u) {

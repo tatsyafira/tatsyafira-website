@@ -8,7 +8,7 @@
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Tatsyafira">
     <meta property="og:title" content="Opportunities — Circle of Hope">
-    <meta property="og:description" content="21 beasiswa, exchange, dan program pemuda dengan status dan deadline terbaru.">
+    <meta property="og:description" content="50+ beasiswa, exchange, magang, dan program pemuda dengan status dan deadline terbaru.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
@@ -34,6 +34,31 @@
         .op-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: auto; }
         .op-empty { padding: 24px; border: 2px dashed var(--ink); border-radius: 20px; background: #fff; text-align: center; }
         .op-foot { margin-top: 36px; }
+        .op-cost { margin: -8px 0 16px; font-size: 14.5px; font-weight: 700; }
+        .op-cost span { font-weight: 500; color: #4c4842; }
+        .op-cheap { margin: 0 0 26px; padding: 24px; background: var(--green); }
+        .op-cheap h2 { margin: 0 0 4px; font: 600 clamp(24px, 3vw, 30px)/1.2 var(--serif); }
+        .op-cheap > p { margin: 0 0 14px; }
+        .op-cheap ol { margin: 0; padding: 0; list-style: none; counter-reset: c; }
+        .op-cheap li { display: grid; grid-template-columns: 30px minmax(0, 1fr) auto; gap: 2px 12px; align-items: center; padding: 11px 0; border-bottom: 2px dashed rgba(23, 23, 23, .18); counter-increment: c; }
+        .op-cheap li::before { content: counter(c); display: grid; place-items: center; align-self: start; width: 28px; height: 28px; border: 2px solid var(--ink); border-radius: 50%; background: #fff; font-weight: 700; font-size: 14px; }
+        .op-cheap li::before { grid-column: 1; grid-row: 1 / 3; }
+        .op-cheap li a { grid-column: 2; grid-row: 1; font-weight: 700; color: var(--ink); }
+        .op-cheap li b { grid-column: 3; grid-row: 1 / 3; white-space: nowrap; text-align: right; }
+        .op-cheap li small { grid-column: 2; grid-row: 2; color: #4c4842; font-size: 13.5px; }
+        .op-cheap .hc-btn { margin-top: 16px; }
+        @media (max-width: 560px) { .op-cheap { padding: 20px; } .op-cheap li { grid-template-columns: 30px minmax(0, 1fr); } .op-cheap li::before { grid-row: 1 / 4; } .op-cheap li b { grid-column: 2; grid-row: 2; text-align: left; } .op-cheap li small { grid-column: 2; grid-row: 3; } }
+        .op-more { margin: -4px 0 16px; border-top: 2px dashed rgba(23, 23, 23, .18); }
+        .op-more summary { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 12px 0 2px; font-weight: 700; font-size: 15px; cursor: pointer; list-style: none; }
+        .op-more summary::-webkit-details-marker { display: none; }
+        .op-more summary::after { content: "+"; display: grid; place-items: center; flex: none; width: 26px; height: 26px; border: 2px solid var(--ink); border-radius: 50%; background: #fff; font-size: 16px; }
+        .op-more[open] summary::after { content: "–"; }
+        .op-more h3 { margin: 12px 0 6px; font: 700 13px var(--sans); letter-spacing: 1px; text-transform: uppercase; color: var(--muted); }
+        .op-more ul { margin: 0; padding-left: 18px; font-size: 14.5px; line-height: 1.5; }
+        .op-more li + li { margin-top: 4px; }
+        .op-more .note { margin: 8px 0 0; color: #4c4842; font-size: 13.5px; line-height: 1.5; }
+        .op-more .uni { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
+        .op-more .uni li { margin: 0; padding: 4px 10px; border: 1.5px solid var(--ink); border-radius: 999px; background: #fff; font-size: 13px; font-weight: 600; }
         @media (max-width: 760px) {
             .op-main { padding: 30px 0 70px; }
             .op-grid { grid-template-columns: 1fr; gap: 16px; }
@@ -63,7 +88,7 @@
         <div class="hc-wrap">
             <p class="hc-kicker">Circle of Hope · Opportunities</p>
             <h1 class="hc-h1">Opportunities</h1>
-            <p class="hc-lead">Beasiswa, exchange, dan program yang lagi buka, lengkap dengan status dan deadline-nya. Pilih satu, lalu jadikan target di Strategy supaya langsung dapat rencananya.</p>
+            <p class="hc-lead">Beasiswa, exchange, summer program, dan magang luar negeri, lengkap dengan status, deadline, dan syaratnya. Pilih satu, lalu jadikan target di Strategy supaya langsung dapat rencananya.</p>
             <p class="hc-hand" style="margin:16px 0 0;transform:rotate(-2deg)" id="opChecked"></p>
         </div>
     </section>
@@ -85,10 +110,11 @@
                 <fieldset><legend>Status</legend><div class="hc-chips" id="opStatus"></div></fieldset>
                 <fieldset><legend>Jenis</legend><div class="hc-chips" id="opType"></div></fieldset>
             </div>
+            <section class="hc-card op-cheap" id="opCheap" aria-labelledby="opCheapH"></section>
             <div class="op-bar">
                 <p id="opCount" aria-live="polite"></p>
                 <label for="opSort">Urutkan
-                    <select id="opSort"><option value="deadline">Deadline terdekat</option><option value="status">Yang sedang buka dulu</option><option value="name">Nama A–Z</option></select>
+                    <select id="opSort"><option value="deadline">Deadline terdekat</option><option value="status">Yang sedang buka dulu</option><option value="cost">Modal paling hemat</option><option value="name">Nama A–Z</option></select>
                 </label>
             </div>
             <ul class="op-grid" id="opList"></ul>
@@ -119,14 +145,15 @@
 </footer>
 
 <script src="hope-data.js"></script>
+<script src="hope-live.js"></script>
 <script>
 (function () {
     "use strict";
     var LS = "tatsyafira_peluang_v1";
     var STATUS = [["Semua", "Semua status"], ["Buka", "● Buka"], ["Segera", "🔜 Segera"], ["Cek", "? Cek"], ["Pantau", "👁 Pantau"], ["Tutup", "✕ Tutup"], ["Jeda", "‖ Jeda"]];
-    var TINT = { S1: "var(--blue-soft)", S2: "var(--yellow)", Exchange: "var(--lilac)", Pendek: "var(--pink)", SMA: "var(--green)" };
+    var TINT = { S1: "var(--blue-soft)", S2: "var(--yellow)", Exchange: "var(--lilac)", Pendek: "var(--pink)", Magang: "var(--peach)", SMA: "var(--green)", Kerja: "var(--mint)" };
     var SYM = { Buka: "●", Segera: "🔜", Cek: "?", Pantau: "👁", Tutup: "✕", Jeda: "‖" };
-    var TYPES = [["Semua", "Semua jenis"], ["S1", "S1"], ["S2", "S2 / S3"], ["Exchange", "Exchange"], ["Pendek", "Program pendek"], ["SMA", "SMA"]];
+    var TYPES = [["Semua", "Semua jenis"], ["S1", "S1"], ["S2", "S2 / S3"], ["Exchange", "Exchange"], ["Pendek", "Program pendek"], ["Magang", "Magang & riset"], ["SMA", "SMA"], ["Kerja", "Kerja & au pair"]];
     var ORDER = { Buka: 0, Segera: 1, Cek: 2, Pantau: 3, Tutup: 4, Jeda: 5 };
     var st = { status: "Semua", type: "Semua", sort: "deadline" };
     try { var saved = JSON.parse(localStorage.getItem(LS)); if (saved) st = Object.assign(st, saved); } catch (e) {}
@@ -140,16 +167,57 @@
             st[key] = b.dataset.v; persist(); chips(el, list, key); render();
         };
     }
+    var CC = {};
+    document.addEventListener("hc-live", function () { CC = {}; });
+    function short(x) { return x >= 1e6 ? "Rp " + (Math.round(x / 1e5) / 10).toLocaleString("id-ID") + " jt" : "Rp " + Math.round(x / 1e3) + " rb"; }
+    function cheap(today, cost) {
+        var el = document.getElementById("opCheap");
+        var pool = HC.OPPORTUNITIES.filter(function (o) { return o.status !== "Tutup" && o.status !== "Jeda" && (st.type === "Semua" || String(o.type).split("/").indexOf(st.type) >= 0) && cost(o); })
+            .sort(function (a, b) { return cost(a).total - cost(b).total || cost(a).lost - cost(b).lost; }).slice(0, 6);
+        if (!pool.length) { el.hidden = true; return; }
+        el.hidden = false;
+        var typeName = (TYPES.filter(function (t) { return t[0] === st.type; })[0] || TYPES[0])[1];
+        el.innerHTML = '<h2 id="opCheapH">Paling hemat modal' + (st.type === "Semua" ? "" : ": " + esc(typeName)) + "</h2>" +
+            "<p>Yang modal persiapannya paling kecil: tes bahasa, paspor, visa, tiket, dan bekal. Tidak termasuk yang sedang tutup.</p><ol>" +
+            pool.map(function (o) {
+                var c = cost(o), has = function (k, w) { return c.items.some(function (i) { return i.k === k && (!w || w.indexOf(i.who) >= 0); }); };
+                var why = [];
+                if (!has("test")) why.push("tanpa tes berbayar");
+                if (has("flight", "c")) why.push("tiket ditanggung"); else if (has("flight", "rg")) why.push("tiket diganti"); else if (has("flight", "t")) why.push("bisa dapat travel grant");
+                if (has("visa", "c")) why.push("visa ditanggung");
+                if (!c.abroad) why.push("di Indonesia");
+                var href = o.target ? "peta-mimpi.html?target=" + encodeURIComponent(o.target) : o.plan || o.url;
+                return '<li><a href="' + esc(href) + '">' + HC.flag(o.dest) + " " + esc(o.name) + "</a><b>±" + short(c.total) + "</b><small>" + esc(why.join(" · ") || o.kind) + "</small></li>";
+            }).join("") + "</ol>" +
+            (st.sort !== "cost" ? '<button type="button" class="hc-btn hc-btn--light hc-btn--sm" id="opCheapAll">Urutkan semua dari yang paling hemat</button>' : "") +
+            '<p class="hc-note" style="margin:14px 0 0">Perkiraan harga 2026. Rincian lengkap dan berapa yang perlu ditabung per bulan ada di Strategy setelah kamu memilih program.</p>';
+        var b = document.getElementById("opCheapAll");
+        if (b) b.onclick = function () { st.sort = "cost"; document.getElementById("opSort").value = "cost"; persist(); render(); document.getElementById("opList").scrollIntoView({ behavior: "smooth", block: "start" }); };
+    }
     function persist() { try { localStorage.setItem(LS, JSON.stringify(st)); } catch (e) {} }
 
     function render() {
         var today = new Date(); today.setHours(0, 0, 0, 0);
         var items = HC.OPPORTUNITIES.filter(function (o) {
-            return (st.status === "Semua" || o.status === st.status) && (st.type === "Semua" || o.type === st.type);
+            return (st.status === "Semua" || o.status === st.status) && (st.type === "Semua" || String(o.type).split("/").indexOf(st.type) >= 0);
         });
         function due(o) { return o.sort ? HC.dl(o.sort) : null; }
+        var PROG = {}; HC.PROGRAMS.forEach(function (p) { PROG[p.id] = p; });
+        var LV = ["A1", "A2", "B1", "B2", "C1"];
+        function more(o) {
+            var p = o.target && PROG[o.target], pa = o.target && HC.PARTNERS[o.target];
+            if (!p && !pa) return "";
+            var h = '<details class="op-more"><summary>' + (pa ? "Syarat & kampus yang sudah kerja sama" : "Syarat & langkah") + "</summary>";
+            if (p) h += "<h3>Bahasa</h3><ul><li>" + esc(p.test) + " · level ±" + LV[p.targetCefr - 1] + ' (<a href="tes-level.html">cek levelmu</a>)</li></ul><h3>Syarat & langkah</h3><ul>' + p.docs.map(function (d) { return "<li>" + esc(d) + "</li>"; }).join("") + "</ul>";
+            if (pa) h += "<h3>" + esc(pa.title) + '</h3><ul class="uni">' + pa.list.map(function (u) { return "<li>" + esc(u) + "</li>"; }).join("") + '</ul><p class="note">' + esc(pa.note) + "</p>";
+            return h + "</details>";
+        }
+        function cost(o) { if (!(o.name in CC)) CC[o.name] = HC.oppCost(o, today); return CC[o.name]; }
+        function costKey(o) { var c = cost(o); return c ? c.total : Infinity; }
+        cheap(today, cost);
         items.sort(function (a, b) {
             if (st.sort === "name") return a.name.localeCompare(b.name);
+            if (st.sort === "cost") return costKey(a) - costKey(b) || ORDER[a.status] - ORDER[b.status];
             if (st.sort === "status") return ORDER[a.status] - ORDER[b.status] || a.name.localeCompare(b.name);
             var da = due(a), db = due(b);   // deadline terdekat; yang sudah lewat & tanpa tanggal di belakang
             var ka = da && da >= today ? +da : Infinity, kb = db && db >= today ? +db : Infinity;
@@ -161,13 +229,16 @@
         list.innerHTML = items.map(function (o) {
             var d = due(o), days = d ? Math.round((d - today) / 864e5) : null;
             var soon = (o.status === "Buka" || o.status === "Segera") && days != null && days >= 0 && days <= 45;
-            return '<li><article class="hc-card op-card" style="background:' + (TINT[o.type] || "#fff") + '">' +
-                '<div class="op-top"><span class="hc-tag hc-st-' + o.status + '">' + SYM[o.status] + " " + o.status + '</span><span class="op-dest">' + esc(o.dest) + "</span></div>" +
+            return '<li><article class="hc-card op-card" style="background:' + (TINT[String(o.type).split("/")[0]] || "#fff") + '">' +
+                '<div class="op-top"><span class="hc-tag hc-st-' + o.status + '">' + SYM[o.status] + " " + o.status + '</span><span class="op-dest">' + HC.flag(o.dest) + " " + esc(o.dest) + "</span></div>" +
                 "<h2>" + esc(o.name) + "</h2>" +
                 '<p class="op-kind">' + esc(o.kind) + " · " + esc(o.fund) + "</p>" +
                 '<p class="op-when' + (soon ? " soon" : "") + '">' + (soon ? "⏳ " + (days === 0 ? "Hari ini" : days + " hari lagi") + " · " : "") + esc(o.when) + "</p>" +
+                (cost(o) ? '<p class="op-cost">💰 Siapkan ±' + short(cost(o).total) + (cost(o).front ? ' <span>· ' + short(cost(o).front) + " nanti diganti</span>" : cost(o).total ? "" : " <span>· tanpa biaya</span>") + "</p>" : "") +
+                more(o) +
                 '<div class="op-actions">' +
                 (o.target ? '<a class="hc-btn hc-btn--sm" href="peta-mimpi.html?target=' + encodeURIComponent(o.target) + '">Jadikan targetku →</a>' : "") +
+                (o.plan ? '<a class="hc-btn hc-btn--sm" href="' + esc(o.plan) + '">Buat rencana bahasaku →</a>' : "") +
                 '<a class="hc-btn hc-btn--light hc-btn--sm" href="' + esc(o.url) + '" target="_blank" rel="noopener">Situs resmi ↗<span class="sr-only"> (tab baru)</span></a>' +
                 "</div></article></li>";
         }).join("");
@@ -179,6 +250,7 @@
     sort.value = st.sort;
     sort.addEventListener("change", function () { st.sort = sort.value; persist(); render(); });
     render();
+    document.addEventListener("hc-live", function () { document.getElementById("opChecked").textContent = "dicek terakhir " + HC.OPP_CHECKED + " ✦"; render(); });
 })();
 </script>
 </body>

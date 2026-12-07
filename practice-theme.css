@@ -1,0 +1,80 @@
+/* Tatsyafira · tema bersama untuk Vocabulary Practice, Grammar Practice, Grammar Test.
+   Menyamakan halaman lama dengan tema Belajar (krem, pastel, Playfair Display + DM Sans). */
+body.pt {
+    --pt-ivory: #fffdfa; --pt-ink: #171717; --pt-muted: #77736d; --pt-line: #e5e1db;
+    --pt-blue: #73a9ea; --pt-blue-dark: #4d8fe0; --pt-blue-pale: #eef6ff; --pt-blue-soft: #dcecff;
+    --pt-yellow: #f7e8ad; --pt-pink: #f4dce6; --pt-green: #e2eee5;
+    --pt-good: #3f9a68; --pt-bad: #c9566e;
+    margin: 0;
+    min-height: 100vh;
+    color: var(--pt-ink);
+    font-family: "DM Sans", system-ui, sans-serif;
+    line-height: 1.65;
+    background:
+        radial-gradient(ellipse at 18% 8%, rgba(220,236,255,.9), transparent 34%),
+        radial-gradient(ellipse at 88% 20%, rgba(244,220,230,.55), transparent 30%),
+        radial-gradient(ellipse at 55% 95%, rgba(247,232,173,.3), transparent 32%),
+        var(--pt-ivory);
+    background-attachment: fixed;
+}
+
+/* header lama: logo sudah ada di bar atas, cukup tautan kembali */
+body.pt .topbar { max-width: 900px; padding: 110px 24px 0; }
+body.pt .brand { display: none; }
+body.pt .back-link { font: 600 13px "DM Sans", sans-serif; color: var(--pt-muted); }
+body.pt .back-link:hover { color: var(--pt-blue-dark); }
+
+/* intro */
+body.pt .intro { margin: 34px auto 34px; }
+body.pt .eyebrow { display: inline-flex; align-items: center; gap: 10px; font: 700 11px "DM Sans", sans-serif; letter-spacing: 3px; color: var(--pt-muted); }
+body.pt .eyebrow::before, body.pt .eyebrow::after { content: ""; width: 30px; height: 1px; background: var(--pt-blue-dark); }
+body.pt h1 { font-family: "Playfair Display", Georgia, serif; font-size: clamp(38px, 5.5vw, 64px); font-weight: 500; line-height: 1.02; letter-spacing: -1.5px; margin: 0 0 18px; }
+body.pt .intro p { color: #66625d; font-size: 17px; line-height: 1.75; }
+
+/* kartu soal */
+body.pt .test-card { border: 1px solid rgba(0,0,0,.07); border-radius: 30px; background: rgba(255,255,255,.94); box-shadow: 0 25px 70px rgba(40,70,110,.1); padding: 44px; }
+body.pt .progress-top { font: 700 12px "DM Sans", sans-serif; color: var(--pt-muted); }
+body.pt .progress-bar { height: 6px; border-radius: 99px; background: var(--pt-blue-soft); overflow: hidden; }
+body.pt .progress-fill { border-radius: inherit; background: var(--pt-blue-dark); }
+body.pt .category-label, body.pt .question-type { display: inline-block; margin: 0 8px 12px 0; padding: 6px 11px; border-radius: 999px; background: var(--pt-blue-pale); color: var(--pt-blue-dark); font: 700 11px "DM Sans", sans-serif; letter-spacing: 1px; text-transform: uppercase; }
+body.pt .question-type { background: var(--pt-yellow); color: #6b5a12; }
+body.pt .question { font-family: "Playfair Display", Georgia, serif; font-size: clamp(22px, 3vw, 28px); font-weight: 500; line-height: 1.4; }
+body.pt .target-word { border-radius: 16px; background: var(--pt-blue-pale); border: 0; font-family: "DM Sans", sans-serif; }
+
+/* pilihan jawaban */
+body.pt .option label { border: 1px solid var(--pt-line); border-radius: 16px; background: #fff; font: 500 16px "DM Sans", sans-serif; color: var(--pt-ink); transition: .2s ease; }
+body.pt .option label:hover { border-color: var(--pt-blue); background: var(--pt-blue-pale); }
+body.pt .option input:checked + label { border-color: var(--pt-blue-dark); background: var(--pt-blue-pale); color: var(--pt-ink); box-shadow: 0 0 0 3px rgba(77,143,224,.15); }
+body.pt .translation-box { border: 1px solid var(--pt-line); border-radius: 16px; font: 500 16px "DM Sans", sans-serif; }
+body.pt .translation-box:focus { border-color: var(--pt-blue-dark); outline: 0; box-shadow: 0 0 0 3px rgba(77,143,224,.15); }
+body.pt .translation-note { font-family: "DM Sans", sans-serif; color: var(--pt-muted); }
+
+/* tombol */
+body.pt button, body.pt .nav-button, body.pt .restart-button, body.pt .back-button { font-family: "DM Sans", sans-serif; }
+body.pt .nav-button, body.pt .restart-button { padding: 13px 24px; border: 1px solid var(--pt-ink); border-radius: 999px; background: var(--pt-ink); color: #fff; font-weight: 700; font-size: 14px; transition: transform .25s ease, background .25s ease; }
+body.pt .nav-button:hover:not(:disabled), body.pt .restart-button:hover { transform: translateY(-2px); background: var(--pt-blue-dark); border-color: var(--pt-blue-dark); color: #fff; }
+body.pt .nav-button.secondary, body.pt .back-button { background: #fff; color: var(--pt-ink); border: 1px solid var(--pt-line); border-radius: 999px; }
+body.pt .nav-button.secondary:hover:not(:disabled), body.pt .back-button:hover { background: var(--pt-blue-pale); border-color: var(--pt-blue); color: var(--pt-ink); }
+body.pt .nav-button:disabled { opacity: .35; }
+
+/* hasil */
+body.pt .result-header h2, body.pt .section-heading h3, body.pt .diagnosis-card h3, body.pt .vocab-focus h4 { font-family: "Playfair Display", Georgia, serif; font-weight: 500; }
+body.pt .score { font-family: "Playfair Display", Georgia, serif; color: var(--pt-blue-dark); }
+body.pt .score-subtitle, body.pt .section-heading .small-label { font-family: "DM Sans", sans-serif; color: var(--pt-muted); }
+body.pt .diagnosis-card, body.pt .recommendation, body.pt .vocab-focus { border: 0; border-radius: 22px; background: var(--pt-blue-pale); }
+body.pt .recommendation { background: var(--pt-yellow); }
+body.pt .category-result { border: 1px solid var(--pt-line); border-radius: 18px; background: #fff; }
+body.pt .category-result-bar { height: 6px; border-radius: 99px; background: var(--pt-blue-soft); }
+body.pt .category-result-fill { border-radius: inherit; background: var(--pt-blue-dark); }
+body.pt .focus-word, body.pt .accepted-answer { border-radius: 999px; background: #fff; border: 1px solid var(--pt-line); font-family: "DM Sans", sans-serif; }
+body.pt .review-card { border: 1px solid var(--pt-line); border-radius: 20px; background: #fff; }
+body.pt .review-card.correct { border-left: 4px solid var(--pt-good); }
+body.pt .review-card.incorrect, body.pt .wrong-card { border-left: 4px solid var(--pt-bad); }
+body.pt .answer-box { border-radius: 14px; background: #faf8f5; border: 0; }
+body.pt .status { border-radius: 999px; font-family: "DM Sans", sans-serif; font-weight: 700; }
+body.pt .review-question, body.pt .explanation { font-family: "DM Sans", sans-serif; }
+
+@media (max-width: 640px) {
+    body.pt .topbar { padding-top: 96px; }
+    body.pt .test-card { padding: 26px 20px; border-radius: 24px; }
+}

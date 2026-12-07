@@ -47,6 +47,20 @@
         .pm-first p { margin: 0; }
         .pm-first .hc-hand { margin-bottom: 4px; color: var(--ink); }
         .pm-section { margin-top: 46px; }
+        .pm-money { padding: 26px; }
+        .pm-money .hc-stats { margin: 0 0 22px; }
+        .pm-money .hc-stat b { font-size: clamp(20px, 5.4vw, 30px); white-space: nowrap; }
+        .pm-cost-total span:last-child { white-space: nowrap; }
+        @media (max-width: 560px) { .pm-money .hc-stats { display: grid; grid-template-columns: 1fr; } .pm-money { padding: 20px; } }
+        .pm-cost { margin: 0; padding: 0; list-style: none; }
+        .pm-cost li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 16px; padding: 12px 0; border-bottom: 2px dashed var(--line); }
+        .pm-cost li b { font-weight: 700; white-space: nowrap; text-align: right; }
+        .pm-cost li small { grid-column: 1 / -1; color: var(--muted); }
+        .pm-cost li.c b { color: var(--muted); text-decoration: line-through; }
+        .pm-who { display: inline-block; margin-left: 6px; padding: 1px 9px; border: 1.5px solid var(--ink); border-radius: 999px; font-size: 12px; font-weight: 700; vertical-align: 1px; white-space: nowrap; }
+        .pm-who.s { background: var(--pink); } .pm-who.r, .pm-who.g, .pm-who.t { background: var(--yellow); } .pm-who.c { background: var(--green); }
+        .pm-cost-total { display: flex; justify-content: space-between; gap: 16px; padding: 14px 0 0; font-weight: 700; }
+        .pm-zero { margin: 0 0 8px; font: 600 22px/1.3 var(--serif); }
         .pm-section > .hc-h2 { margin-bottom: 20px; font-size: clamp(28px, 3.6vw, 40px); }
         .pm-cp { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
         .pm-cp > div { padding: 16px; border: 2px solid var(--ink); border-radius: 16px; background: var(--ivory); }
@@ -146,12 +160,19 @@
 
 <script src="hc-track.js" data-page="peta-mimpi"></script>
 <script src="hope-data.js"></script>
+<script src="hope-live.js"></script>
 <script>
 (function () {
     "use strict";
     var LS = "tatsyafira_petamimpi_v1";
     var app = document.getElementById("pmApp");
     var S = load() || {};
+    // program yang sudah dihapus dari daftar (mis. IISMA): kembali ke pilihan program
+    if (S.program && !HC.PROGRAMS.some(function (p) { return p.id === S.program; })) {
+        if (S.goal === "exchange" && !S.xkind) S.xkind = "exchange";
+        S.program = null; S.done = false; S.out = null;
+        try { localStorage.setItem(LS, JSON.stringify(S)); } catch (e) {}
+    }
     var stepIdx = 0, showResult = false;
 
     function load() { try { return JSON.parse(localStorage.getItem(LS)); } catch (e) { return null; } }
@@ -161,12 +182,28 @@
 
     var GOALS = [
         { id: "study", ico: "🎓", name: "Kuliah di luar negeri", hint: "S1, S2, atau S3 dengan beasiswa" },
-        { id: "exchange", ico: "✈️", name: "Exchange & program pendek", hint: "Pertukaran semester, summer/winter school, festival pemuda, pertukaran SMA" },
+        { id: "exchange", ico: "✈️", name: "Exchange, summer & magang", hint: "Pertukaran semester, summer school, magang luar negeri, pertukaran SMA" },
         { id: "english", ico: "📈", name: "Naikkan bahasa Inggrisku", hint: "Target level atau skor IELTS/TOEFL" },
-        { id: "work", ico: "💼", name: "Kerja di luar negeri", hint: "Mis. perawat ke Jerman, dengan bahasa Jerman sampai B2" }
+        { id: "work", ico: "💼", name: "Kerja di luar negeri", hint: "Ausbildung, au pair, atau perawat ke Jerman" }
     ];
     var DEGREES = [["S1", "S1 (Sarjana)", "Lulus SMA atau sedang kuliah awal"], ["S2", "S2 (Master)", "Sudah atau hampir lulus S1"], ["S3", "S3 (PhD)", "Sudah punya S2 atau ingin riset"]];
-    var XKINDS = [["exchange", "Exchange semester", "1 semester di kampus luar negeri"], ["short", "Program pendek", "Fellowship, winter school, festival pemuda"], ["highschool", "Pertukaran SMA", "Untuk siswa SMA (mis. KL-YES)"]];
+    var XKINDS = [["exchange", "Exchange semester", "1 semester di kampus luar negeri"], ["short", "Program pendek", "Summer program Jepang & China, fellowship, festival pemuda"], ["internship", "Magang & riset", "UTokyo, CERN, Erasmus+ Traineeship, PBB, dll."], ["highschool", "Pertukaran SMA", "Untuk siswa SMA (mis. KL-YES)"]];
+    var WKINDS = [
+        { id: "ausbildung", t: "Ausbildung di Jerman", h: "Pelatihan kerja bergaji, umumnya butuh Deutsch B1", lang: "de", targets: ["de-B1", "de-B2"], dream: "Ausbildung di Jerman",
+          tip: 'Syarat resmi: ijazah SMA setara, Deutsch B1 (bidang kesehatan sering B2), kontrak pelatihan dari perusahaan Jerman, usia maks. 35. Cek make-it-in-germany.com. Persiapan bahasanya di <a href="belajar-jerman.html">Belajar Bahasa Jerman</a>.' },
+        { id: "pflege", t: "Perawat / tenaga kesehatan ke Jerman", h: "Umumnya Deutsch B2 + pengakuan ijazah", lang: "de", targets: ["de-B1", "de-B2"], dream: "Kerja sebagai tenaga kesehatan di Jerman",
+          tip: 'Cek pengakuan ijazah (Anerkennung) profesimu di make-it-in-germany.com. Persiapan bahasanya di <a href="belajar-jerman.html">Belajar Bahasa Jerman</a>.' },
+        { id: "aupair-de", t: "Au pair di Jerman", h: "Usia 18–26, minimal Deutsch A1, 6–12 bulan", lang: "de", targets: ["de-A1", "de-A2", "de-B1"], dream: "Au pair di Jerman",
+          tip: 'Uang saku umumnya €280/bulan plus kursus bahasa. Keluarga angkat harus berbahasa Jerman, dan visa diurus lewat Kedubes Jerman. Mulai dari A1 di <a href="belajar-jerman.html">Belajar Bahasa Jerman</a>.' },
+        { id: "aupair-eu", t: "Au pair di Belanda, Denmark, Norwegia, atau Prancis", h: "Usia umumnya 18–30, bahasa Inggris + dasar bahasa lokal", lang: "en", targets: ["cefr-B1", "cefr-B2"], dream: "Au pair di Eropa",
+          tip: "Batas usia beda tiap negara (Norwegia & Denmark 18–29, Prancis 18–30, Belanda tergantung agensi). Prancis meminta dasar bahasa Prancis dan kursus di sana. Selalu lewat agensi resmi." },
+        { id: "aupair-us", t: "Au pair di Amerika (J-1)", h: "Usia 18–26, bahasa Inggris lancar, pengalaman jaga anak", lang: "en", targets: ["cefr-B1", "cefr-B2"], dream: "Au pair di Amerika",
+          tip: "Wajib lewat agensi sponsor resmi Departemen Luar Negeri AS. Maks. 45 jam/minggu, plus kuliah 6 SKS. Tanyakan ke agensinya apakah menerima WNI." },
+        { id: "pro-en", t: "Kerja profesional (bahasa Inggris)", h: "Kantor internasional, remote, atau negara berbahasa Inggris", lang: "en", targets: ["cefr-B2", "ielts-6.5", "cefr-C1"], dream: "Kerja di luar negeri",
+          tip: "Banyak visa kerja meminta skor IELTS resmi. Cek syarat negara tujuanmu." }
+    ];
+    function WK() { return WKINDS.filter(function (w) { return w.id === S.wkind; })[0] || WKINDS[0]; }
+    function isDe() { return S.goal === "work" && WK().lang === "de"; }
     var LEVELS_EN = [
         [0, "A1 · Pemula", "Bisa perkenalan diri dan kalimat sangat sederhana"],
         [1, "A2 · Dasar", "Paham kalimat sehari-hari, masih sering bingung tenses"],
@@ -181,6 +218,7 @@
         var s = ["goal"];
         if (S.goal === "study") s.push("degree", "field", "country", "program");
         if (S.goal === "exchange") s.push("xkind", "program");
+        if (S.goal === "work") s.push("wkind");
         if (S.goal === "english" || S.goal === "work") s.push("target");
         s.push("level", "hours");
         if (S.goal === "english" || S.goal === "work") s.push("when");
@@ -211,23 +249,25 @@
                 body: GOALS.map(function (g) { return opt(g.id, S.goal, g.name, g.hint, g.ico); }).join("") };
             case "degree": return { h: 'Jenjang yang kamu <em>tuju?</em>', help: "", key: "degree", body: DEGREES.map(function (d) { return opt(d[0], S.degree, d[1], d[2]); }).join("") };
             case "field": return { h: 'Bidang yang kamu <em>minati?</em>', help: "Dipakai untuk saran portofolio dan pengalaman yang perlu kamu kumpulkan.", key: "field",
-                body: Object.keys(HC.FIELDS).map(function (k) { return opt(k, S.field, HC.FIELDS[k].label, HC.FIELDS[k].programs); }).join("") };
-            case "country": return { h: 'Negara <em>impianmu?</em>', help: "Hanya negara yang punya beasiswa " + S.degree + " di daftar kami. LPDP (bisa ke mana saja) selalu ikut muncul.", key: "country",
-                body: countriesFor().map(function (c) { return opt(c, S.country, c === "Semua" ? "Belum tahu / semua negara" : c, ""); }).join("") };
+                body: Object.keys(HC.FIELDS).map(function (k) { return opt(k, S.field, HC.FIELDS[k].label, (HC.FIELDS[k].byDeg || {})[S.degree] || HC.FIELDS[k].programs); }).join("") };
+            case "country": return { h: 'Negara <em>impianmu?</em>', help: "Hanya negara yang punya beasiswa " + S.degree + " di daftar kami. Beasiswa yang bisa ke mana saja (LPDP, Garuda, BIM, dll.) selalu ikut muncul.", key: "country",
+                body: countriesFor().map(function (c) { var n = HC.PROGRAMS.filter(function (p) { return p.group === "study" && p.degrees.indexOf(S.degree) >= 0 && (c === "Semua" || p.country === c); }).length; return opt(c, S.country, c === "Semua" ? "Belum tahu / semua negara" : c, n + " beasiswa " + S.degree, HC.flag(c)); }).join("") };
             case "xkind": return { h: 'Program seperti <em>apa?</em>', help: "", key: "xkind", body: XKINDS.map(function (x) { return opt(x[0], S.xkind, x[1], x[2]); }).join("") };
             case "program": var list = programsFor();
                 return { h: 'Pilih <em>targetmu.</em>', help: "Deadline bertanda (perkiraan) mengikuti pola tahun lalu. Lihat semua di halaman Opportunities.", key: "program",
                     body: list.length ? list.map(function (p) {
-                        return opt(p.id, S.program, p.name, p.country + " · syarat ±" + HC.CEFR[p.targetCefr - 1] + " (" + p.test + ") · deadline " + HC.fmt(HC.dl(p.deadline)) + (p.est ? " (perkiraan)" : ""));
+                        return opt(p.id, S.program, p.name, HC.flag(p.country) + " " + p.country + " · syarat ±" + HC.CEFR[p.targetCefr - 1] + " (" + p.test + ") · deadline " + HC.fmt(HC.dl(p.deadline)) + (p.est ? " (perkiraan)" : ""));
                     }).join("") : '<div class="pm-empty">Belum ada program yang cocok. Coba pilih negara lain.</div>' };
-            case "target": var langs = HC.LANG_TARGETS.filter(function (t) { return t.lang === (S.goal === "work" ? "de" : "en"); });
-                return { h: S.goal === "work" ? 'Target bahasa <em>Jerman-mu?</em>' : 'Target bahasa <em>Inggrismu?</em>',
-                    help: S.goal === "work" ? "Untuk kerja (mis. perawat), umumnya dibutuhkan B1–B2 plus pengakuan ijazah. Cek syarat resmi profesimu." : "Pilih level, atau skor tes kalau kamu butuh sertifikat.", key: "target",
+            case "wkind": return { h: 'Rencana kerja seperti <em>apa?</em>', help: "Bahasa yang perlu kamu siapkan tergantung negara tujuan.", key: "wkind",
+                body: WKINDS.map(function (w) { return opt(w.id, S.wkind, w.t, w.h + " · bahasa " + (w.lang === "de" ? "Jerman" : "Inggris")); }).join("") };
+            case "target": var langs = HC.LANG_TARGETS.filter(function (t) { return S.goal === "work" ? WK().targets.indexOf(t.id) >= 0 : t.lang === "en"; });
+                return { h: isDe() ? 'Target bahasa <em>Jerman-mu?</em>' : 'Target bahasa <em>Inggrismu?</em>',
+                    help: S.goal === "work" ? WK().h + "." : "Pilih level, atau skor tes kalau kamu butuh sertifikat.", key: "target",
                     body: langs.map(function (t) { return opt(t.id, S.target, t.label, t.test ? "Butuh skor resmi " + t.test : "Level CEFR"); }).join("") };
-            case "level": var L = S.goal === "work" ? LEVELS_DE : LEVELS_EN;
-                return { h: S.goal === "work" ? 'Level bahasa Jerman-mu <em>sekarang?</em>' : 'Level bahasa Inggrismu <em>sekarang?</em>',
-                    help: S.goal === "work" ? "" : 'Belum yakin? <a href="tes-level.html">Tes level gratis 10 menit</a>, lalu kembali ke sini. Atau pilih "Belum tahu" dan kami anggap A2 dulu.', key: "level",
-                    body: L.map(function (l) { return opt(l[0], S.levelKnown === false ? "" : S.level, l[1], l[2]); }).join("") + (S.goal === "work" ? "" : opt("unknown", S.levelKnown === false ? "unknown" : "", "Belum tahu", "Kami anggap A2 dulu. Tes level gratis kapan saja.")) };
+            case "level": var L = isDe() ? LEVELS_DE : LEVELS_EN;
+                return { h: isDe() ? 'Level bahasa Jerman-mu <em>sekarang?</em>' : 'Level bahasa Inggrismu <em>sekarang?</em>',
+                    help: isDe() ? "" : 'Belum yakin? <a href="tes-level.html">Tes level gratis 10 menit</a>, lalu kembali ke sini. Atau pilih "Belum tahu" dan kami anggap A2 dulu.', key: "level",
+                    body: L.map(function (l) { return opt(l[0], S.levelKnown === false ? "" : S.level, l[1], l[2]); }).join("") + (isDe() ? "" : opt("unknown", S.levelKnown === false ? "unknown" : "", "Belum tahu", "Kami anggap A2 dulu. Tes level gratis kapan saja.")) };
             case "hours": return { h: 'Berapa jam per minggu <em>bisa belajar?</em>', help: "Jujur saja. Rencana yang realistis lebih baik daripada rencana yang ditinggal di minggu kedua.", key: "hours",
                 body: HOURS.map(function (h) { return opt(h[0], S.hours, h[1], h[2]); }).join("") };
             case "when": var months = [], d = new Date(); d.setDate(1);
@@ -271,6 +311,7 @@
 
     function choose(key, v) {
         if (key === "goal" && S.goal !== v) { var keep = { goal: v, hours: S.hours, level: S.level, levelKnown: S.levelKnown }; if (v === "work" || S.goal === "work") { keep.level = null; keep.levelKnown = null; } S = keep; }
+        else if (key === "wkind") { var was = isDe(); S.wkind = v; if (WK().targets.indexOf(S.target) < 0) S.target = null; if (was !== isDe()) { S.level = null; S.levelKnown = null; } }
         else if (key === "level") { if (v === "unknown") { S.level = 1; S.levelKnown = false; } else { S.level = +v; S.levelKnown = true; } }
         else if (key === "hours") S.hours = +v;
         else if (key === "degree") { S.degree = v; if (!progOk()) { S.country = null; S.program = null; } }
@@ -301,7 +342,7 @@
     function dreamLine(r) {
         if (S.goal === "study") return "Kuliah " + S.degree + (r.prog.country && r.prog.country !== "Mana saja" ? " di " + r.prog.country : " di luar negeri") + " lewat " + r.prog.name;
         if (S.goal === "exchange") return ((XKINDS.filter(function (x) { return x[0] === S.xkind; })[0] || ["", "Program"])[1]) + ": " + r.prog.name + (r.prog.country && r.prog.country !== "Mana saja" ? " (" + r.prog.country + ")" : "");
-        if (S.goal === "work") return "Kerja di Jerman, bahasa Jerman " + r.target;
+        if (S.goal === "work") return WK().dream + ", bahasa " + (isDe() ? "Jerman " : "Inggris ") + r.target;
         return "Bahasa Inggris " + r.target;
     }
     function compute() {
@@ -335,12 +376,12 @@
                 (l.weeksLeft != null ? ", dan waktumu " + l.weeksLeft + " minggu." : ".");
             r.tip = l.verdict === "raise" ? "Kalau " + l.hoursNeeded + " jam/minggu terlalu berat, pilih tanggal lain: dengan " + S.hours + " jam/minggu, targetmu realistis ±" + HC.fmtM(l.suggestedEnd) + "."
                 : l.verdict === "move" ? "Dengan " + S.hours + " jam/minggu kamu butuh ±" + l.needWeeks + " minggu. Menambah jam belajar juga mempercepat."
-                    : S.goal === "work" ? "Untuk kerja di Jerman, cek juga pengakuan ijazah (Anerkennung) profesimu di situs resmi make-it-in-germany.com."
+                    : S.goal === "work" ? WK().tip
                         : "Cek levelmu lagi tiap akhir bulan dengan tes level gratis, supaya rencanamu tetap akurat.";
             r.stats = [[l.needWeeks, "minggu yang kamu butuh"], [l.hours, "jam belajar total"], [l.weeksLeft != null ? l.weeksLeft : "–", "minggu sampai targetmu"], [HC.fmtM(l.verdict === "suggested" || l.verdict === "move" ? l.suggestedEnd : l.end), l.verdict === "suggested" || l.verdict === "move" ? "perkiraan tercapai" : "target tanggalmu"]];
             r.phases = l.phases;
-            r.focus = S.goal === "work" ? "german" : l.gap > 0 ? "lang" : "test";
-            r.summary = [S.goal === "work" ? "Kerja di luar negeri" : "Naikkan bahasa Inggris", l.target.label];
+            r.focus = isDe() ? "german" : l.gap > 0 ? "lang" : "test";
+            r.summary = [S.goal === "work" ? WK().t : "Naikkan bahasa Inggris", l.target.label];
             r.gap = l.gap; r.target = l.target.label; r.test = l.target.test; r.end = l.verdict === "suggested" || l.verdict === "move" ? l.suggestedEnd : l.end;
         }
         r.missions = HC.missions(r.focus, S.hours);
@@ -379,7 +420,8 @@
             '<div class="hc-card pm-verdict"><span class="pm-sticker' + (r.ok ? "" : " wait") + '">' + esc(r.sticker) + '</span><span class="hc-tag">Rekomendasi Syafira</span>' +
             '<h2 id="pmHead" tabindex="-1">' + esc(r.headline) + "</h2><p>" + esc(r.reason) + "</p>" +
             '<div class="hc-stats">' + r.stats.map(function (s) { return '<div class="hc-stat"><b>' + esc(s[0]) + "</b>" + esc(s[1]) + "</div>"; }).join("") + "</div>" +
-            '<p class="pm-tip">💡 ' + esc(r.tip) + "</p>" +
+            '<p class="pm-tip">💡 ' + (S.goal === "work" && r.tip === WK().tip ? r.tip : esc(r.tip)) + "</p>" +
+            (S.goal === "work" && r.tip !== WK().tip ? '<p class="pm-tip">📌 ' + WK().tip + "</p>" : "") +
             '<div class="pm-actions">' + (window.HCT && HCT.hasSession() ? '<button type="button" class="hc-btn" id="pmSave">Simpan rencanaku</button>' : '<button type="button" class="hc-btn" data-hc-login>Simpan ke akunku</button>') + '<a class="hc-btn hc-btn--light" href="circleofhope.html">Ke Circle of Hope →</a><button type="button" class="hc-btn hc-btn--light" id="pmShare">Salin untuk Instagram</button>' +
             (r.kind === "program" ? '<button type="button" class="hc-link-btn" id="pmRelax">' + (S.extraYears ? "↩ Kembali ke siklus tercepat" : "Mau lebih santai? Mundur 1 tahun") + "</button>" : "") + "</div></div>" +
 
@@ -393,6 +435,8 @@
             (first.link ? '<a class="hc-btn" href="' + first.link + '">Mulai sekarang →</a>' : "") + "</div>" +
 
             '<div class="pm-section"><h2 class="hc-h2">Rute <em>tahun ini.</em></h2><ol class="hc-timeline">' + phases + "</ol></div>" +
+
+            '<div class="pm-section"><h2 class="hc-h2">Modal yang perlu <em>disiapkan.</em></h2>' + money(r) + "</div>" +
 
             '<div class="pm-section"><h2 class="hc-h2">Rencana <em>lengkap.</em></h2>' + details(r) + "</div>" +
 
@@ -417,6 +461,40 @@
         if (relax) relax.addEventListener("click", function () { S.extraYears = S.extraYears ? 0 : 1; save(); renderResult(true); });
     }
 
+    function costOf(r) {
+        if (r.kind === "program") return HC.estimateCost({ program: r.prog, degree: S.goal === "study" ? S.degree : null, country: S.country, deadline: r.p.deadline, today: since() });
+        var t = r.l.target, lt = t.test === "IELTS" ? "ielts" : t.test === "TOEFL" ? "toefl" : t.lang === "de" ? t.id : null;
+        var end = new Date(Math.max(+new Date(r.end), +HC.addWeeks(since(), 13))); // minimal 3 bulan untuk menabung
+        return HC.estimateCost({ wkind: S.goal === "work" ? S.wkind : null, langTest: lt, deadline: end, depart: new Date(end.getFullYear(), end.getMonth() + 4, 1), today: since() });
+    }
+    function money(r) {
+        var c = costOf(r), R = HC.rupiah;
+        var WHO = { s: "kamu bayar", r: "talangi dulu, diganti", g: "talangi dulu, dari tunjangan", c: "ditanggung", t: "bisa dapat travel grant" };
+        if (!c.items.length) return '<div class="hc-card pm-money"><p class="pm-zero">Rp 0.</p><p style="margin:0">Target ini tidak butuh sertifikat berbayar. Semua latihan di website ini gratis, dan levelmu bisa dicek kapan saja lewat <a href="tes-level.html">tes level gratis</a>. Uangnya bisa ditabung untuk langkah berikutnya.</p></div>';
+        var rows = c.items.map(function (it) {
+            return '<li class="' + it.who + '"><span>' + esc(it.label) + ' <span class="pm-who ' + it.who + '">' + WHO[it.who] + "</span></span><b>" + (it.est ? "± " : "") + R(it.rp) + "</b>" + (it.note ? "<small>" + esc(it.note) + "</small>" : "") + "</li>";
+        }).join("");
+        var stats = [[R(c.monthlyA), "ditabung per bulan, mulai sekarang"], [R(c.lost), "uang keluar, tidak kembali"]];
+        if (c.front) stats.push([R(c.front), "ditalangi dulu, nanti kembali"]);
+        if (c.covered) stats.push([R(c.covered), "ditanggung beasiswa"]);
+        var when = r.kind === "program" ? "deadline " + HC.fmtM(c.deadline) : "tes/target " + HC.fmtM(c.deadline);
+        var plan = c.post && c.monthlyB !== c.monthlyA
+            ? "Sampai " + when + ": nabung " + R(c.monthlyA) + "/bulan (" + c.mPre + " bulan). Setelah itu cukup " + R(c.monthlyB) + "/bulan sampai perkiraan berangkat " + HC.fmtM(c.depart) + "."
+            : "Nabung " + R(c.monthlyA) + "/bulan selama " + c.mDep + " bulan sudah cukup.";
+        var tips = [];
+        if (c.retake) tips.push("Siapkan juga cadangan tes ulang " + R(c.retake) + ". Banyak orang butuh dua kali tes. Ambil tes resmi setelah skor mock stabil, supaya cadangan ini tidak terpakai.");
+        if (c.front) tips.push("Yang bertanda <b>talangi dulu</b> harus ada uangnya di depan. Penggantian biasanya cair beberapa minggu setelah tiba. Simpan semua invoice, boarding pass, dan bukti bayar visa.");
+        if (c.items.some(function (i) { return i.k === "test"; }) === false && r.kind === "program") tips.push("Program ini tidak meminta sertifikat bahasa berbayar. Biaya tesnya Rp 0, tapi kemampuanmu tetap dicek lewat esai atau wawancara.");
+        if (!c.country && c.abroad) tips.push("Biaya visa dan tiket dihitung rata-rata Eropa karena negara tujuannya belum dipilih. Pilih negara di langkah awal supaya angkanya lebih tepat.");
+        return '<div class="hc-card pm-money">' +
+            '<div class="hc-stats">' + stats.map(function (s) { return '<div class="hc-stat"><b>' + s[0] + "</b>" + esc(s[1]) + "</div>"; }).join("") + "</div>" +
+            '<p style="margin:0 0 18px"><b>' + esc(plan) + "</b></p>" +
+            '<ul class="pm-cost">' + rows + "</ul>" +
+            '<div class="pm-cost-total"><span>Total yang harus ada di tanganmu</span><span>' + R(c.total) + "</span></div>" +
+            (tips.length ? '<ul style="margin:18px 0 0;padding-left:20px">' + tips.map(function (t) { return "<li>" + t + "</li>"; }).join("") + "</ul>" : "") +
+            '<p class="hc-note" style="margin:16px 0 0">Perkiraan harga 2026 dalam rupiah. Kurs: $1 = Rp ' + HC.COST.rate.USD.toLocaleString("id-ID") + ' (JISDOR, Des 2026). Tanda ± berarti perkiraan kasar (tiket, bekal hidup, beberapa biaya visa). Harga resmi: IELTS Rp 3,6 jt (IDP/British Council), TOEFL iBT $210, paspor elektronik Rp 650 rb. Kalau berangkatnya 2028 atau lebih, tambahkan ±10% untuk kenaikan harga. Selalu cek ulang sebelum bayar.</p></div>';
+    }
+
     function details(r) {
         var out = [];
         var monthItems = r.focus === "german" ? ["Selesaikan 4 bab bahasa Jerman (1 per minggu)", "Kumpulkan 120 kata kerja & kata kerja profesi", "Cari tahu syarat pengakuan ijazah profesimu"]
@@ -425,12 +503,14 @@
                     : ["Tulis draft pertama esai (minimal 500 kata)", "Hubungi 2 calon pemberi rekomendasi", "Lengkapi daftar dokumen di bawah"];
         out.push(sec("Bulan ini", "<ul>" + monthItems.map(li).join("") + "</ul>", true));
 
+        var pa = r.prog && HC.PARTNERS && HC.PARTNERS[r.prog.id];
+        if (pa) out.push(sec(pa.title, "<ul>" + pa.list.map(li).join("") + '</ul><p class="hc-note" style="margin:12px 0 0">' + esc(pa.note) + "</p>"));
         if (r.prog) out.push(sec("Dokumen & aplikasi yang perlu", "<ul>" + r.prog.docs.map(li).join("") + '</ul><p class="hc-note" style="margin:12px 0 0">Hanya daftar untuk dibaca, tidak perlu upload apa pun di sini. <a href="' + r.prog.url + '" target="_blank" rel="noopener">Situs resmi ' + esc(r.prog.name) + " ↗</a></p>"));
 
         if (S.goal === "study") {
             var F = HC.FIELDS[S.field];
             var track = S.degree === "S1" ? "Lomba, organisasi, dan proyek sosial yang terkait jurusanmu." : S.degree === "S2" ? "Pengalaman kerja dan riset kecil yang bisa diceritakan dengan angka." : "Proposal riset, publikasi, dan kontak calon supervisor.";
-            var pri = [["Kunci target", "Pilih program (mis. " + F.programs.split(",")[0] + "), kampus, negara, dan " + r.prog.name + "."],
+            var pri = [["Kunci target", "Pilih program (mis. " + ((F.byDeg || {})[S.degree] || F.programs).split(",")[0] + "), kampus, negara, dan " + r.prog.name + "."],
                 ["Bahasa Inggris", "Naik level dulu, lalu latihan menulis esai, mock interview, dan berpikir cepat dalam bahasa Inggris."],
                 ["Track record", track], ["Tes resmi", "Ambil " + r.prog.test + " setelah skor mock stabil di target."],
                 ["Esai & CV", "Tulis dari pengalaman nyatamu. Minimal 3 draft."], ["Rekomendasi & wawancara", "Minta rekomendasi 6 minggu sebelum deadline. Latihan wawancara 3 kali."]];
@@ -492,9 +572,11 @@
     } else if (/^(study|exchange|english|work)$/.test(params.get("goal") || "")) {
         var g = params.get("goal");
         if (S.goal !== g) S = { goal: g, hours: S.hours, level: g === "work" || S.goal === "work" ? null : S.level, levelKnown: g === "work" || S.goal === "work" ? null : S.levelKnown };
-        S.done = false; stepIdx = 1; save();
+        if (g === "work" && WKINDS.some(function (w) { return w.id === params.get("wkind"); })) { S.wkind = params.get("wkind"); S.target = null; }
+        S.done = false; stepIdx = S.wkind && g === "work" && params.get("wkind") ? 2 : 1; save();
         history.replaceState(null, "", location.pathname);
         renderStep();
+    } else if (S.goal === "work" && !S.wkind && S.done) { S.wkind = "pflege"; save(); renderResult();
     } else if (S.done && steps().every(answered)) { if (!S.since) { S.since = new Date().toISOString(); save(); } renderResult(); }
     else { renderStep(); }
 })();
