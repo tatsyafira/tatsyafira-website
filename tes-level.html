@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Tes Level Bahasa Inggris Gratis — Tatsyafira</title>
-    <meta name="description" content="Tes level bahasa Inggris gratis dari Tatsyafira: 20 soal grammar, hasil level CEFR (A1–C1), analisis tenses, subject–verb agreement, preposition, conditional, dan passive voice, plus rekomendasi kelas.">
+    <meta name="description" content="Tes level bahasa Inggris gratis dari Tatsyafira: 32 soal grammar dan 5 kalimat dikte listening, hasil level CEFR (A1–C1), analisis 17 topik grammar, plus rekomendasi materi dan kelas.">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -153,6 +153,38 @@
         .ts-social a { display: inline-flex; align-items: center; justify-content: center; width: 38px; height: 38px; border: 1px solid #e5e1db; border-radius: 50%; color: #171717 !important; background: #fff; text-decoration: none; transition: background .2s ease, border-color .2s ease, color .2s ease, transform .2s ease; }
         .ts-social a:hover { background: #eef6ff; border-color: #73a9ea; color: #4d8fe0 !important; transform: translateY(-2px); }
         .ts-social svg { width: 17px; height: 17px; }
+
+        /* topic pills on intro */
+        .lv-topics { display: flex; flex-wrap: wrap; gap: 8px; margin: 30px 0; }
+        .lv-topics .lv-topic { display: inline-flex; align-items: baseline; gap: 6px; padding: 8px 13px; border-radius: 999px; text-align: left; }
+        .lv-topics .lv-topic strong { display: inline; font-family: "DM Sans", sans-serif; font-size: 13px; font-weight: 700; }
+        .lv-topics .lv-topic span { display: inline; margin: 0; }
+        .lv-topics .lv-topic--listen { background: var(--lv-pink); }
+        .lv-section-label { margin: 6px 0 2px; color: var(--lv-muted); font-size: 11px; font-weight: 700; letter-spacing: 2px; }
+        /* listening step */
+        .lv-lhint { margin: -12px 0 20px; color: var(--lv-muted); font-size: 14px; line-height: 1.65; }
+        .lv-play { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 16px; }
+        .lv-plays { color: var(--lv-muted); font-size: 13px; font-weight: 600; }
+        .lv-type { display: block; width: 100%; box-sizing: border-box; min-height: 92px; padding: 14px 16px; border: 1px solid var(--lv-line); border-radius: 16px; background: #fff; color: var(--lv-ink); font: 500 17px/1.5 "DM Sans", sans-serif; resize: vertical; }
+        .lv-type:focus { outline: none; border-color: var(--lv-blue-dark); box-shadow: 0 0 0 3px rgba(77,143,224,.15); }
+        .lv-lwarn { display: none; margin: 0 0 16px; padding: 12px 14px; border-radius: 14px; background: #fbe3e8; color: #7d2537; font-size: 14px; line-height: 1.55; }
+        .lv-lwarn.show { display: block; }
+        .lv-skip { margin-top: 18px; padding: 0; border: 0; background: none; color: var(--lv-muted); font: 600 13px "DM Sans", sans-serif; text-decoration: underline; cursor: pointer; }
+        .lv-w { display: inline-block; margin: 0 2px 3px; padding: 0 5px; border-radius: 6px; line-height: 1.6; }
+        .lv-w.ok { background: var(--lv-green); color: #1d5e3b; }
+        .lv-w.bad, .lv-w.extra { background: #fbe3e8; color: var(--lv-bad); text-decoration: line-through; }
+        .lv-w.fix { background: var(--lv-green); color: #1d5e3b; font-weight: 700; }
+        .lv-w.miss { border: 1.5px dashed var(--lv-bad); color: var(--lv-bad); font-weight: 700; }
+        /* recommended materials */
+        .lv-mat { display: grid; gap: 8px; margin: 22px 0 0; }
+        .lv-mat a { display: flex; align-items: center; gap: 10px; padding: 12px 14px; border: 1px solid rgba(255,255,255,.22); border-radius: 14px; color: #fff; text-decoration: none; font-size: 14px; font-weight: 600; transition: .2s ease; }
+        .lv-mat a:hover { background: rgba(255,255,255,.08); border-color: rgba(255,255,255,.45); }
+        .lv-mat a span:first-child { flex: 1; }
+        .lv-mat small { color: rgba(255,255,255,.65); font-size: 11px; white-space: nowrap; }
+        .lv-cefr { display: inline-block; padding: 1px 7px; border-radius: 999px; background: #6b7a8f; color: #fff; font-size: 10px; font-weight: 700; white-space: nowrap; }
+        .lv-cefr[data-c^="A1"] { background: #3f9a68; } .lv-cefr[data-c^="A2"] { background: #2f8f9d; }
+        .lv-cefr[data-c^="B1"] { background: #c98a1e; } .lv-cefr[data-c^="B2"] { background: #d0662f; } .lv-cefr[data-c^="C1"] { background: #b8466a; }
+        .lv-skill-name .lv-cefr { margin-left: 6px; vertical-align: 2px; }
     </style>
     <style id="mobile-nav-fix">
         /* Menu atas tetap lengkap di HP (Tentang · Catatan · Belajar · Toko) */
@@ -194,27 +226,24 @@
         <p class="lv-eyebrow">TES LEVEL · GRATIS</p>
         <h1 class="lv-h1">Tes level bahasa <em>Inggrismu.</em></h1>
         <p class="lv-lead">
-            20 soal grammar, kira-kira 10 menit. Di akhir kamu langsung dapat
-            perkiraan level CEFR (A1–C1), bagian mana yang sudah kuat dan
-            yang masih perlu diperbaiki, plus rekomendasi kelas yang paling cocok.
+            32 soal grammar dan 5 kalimat dikte listening, kira-kira 20 menit.
+            Di akhir kamu langsung dapat perkiraan level CEFR (A1–C1), topik mana
+            yang sudah kuat dan yang masih perlu diperbaiki, link materi yang pas,
+            plus rekomendasi kelas yang paling cocok.
         </p>
         <ul class="lv-meta">
-            <li>📝 20 soal pilihan ganda</li>
-            <li>⏱️ ± 10 menit</li>
+            <li>📝 32 soal pilihan ganda</li>
+            <li>🎧 5 kalimat dikte</li>
+            <li>⏱️ ± 20 menit</li>
             <li>📊 Level A1–C1 + analisis per topik</li>
             <li>💸 Gratis, tanpa daftar</li>
         </ul>
-        <div class="lv-topics">
-            <div class="lv-topic"><strong>Tenses</strong><span>6 soal</span></div>
-            <div class="lv-topic"><strong>Subject–Verb</strong><span>4 soal</span></div>
-            <div class="lv-topic"><strong>Prepositions</strong><span>3 soal</span></div>
-            <div class="lv-topic"><strong>Conditionals</strong><span>3 soal</span></div>
-            <div class="lv-topic"><strong>Passive Voice</strong><span>4 soal</span></div>
-        </div>
+        <div class="lv-topics" id="lvTopics" aria-label="Topik yang dites"></div>
         <button type="button" class="lv-btn" id="lvStart">Mulai tes <span>→</span></button>
         <p class="lv-note">
             Kerjakan sendiri tanpa kamus atau Google supaya hasilnya akurat.
-            Tes ini mengukur grammar tertulis (bukan speaking), dan hasilnya
+            Bagian listening butuh suara, jadi pakai headphone atau speaker.
+            Level CEFR dihitung dari grammar; skor listening ditampilkan terpisah. Hasilnya
             adalah perkiraan untuk membantu kamu memilih langkah belajar, bukan sertifikat CEFR resmi.
         </p>
     </section>
@@ -232,6 +261,31 @@
             <button type="button" class="lv-btn lv-btn--ghost" id="lvPrev">← Sebelumnya</button>
             <button type="button" class="lv-btn" id="lvNext" disabled>Selanjutnya →</button>
         </div>
+    </section>
+
+
+    <!-- ================= LISTENING ================= -->
+    <section id="lvListen" class="lv-card" hidden>
+        <div class="lv-progress">
+            <div class="lv-bar"><i id="lvLBar"></i></div>
+            <span class="lv-count" id="lvLCount">1 / 5</span>
+        </div>
+        <span class="lv-qtag">Bagian 2 · Listening (dikte)</span>
+        <p class="lv-qtext">Dengarkan, lalu ketik kalimatnya.</p>
+        <p class="lv-lhint">Tiap kalimat bisa diputar maksimal 3 kali, normal atau pelan. Huruf besar dan tanda baca tidak dihitung. Koreksinya muncul di halaman hasil.</p>
+        <div class="lv-lwarn" id="lvLWarn" role="alert"></div>
+        <div class="lv-play">
+            <button type="button" class="lv-btn lv-btn--blue" id="lvPlay">▶ Putar kalimat</button>
+            <button type="button" class="lv-btn lv-btn--ghost" id="lvSlow">🐢 Pelan</button>
+            <span class="lv-plays" id="lvPlays">Sisa putar: 3</span>
+        </div>
+        <label for="lvType" class="lv-section-label">KETIK YANG KAMU DENGAR</label>
+        <textarea class="lv-type" id="lvType" rows="3" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Type the sentence here…"></textarea>
+        <div class="lv-nav">
+            <span></span>
+            <button type="button" class="lv-btn" id="lvLNext" disabled>Selanjutnya →</button>
+        </div>
+        <button type="button" class="lv-skip" id="lvLSkip">Lewati bagian listening (tidak ada suara)</button>
     </section>
 
     <!-- ================= RESULT ================= -->
@@ -304,14 +358,28 @@
     function link(key) { var l = window.TATSYAFIRA_LINKS || {}; return l[key] || DEFAULT_LINKS[key]; }
 
     var TOPICS = {
-        tenses: { name: "Tenses", learn: "learn-12-tenses.html", learnLabel: "Pelajari 12 Tenses" },
-        sva: { name: "Subject–Verb Agreement", learn: "learn-subject-verb.html", learnLabel: "Pelajari Subject–Verb Agreement" },
-        prep: { name: "Prepositions", learn: "learn-preposition.html", learnLabel: "Pelajari Prepositions" },
-        cond: { name: "Conditionals", learn: "learn-conditional.html", learnLabel: "Pelajari Conditionals" },
-        passive: { name: "Active & Passive Voice", learn: "learn-active-passive.html", learnLabel: "Pelajari Active & Passive Voice" }
+        verbs: { name: "V1-V2-V3", learn: "learn-v1-v2-v3.html", cefr: "A1–B1", free: true },
+        articles: { name: "Articles", learn: "learn-articles.html", cefr: "A1–B1", free: true },
+        quant: { name: "Countable & Quantifiers", learn: "learn-countable-quantifiers.html", cefr: "A1–B2", free: true },
+        tenses: { name: "Tenses", learn: "learn-12-tenses.html", cefr: "A1–B2" },
+        sva: { name: "Subject–Verb Agreement", learn: "learn-subject-verb.html", cefr: "A1–B2" },
+        prep: { name: "Prepositions", learn: "learn-preposition.html", cefr: "A1–B2", free: true },
+        wordforms: { name: "Parts of Speech", learn: "learn-parts-of-speech.html", cefr: "A1–B2", free: true },
+        compare: { name: "Comparison", learn: "learn-comparison.html", cefr: "A1–B2" },
+        modal: { name: "Modal Verbs", learn: "learn-modals.html", cefr: "A1–B2" },
+        gerund: { name: "Gerund & Infinitive", learn: "learn-gerund-infinitive.html", cefr: "A2–B2" },
+        conj: { name: "Conjunctions & Parallel", learn: "learn-conjunctions-parallel.html", cefr: "A1–B2" },
+        cond: { name: "Conditionals", learn: "learn-conditional.html", cefr: "A2–C1", free: true },
+        passive: { name: "Active & Passive Voice", learn: "learn-active-passive.html", cefr: "B1–B2" },
+        relative: { name: "Relative Clauses", learn: "learn-relative-clauses.html", cefr: "A2–B2" },
+        noun: { name: "Noun Clauses & Reported Speech", learn: "learn-noun-clauses.html", cefr: "B1–C1" },
+        participle: { name: "Participles", learn: "learn-participles.html", cefr: "B1–C1" },
+        inversion: { name: "Inversion", learn: "learn-inversion.html", cefr: "A2–C1" }
     };
+    Object.keys(TOPICS).forEach(function (k) { TOPICS[k].learnLabel = "Pelajari " + TOPICS[k].name; });
+    var LISTEN_NAME = "Listening";
 
-    /* 20 questions — answer = correct option text */
+    /* grammar questions — answer = correct option text */
     var Q = [
         { t: "tenses", lv: "A1", q: "She ___ to school by bus every day.", o: ["goes", "go", "going", "is go"], a: "goes", why: "Kebiasaan → Simple Present. Subjek she (orang ketiga tunggal) → verb + -es: goes." },
         { t: "sva", lv: "A1", q: "My brother ___ a doctor at the city hospital.", o: ["is", "are", "am", "be"], a: "is", why: "My brother = satu orang (tunggal) → is." },
@@ -332,8 +400,33 @@
         { t: "tenses", lv: "B2", q: "By the end of this year, she ___ English for five years.", o: ["will have been studying", "will study", "has studied", "is studying"], a: "will have been studying", why: "By + waktu di masa depan + durasi (for five years) → Future Perfect Continuous." },
         { t: "sva", lv: "B2", q: "Neither the teacher nor the students ___ aware of the schedule change.", o: ["were", "was", "is", "has"], a: "were", why: "Neither… nor…: verb mengikuti subjek yang paling dekat (the students → jamak) → were." },
         { t: "cond", lv: "B2", q: "If she had studied harder, she ___ the exam.", o: ["would have passed", "would pass", "will pass", "had passed"], a: "would have passed", why: "Third conditional (pengandaian masa lalu): If + had + V3, would have + V3." },
-        { t: "passive", lv: "B2", q: "We can't use the new library yet because it ___ at the moment.", o: ["is being built", "is building", "has built", "builds"], a: "is being built", why: "Sedang dalam proses (at the moment) + passive → is being + V3: is being built." }
+        { t: "passive", lv: "B2", q: "We can't use the new library yet because it ___ at the moment.", o: ["is being built", "is building", "has built", "builds"], a: "is being built", why: "Sedang dalam proses (at the moment) + passive → is being + V3: is being built." },
+        { t: "verbs", lv: "A2", q: "I ___ my keys yesterday, so I couldn't open the door.", o: ["lost", "losed", "lose", "have lost"], a: "lost", why: "Yesterday = lampau → V2. Lose itu irregular: lose – lost – lost (bukan losed). Have lost tidak dipakai dengan yesterday." },
+        { t: "articles", lv: "A1", q: "There is ___ old bookshop near my house.", o: ["an", "a", "the", "much"], a: "an", why: "Disebut pertama kali → a/an. Old diawali bunyi vokal /əʊ/ → an old bookshop." },
+        { t: "quant", lv: "A2", q: "There isn't ___ milk left in the fridge.", o: ["much", "many", "a few", "several"], a: "much", why: "Milk itu uncountable → much (terutama di kalimat negatif). Many, a few, dan several hanya untuk benda yang bisa dihitung." },
+        { t: "wordforms", lv: "B1", q: "The ___ of the new bridge took three years.", o: ["construction", "construct", "constructive", "constructed"], a: "construction", why: "Setelah the dan sebelum of butuh noun → construction (akhiran -tion = noun)." },
+        { t: "compare", lv: "A2", q: "This test was ___ than the last one.", o: ["easier", "more easy", "easiest", "more easier"], a: "easier", why: "Easy (2 suku kata, akhiran -y) → easier. Than menandakan comparative, bukan superlative. More easier = dobel, salah." },
+        { t: "gerund", lv: "B1", q: "Would you mind ___ the window? It's cold in here.", o: ["closing", "to close", "close", "closed"], a: "closing", why: "Mind selalu diikuti gerund (-ing): Would you mind closing…?" },
+        { t: "conj", lv: "B1", q: "___ it was raining, they went for a walk.", o: ["Although", "Despite", "Because", "However"], a: "Although", why: "Kontras + diikuti clause (subjek + verb: it was raining) → although. Despite diikuti noun/-ing, bukan clause. However tidak menyambung dua clause seperti ini." },
+        { t: "relative", lv: "B1", q: "The woman ___ car was stolen called the police.", o: ["whose", "who", "which", "whom"], a: "whose", why: "Menunjukkan kepemilikan (mobil milik wanita itu) → whose + noun: whose car." },
+        { t: "noun", lv: "B1", q: "Can you tell me where ___?", o: ["the station is", "is the station", "does the station is", "the station does"], a: "the station is", why: "Indirect question (pertanyaan di dalam kalimat) memakai urutan kalimat biasa: where + subjek + verb → where the station is." },
+        { t: "modal", lv: "B2", q: "You ___ me you were coming! I would have cooked more food.", o: ["should have told", "should told", "must have told", "should tell"], a: "should have told", why: "Menyesalkan sesuatu yang tidak dilakukan di masa lalu → should have + V3. Must have told artinya 'pasti sudah memberi tahu', jadi bertentangan dengan konteksnya." },
+        { t: "participle", lv: "B2", q: "___ the report, she sent it to her manager.", o: ["Having finished", "Having finish", "Finish", "To finished"], a: "Having finished", why: "Tindakan pertama selesai dulu, baru tindakan kedua → having + V3: Having finished the report, … (subjeknya sama: she)." },
+        { t: "inversion", lv: "C1", q: "Never ___ such a beautiful sunset.", o: ["have I seen", "I have seen", "I saw", "did I saw"], a: "have I seen", why: "Kata negatif (never) di awal kalimat → inversion: auxiliary + subjek + verb → Never have I seen…" }
     ];
+    /* easy → hard: urutkan berdasarkan level soal (stabil) */
+    (function () { var o = ["A1", "A2", "B1", "B2", "C1"]; Q.forEach(function (q, i) { q._i = i; });
+        Q.sort(function (a, b) { return o.indexOf(a.lv) - o.indexOf(b.lv) || a._i - b._i; }); })();
+
+    /* listening (dikte): kalimat dari mudah ke sulit */
+    var LS = [
+        { lv: "A1", s: "My brother works in a big hospital." },
+        { lv: "A2", s: "We went to the beach last weekend with our friends." },
+        { lv: "B1", s: "I have been learning English for almost two years now." },
+        { lv: "B1", s: "If the weather is nice tomorrow, we will have lunch in the park." },
+        { lv: "B2", s: "The meeting was postponed because several people were stuck in traffic." }
+    ];
+    var MAX_PLAYS = 3;
 
     /* stable shuffle so the right answer isn't always in the same position */
     function seeded(i) { var s = (i + 1) * 9301 + 49297; return function () { s = (s * 9301 + 49297) % 233280; return s / 233280; }; }
@@ -360,7 +453,130 @@
     var $ = function (id) { return document.getElementById(id); };
     var idx = 0, answers = new Array(Q.length).fill(null);
 
-    function show(id) { ["lvIntro", "lvQuiz", "lvResult"].forEach(function (s) { $(s).hidden = s !== id; }); window.scrollTo({ top: 0, behavior: "smooth" }); }
+    var lIdx = 0, lTyped = LS.map(function () { return ""; }), lPlays = LS.map(function () { return 0; }), lDone = false;
+    function esc(x) { return String(x).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+
+    /* intro: daftar topik + jumlah soal */
+    (function () {
+        var cnt = {}; Q.forEach(function (q) { cnt[q.t] = (cnt[q.t] || 0) + 1; });
+        $("lvTopics").innerHTML = Object.keys(TOPICS).map(function (k) {
+            return '<div class="lv-topic"><strong>' + esc(TOPICS[k].name) + "</strong><span>" + (cnt[k] || 0) + " soal</span></div>";
+        }).join("") + '<div class="lv-topic lv-topic--listen"><strong>Listening</strong><span>' + LS.length + " kalimat</span></div>";
+    })();
+
+    /* ---------- listening: normalisasi & koreksi (sama dengan halaman Latihan Dikte) ---------- */
+    var NUM = { "0": "zero", "1": "one", "2": "two", "3": "three", "4": "four", "5": "five", "6": "six", "7": "seven", "8": "eight", "9": "nine", "10": "ten", "11": "eleven", "12": "twelve" };
+    var CONTR = {
+        "i'm": "i am", "you're": "you are", "we're": "we are", "they're": "they are", "he's": "he is", "she's": "she is", "it's": "it is",
+        "i've": "i have", "you've": "you have", "we've": "we have", "they've": "they have", "i'll": "i will", "you'll": "you will",
+        "we'll": "we will", "they'll": "they will", "he'll": "he will", "she'll": "she will", "i'd": "i would",
+        "don't": "do not", "doesn't": "does not", "didn't": "did not", "isn't": "is not", "aren't": "are not", "wasn't": "was not",
+        "weren't": "were not", "haven't": "have not", "hasn't": "has not", "hadn't": "had not", "can't": "can not", "cannot": "can not",
+        "couldn't": "could not", "won't": "will not", "wouldn't": "would not", "shouldn't": "should not", "let's": "let us"
+    };
+    var SPELL = { "practice": "practise", "canceled": "cancelled", "color": "colour", "favorite": "favourite", "traveling": "travelling" };
+    function words(x) {
+        x = String(x).toLowerCase().replace(/[’‘`]/g, "'").replace(/[^a-z0-9' ]+/g, " ");
+        var out = [];
+        x.split(/\s+/).forEach(function (w) {
+            w = w.replace(/^'+|'+$/g, "");
+            if (!w) return;
+            if (CONTR[w]) { out.push.apply(out, CONTR[w].split(" ")); return; }
+            if (NUM[w]) w = NUM[w];
+            if (SPELL[w]) w = SPELL[w];
+            out.push(w);
+        });
+        return out;
+    }
+    function align(target, typed) {
+        var n = target.length, m = typed.length, i, j, L = [];
+        for (i = 0; i <= n; i++) { L.push(new Array(m + 1).fill(0)); }
+        for (i = n - 1; i >= 0; i--) for (j = m - 1; j >= 0; j--)
+            L[i][j] = target[i] === typed[j] ? L[i + 1][j + 1] + 1 : Math.max(L[i + 1][j], L[i][j + 1]);
+        var ops = []; i = 0; j = 0;
+        while (i < n || j < m) {
+            if (i < n && j < m && target[i] === typed[j]) { ops.push({ t: "ok", w: target[i] }); i++; j++; }
+            else if (j < m && (i >= n || L[i][j + 1] >= L[i + 1][j])) { ops.push({ t: "extra", w: typed[j] }); j++; }
+            else { ops.push({ t: "miss", w: target[i] }); i++; }
+        }
+        var res = [], k = 0;
+        while (k < ops.length) {
+            if (ops[k].t === "ok") { res.push(ops[k]); k++; continue; }
+            var ex = [], ms = [];
+            while (k < ops.length && ops[k].t !== "ok") { (ops[k].t === "extra" ? ex : ms).push(ops[k].w); k++; }
+            var p = Math.min(ex.length, ms.length), q;
+            for (q = 0; q < p; q++) res.push({ t: "sub", w: ms[q], typed: ex[q] });
+            for (q = p; q < ms.length; q++) res.push({ t: "miss", w: ms[q] });
+            for (q = p; q < ex.length; q++) res.push({ t: "extra", w: ex[q] });
+        }
+        return res;
+    }
+    function scoreL(target, typed) {
+        var tw = words(target), ops = align(tw, words(typed));
+        var ok = ops.filter(function (o) { return o.t === "ok"; }).length, extra = ops.filter(function (o) { return o.t === "extra"; }).length;
+        return { ops: ops, pct: Math.min(100, Math.max(0, Math.round((ok - extra * 0.5) / tw.length * 100))) };
+    }
+    function diffHtml(ops) {
+        return ops.map(function (o) {
+            if (o.t === "ok") return '<span class="lv-w ok">' + esc(o.w) + "</span>";
+            if (o.t === "miss") return '<span class="lv-w miss" title="terlewat">' + esc(o.w) + "</span>";
+            if (o.t === "extra") return '<span class="lv-w extra" title="kelebihan">' + esc(o.w) + "</span>";
+            return '<span class="lv-w bad">' + esc(o.typed) + '</span><span class="lv-w fix">' + esc(o.w) + "</span>";
+        }).join(" ");
+    }
+
+    /* ---------- listening: suara ---------- */
+    var synth = window.speechSynthesis, voice = null;
+    var canSpeak = !!synth && typeof SpeechSynthesisUtterance !== "undefined";
+    function pickVoice() {
+        var all = synth.getVoices() || [], saved = null;
+        var en = all.filter(function (v) { return /^en([-_]|$)/i.test(v.lang); });
+        try { saved = localStorage.getItem("tatsyafira_dictation_voice"); } catch (e) {}
+        voice = en.filter(function (v) { return v.name === saved; })[0] ||
+            en.filter(function (v) { return /en[-_](US|GB)/i.test(v.lang) && v.localService; })[0] ||
+            en.filter(function (v) { return /en[-_](US|GB)/i.test(v.lang); })[0] || en[0] || null;
+    }
+    if (canSpeak) { pickVoice(); if (synth.onvoiceschanged !== undefined) synth.onvoiceschanged = pickVoice; }
+    function speakL(rate) {
+        if (!canSpeak || lPlays[lIdx] >= MAX_PLAYS) return;
+        synth.cancel();
+        var u = new SpeechSynthesisUtterance(LS[lIdx].s);
+        if (voice) { u.voice = voice; u.lang = voice.lang; } else { u.lang = "en-US"; }
+        u.rate = rate; u.pitch = 1;
+        synth.speak(u);
+        lPlays[lIdx]++; renderL(true);
+    }
+    function renderL(keepText) {
+        $("lvLBar").style.width = (lIdx / LS.length * 100) + "%";
+        $("lvLCount").textContent = (lIdx + 1) + " / " + LS.length;
+        var left = MAX_PLAYS - lPlays[lIdx];
+        $("lvPlays").textContent = !canSpeak ? "Suara tidak tersedia" : left > 0 ? "Sisa putar: " + left : "Jatah putar habis";
+        $("lvPlay").disabled = $("lvSlow").disabled = !canSpeak || left <= 0;
+        if (!keepText) $("lvType").value = lTyped[lIdx];
+        $("lvLNext").disabled = !lTyped[lIdx].trim();
+        $("lvLNext").textContent = lIdx === LS.length - 1 ? "Lihat hasil →" : "Selanjutnya →";
+    }
+    function startListening() {
+        lIdx = 0; show("lvListen");
+        if (!canSpeak) {
+            $("lvLWarn").textContent = "Browser ini belum bisa memutar suara. Klik “Lewati bagian listening” untuk langsung melihat hasil grammar, atau buka tes ini di Chrome, Safari, atau Edge versi terbaru.";
+            $("lvLWarn").classList.add("show");
+        }
+        renderL();
+    }
+    $("lvType").addEventListener("input", function () { lTyped[lIdx] = this.value; $("lvLNext").disabled = !this.value.trim(); });
+    $("lvType").addEventListener("keydown", function (e) { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); $("lvLNext").click(); } });
+    $("lvPlay").onclick = function () { speakL(0.9); };
+    $("lvSlow").onclick = function () { speakL(0.6); };
+    $("lvLNext").onclick = function () {
+        if (!lTyped[lIdx].trim()) return;
+        if (canSpeak) synth.cancel();
+        if (lIdx < LS.length - 1) { lIdx++; renderL(); $("lvType").focus(); }
+        else { lDone = true; finish(); }
+    };
+    $("lvLSkip").onclick = function () { if (canSpeak) synth.cancel(); lDone = false; finish(); };
+
+    function show(id) { ["lvIntro", "lvQuiz", "lvListen", "lvResult"].forEach(function (s) { $(s).hidden = s !== id; }); window.scrollTo({ top: 0, behavior: "smooth" }); }
 
     function renderQ() {
         var q = Q[idx];
@@ -377,14 +593,15 @@
         });
         $("lvPrev").disabled = idx === 0;
         $("lvNext").disabled = answers[idx] === null;
-        $("lvNext").textContent = idx === Q.length - 1 ? "Lihat hasil →" : "Selanjutnya →";
+        $("lvNext").textContent = idx === Q.length - 1 ? "Lanjut ke listening →" : "Selanjutnya →";
     }
 
     function levelFor(score, basicsWrong) {
-        var lv = score <= 6 ? "A1" : score <= 10 ? "A2" : score <= 14 ? "B1" : score <= 17 ? "B2" : "C1";
+        var p = score / Q.length;
+        var lv = p <= .3 ? "A1" : p <= .5 ? "A2" : p <= .7 ? "B1" : p <= .87 ? "B2" : "C1";
         // missing several basic (A1–A2) items caps the level
-        if (basicsWrong >= 3 && ORDER.indexOf(lv) > 1) lv = "A2";
-        else if (basicsWrong >= 2 && ORDER.indexOf(lv) > 2) lv = "B1";
+        if (basicsWrong >= 4 && ORDER.indexOf(lv) > 1) lv = "A2";
+        else if (basicsWrong >= 3 && ORDER.indexOf(lv) > 2) lv = "B1";
         return lv;
     }
 
@@ -397,40 +614,61 @@
             if (!ok && (q.lv === "A1" || q.lv === "A2")) basicsWrong++;
         });
         var lv = levelFor(score, basicsWrong), L = LEVELS[lv];
-        var weak = Object.keys(by).filter(function (k) { return by[k].ok / by[k].n < .75; })
+        var weak = Object.keys(by).filter(function (k) { return by[k].n && by[k].ok / by[k].n < .75; })
             .sort(function (a, b) { return by[a].ok / by[a].n - by[b].ok / by[b].n; });
+
+        /* listening */
+        var lRes = null, lAvg = null, dkLevel = 1;
+        if (lDone) {
+            lRes = LS.map(function (x, i) { return scoreL(x.s, lTyped[i]); });
+            lAvg = Math.round(lRes.reduce(function (a, r) { return a + r.pct; }, 0) / lRes.length);
+            dkLevel = lAvg < 50 ? 1 : lAvg < 70 ? 2 : lAvg < 88 ? 3 : 4;
+        }
+        var listenWeak = lDone && lAvg < 75;
 
         $("rLevel").textContent = lv;
         $("rLevelName").textContent = L.name;
         $("rTitle").innerHTML = L.title;
         $("rDesc").textContent = L.desc;
-        $("rScore").textContent = "Skor: " + score + " / " + Q.length + " benar";
+        $("rScore").textContent = "Grammar: " + score + " / " + Q.length + " benar" + (lDone ? " · Listening: " + lAvg + "%" : " · Listening: dilewati");
         $("rScale").innerHTML = ORDER.map(function (k) { return '<div class="' + (k === lv ? "on" : "") + '">' + k + "<small>" + LEVELS[k].name + "</small></div>"; }).join("");
 
         $("rSkills").innerHTML = Object.keys(TOPICS).map(function (k) {
             var p = Math.round(by[k].ok / by[k].n * 100);
             var st = p >= 75 ? ["good", "Kuat", "#3f9a68"] : p >= 50 ? ["mid", "Perlu latihan", "#d39a2c"] : ["bad", "Prioritas", "#c9566e"];
-            return '<div class="lv-skill"><div class="lv-skill-name"><strong>' + TOPICS[k].name + " · " + by[k].ok + "/" + by[k].n + '</strong><a href="' + TOPICS[k].learn + '">' + TOPICS[k].learnLabel + " →</a></div>" +
+            return '<div class="lv-skill"><div class="lv-skill-name"><strong>' + TOPICS[k].name + " · " + by[k].ok + "/" + by[k].n + '<span class="lv-cefr" data-c="' + TOPICS[k].cefr + '">' + TOPICS[k].cefr + '</span></strong><a href="' + TOPICS[k].learn + '">' + TOPICS[k].learnLabel + " →</a></div>" +
                 '<div class="lv-skill-bar"><i style="width:' + Math.max(p, 4) + "%;background:" + st[2] + '"></i></div><span class="lv-badge ' + st[0] + '">' + st[1] + "</span></div>";
-        }).join("");
+        }).join("") + (function () {
+            if (!lDone) return '<div class="lv-skill"><div class="lv-skill-name"><strong>Listening (dikte) · dilewati</strong><a href="listening-dikte.html">Coba Latihan Dikte →</a></div><div class="lv-skill-bar"><i style="width:0"></i></div><span class="lv-badge mid">—</span></div>';
+            var st = lAvg >= 75 ? ["good", "Kuat", "#3f9a68"] : lAvg >= 50 ? ["mid", "Perlu latihan", "#d39a2c"] : ["bad", "Prioritas", "#c9566e"];
+            return '<div class="lv-skill"><div class="lv-skill-name"><strong>Listening (dikte) · ' + lAvg + '%</strong><a href="listening-dikte.html">Latihan Dikte, mulai Level ' + dkLevel + " →</a></div>" +
+                '<div class="lv-skill-bar"><i style="width:' + Math.max(lAvg, 4) + "%;background:" + st[2] + '"></i></div><span class="lv-badge ' + st[0] + '">' + st[1] + "</span></div>";
+        })();
 
         var weakNames = weak.map(function (k) { return TOPICS[k].name; });
-        var needGrammar = ORDER.indexOf(lv) <= 2 || weak.length >= 2;
+        var needGrammar = ORDER.indexOf(lv) <= 2 || weak.length >= 4;
+        var shortList = weakNames.slice(0, 4).join(", ") + (weakNames.length > 4 ? ", dan " + (weakNames.length - 4) + " topik lain" : "");
+        var mats = weak.slice(0, 6).map(function (k) {
+            var T = TOPICS[k];
+            return '<a href="' + T.learn + '"><span>' + esc(T.name) + '</span><span class="lv-cefr" data-c="' + T.cefr + '">' + T.cefr + "</span><small>" + (T.free ? "Gratis" : "🔒 Passcode") + "</small></a>";
+        });
+        if (listenWeak) mats.push('<a href="listening-dikte.html"><span>Latihan Dikte · mulai Level ' + dkLevel + '</span><span class="lv-cefr" data-c="A1">Listening</span><small>Gratis</small></a>');
+        var matHtml = mats.length ? '<p class="lv-reco-label" style="margin-top:26px">MATERI YANG PALING PAS BUAT KAMU</p><div class="lv-mat">' + mats.join("") + "</div>" : "";
         var reco;
         if (needGrammar) {
             reco = '<p class="lv-reco-label">REKOMENDASI UNTUKMU</p>' +
                 "<h3>Daftar <em>Grammar Intensive</em> bareng Tatsyafira.</h3>" +
-                "<p>" + (weak.length ? "Bagian yang paling perlu dibenahi: <strong>" + weakNames.join(", ") + "</strong>. " : "") +
-                "Di Grammar Intensive kita bahas semua dasarnya secara sistematis — 12 tenses, subject–verb agreement, prepositions, conditionals, dan active &amp; passive voice — supaya fondasimu beres dulu sebelum lanjut ke speaking atau TOEFL/IELTS.</p>" +
-                "<ul><li>12 Tenses</li><li>Subject–Verb Agreement</li><li>Prepositions</li><li>Conditionals</li><li>Active &amp; Passive Voice</li></ul>" +
+                "<p>" + (weak.length ? "Bagian yang paling perlu dibenahi: <strong>" + esc(shortList) + "</strong>. " : "") +
+                "Di Grammar Intensive kita bahas dasarnya secara sistematis supaya fondasimu beres dulu sebelum lanjut ke speaking atau TOEFL/IELTS. Peserta juga dapat passcode untuk semua materi bertanda 🔒.</p>" +
+                "<ul><li>12 Tenses</li><li>Subject–Verb Agreement</li><li>Prepositions</li><li>Conditionals</li><li>Active &amp; Passive Voice</li></ul>" + matHtml +
                 '<div class="lv-reco-actions"><a class="lv-btn" data-link="grammarClass" href="' + link("grammarClass") + '" target="_blank" rel="noopener">Daftar Grammar Intensive →</a>' +
                 '<a class="lv-btn lv-btn--line" href="belajar.html#kelas">Lihat detail kelas</a></div>' +
                 '<p class="lv-reco-small">Batch baru dibuka setiap bulan · kuota terbatas.</p>';
         } else {
             reco = '<p class="lv-reco-label">REKOMENDASI UNTUKMU</p>' +
                 "<h3>Grammar-mu udah kuat. Saatnya <em>berani ngomong.</em></h3>" +
-                "<p>" + (weak.length ? "Tinggal sedikit dirapikan di <strong>" + weakNames.join(", ") + "</strong> (cek materinya di atas). " : "") +
-                "Langkah terbaik berikutnya adalah Improv-Speaking: latihan berbicara spontan supaya kamu berhenti menerjemahkan di kepala dan bisa ngobrol dengan lancar dan percaya diri.</p>" +
+                "<p>" + (weak.length ? "Tinggal sedikit dirapikan di <strong>" + esc(shortList) + "</strong>. " : "") +
+                "Langkah terbaik berikutnya adalah Improv-Speaking: latihan berbicara spontan supaya kamu berhenti menerjemahkan di kepala dan bisa ngobrol dengan lancar dan percaya diri.</p>" + matHtml +
                 '<div class="lv-reco-actions"><a class="lv-btn" data-link="speakingClass" href="' + link("speakingClass") + '" target="_blank" rel="noopener">Daftar Improv-Speaking →</a>' +
                 '<a class="lv-btn lv-btn--line" href="belajar.html#kelas">Lihat detail kelas</a></div>' +
                 '<p class="lv-reco-small">Batch baru dibuka setiap bulan · kuota terbatas.</p>';
@@ -448,10 +686,15 @@
             return '<div class="lv-rv ' + (ok ? "ok" : "no") + '"><strong>' + (i + 1) + ". " + q.q.replace("___", "_____") + "</strong>" +
                 "<p>" + (ok ? "✓ Benar: " + q.a : "✗ Jawabanmu: " + (answers[i] || "—") + " · Jawaban benar: <strong>" + q.a + "</strong>") + "</p>" +
                 '<p class="why">' + q.why + "</p></div>";
-        }).join("");
+        }).join("") + (lDone ? '<h3 class="lv-section-h">Listening (dikte)</h3>' + LS.map(function (x, i) {
+            var r = lRes[i];
+            return '<div class="lv-rv ' + (r.pct >= 80 ? "ok" : "no") + '"><strong>' + (i + 1) + ". Ketepatan " + r.pct + "%</strong>" +
+                '<p style="line-height:2">' + diffHtml(r.ops) + "</p>" +
+                '<p class="why">Kalimat asli: ' + esc(x.s) + "</p></div>";
+        }).join("") + '<p class="why" style="font-size:12px">Hijau = benar · dicoret = salah/kelebihan · kotak putus-putus = terlewat.</p>' : "");
 
         try {
-            localStorage.setItem("tatsyafira_level_v1", JSON.stringify({ level: lv, name: L.name, score: score, total: Q.length, weak: weakNames, topics: Object.keys(by).reduce(function (o, k) { o[TOPICS[k].name] = Math.round(by[k].ok / by[k].n * 100); return o; }, {}), date: new Date().toISOString() }));
+            localStorage.setItem("tatsyafira_level_v1", JSON.stringify({ level: lv, name: L.name, score: score, total: Q.length, weak: weakNames.concat(listenWeak ? [LISTEN_NAME] : []), topics: (function () { var o = Object.keys(by).reduce(function (o, k) { o[TOPICS[k].name] = Math.round(by[k].ok / by[k].n * 100); return o; }, {}); if (lDone) o[LISTEN_NAME] = lAvg; return o; })(), listening: lDone ? lAvg : null, date: new Date().toISOString() }));
         } catch (e) {}
         if (window.tatsyafiraApplyLinks) window.tatsyafiraApplyLinks();
         show("lvResult");
@@ -459,8 +702,8 @@
 
     $("lvStart").onclick = function () { idx = 0; show("lvQuiz"); renderQ(); };
     $("lvPrev").onclick = function () { if (idx > 0) { idx--; renderQ(); } };
-    $("lvNext").onclick = function () { if (answers[idx] === null) return; if (idx < Q.length - 1) { idx++; renderQ(); } else finish(); };
-    $("lvRetry").onclick = function () { answers = new Array(Q.length).fill(null); idx = 0; show("lvQuiz"); renderQ(); };
+    $("lvNext").onclick = function () { if (answers[idx] === null) return; if (idx < Q.length - 1) { idx++; renderQ(); } else startListening(); };
+    $("lvRetry").onclick = function () { answers = new Array(Q.length).fill(null); idx = 0; lTyped = LS.map(function () { return ""; }); lPlays = LS.map(function () { return 0; }); lDone = false; show("lvQuiz"); renderQ(); };
     document.addEventListener("keydown", function (e) {
         if ($("lvQuiz").hidden) return;
         var n = "1234abcd".indexOf(e.key.toLowerCase());

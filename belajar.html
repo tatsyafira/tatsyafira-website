@@ -166,6 +166,9 @@
         .bj-links { display: grid; gap: 8px; margin: 0 0 22px; padding: 0; list-style: none; }
         .bj-links a { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 13px 16px; border: 1px solid var(--bj-line); border-radius: 14px; font-size: 14px; font-weight: 600; text-decoration: none; transition: .25s ease; }
         .bj-links a:hover { border-color: var(--bj-blue); background: var(--bj-blue-pale); }
+        .bj-links .cefr-chip{margin-left:auto;margin-right:-4px;padding:2px 7px;border-radius:999px;font-size:10px;font-weight:700;color:#fff;background:#6b7a8f;white-space:nowrap}
+        .bj-links .cefr-chip[data-cefr^="A1"]{background:#3f9a68}.bj-links .cefr-chip[data-cefr^="A2"]{background:#2f8f9d}.bj-links .cefr-chip[data-cefr^="B1"]{background:#c98a1e}.bj-links .cefr-chip[data-cefr^="B2"]{background:#d0662f}
+        .bj-cefr-note{margin:-12px 0 20px;font-size:12px;line-height:1.55;color:var(--bj-muted)}
         .bj-links small { color: var(--bj-muted); font-size: 11px; font-weight: 600; white-space: nowrap; }
         .bj-fcard-class { margin-top: auto; padding-top: 18px; border-top: 1px dashed var(--bj-line); color: var(--bj-muted); font-size: 13px; line-height: 1.6; }
         .bj-fcard-class a { color: var(--bj-blue-dark); font-weight: 700; text-decoration: none; }
@@ -503,7 +506,7 @@
                     <span class="bj-tag bj-tag--free">Gratis</span>
                     <b class="bj-goal-icon" style="background:var(--bj-blue-pale)">🎯</b>
                     <strong>Cek level-ku</strong>
-                    <span>20 soal, hasil CEFR + topik yang perlu dibenahi.</span>
+                    <span>32 soal + dikte listening, hasil CEFR + topik yang perlu dibenahi.</span>
                     <em>Mulai tes →</em>
                 </a>
                 <a href="#materi" class="bj-goal bj-reveal">
@@ -539,9 +542,9 @@
                 <div class="bj-diag-copy">
                     <p class="bj-eyebrow">01 / Tes level · Gratis</p>
                     <h2 class="bj-h2">Tes level bahasa <em>Inggrismu.</em></h2>
-                    <p class="bj-sub">Bingung harus mulai dari mana? Kerjakan 20 soal singkat, dan kamu langsung tahu posisimu sekarang.</p>
+                    <p class="bj-sub">Bingung harus mulai dari mana? Kerjakan 32 soal grammar dan 5 kalimat dikte, dan kamu langsung tahu posisimu sekarang.</p>
                     <ol class="bj-diag-steps">
-                        <li><span><strong>20 soal grammar tertulis</strong> — tenses, subject–verb agreement, prepositions, conditionals, active &amp; passive voice.</span></li>
+                        <li><span><strong>32 soal grammar + 5 kalimat dikte</strong> — 17 topik grammar (dari V1-V2-V3 sampai inversion) dan satu bagian listening: dengar kalimat, lalu ketik.</span></li>
                         <li><span><strong>Dapat level CEFR (A1–C1)</strong> plus penjelasan santai: masih beginner, udah cukup oke, atau udah advanced.</span></li>
                         <li><span><strong>Lihat topik yang masih lemah</strong> dan rekomendasi kelas atau materi yang paling cocok untukmu.</span></li>
                     </ol>
@@ -625,26 +628,27 @@
                     <h3>Grammar</h3>
                     <p>Fondasi kalimat yang benar, dari V1-V2-V3 sampai inversion. Materi bertanda 🔒 butuh passcode Grammar Intensive.</p>
                     <ul class="bj-links">
-                        <li><a href="learn-v1-v2-v3.html">V1, V2, V3 <small>Gratis</small></a></li>
-                        <li><a href="learn-parts-of-speech.html">Parts of Speech <small>Gratis</small></a></li>
-                        <li><a href="learn-articles.html">Articles (a, an, the) <small>Gratis</small></a></li>
-                        <li><a href="learn-countable-quantifiers.html">Countable &amp; Quantifiers <small>Gratis</small></a></li>
-                        <li><a href="learn-12-tenses.html">12 Tenses <small>🔒 Passcode</small></a></li>
-                        <li><a href="learn-subject-verb.html">Subject–Verb Agreement <small>🔒 Passcode</small></a></li>
-                        <li><a href="learn-active-passive.html">Active &amp; Passive Voice <small>🔒 Passcode</small></a></li>
-                        <li><a href="learn-gerund-infinitive.html">Gerund &amp; Infinitive <small>🔒 Passcode</small></a></li>
-                        <li><a href="learn-conjunctions-parallel.html">Conjunctions &amp; Parallel <small>🔒 Passcode</small></a></li>
-                        <li><a href="learn-relative-clauses.html">Relative Clauses <small>🔒 Passcode</small></a></li>
-                        <li><a href="learn-noun-clauses.html">Noun Clauses &amp; Reported Speech <small>🔒 Passcode</small></a></li>
-                        <li><a href="learn-comparison.html">Comparison <small>🔒 Passcode</small></a></li>
-                        <li><a href="learn-participles.html">Participles <small>🔒 Passcode</small></a></li>
-                        <li><a href="learn-modals.html">Modal Verbs <small>🔒 Passcode</small></a></li>
-                        <li><a href="learn-inversion.html">Inversion <small>🔒 Passcode</small></a></li>
-                        <li><a href="learn-preposition.html">Prepositions <small>Gratis</small></a></li>
-                        <li><a href="learn-conditional.html">Conditionals <small>Gratis</small></a></li>
+                        <li><a href="learn-v1-v2-v3.html">V1, V2, V3 <span class="cefr-chip" data-cefr="A1–B1" title="Level CEFR">A1–B1</span><small>Gratis</small></a></li>
+                        <li><a href="learn-parts-of-speech.html">Parts of Speech <span class="cefr-chip" data-cefr="A1–B2" title="Level CEFR">A1–B2</span><small>Gratis</small></a></li>
+                        <li><a href="learn-articles.html">Articles (a, an, the) <span class="cefr-chip" data-cefr="A1–B1" title="Level CEFR">A1–B1</span><small>Gratis</small></a></li>
+                        <li><a href="learn-countable-quantifiers.html">Countable &amp; Quantifiers <span class="cefr-chip" data-cefr="A1–B2" title="Level CEFR">A1–B2</span><small>Gratis</small></a></li>
+                        <li><a href="learn-12-tenses.html">12 Tenses <span class="cefr-chip" data-cefr="A1–B2" title="Level CEFR">A1–B2</span><small>🔒 Passcode</small></a></li>
+                        <li><a href="learn-subject-verb.html">Subject–Verb Agreement <span class="cefr-chip" data-cefr="A1–B2" title="Level CEFR">A1–B2</span><small>🔒 Passcode</small></a></li>
+                        <li><a href="learn-active-passive.html">Active &amp; Passive Voice <span class="cefr-chip" data-cefr="B1–B2" title="Level CEFR">B1–B2</span><small>🔒 Passcode</small></a></li>
+                        <li><a href="learn-gerund-infinitive.html">Gerund &amp; Infinitive <span class="cefr-chip" data-cefr="A2–B2" title="Level CEFR">A2–B2</span><small>🔒 Passcode</small></a></li>
+                        <li><a href="learn-conjunctions-parallel.html">Conjunctions &amp; Parallel <span class="cefr-chip" data-cefr="A1–B2" title="Level CEFR">A1–B2</span><small>🔒 Passcode</small></a></li>
+                        <li><a href="learn-relative-clauses.html">Relative Clauses <span class="cefr-chip" data-cefr="A2–B2" title="Level CEFR">A2–B2</span><small>🔒 Passcode</small></a></li>
+                        <li><a href="learn-noun-clauses.html">Noun Clauses &amp; Reported Speech <span class="cefr-chip" data-cefr="B1–C1" title="Level CEFR">B1–C1</span><small>🔒 Passcode</small></a></li>
+                        <li><a href="learn-comparison.html">Comparison <span class="cefr-chip" data-cefr="A1–B2" title="Level CEFR">A1–B2</span><small>🔒 Passcode</small></a></li>
+                        <li><a href="learn-participles.html">Participles <span class="cefr-chip" data-cefr="B1–C1" title="Level CEFR">B1–C1</span><small>🔒 Passcode</small></a></li>
+                        <li><a href="learn-modals.html">Modal Verbs <span class="cefr-chip" data-cefr="A1–B2" title="Level CEFR">A1–B2</span><small>🔒 Passcode</small></a></li>
+                        <li><a href="learn-inversion.html">Inversion <span class="cefr-chip" data-cefr="A2–C1" title="Level CEFR">A2–C1</span><small>🔒 Passcode</small></a></li>
+                        <li><a href="learn-preposition.html">Prepositions <span class="cefr-chip" data-cefr="A1–B2" title="Level CEFR">A1–B2</span><small>Gratis</small></a></li>
+                        <li><a href="learn-conditional.html">Conditionals <span class="cefr-chip" data-cefr="A2–C1" title="Level CEFR">A2–C1</span><small>Gratis</small></a></li>
                         <li><a href="grammar-practice.html">Grammar Practice <small>Latihan</small></a></li>
                         <li><a href="grammar-test.html">Grammar Test <small>50 soal</small></a></li>
                     </ul>
+                    <p class="bj-cefr-note">Label A1–C1 = level CEFR (A1 pemula → C1 mahir). Rentangnya dari bab termudah sampai tersulit di materi itu, mengacu ke British Council–EAQUALS Core Inventory dan English Grammar Profile.</p>
                     <p class="bj-fcard-class">Mau dibimbing langsung? <a href="#kelas">Kelas Grammar Intensive →</a></p>
                 </article>
                 <article class="bj-fcard bj-reveal">
@@ -738,7 +742,7 @@
             </div>
 
             <ol class="bj-path bj-reveal" aria-label="Cara mulai persiapan">
-                <li><span>01</span><div><b>Cek levelmu dulu</b>Gratis, 20 soal. Tahu posisimu sebelum mulai.</div><a href="tes-level.html">Tes level →</a></li>
+                <li><span>01</span><div><b>Cek levelmu dulu</b>Gratis, 32 soal + dikte. Tahu posisimu sebelum mulai.</div><a href="tes-level.html">Tes level →</a></li>
                 <li><span>02</span><div><b>Perkuat dasarnya</b>Grammar &amp; speaking adalah fondasi skor tinggi.</div><a href="#kelas">Lihat kelas →</a></li>
                 <li><span>03</span><div><b>Latihan mock exam</b>Format lengkap 4 section + perkiraan skor.</div><a href="test-prep.html">Mulai latihan →</a></li>
             </ol>
@@ -857,7 +861,7 @@
         <h3 id="bjModalTitle">Mau mulai dari mana?</h3>
         <p>Pilih satu. Kalau masih bingung, tes level dulu ya.</p>
         <div class="bj-modal-opts">
-            <a href="tes-level.html"><b>🎯</b><div><strong>Tes level gratis</strong><span>20 soal · hasil + rekomendasi</span></div><span>→</span></a>
+            <a href="tes-level.html"><b>🎯</b><div><strong>Tes level gratis</strong><span>32 soal + dikte · hasil + rekomendasi</span></div><span>→</span></a>
             <a href="https://lynk.id/tatsyafira/pq22gdgwq7yv/checkout" data-link="fullAccess" target="_blank" rel="noopener" class="pro"><b>✦</b><div><strong>Full Access · Rp35.000</strong><span>20 mock TOEFL &amp; IELTS + Test Prep</span></div><span>→</span></a>
             <a href="https://forms.gle/kieMXUS1mC7cqm8B6" data-link="grammarClass" target="_blank" rel="noopener"><b>🧩</b><div><strong>Kelas Grammar Intensive</strong><span>Batch bulan ini</span></div><span>→</span></a>
             <a href="https://forms.gle/gDQ6zHSFSPEvU6Z49" data-link="speakingClass" target="_blank" rel="noopener"><b>🎙️</b><div><strong>Kelas Improv-Speaking</strong><span>Batch bulan ini</span></div><span>→</span></a>
@@ -910,11 +914,16 @@
         document.getElementById("bjLcLevel").textContent = saved.level;
         document.getElementById("bjLcName").textContent = saved.name || "";
         document.getElementById("bjLcTitle").textContent = TITLES[saved.level];
-        document.getElementById("bjLcDesc").textContent = "Skor " + (saved.score || 0) + "/" + (saved.total || 20) +
+        document.getElementById("bjLcDesc").textContent = "Skor " + (saved.score || 0) + "/" + (saved.total || 32) +
             (saved.date ? " · " + new Date(saved.date).toLocaleDateString("id-ID", { day: "numeric", month: "short", year: "numeric" }) : "");
-        var SHORT = { "Subject–Verb Agreement": "Subject–Verb", "Active & Passive Voice": "Passive" };
+        var SHORT = { "Subject–Verb Agreement": "Subject–Verb", "Active & Passive Voice": "Passive", "Countable & Quantifiers": "Quantifiers", "Noun Clauses & Reported Speech": "Noun Clauses", "Conjunctions & Parallel": "Conjunctions", "Gerund & Infinitive": "Gerund & Inf." };
+        var LINK = { "Tenses": "learn-12-tenses.html", "Subject–Verb Agreement": "learn-subject-verb.html", "Prepositions": "learn-preposition.html", "Conditionals": "learn-conditional.html", "Active & Passive Voice": "learn-active-passive.html",
+            "V1-V2-V3": "learn-v1-v2-v3.html", "Articles": "learn-articles.html", "Countable & Quantifiers": "learn-countable-quantifiers.html", "Parts of Speech": "learn-parts-of-speech.html", "Comparison": "learn-comparison.html",
+            "Modal Verbs": "learn-modals.html", "Gerund & Infinitive": "learn-gerund-infinitive.html", "Conjunctions & Parallel": "learn-conjunctions-parallel.html", "Relative Clauses": "learn-relative-clauses.html",
+            "Noun Clauses & Reported Speech": "learn-noun-clauses.html", "Participles": "learn-participles.html", "Inversion": "learn-inversion.html", "Listening": "listening-dikte.html" };
         if (saved.topics && typeof saved.topics === "object") {
-            document.getElementById("bjLcMini").innerHTML = Object.keys(saved.topics).map(function (k) {
+            // tampilkan 5 topik terlemah saja supaya kartunya tetap ringkas
+            document.getElementById("bjLcMini").innerHTML = Object.keys(saved.topics).sort(function (a, b) { return (+saved.topics[a] || 0) - (+saved.topics[b] || 0); }).slice(0, 5).map(function (k) {
                 var pc = Math.max(4, Math.min(100, +saved.topics[k] || 0));
                 var c = pc >= 75 ? "#3f9a68" : pc >= 50 ? "#d39a2c" : "#c9566e";
                 return "<div>" + esc(SHORT[k] || k) + '<i style="--w:' + pc + "%;--c:" + c + '"></i></div>';
@@ -922,9 +931,11 @@
         } else {
             document.getElementById("bjLcMini").innerHTML = "";
         }
-        document.getElementById("bjLcReco").innerHTML = grammar
+        var recoHtml = grammar
             ? "💡 Rekomendasi: <strong>Grammar Intensive</strong>" + (weak.length ? " untuk benerin " + esc(weak.slice(0, 2).join(" & ")) + " dulu." : ".")
             : "💡 Rekomendasi: <strong>Improv-Speaking</strong> — saatnya latihan ngomong.";
+        if (weak.length && LINK[weak[0]]) recoHtml += ' Mulai dari materi <a href="' + LINK[weak[0]] + '">' + esc(weak[0]) + " →</a>";
+        document.getElementById("bjLcReco").innerHTML = recoHtml;
         document.getElementById("bjLcActions").innerHTML = grammar
             ? '<a class="bj-btn" data-link="grammarClass" href="https://forms.gle/kieMXUS1mC7cqm8B6" target="_blank" rel="noopener">Daftar Grammar Intensive →</a><a class="bj-btn bj-btn--ghost" href="tes-level.html">Tes ulang</a>'
             : '<a class="bj-btn" data-link="speakingClass" href="https://forms.gle/gDQ6zHSFSPEvU6Z49" target="_blank" rel="noopener">Daftar Improv-Speaking →</a><a class="bj-btn bj-btn--ghost" href="tes-level.html">Tes ulang</a>';

@@ -188,7 +188,11 @@
     var PAGE_NAME = { "learn-12-tenses": "Learn 12 Tenses", "learn-conditional": "Learn Conditionals", "learn-subject-verb": "Learn Subject–Verb Agreement", "learn-active-passive": "Learn Active & Passive Voice", "learn-v1-v2-v3": "Learn V1, V2, V3", "listening-dikte": "Listening Dikte", "learn-parts-of-speech": "Learn Parts of Speech", "learn-articles": "Learn Articles (a, an, the)", "learn-countable-quantifiers": "Learn Countable & Quantifiers", "learn-gerund-infinitive": "Learn Gerund & Infinitive", "learn-conjunctions-parallel": "Learn Conjunctions & Parallel", "learn-relative-clauses": "Learn Relative Clauses", "learn-noun-clauses": "Learn Noun Clauses & Reported Speech", "learn-comparison": "Learn Comparison", "learn-participles": "Learn Participles", "learn-modals": "Learn Modal Verbs", "learn-inversion": "Learn Inversion", "learn-preposition": "Learn Prepositions",
         "learn-vocab": "Learn Vocab", "grammar-practice": "Grammar Practice", "grammar-test": "Grammar Test", "vocabulary-practice": "Vocabulary Practice", "vocabulary-test": "Vocabulary Test", "improv-speaking": "Improv Speaking", "tes-level": "Tes level", "ielts-mock-test": "IELTS Mock", "toefl-mock-test": "TOEFL Mock" };
     var TOPIC_LINK = { "Tenses": "learn-12-tenses.html", "Conditionals": "learn-conditional.html", "Prepositions": "learn-preposition.html",
-        "Subject–Verb Agreement": "learn-subject-verb.html", "Subject-Verb Agreement": "learn-subject-verb.html", "Active–Passive Voice": "learn-active-passive.html", "Active & Passive Voice": "learn-active-passive.html", "Passive Voice": "grammar-practice.html" };
+        "Subject–Verb Agreement": "learn-subject-verb.html", "Subject-Verb Agreement": "learn-subject-verb.html", "Active–Passive Voice": "learn-active-passive.html", "Active & Passive Voice": "learn-active-passive.html", "Passive Voice": "learn-active-passive.html",
+        "V1-V2-V3": "learn-v1-v2-v3.html", "Articles": "learn-articles.html", "Countable & Quantifiers": "learn-countable-quantifiers.html", "Parts of Speech": "learn-parts-of-speech.html",
+        "Comparison": "learn-comparison.html", "Modal Verbs": "learn-modals.html", "Gerund & Infinitive": "learn-gerund-infinitive.html", "Conjunctions & Parallel": "learn-conjunctions-parallel.html",
+        "Relative Clauses": "learn-relative-clauses.html", "Noun Clauses & Reported Speech": "learn-noun-clauses.html", "Participles": "learn-participles.html", "Inversion": "learn-inversion.html",
+        "Listening": "listening-dikte.html" };
 
     /* ---------------- account ---------------- */
     // login lives in the shared header now; this card only nudges guests
@@ -407,7 +411,7 @@
         var out = {}, tg = target(), exam = examSel || (tg && tg.exam) || "ielts";
         function add(name, p, src, link, label) { if (p == null || p >= 70) return; if (!out[name] || out[name].p > p) out[name] = { name: name, p: p, src: src, link: link, label: label }; }
         var lv = T.read("tatsyafira_level_v1", null);
-        if (lv && lv.topics) Object.keys(lv.topics).forEach(function (k) { add(k, lv.topics[k], "Tes level " + dshort(lv.date), TOPIC_LINK[k] || "grammar-practice.html", "Pelajari"); });
+        if (lv && lv.topics) Object.keys(lv.topics).forEach(function (k) { add(k, lv.topics[k], "Tes level " + dshort(lv.date), TOPIC_LINK[k] || "grammar-practice.html", k === "Listening" ? "Latihan" : "Pelajari"); });
         var gp = T.read("hc_gp_v1", null);
         if (gp && gp.last && gp.last.cats) Object.keys(gp.last.cats).forEach(function (k) { var c = gp.last.cats[k]; add(k.replace("Active–Passive Voice", "Active & Passive Voice"), pct(c[0], c[1]), "Grammar Practice " + dshort(gp.last.date) + " · " + c[0] + "/" + c[1] + " benar", TOPIC_LINK[k] || "grammar-practice.html", "Pelajari"); });
         var tsts = T.read("hc_tests_v1", {});
@@ -487,7 +491,7 @@
         }
         var tsts = T.read("hc_tests_v1", {}), sp = T.read("hc_speak_v1", null), spN = sp && sp.done ? Object.keys(sp.done).length : 0;
         var tests = '<h3 class="hc-h3" style="margin-top:10px">Tes & latihan</h3><div class="tk-grid2 hc-rainbow">' +
-            card("Tes level", lv ? "<p><b>" + esc(lv.level) + " · " + esc(lv.name) + "</b> (" + lv.score + "/" + lv.total + ") pada " + dshort(lv.date) + '.</p><p class="hc-note" style="margin-top:6px">' + ((Date.now() - Date.parse(lv.date)) / 864e5 > 30 ? "Sudah lebih dari sebulan. Saatnya tes ulang untuk melihat kemajuanmu." : "Tes ulang tiap akhir bulan supaya rencanamu tetap akurat.") + "</p>" : "<p>Belum pernah. 20 soal, ±10 menit.</p>", "tes-level.html", lv ? "Tes ulang" : "Mulai tes level") +
+            card("Tes level", lv ? "<p><b>" + esc(lv.level) + " · " + esc(lv.name) + "</b> (" + lv.score + "/" + lv.total + ") pada " + dshort(lv.date) + '.</p><p class="hc-note" style="margin-top:6px">' + ((Date.now() - Date.parse(lv.date)) / 864e5 > 30 ? "Sudah lebih dari sebulan. Saatnya tes ulang untuk melihat kemajuanmu." : "Tes ulang tiap akhir bulan supaya rencanamu tetap akurat.") + "</p>" : "<p>Belum pernah. 32 soal grammar + 5 kalimat dikte, ±20 menit.</p>", "tes-level.html", lv ? "Tes ulang" : "Mulai tes level") +
             scoreCard("Grammar Practice", gp, "grammar-practice.html", "40 soal campuran.") +
             scoreCard("Grammar Test", tsts["grammar-test"], "grammar-test.html", "50 soal: tenses, conditionals, passive, prepositions.") +
             scoreCard("Vocabulary Practice", tsts["vocabulary-practice"], "vocabulary-practice.html", "40 soal kosakata akademik.") +

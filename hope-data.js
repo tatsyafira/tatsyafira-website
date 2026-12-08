@@ -401,7 +401,26 @@
     function weekStart(d) { var x = day0(d || new Date()); x.setDate(x.getDate() - ((x.getDay() + 6) % 7)); return x; }
     function missions(focus, hoursPerWeek, today) {
         if (focus === "lang") focus = weekIndex(today || new Date()) % 2 ? "vocab" : "grammar"; // gantian tiap minggu
-        return (MISSION_BANK[focus] || MISSION_BANK.grammar).slice(0, missionCount(hoursPerWeek));
+        var list = (MISSION_BANK[focus] || MISSION_BANK.grammar).slice(0, missionCount(hoursPerWeek));
+        return personalise(list);
+    }
+    /* Kalau sudah pernah tes level: ganti bab "12 Tenses" dengan topik terlemah, dan tambah dikte kalau listening lemah */
+    var TOPIC_PAGE = { "Tenses": "learn-12-tenses.html", "Subject–Verb Agreement": "learn-subject-verb.html", "Prepositions": "learn-preposition.html", "Conditionals": "learn-conditional.html",
+        "Active & Passive Voice": "learn-active-passive.html", "V1-V2-V3": "learn-v1-v2-v3.html", "Articles": "learn-articles.html", "Countable & Quantifiers": "learn-countable-quantifiers.html",
+        "Parts of Speech": "learn-parts-of-speech.html", "Comparison": "learn-comparison.html", "Modal Verbs": "learn-modals.html", "Gerund & Infinitive": "learn-gerund-infinitive.html",
+        "Conjunctions & Parallel": "learn-conjunctions-parallel.html", "Relative Clauses": "learn-relative-clauses.html", "Noun Clauses & Reported Speech": "learn-noun-clauses.html",
+        "Participles": "learn-participles.html", "Inversion": "learn-inversion.html" };
+    function personalise(list) {
+        var lv = null;
+        try { lv = JSON.parse(localStorage.getItem("tatsyafira_level_v1")); } catch (e) {}
+        if (!lv || !Array.isArray(lv.weak) || !lv.weak.length) return list;
+        var topic = lv.weak.filter(function (w) { return TOPIC_PAGE[w]; })[0];
+        var listenWeak = lv.weak.indexOf("Listening") !== -1;
+        return list.map(function (m) {
+            if (topic && m.link === "learn-12-tenses.html") return { t: "Pelajari 1 bab " + topic + " (topik terlemah di tes level)", link: TOPIC_PAGE[topic], min: 30, auto: true };
+            if (listenWeak && m.link === "tantangan.html#vocab" && list[0] !== m) return { t: "Selesaikan 1 level Latihan Dikte (listening)", link: "listening-dikte.html", min: 15, auto: true };
+            return m;
+        });
     }
 
 

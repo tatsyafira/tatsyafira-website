@@ -1,0 +1,1719 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+  <title>Perempuan yang Duduk di Pojok Ruangan — Tatsyafira</title>
+
+  <meta name="description" content="Tentang tumbuh sebagai perempuan yang tidak terlihat, tiba-tiba dilihat banyak orang, dan belajar membiarkan diri dicintai.">
+  <meta property="og:title" content="Perempuan yang Duduk di Pojok Ruangan — Tatsyafira">
+  <meta property="og:description" content="Tentang tumbuh sebagai perempuan yang tidak terlihat, tiba-tiba dilihat banyak orang, dan belajar membiarkan diri dicintai.">
+  <meta property="og:image" content="images/pojok-ruangan-cover.jpg">
+
+
+  <!-- =====================================================
+       FONTS
+  ====================================================== -->
+
+  <link
+    rel="preconnect"
+    href="https://fonts.googleapis.com"
+  >
+
+  <link
+    rel="preconnect"
+    href="https://fonts.gstatic.com"
+    crossorigin
+  >
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  >
+
+
+  <style>
+
+    /* =====================================================
+       RESET
+    ====================================================== */
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: #ffffff;
+      color: #222222;
+      font-family: "DM Sans", sans-serif;
+      line-height: 1.7;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+
+    /* =====================================================
+       HEADER
+       SAME AS PREVIOUS ARTICLE
+    ====================================================== */
+
+    .site-header {
+      width: 100%;
+      height: 72px;
+      background: #ffffff;
+      border-bottom: 1px solid #eeeeee;
+      position: relative;
+      z-index: 100;
+    }
+
+    .nav {
+      width: min(1200px, calc(100% - 64px));
+      height: 72px;
+      margin: 0 auto;
+
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+
+      width: 135px;
+      height: 42px;
+
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+
+    .logo img {
+      display: block;
+
+      width: 135px !important;
+      height: auto !important;
+
+      max-width: 135px !important;
+      max-height: 42px !important;
+
+      object-fit: contain;
+      object-position: left center;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 38px;
+    }
+
+    .nav-links a {
+      font-size: 15px;
+      font-weight: 500;
+      color: #333333;
+
+      transition: opacity 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      opacity: 0.55;
+    }
+
+    .nav-links a.active {
+      font-weight: 600;
+    }
+
+
+    /* =====================================================
+       ARTICLE
+    ====================================================== */
+
+    .article {
+      width: min(900px, calc(100% - 48px));
+      margin: 0 auto;
+
+      padding-top: 105px;
+      padding-bottom: 40px;
+    }
+
+
+    /* =====================================================
+       CATEGORY
+    ====================================================== */
+
+    .article-category {
+      font-size: 13px;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+
+      color: #999999;
+      margin-bottom: 22px;
+    }
+
+
+    /* =====================================================
+       TITLE
+    ====================================================== */
+
+    .article-title {
+      font-family:
+        "Playfair Display",
+        Georgia,
+        serif;
+
+      font-size: clamp(42px, 6vw, 68px);
+
+      font-weight: 500;
+      line-height: 1.08;
+      letter-spacing: -1.5px;
+
+      color: #1f1f1f;
+
+      max-width: 850px;
+      margin-bottom: 48px;
+    }
+
+
+    /* =====================================================
+       COVER IMAGE
+    ====================================================== */
+
+    .cover-figure {
+      margin-bottom: 22px;
+    }
+
+    .cover-image {
+      width: 100%;
+
+      border-radius: 14px;
+      overflow: hidden;
+
+      background: #f5f3f1;
+    }
+
+    .cover-image img {
+      width: 100%;
+      height: auto;
+
+      object-fit: contain;
+    }
+
+
+    /* =====================================================
+       SPOTIFY
+    ====================================================== */
+
+    .spotify-section {
+      width: 100%;
+      margin-bottom: 70px;
+    }
+
+    .spotify-player {
+      width: 100%;
+      overflow: hidden;
+      border-radius: 12px;
+    }
+
+    .spotify-player iframe {
+      width: 100%;
+      height: 152px;
+
+      border: 0;
+      display: block;
+    }
+
+    .spotify-caption {
+      text-align: center;
+
+      margin-top: 14px;
+
+      font-size: 13px;
+      color: #999999;
+
+      font-family: "DM Sans", sans-serif;
+    }
+
+
+    /* =====================================================
+       ARTICLE CONTENT
+    ====================================================== */
+
+    .article-content {
+      width: min(760px, 100%);
+      margin: 0 auto;
+
+      font-family:
+        Georgia,
+        "Times New Roman",
+        serif;
+
+      font-size: 20px;
+      line-height: 1.8;
+
+      color: #292929;
+    }
+
+    .article-content p {
+      margin-bottom: 32px;
+    }
+
+    .article-content p:last-child {
+      margin-bottom: 0;
+    }
+
+    .article-content strong {
+      font-weight: 700;
+    }
+
+    .article-content em {
+      font-style: italic;
+    }
+
+
+    /* =====================================================
+       OPENING
+    ====================================================== */
+
+    .article-opening {
+      font-style: italic;
+    }
+
+
+    /* =====================================================
+       ARTICLE HEADINGS
+    ====================================================== */
+
+    .article-content h3 {
+      font-family:
+        "Playfair Display",
+        Georgia,
+        serif;
+
+      font-size: 30px;
+      line-height: 1.25;
+
+      font-weight: 500;
+
+      color: #222222;
+
+      margin-top: 65px;
+      margin-bottom: 32px;
+    }
+
+
+    /* =====================================================
+       ARTICLE IMAGES
+    ====================================================== */
+
+    .article-figure {
+      width: 100%;
+      margin: 55px 0 14px;
+    }
+
+    .article-image {
+      width: 100%;
+
+      background: transparent;
+
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .article-image img {
+      width: 100%;
+      height: auto;
+
+      display: block;
+      object-fit: contain;
+      border-radius: 10px;
+    }
+
+    .image-caption {
+      margin-top: 12px;
+
+      font-family: "DM Sans", sans-serif;
+
+      font-size: 13px;
+      line-height: 1.6;
+
+      text-align: center;
+
+      color: #999999;
+    }
+
+
+    /* =====================================================
+       QUOTE STYLE
+    ====================================================== */
+
+    .article-quote {
+      margin: 42px 0;
+      padding: 10px 0;
+    }
+
+    .article-quote p {
+      font-weight: 700;
+      margin-bottom: 0;
+    }
+
+
+    /* =====================================================
+       COMMENTS SECTION
+       SAME AS PREVIOUS ARTICLE
+    ====================================================== */
+
+    .comments-section {
+      width: min(1000px, calc(100% - 48px));
+
+      margin: 90px auto 120px;
+
+      padding-top: 70px;
+
+      border-top: 1px solid #eeeeee;
+    }
+
+    .comments-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+
+      gap: 20px;
+
+      margin-bottom: 38px;
+    }
+
+    .comments-title {
+      font-family:
+        "Playfair Display",
+        Georgia,
+        serif;
+
+      font-size: 34px;
+
+      font-weight: 500;
+
+      color: #222222;
+    }
+
+    .comments-count {
+      font-size: 13px;
+      color: #999999;
+
+      white-space: nowrap;
+    }
+
+
+    /* =====================================================
+       COMMENT FORM
+    ====================================================== */
+
+    .comment-form {
+      background: #ffffff;
+
+      border: 1px solid #dedede;
+
+      border-radius: 8px;
+
+      padding: 34px;
+
+      margin-bottom: 55px;
+    }
+
+    .form-row {
+      display: flex;
+
+      align-items: flex-end;
+
+      gap: 18px;
+
+      margin-bottom: 22px;
+    }
+
+    .form-group {
+      flex: 1;
+    }
+
+    .form-label {
+      display: block;
+
+      font-size: 13px;
+      font-weight: 600;
+
+      color: #555555;
+
+      margin-bottom: 9px;
+    }
+
+    input,
+    textarea {
+      width: 100%;
+
+      border: 1px solid #dddddd;
+
+      border-radius: 6px;
+
+      background: #ffffff;
+
+      padding: 13px 14px;
+
+      font-family:
+        "DM Sans",
+        sans-serif;
+
+      font-size: 14px;
+
+      color: #222222;
+
+      outline: none;
+
+      transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+    }
+
+    input {
+      height: 48px;
+    }
+
+    textarea {
+      min-height: 145px;
+      resize: vertical;
+    }
+
+    input:focus,
+    textarea:focus {
+      border-color: #999999;
+
+      box-shadow:
+        0 0 0 2px
+        rgba(0, 0, 0, 0.03);
+    }
+
+    input::placeholder,
+    textarea::placeholder {
+      color: #aaaaaa;
+    }
+
+
+    /* =====================================================
+       ANONYMOUS
+    ====================================================== */
+
+    .anonymous-option {
+      display: flex;
+
+      align-items: center;
+
+      gap: 9px;
+
+      height: 48px;
+
+      white-space: nowrap;
+
+      font-size: 13px;
+
+      color: #666666;
+    }
+
+    .anonymous-option input {
+      width: 17px;
+      height: 17px;
+
+      padding: 0;
+
+      accent-color: #222222;
+    }
+
+
+    /* =====================================================
+       MESSAGE
+    ====================================================== */
+
+    .message-group {
+      margin-bottom: 22px;
+    }
+
+
+    /* =====================================================
+       BUTTON
+    ====================================================== */
+
+    .submit-button {
+      border: none;
+
+      border-radius: 6px;
+
+      background: #222222;
+
+      color: #ffffff;
+
+      padding: 12px 22px;
+
+      font-family:
+        "DM Sans",
+        sans-serif;
+
+      font-size: 13px;
+
+      font-weight: 600;
+
+      cursor: pointer;
+
+      transition:
+        background 0.2s ease,
+        transform 0.2s ease;
+    }
+
+    .submit-button:hover {
+      background: #444444;
+    }
+
+    .submit-button:active {
+      transform: translateY(1px);
+    }
+
+    .submit-button:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .form-status {
+      margin-top: 14px;
+
+      font-size: 13px;
+
+      color: #888888;
+    }
+
+
+    /* =====================================================
+       COMMENT CARDS
+    ====================================================== */
+
+    .comments-list {
+      display: grid;
+
+      grid-template-columns:
+        repeat(
+          2,
+          minmax(0, 1fr)
+        );
+
+      gap: 18px;
+    }
+
+    .comment-box {
+      background: #ffffff;
+
+      border: 1px solid #dedede;
+
+      border-radius: 10px;
+
+      min-height: 190px;
+
+      padding: 25px 26px;
+
+      display: flex;
+
+      flex-direction: column;
+
+      justify-content: space-between;
+
+      transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+    }
+
+    .comment-box:hover {
+      border-color: #cccccc;
+
+      box-shadow:
+        0 3px 12px
+        rgba(0, 0, 0, 0.04);
+    }
+
+    .comment-message {
+      font-family:
+        "Playfair Display",
+        Georgia,
+        serif;
+
+      font-size: 17px;
+
+      line-height: 1.7;
+
+      color: #333333;
+
+      margin-bottom: 28px;
+
+      white-space: pre-wrap;
+
+      overflow-wrap: anywhere;
+    }
+
+    .comment-footer {
+      display: flex;
+
+      align-items: center;
+
+      justify-content: space-between;
+
+      gap: 15px;
+
+      padding-top: 15px;
+
+      border-top: 1px solid #eeeeee;
+    }
+
+    .comment-author {
+      font-family:
+        "DM Sans",
+        sans-serif;
+
+      font-size: 12px;
+
+      font-weight: 600;
+
+      color: #555555;
+    }
+
+    .comment-date {
+      font-family:
+        "DM Sans",
+        sans-serif;
+
+      font-size: 11px;
+
+      color: #aaaaaa;
+    }
+
+    .comments-empty,
+    .comments-loading {
+      font-size: 14px;
+
+      color: #999999;
+
+      padding: 12px 0;
+    }
+
+
+    /* =====================================================
+       FOOTER
+    ====================================================== */
+
+    .site-footer {
+      border-top: 1px solid #eeeeee;
+
+      padding: 35px 24px;
+
+      text-align: center;
+
+      font-size: 13px;
+
+      color: #999999;
+    }
+
+
+    /* =====================================================
+       MOBILE
+    ====================================================== */
+
+    @media (max-width: 700px) {
+
+      .site-header {
+        height: 64px;
+      }
+
+      .nav {
+        width: calc(100% - 32px);
+
+        height: 64px;
+      }
+
+      .logo {
+        width: 110px;
+        height: 36px;
+      }
+
+      .logo img {
+        width: 110px !important;
+
+        max-width: 110px !important;
+        max-height: 36px !important;
+      }
+
+      .nav-links {
+        gap: 16px;
+      }
+
+      .nav-links a {
+        font-size: 12px;
+      }
+
+      .nav-links a:nth-child(4),
+      .nav-links a:nth-child(5) {
+        display: none;
+      }
+
+
+      /* ARTICLE */
+
+      .article {
+        width: calc(100% - 36px);
+
+        padding-top: 65px;
+        padding-bottom: 40px;
+      }
+
+      .article-title {
+        font-size: 42px;
+
+        letter-spacing: -1px;
+
+        margin-bottom: 40px;
+      }
+
+      .article-content {
+        font-size: 17px;
+
+        line-height: 1.9;
+      }
+
+      .article-content p {
+        margin-bottom: 30px;
+      }
+
+      .article-content h3 {
+        font-size: 27px;
+
+        margin-top: 55px;
+        margin-bottom: 28px;
+      }
+
+
+      /* SPOTIFY */
+
+      .spotify-section {
+        margin-bottom: 55px;
+      }
+
+      .spotify-player iframe {
+        height: 152px;
+      }
+
+
+      /* COMMENTS */
+
+      .comments-section {
+        width: calc(100% - 36px);
+
+        margin-top: 60px;
+        margin-bottom: 70px;
+
+        padding-top: 50px;
+      }
+
+      .comments-header {
+        margin-bottom: 28px;
+      }
+
+      .comments-title {
+        font-size: 28px;
+      }
+
+      .comment-form {
+        padding: 24px;
+
+        margin-bottom: 40px;
+      }
+
+      .form-row {
+        display: block;
+      }
+
+      .form-group {
+        margin-bottom: 20px;
+      }
+
+      .anonymous-option {
+        height: auto;
+      }
+
+      .comments-list {
+        grid-template-columns: 1fr;
+      }
+
+      .comment-box {
+        min-height: 170px;
+
+        padding: 22px;
+      }
+
+      .comment-message {
+        font-size: 16px;
+      }
+
+    }
+
+
+    @media (max-width: 390px) {
+
+      .article {
+        width: calc(100% - 36px);
+      }
+
+      .article-title {
+        font-size: 39px;
+      }
+
+      .article-content {
+        font-size: 17px;
+      }
+
+    }
+
+
+    /* =====================================================
+       GRAPHICS (timeline + progress chart)
+    ====================================================== */
+
+    .pg-fig { margin: 8px 0 48px; font-family: "DM Sans", sans-serif; color: #292929; }
+    .pg-fig figcaption { margin-top: 14px; font-size: 13px; color: #999999; text-align: center; line-height: 1.5; }
+
+    .pg-years { padding: 26px 0 4px; border-top: 1px solid #eeeeee; border-bottom: 1px solid #eeeeee; padding-bottom: 22px; }
+    .pg-row { display: grid; grid-template-columns: 92px 1fr; gap: 18px; align-items: start; padding: 14px 0; }
+    .pg-num { font-family: "Playfair Display", Georgia, serif; font-size: 44px; line-height: 1; color: #222222; }
+    .pg-num span { display: block; margin-top: 6px; font-family: "DM Sans", sans-serif; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: #999999; }
+    .pg-cells { display: grid; grid-template-columns: repeat(10, 1fr); gap: 5px; }
+    .pg-cells i { display: block; height: 22px; border-radius: 4px; border: 1px solid #e4e1dc; background: #fbfaf8; }
+    .pg-cells i.on { background: #4d8fe0; border-color: #4d8fe0; }
+    .pg-track p { margin: 10px 0 0 !important; font-size: 15px; line-height: 1.55; color: #555555; }
+
+    .pg-chart svg { display: block; width: 100%; height: auto; overflow: visible; }
+    .pg-legend { display: flex; flex-wrap: wrap; gap: 8px 22px; justify-content: center; margin-bottom: 14px; font-size: 14px; color: #555555; }
+    .pg-legend span { display: inline-flex; align-items: center; gap: 8px; }
+    .pg-key { display: inline-block; width: 26px; height: 0; border-top: 3px solid #4d8fe0; border-radius: 2px; }
+    .pg-key--dash { border-top: 2px dashed #b5b0a8; }
+    .pg-axis { stroke: #d9d5cf; stroke-width: 1.5; }
+    .pg-ax { font-size: 13px; fill: #aaaaaa; letter-spacing: .06em; }
+    .pg-ideal { stroke: #b5b0a8; stroke-width: 2; stroke-dasharray: 6 7; }
+    .pg-real { fill: none; stroke: #4d8fe0; stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round; }
+    .pg-dot { fill: #4d8fe0; }
+    .pg-note { font-size: 15px; fill: #555555; font-style: italic; font-family: Georgia, serif; }
+
+    /* draw-in when scrolled into view (only if JS adds .pg-anim) */
+    .pg-anim .pg-real { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 2.2s ease; }
+    .pg-anim .pg-dot, .pg-anim .pg-note { opacity: 0; transition: opacity .5s ease 1.6s; }
+    .pg-anim.pg-in .pg-real { stroke-dashoffset: 0; }
+    .pg-anim.pg-in .pg-dot, .pg-anim.pg-in .pg-note { opacity: 1; }
+    .pg-anim .pg-cells i.on { transform: scaleX(0); transform-origin: left; transition: transform .35s ease calc(var(--i) * 110ms); }
+    .pg-anim.pg-in .pg-cells i.on { transform: none; }
+
+    @media (max-width: 700px) {
+      .pg-row { grid-template-columns: 62px 1fr; gap: 12px; }
+      .pg-num { font-size: 34px; }
+      .pg-num span { font-size: 10px; }
+      .pg-cells { gap: 3px; }
+      .pg-cells i { height: 18px; border-radius: 3px; }
+      .pg-track p { font-size: 14px; }
+      .pg-note { font-size: 19px; }
+      .pg-ax { font-size: 16px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .pg-anim .pg-real, .pg-anim .pg-cells i.on, .pg-anim .pg-dot, .pg-anim .pg-note { transition: none; }
+    }
+
+    /* two photos side by side (stacked on phones) */
+    .pj-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; align-items: start; }
+    .pj-grid .article-image img { aspect-ratio: 4 / 5; object-fit: cover; }
+    .pj-grid .article-image:only-child { grid-column: 1 / -1; }
+    .pj-grid .article-image:only-child img { aspect-ratio: auto; object-fit: contain; }
+    .pj-pair:not(:has(img)) { display: none; }
+    @media (max-width: 560px) { .pj-grid { grid-template-columns: 1fr; } .pj-grid .article-image img { aspect-ratio: auto; object-fit: contain; } }
+  </style>
+
+</head>
+
+
+<body>
+
+
+  <!-- =====================================================
+       HEADER
+  ====================================================== -->
+
+  <header class="site-header">
+
+    <nav class="nav">
+
+      <a
+        href="index.html"
+        class="logo"
+      >
+
+        <img
+          src="images/tatsyafira-logo.png"
+          alt="tatsyafira"
+        >
+
+      </a>
+
+
+      <div class="nav-links">
+
+        <a href="index.html#about">
+          Tentang
+        </a>
+
+        <a
+          href="catatan.html"
+          class="active"
+        >
+          Catatan
+        </a>
+
+        <a href="belajar.html">
+          Belajar
+        </a>
+
+        <a href="index.html#toko">
+          Toko
+        </a>
+
+      </div>
+
+    </nav>
+
+  </header>
+
+
+  <!-- =====================================================
+       ARTICLE
+  ====================================================== -->
+
+  <main>
+
+    <article class="article">
+
+
+      <div class="article-category">
+        Refleksi
+      </div>
+
+
+      <h1 class="article-title">
+        Perempuan yang Duduk di Pojok Ruangan
+      </h1>
+
+
+      <!-- =================================================
+           COVER IMAGE
+      ================================================== -->
+
+      <figure class="cover-figure">
+
+        <div class="cover-image">
+
+          <img
+            src="images/pojok-ruangan-cover.jpg"
+            alt="perempuan yang duduk di pojok ruangan."
+            onerror="var t=['images/pojok-ruangan-cover.JPG','images/pojok-ruangan-cover.jpeg','images/pojok-ruangan-cover.JPEG','images/pojok-ruangan-cover.png','images/pojok-ruangan-cover.PNG','images/pojok-ruangan-cover.webp','images/pojok-ruangan-cover.jpg.jpg'],i=+(this.dataset.i||0);if(i<t.length){this.dataset.i=i+1;this.src=t[i]}else{this.closest('figure').remove()}"
+          >
+
+        </div>
+
+      </figure>
+
+
+      <!-- =================================================
+           SPOTIFY
+      ================================================== -->
+
+      <section class="spotify-section">
+        <div class="spotify-player">
+          <iframe
+            data-testid="embed-iframe"
+            style="border-radius:12px"
+            src="https://open.spotify.com/embed/track/0oS6978exXanyIZJD4cdgV?utm_source=generator&amp;si=f3ef76ef0d744917"
+            width="100%"
+            height="152"
+            frameBorder="0"
+            allowfullscreen=""
+            allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+            loading="lazy"
+          ></iframe>
+        </div>
+      </section>
+
+<!-- =================================================
+           ARTICLE CONTENT
+      ================================================== -->
+
+      <div class="article-content">
+
+        <p class="article-opening">
+          Catatan ini ditulis dalam perjalanan dari Brighton menuju Seaford, Inggris.
+        </p>
+
+        <p>
+          Sebenarnya, aku <em>hopeless romantic</em>.
+        </p>
+
+        <p>
+          Aku suka menonton film romantis, membaca cerita tentang seseorang yang jatuh cinta begitu dalam kepada orang lain, dan sesekali membayangkan bagaimana rasanya berada di posisi perempuan yang dicintai sebesar itu. Aku suka membayangkan hal-hal sederhana: seseorang yang mengingat detail kecil tentang kita, seseorang yang sengaja mencari alasan untuk bertemu, seseorang yang melihat kita di tengah keramaian dan tetap memilih untuk mendekat.
+        </p>
+
+        <p>
+          Tapi ada satu hal yang mungkin terdengar kontradiktif. Aku justru tidak terbiasa menerima kenyataan bahwa ada seseorang yang mungkin benar-benar bisa mencintaiku.
+        </p>
+
+        <p>
+          Aku tidak tahu kapan perasaan ini dimulai. Mungkin sejak aku tumbuh sebagai anak perempuan yang biasa saja. <em>I wasn't growing up pretty.</em> Setidaknya, itu yang kurasakan ketika masih sekolah. Di SMA, aku jauh dari gambaran perempuan cantik yang sering kali menjadi pusat perhatian. Kondisi mentalku juga sedang tidak baik-baik saja karena aku baru saja kehilangan ibuku. Aku tidak terlalu peduli dengan penampilan, tidak punya rutinitas merawat diri, sering stres, <em>breaking-out</em>, dan rasanya semua hal buruk datang bersamaan.
+        </p>
+
+        <p>
+          Aku adalah perempuan yang terbiasa melihat teman-temanku mendapatkan cokelat dari pacarnya saat Valentine's Day. Sementara selama sekolah, aku tidak pernah punya pacar, laki-laki tidak pernah melihatku seperti itu. Aku melihat teman-temanku disukai kakak kelas, mendapatkan surat, atau menjadi bahan pembicaraan laki-laki yang diam-diam menyukai mereka. Sedangkan aku? Rasanya bahkan tidak ada yang benar-benar memperhatikan keberadaanku.
+        </p>
+
+        <p>
+          Dan sejujurnya, lama-lama aku terbiasa dengan itu. Bahkan, aku menyukainya.
+        </p>
+
+        <p>
+          Ada rasa aman dari tidak terlihat. Ada ketenangan ketika mengetahui bahwa apa yang kulakukan tidak banyak diperhatikan orang lain. Aku bisa datang ke suatu tempat, melakukan apa yang ingin kulakukan, bercanda, pulang, tanpa harus memikirkan bagaimana orang lain melihatku. Aku terbiasa dengan orang-orang tidak mengingat namaku, atau pura-pura tidak mengenalku saat di jalan, saat ada anak-anak lain yang jauh lebih keren.
+        </p>
+
+        <p>
+          Aku juga terbiasa dengan laki-laki yang mendekatiku hanya untuk menanyakan PR, tugas sekolah, atau keperluan organisasi dan lomba. <em>I wasn't growing up pretty,</em> jadi mungkin aku tumbuh menjadi anak yang cukup lucu. Aku suka bercanda, mudah membuka percakapan, dan cukup pandai membuat orang tertawa. Aku tahu bagaimana menjadi teman yang menyenangkan. Aku bisa membuat suasana menjadi lebih cair, tetapi aku tidak pernah benar-benar membayangkan bahwa seseorang mungkin menyukaiku lebih dari itu.
+        </p>
+
+        <p>
+          Bagiku, semuanya sederhana. Mereka datang karena ada sesuatu yang perlu ditanyakan, lalu percakapan selesai ketika urusannya selesai. Tidak ada ekspektasi lain. Tidak ada kemungkinan yang perlu kupikirkan. Dan aku sangat nyaman dengan keadaan itu.
+        </p>
+
+        <p>
+          Mungkin karena itulah aku menyukai film-film romantis. Ada sesuatu yang menyenangkan dari menyaksikan perempuan dicintai sedemikian rupa, meskipun aku sendiri tidak pernah benar-benar membayangkan akan mengalami hal yang sama.
+        </p>
+
+        <p>
+          Saat itu aku mengunjungi Seven Sisters di Inggris. Pemandangan tebing putih dan laut yang begitu luas itu mengingatkanku pada <em>Atonement</em>, sebuah film tentang Cecilia dan Robbie, dua orang yang saling mencintai, tetapi harus menghadapi kesalahpahaman, perpisahan, dan keadaan yang mengubah hidup mereka. Ada sesuatu yang menyedihkan sekaligus indah dari kisah itu. Aku berdiri di sana dan membayangkan bagaimana rasanya dicintai sedalam itu. Bagaimana rasanya menjadi seseorang yang begitu berarti dalam kehidupan orang lain, sampai seseorang rela melewati begitu banyak hal karena perasaannya.
+        </p>
+
+        <figure class="article-figure pj-pair">
+          <div class="pj-grid">
+            <div class="article-image"><img src="images/pojok-ruangan-1.JPG" alt="Tebing putih Seven Sisters, Inggris" loading="lazy" onerror="var t=['images/pojok-ruangan-1.jpg','images/pojok-ruangan-1.jpeg','images/pojok-ruangan-1.JPEG','images/pojok-ruangan-1.png','images/pojok-ruangan-1.PNG','images/pojok-ruangan-1.webp','images/pojok-ruangan-1.jpg.jpg'],i=+(this.dataset.i||0);if(i<t.length){this.dataset.i=i+1;this.src=t[i]}else{this.closest('.article-image').remove()}"></div>
+            <div class="article-image"><img src="images/pojok-ruangan-2.JPG" alt="Laut di Seven Sisters, Inggris" loading="lazy" onerror="var t=['images/pojok-ruangan-2.jpg','images/pojok-ruangan-2.jpeg','images/pojok-ruangan-2.JPEG','images/pojok-ruangan-2.png','images/pojok-ruangan-2.PNG','images/pojok-ruangan-2.webp','images/pojok-ruangan-2.jpg.jpg'],i=+(this.dataset.i||0);if(i<t.length){this.dataset.i=i+1;this.src=t[i]}else{this.closest('.article-image').remove()}"></div>
+          </div>
+          <figcaption class="image-caption">Seven Sisters, Inggris.</figcaption>
+        </figure>
+
+        <p>
+          Lucu, ya. Aku bisa begitu menikmati cerita tentang cinta, tetapi ketika membayangkan cinta itu mungkin datang kepadaku, justru ada bagian dari diriku yang tidak tahu harus berbuat apa.
+        </p>
+
+        <p>
+          Seiring berjalannya waktu, banyak hal dalam hidupku berubah. Aku mulai belajar mencintai diriku sendiri. Luka kehilangan yang selama ini kubawa perlahan membaik. Aku mulai memperhatikan kesehatan, merawat diri, dan menjadi jauh lebih baik daripada diriku yang dulu. Aku juga mendapatkan berbagai kesempatan yang mengubah hidupku. Aku pergi ke berbagai negara, mengikuti program beasiswa, belajar, membangun sesuatu, dan membagikan sebagian perjalananku melalui media sosial. Aku mulai mencintai diriku sendiri, mulai mencintai hidupku.
+        </p>
+
+        <p>
+          Entah bagaimana, perlahan aku mulai dikenal.
+        </p>
+
+        <p>
+          Awalnya menyenangkan. Aku bisa membagikan hal-hal yang kupelajari, cerita tentang perjalanan, kesempatan yang kudapatkan, dan mungkin membantu orang lain melihat bahwa ada banyak hal yang bisa mereka usahakan dalam hidup. Tetapi semakin banyak orang mengenalku, semakin asing pula rasanya.
+        </p>
+
+        <p>
+          Aku terbiasa menjadi perempuan yang tidak terlihat di pojok ruangan, yang bisa memperhatikan banyak hal tanpa harus menjadi pusat perhatian. Tiba-tiba, ruang amanku berubah. Ada ribuan orang yang melihatku. Hal-hal yang sebelumnya sangat personal bisa menjadi bahan pembicaraan. Cara berpakaian, cara berdandan, cara membawa diri, bahkan hal-hal kecil yang mungkin tidak pernah kupikirkan sebelumnya bisa dikritisi.
+        </p>
+
+        <p>
+          Aku sadar bahwa eksposur datang bersama tanggung jawab. Aku mengerti bahwa ketika memilih untuk membagikan sebagian kehidupan kepada publik, akan ada konsekuensi yang harus diterima. Namun, satu hal yang paling tidak kusukai adalah bagaimana media sosial perlahan membuatku merasa harus memusatkan diriku pada penampilan. Rasanya tidak boleh ada yang salah. Aku harus selalu terlihat baik, selalu membawa diri dengan benar, dan selalu memenuhi ekspektasi orang-orang yang bahkan tidak benar-benar mengenalku.
+        </p>
+
+        <p>
+          Hal yang dulu tidak pernah kubayangkan justru terjadi. Aku yang dahulu hampir tidak pernah terlihat atau dibicarakan, sekarang mendapati diriku menjadi bahan pembicaraan orang-orang di dunia nyata. Bahkan ada orang-orang yang tidak mengenalku secara personal, tetapi merasa cukup tahu untuk menilai siapa diriku.
+        </p>
+
+        <p>
+          Dan setiap kali mendengar hal seperti itu, ada satu pertanyaan yang muncul di kepalaku: bagaimana mereka bisa berpikir sejauh itu tentangku, sementara mereka bahkan tidak mengenalku? Bagaimana mereka bisa merasa tahu banyak hal tentang seseorang yang hanya mereka lihat melalui layar ponsel?
+        </p>
+
+        <p>
+          Aku yang dulu begitu nyaman karena tidak terlihat, sekarang merasa ruang gerakku semakin terbatas. Seolah-olah setiap orang memiliki ekspektasi yang harus kupenuhi. Padahal, aku tetap manusia biasa. Aku bisa salah bicara, salah mengambil keputusan, salah berpakaian, dan melakukan banyak hal yang tidak sempurna. Aku hanya kebetulan melakukannya di hadapan ribuan orang.
+        </p>
+
+        <p>
+          Berulang kali aku berpikir, "Yasudah, berhenti saja."
+        </p>
+
+        <p>
+          Pikiran itu muncul berkali-kali. Dan sejujurnya, mungkin suatu hari nanti aku memang akan memilih untuk berhenti, ketika sudah menyelesaikan studi, mendapatkan pekerjaan tetap, dan merasa cukup dengan perjalanan ini. Ada bagian dari diriku yang masih merindukan kehidupan sebagai perempuan yang duduk di pojok ruangan, mengamati semua orang, tanpa harus memikirkan bagaimana orang lain melihatku.
+        </p>
+
+        <p>
+          Namun, ternyata ketidakbiasaan untuk dilihat itu tidak hanya memengaruhi caraku menjalani kehidupan di ruang publik. Ada bagian lain yang jauh lebih personal.
+        </p>
+
+        <p>
+          Aku tidak terbiasa menerima kenyataan bahwa ada laki-laki yang mendekat dengan intensi selain menanyakan PR, tugas, atau kebutuhan organisasi. Ketika seseorang mulai menunjukkan ketertarikan, aku justru kesulitan memahami bagaimana harus memposisikan diriku. Aku cenderung menghindar, menjaga jarak, dan tidak ingin berada dalam situasi yang membuatku harus menghadapi sesuatu yang belum pernah benar-benar kukenal.
+        </p>
+
+        <p>
+          Mungkin karena itu aku masih menjadi <em>hopeless romantic</em>. Aku lebih nyaman menikmati cerita cinta dari kejauhan daripada membayangkan diriku sendiri berada di dalamnya.
+        </p>
+
+        <div class="article-quote">
+          <p>
+            <em>Love seems easy in movies and books, but not when you actually have to experience it.</em>
+          </p>
+        </div>
+
+        <p>
+          Bahkan ketika mungkin ada seseorang yang benar-benar mendekatiku dengan niat baik, ada banyak hal yang muncul di pikiranku. Aku masih melihat diriku yang dulu. Perempuan yang tidak terurus, tidak percaya diri, tidak merasa menarik, dan belum menjadi perempuan seperti diriku sekarang.
+        </p>
+
+        <p>
+          Aku terkadang bertanya-tanya, apakah seseorang akan tetap memiliki perasaan yang sama jika ia mengenal seluruh bagian dari diriku? Bukan hanya versi yang sekarang ia lihat, bukan hanya perempuan yang sudah bisa merawat diri, memiliki pencapaian, pergi ke berbagai tempat, dan terlihat percaya diri di media sosial. Tetapi juga perempuan yang dulu, yang bahkan tidak tahu bagaimana cara mencintai dirinya sendiri.
+        </p>
+
+        <p>
+          Bagaimana kalau suatu hari mereka mengetahui semuanya? Bagaimana kalau setelah mengenal diriku lebih jauh, mereka justru berubah pikiran? Bagaimana kalau ketertarikan itu hanya bertahan selama mereka mengenal versi diriku yang sekarang?
+        </p>
+
+        <p>
+          Aku tahu, mungkin pertanyaan-pertanyaan itu tidak sepenuhnya masuk akal. Seseorang tidak seharusnya dinilai hanya dari bagaimana penampilannya dahulu, dan aku pun tidak perlu terus-menerus membuktikan bahwa diriku yang sekarang layak dicintai. Namun, perasaan tidak selalu bekerja berdasarkan apa yang kita tahu secara logis.
+        </p>
+
+        <p>
+          Ada bagian dari diriku yang masih merasa bahwa aku harus menjadi versi terbaik dari diriku terlebih dahulu sebelum seseorang benar-benar bisa mencintaiku. Seolah-olah aku harus memastikan tidak ada lagi bagian yang memalukan, tidak ada lagi kekurangan yang perlu disembunyikan, dan tidak ada lagi masa lalu yang bisa membuat seseorang berubah pikiran.
+        </p>
+
+        <p>
+          Padahal, semakin kupikirkan, mungkin justru di situlah letak persoalannya. Aku sudah belajar begitu banyak hal tentang mencintai diriku sendiri, tetapi belum benar-benar belajar bagaimana membiarkan orang lain melakukan hal yang sama.
+        </p>
+
+        <p>
+          Aku tidak tahu kapan akan benar-benar siap. Aku juga tidak ingin memaksakan diri untuk membuka hati hanya karena merasa sudah waktunya. Tetapi mungkin aku perlu belajar bahwa seseorang yang mengenalku hari ini tidak sedang hanya mengenal penampilanku, pencapaianku, atau apa yang bisa ia lihat dari media sosial. Aku juga punya cerita, masa lalu, ketakutan, dan sisi-sisi yang tidak selalu bisa kutunjukkan kepada semua orang.
+        </p>
+
+        <p>
+          Dan mungkin, seseorang yang benar-benar ingin mengenalku perlu diberi kesempatan untuk mengenal semua itu.
+        </p>
+
+        <p>
+          Aku masih perempuan yang sama, yang dulu suka duduk di pojok ruangan, membuat lelucon, dan diam-diam menikmati film romantis sambil membayangkan bagaimana rasanya dicintai. Hanya saja, sekarang aku sedang belajar menerima kemungkinan bahwa cerita seperti itu mungkin juga bisa terjadi dalam hidupku.
+        </p>
+
+        <div class="article-quote">
+          <p>
+            <em>Love seems easy in books and movies, but not when it comes to you.</em>
+          </p>
+        </div>
+
+        <p>
+          Dan mungkin, setelah sekian lama belajar untuk mencintai diriku sendiri, ada satu hal lagi yang harus kupelajari: bahwa aku tidak harus menjadi sempurna untuk bisa dicintai. Aku juga perlu belajar menerima kasih sayang, tanpa terus-menerus merasa bahwa suatu hari nanti seseorang akan berubah pikiran setelah mengenal diriku lebih jauh.
+        </p>
+
+        <p>
+          Mungkin aku masih <em>hopeless romantic</em>. Tapi kali ini, aku ingin belajar untuk tidak hanya membayangkan bagaimana rasanya dicintai. Aku ingin pelan-pelan belajar membiarkan diriku dicintai juga.
+        </p>
+
+      </div>
+
+    </article>
+
+  </main>
+
+
+  <!-- =====================================================
+       COMMENTS
+  ====================================================== -->
+
+  <section class="comments-section">
+
+    <div class="comments-header">
+
+      <h2 class="comments-title">
+        Pesan dari pembaca
+      </h2>
+
+      <span
+        class="comments-count"
+        id="messageCount"
+      >
+        0 pesan
+      </span>
+
+    </div>
+
+
+    <!-- FORM -->
+
+    <form
+      class="comment-form"
+      id="commentForm"
+    >
+
+      <div class="form-row">
+
+        <div class="form-group">
+
+          <label
+            class="form-label"
+            for="senderName"
+          >
+            From
+          </label>
+
+          <input
+            type="text"
+            id="senderName"
+            maxlength="80"
+            placeholder="Namamu (opsional)"
+          >
+
+        </div>
+
+
+        <label class="anonymous-option">
+
+          <input
+            type="checkbox"
+            id="anonymousCheck"
+          >
+
+          <span>
+            Kirim sebagai anonim
+          </span>
+
+        </label>
+
+      </div>
+
+
+      <div class="message-group">
+
+        <label
+          class="form-label"
+          for="messageText"
+        >
+          Pesan
+        </label>
+
+        <textarea
+          id="messageText"
+          maxlength="2000"
+          placeholder="Tulis sesuatu yang ingin kamu sampaikan..."
+          required
+        ></textarea>
+
+      </div>
+
+
+      <button
+        type="submit"
+        class="submit-button"
+        id="sendMessage"
+      >
+        Kirim pesan
+      </button>
+
+
+      <div
+        class="form-status"
+        id="formStatus"
+      ></div>
+
+    </form>
+
+
+    <!-- COMMENTS -->
+
+    <div
+      class="comments-list"
+      id="messagesContainer"
+    >
+
+      <div class="comments-loading">
+        Memuat komentar...
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- =====================================================
+       FOOTER
+  ====================================================== -->
+
+  <footer class="site-footer">
+    © tatsyafira
+  </footer>
+
+
+  <!-- =====================================================
+       SUPABASE
+  ====================================================== -->
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2"></script>
+
+
+  <script>
+
+    /* =======================================================
+       SUPABASE CONNECTION
+    ======================================================= */
+
+    const SUPABASE_URL =
+      "https://gtaljywggqalmfqizjhj.supabase.co";
+
+    const SUPABASE_KEY =
+      "sb_publishable_Lvgk-7rPMaxhO7TAOdGp6Q_MWACHYtR";
+
+    const supabaseClient =
+      window.supabase.createClient(
+        SUPABASE_URL,
+        SUPABASE_KEY
+      );
+
+
+    /* =======================================================
+       ARTICLE IDENTIFIER
+    ======================================================= */
+
+    const ARTICLE_SLUG =
+      "perempuan-di-pojok-ruangan";
+
+
+    /* =======================================================
+       ELEMENTS
+    ======================================================= */
+
+    const commentForm =
+      document.getElementById("commentForm");
+
+    const senderName =
+      document.getElementById("senderName");
+
+    const messageText =
+      document.getElementById("messageText");
+
+    const anonymousCheck =
+      document.getElementById("anonymousCheck");
+
+    const sendMessage =
+      document.getElementById("sendMessage");
+
+    const formStatus =
+      document.getElementById("formStatus");
+
+    const messagesContainer =
+      document.getElementById("messagesContainer");
+
+    const messageCount =
+      document.getElementById("messageCount");
+
+
+    /* =======================================================
+       ESCAPE HTML
+    ======================================================= */
+
+    function escapeHTML(text) {
+
+      const div =
+        document.createElement("div");
+
+      div.textContent =
+        text ?? "";
+
+      return div.innerHTML;
+    }
+
+
+    /* =======================================================
+       FORMAT DATE
+    ======================================================= */
+
+    function formatDate(dateString) {
+
+      if (!dateString) {
+        return "";
+      }
+
+      const date =
+        new Date(dateString);
+
+      return date.toLocaleDateString(
+        "id-ID",
+        {
+          day: "numeric",
+          month: "short",
+          year: "numeric"
+        }
+      );
+    }
+
+
+    /* =======================================================
+       LOAD COMMENTS
+    ======================================================= */
+
+    async function loadComments() {
+
+      messagesContainer.innerHTML = `
+        <div class="comments-loading">
+          Memuat komentar...
+        </div>
+      `;
+
+      const {
+        data,
+        error
+      } = await supabaseClient
+        .from("comments")
+        .select("*")
+        .eq("article", ARTICLE_SLUG)
+        .order(
+          "created_at",
+          {
+            ascending: false
+          }
+        );
+
+
+      if (error) {
+
+        console.error(
+          "Error loading comments:",
+          error
+        );
+
+        messagesContainer.innerHTML = `
+          <div class="comments-empty">
+            Komentar belum dapat dimuat.
+          </div>
+        `;
+
+        messageCount.textContent =
+          "0 pesan";
+
+        return;
+      }
+
+
+      const comments =
+        data || [];
+
+
+      messageCount.textContent =
+        `${comments.length} ${
+          comments.length === 1
+            ? "pesan"
+            : "pesan"
+        }`;
+
+
+      if (!comments.length) {
+
+        messagesContainer.innerHTML = `
+          <div class="comments-empty">
+            Belum ada pesan. Jadilah yang pertama menulis :)
+          </div>
+        `;
+
+        return;
+      }
+
+
+      messagesContainer.innerHTML =
+        comments
+          .map(comment => {
+
+            const isAnonymous =
+              comment.is_anonymous;
+
+            const author =
+              isAnonymous
+                ? "Anonim"
+                : (
+                    comment.name ||
+                    "Pembaca"
+                  );
+
+            const message =
+              escapeHTML(
+                comment.message || ""
+              );
+
+            const date =
+              formatDate(
+                comment.created_at
+              );
+
+
+            return `
+
+              <article class="comment-box">
+
+                <div class="comment-message">
+                  ${message}
+                </div>
+
+                <div class="comment-footer">
+
+                  <span class="comment-author">
+                    ${escapeHTML(author)}
+                  </span>
+
+                  <span class="comment-date">
+                    ${date}
+                  </span>
+
+                </div>
+
+              </article>
+
+            `;
+
+          })
+          .join("");
+
+    }
+
+
+    /* =======================================================
+       SUBMIT COMMENT
+    ======================================================= */
+
+    commentForm.addEventListener(
+      "submit",
+      async function(event) {
+
+        event.preventDefault();
+
+
+        const message =
+          messageText.value.trim();
+
+        const name =
+          senderName.value.trim();
+
+        const isAnonymous =
+          anonymousCheck.checked;
+
+
+        if (!message) {
+
+          formStatus.textContent =
+            "Tulis pesan terlebih dahulu.";
+
+          return;
+        }
+
+
+        sendMessage.disabled = true;
+
+        formStatus.textContent =
+          "Mengirim pesan...";
+
+
+        const {
+          error
+        } = await supabaseClient
+          .from("comments")
+          .insert([
+            {
+              article: ARTICLE_SLUG,
+              name:
+                isAnonymous
+                  ? null
+                  : (
+                      name ||
+                      "Pembaca"
+                    ),
+              message: message,
+              is_anonymous:
+                isAnonymous
+            }
+          ]);
+
+
+        if (error) {
+
+          console.error(
+            "Error submitting comment:",
+            error
+          );
+
+          formStatus.textContent =
+            "Pesan belum berhasil dikirim. Coba lagi.";
+
+          sendMessage.disabled = false;
+
+          return;
+        }
+
+
+        messageText.value = "";
+        senderName.value = "";
+        anonymousCheck.checked = false;
+
+        formStatus.textContent =
+          "Pesan berhasil dikirim. Terima kasih :)";
+
+
+        sendMessage.disabled = false;
+
+
+        await loadComments();
+
+      }
+    );
+
+
+    /* =======================================================
+       INITIAL LOAD
+    ======================================================= */
+
+    loadComments();
+
+  </script>
+
+
+<script>
+  (function () {
+    var figs = document.querySelectorAll(".pg-fig");
+    if (!("IntersectionObserver" in window)) return;
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add("pg-in"); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.35 });
+    figs.forEach(function (f) { f.classList.add("pg-anim"); io.observe(f); });
+  })();
+</script>
+</body>
+
+</html>
