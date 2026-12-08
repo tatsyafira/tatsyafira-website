@@ -29,6 +29,20 @@
         /^tatsyafira_conditionals_mastery_v1$/,
         /^tatsyafira_12_tenses_mastery_v2$/,
         /^tatsyafira_sva_mastery_v3$/,
+        /^tatsyafira_passive_mastery_v1$/,
+        /^tatsyafira_verbforms_mastery_v1$/,
+        /^tatsyafira_dictation_(v1|scores_v1)$/,
+        /^tatsyafira_inversion_mastery_v1$/,
+        /^tatsyafira_modals_mastery_v1$/,
+        /^tatsyafira_participles_mastery_v1$/,
+        /^tatsyafira_comparison_mastery_v1$/,
+        /^tatsyafira_nounclause_mastery_v1$/,
+        /^tatsyafira_relative_mastery_v1$/,
+        /^tatsyafira_conjunctions_mastery_v1$/,
+        /^tatsyafira_gerund_mastery_v1$/,
+        /^tatsyafira_quantifiers_mastery_v1$/,
+        /^tatsyafira_articles_mastery_v1$/,
+        /^tatsyafira_wordforms_mastery_v1$/,
         /^tatsyafiraLearnedVocabulary$/,
         /^tatsyafira_level_v1$/,
         /^tatsyafira_petamimpi_v1$/,
@@ -78,7 +92,21 @@
     var LESSON_KEYS = {
         tatsyafira_conditionals_mastery_v1: "learn-conditional",
         tatsyafira_12_tenses_mastery_v2: "learn-12-tenses",
-        tatsyafira_sva_mastery_v3: "learn-subject-verb"
+        tatsyafira_sva_mastery_v3: "learn-subject-verb",
+        tatsyafira_passive_mastery_v1: "learn-active-passive",
+        tatsyafira_wordforms_mastery_v1: "learn-parts-of-speech",
+        tatsyafira_articles_mastery_v1: "learn-articles",
+        tatsyafira_quantifiers_mastery_v1: "learn-countable-quantifiers",
+        tatsyafira_gerund_mastery_v1: "learn-gerund-infinitive",
+        tatsyafira_conjunctions_mastery_v1: "learn-conjunctions-parallel",
+        tatsyafira_relative_mastery_v1: "learn-relative-clauses",
+        tatsyafira_nounclause_mastery_v1: "learn-noun-clauses",
+        tatsyafira_comparison_mastery_v1: "learn-comparison",
+        tatsyafira_participles_mastery_v1: "learn-participles",
+        tatsyafira_modals_mastery_v1: "learn-modals",
+        tatsyafira_inversion_mastery_v1: "learn-inversion",
+        tatsyafira_verbforms_mastery_v1: "learn-v1-v2-v3",
+        tatsyafira_dictation_v1: "listening-dikte"
     };
     function countDone(v) { return Array.isArray(v) ? v.filter(Boolean).length : typeof v === "number" ? v : +v || 0; }
     function diff(k, oldRaw, newRaw) {

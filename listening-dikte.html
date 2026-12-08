@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Latihan Listening Dikte Gratis — Tatsyafira</title>
+    <meta name="description" content="Latihan listening gratis untuk pemula: dengarkan kalimat bahasa Inggris, ketik apa yang kamu dengar, lalu lihat koreksinya kata per kata.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        :root {
+            --dk-ivory: #fffdfa; --dk-white: #fff; --dk-ink: #171717; --dk-muted: #6f6b65; --dk-line: #e5e1db;
+            --dk-blue: #73a9ea; --dk-blue-dark: #4d8fe0; --dk-blue-pale: #eef6ff; --dk-blue-soft: #dcecff;
+            --dk-yellow: #f7e8ad; --dk-pink: #f4dce6; --dk-green: #e2eee5;
+            --dk-good: #2f8a59; --dk-bad: #c4475f; --dk-mid: #b7801c;
+        }
+        .dk-page { background: var(--dk-ivory); color: var(--dk-ink); font-family: "DM Sans", sans-serif; overflow-x: hidden; }
+        .dk-page *, .dk-page *::before, .dk-page *::after { box-sizing: border-box; }
+        .dk-wrap {
+            min-height: 100vh; padding: 120px 24px 90px;
+            background:
+                radial-gradient(ellipse at 15% 12%, rgba(220,236,255,.9), transparent 35%),
+                radial-gradient(ellipse at 90% 30%, rgba(244,220,230,.55), transparent 30%),
+                radial-gradient(ellipse at 50% 95%, rgba(247,232,173,.35), transparent 32%),
+                var(--dk-ivory);
+        }
+        .dk-inner { max-width: 820px; margin: 0 auto; }
+        .dk-back { display: flex; width: max-content; gap: 8px; margin-bottom: 22px; color: var(--dk-muted); font-size: 13px; font-weight: 600; text-decoration: none; }
+        .dk-back:hover { color: var(--dk-blue-dark); }
+        .dk-eyebrow { display: inline-flex; align-items: center; gap: 10px; margin: 0 0 14px; color: var(--dk-muted); font-size: 11px; font-weight: 700; letter-spacing: .22em; }
+        .dk-eyebrow::before { content: ""; width: 34px; height: 1px; background: var(--dk-blue-dark); }
+        .dk-title { margin: 0 0 14px; font-family: "Playfair Display", serif; font-weight: 500; font-size: clamp(2.6rem, 8vw, 4.6rem); line-height: .98; letter-spacing: -.02em; }
+        .dk-title em { color: var(--dk-blue-dark); }
+        .dk-lead { max-width: 620px; margin: 0 0 26px; color: var(--dk-muted); font-size: 1.05rem; line-height: 1.7; }
+        .dk-steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 0 0 34px; padding: 0; list-style: none; }
+        .dk-steps li { padding: 14px 16px; border: 2px solid var(--dk-ink); border-radius: 16px; background: var(--dk-white); font-size: .92rem; line-height: 1.45; box-shadow: 3px 3px 0 var(--dk-ink); }
+        .dk-steps b { display: block; margin-bottom: 4px; font-family: "Playfair Display", serif; font-size: 1.25rem; font-weight: 600; }
+
+        .dk-levels { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 22px; }
+        .dk-level { position: relative; padding: 12px 12px 13px; border: 2px solid var(--dk-ink); border-radius: 16px; background: var(--dk-white); color: var(--dk-ink); font: inherit; text-align: left; cursor: pointer; }
+        .dk-level span { display: block; font-size: .7rem; font-weight: 700; letter-spacing: .14em; color: var(--dk-muted); }
+        .dk-level strong { display: block; margin-top: 3px; font-size: .98rem; }
+        .dk-level small { display: block; margin-top: 4px; color: var(--dk-muted); font-size: .78rem; }
+        .dk-level.on { background: var(--dk-yellow); box-shadow: 4px 4px 0 var(--dk-ink); }
+        .dk-level.done::after { content: "✓"; position: absolute; top: 8px; right: 10px; width: 22px; height: 22px; border-radius: 50%; background: var(--dk-good); color: #fff; font-size: .75rem; line-height: 22px; text-align: center; font-weight: 700; }
+
+        .dk-card { padding: 30px; border: 2.5px solid var(--dk-ink); border-radius: 26px; background: var(--dk-white); box-shadow: 7px 7px 0 var(--dk-ink); }
+        .dk-card-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 18px; }
+        .dk-count { font-size: .78rem; font-weight: 700; letter-spacing: .16em; color: var(--dk-muted); }
+        .dk-dots { display: flex; flex-wrap: wrap; gap: 5px; }
+        .dk-dot { width: 12px; height: 12px; border: 1.5px solid var(--dk-ink); border-radius: 50%; background: #fff; padding: 0; cursor: pointer; }
+        .dk-dot.cur { background: var(--dk-blue-dark); }
+        .dk-dot.ok { background: var(--dk-good); border-color: var(--dk-good); }
+        .dk-dot.try { background: var(--dk-yellow); }
+
+        .dk-play-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 18px; }
+        .dk-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 20px; border: 2px solid var(--dk-ink); border-radius: 999px; background: #fff; color: var(--dk-ink); font: 700 .95rem "DM Sans", sans-serif; cursor: pointer; transition: transform .12s, box-shadow .12s; }
+        .dk-btn:hover { transform: translate(-1px, -1px); box-shadow: 3px 3px 0 var(--dk-ink); }
+        .dk-btn.big { min-height: 58px; padding: 0 26px; background: var(--dk-blue-dark); color: #fff; font-size: 1.05rem; }
+        .dk-btn.dark { background: var(--dk-ink); color: #fff; }
+        .dk-btn.soft { background: var(--dk-yellow); }
+        .dk-btn[disabled] { opacity: .45; cursor: default; transform: none; box-shadow: none; }
+        .dk-plays { color: var(--dk-muted); font-size: .85rem; }
+        .dk-voice { display: flex; align-items: center; gap: 8px; margin-left: auto; font-size: .82rem; color: var(--dk-muted); }
+        .dk-voice select { max-width: 190px; padding: 8px 10px; border: 1.5px solid var(--dk-line); border-radius: 10px; background: #fff; font: inherit; color: var(--dk-ink); }
+
+        .dk-label { display: block; margin-bottom: 8px; font-weight: 700; font-size: .9rem; }
+        .dk-input { width: 100%; min-height: 96px; padding: 16px 18px; border: 2px solid var(--dk-ink); border-radius: 16px; background: var(--dk-ivory); font: 500 1.08rem/1.5 "DM Sans", sans-serif; color: var(--dk-ink); resize: vertical; }
+        .dk-input:focus { outline: 3px solid var(--dk-blue-soft); outline-offset: 1px; }
+        .dk-hint { margin: 10px 0 0; color: var(--dk-muted); font-size: .85rem; min-height: 1.2em; letter-spacing: .02em; }
+        .dk-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+
+        .dk-result { display: none; margin-top: 22px; padding: 20px; border-radius: 18px; background: var(--dk-blue-pale); border: 1.5px solid var(--dk-blue-soft); }
+        .dk-result.show { display: block; }
+        .dk-score { display: flex; align-items: baseline; gap: 10px; margin-bottom: 10px; }
+        .dk-score strong { font-family: "Playfair Display", serif; font-size: 2.2rem; font-weight: 600; }
+        .dk-score span { font-weight: 700; }
+        .dk-diff { margin: 0 0 14px; font-size: 1.08rem; line-height: 2.1; }
+        .dk-w { display: inline-block; margin: 0 2px; padding: 0 6px; border-radius: 7px; line-height: 1.6; }
+        .dk-w.ok { background: var(--dk-green); color: #1d5e3b; }
+        .dk-w.bad { background: #fbe3e8; color: var(--dk-bad); text-decoration: line-through; }
+        .dk-w.fix { background: var(--dk-green); color: #1d5e3b; font-weight: 700; }
+        .dk-w.miss { border: 1.5px dashed var(--dk-bad); color: var(--dk-bad); font-weight: 700; }
+        .dk-w.extra { background: #fbe3e8; color: var(--dk-bad); text-decoration: line-through; opacity: .8; }
+        .dk-legend { display: flex; flex-wrap: wrap; gap: 8px 14px; margin: 0 0 14px; font-size: .78rem; color: var(--dk-muted); }
+        .dk-legend .dk-w { font-size: .78rem; line-height: 1.5; }
+        .dk-answer { margin: 0; padding: 12px 14px; border-radius: 12px; background: #fff; font-size: 1.02rem; }
+        .dk-answer small { display: block; margin-bottom: 4px; color: var(--dk-muted); font-size: .72rem; font-weight: 700; letter-spacing: .14em; }
+        .dk-tip { margin: 12px 0 0; color: var(--dk-muted); font-size: .9rem; line-height: 1.6; }
+
+        .dk-summary { display: none; margin-top: 22px; padding: 22px; border: 2px solid var(--dk-ink); border-radius: 18px; background: var(--dk-yellow); }
+        .dk-summary.show { display: block; }
+        .dk-summary h3 { margin: 0 0 6px; font-family: "Playfair Display", serif; font-size: 1.6rem; font-weight: 600; }
+        .dk-summary p { margin: 0 0 14px; line-height: 1.6; }
+
+        .dk-warn { display: none; margin-bottom: 18px; padding: 14px 16px; border-radius: 14px; background: #fbe3e8; color: #7d2537; font-size: .92rem; line-height: 1.55; }
+        .dk-warn.show { display: block; }
+
+        .dk-more { margin-top: 40px; padding: 26px; border-radius: 22px; background: rgba(255,255,255,.8); border: 1px solid var(--dk-line); }
+        .dk-more h2 { margin: 0 0 8px; font-family: "Playfair Display", serif; font-weight: 500; font-size: 1.7rem; }
+        .dk-more p { margin: 0 0 14px; color: var(--dk-muted); line-height: 1.6; }
+        .dk-more-links { display: flex; flex-wrap: wrap; gap: 10px; }
+        .dk-more-links a { text-decoration: none; }
+
+        @media (max-width: 680px) {
+            .dk-wrap { padding: 104px 16px 70px; }
+            .dk-steps { grid-template-columns: 1fr; }
+            .dk-levels { grid-template-columns: 1fr 1fr; }
+            .dk-card { padding: 20px 16px; border-radius: 22px; box-shadow: 5px 5px 0 var(--dk-ink); }
+            .dk-voice { margin-left: 0; width: 100%; }
+            .dk-voice select { flex: 1; max-width: none; }
+            .dk-btn.big { flex: 1 1 100%; }
+            .dk-actions .dk-btn { flex: 1 1 auto; }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="site-header site-header-overlay">
+    <div class="header-inner">
+        <a href="index.html" class="site-logo"><img src="images/tatsyafira-logo.png" alt="Tatsyafira"></a>
+        <nav class="site-nav" aria-label="Main navigation">
+            <a href="catatan.html">Catatan</a>
+            <a href="belajar.html" class="active">Belajar</a>
+            <a href="index.html#toko">Toko</a>
+        </nav>
+    </div>
+</header>
+
+<main class="dk-page">
+<div class="dk-wrap">
+<div class="dk-inner">
+
+    <a class="dk-back" href="belajar.html">← Belajar</a>
+    <p class="dk-eyebrow">GRATIS · LISTENING UNTUK PEMULA</p>
+    <h1 class="dk-title">Dengar, ketik,<br><em>cek.</em></h1>
+    <p class="dk-lead">
+        Latihan dikte: kamu mendengar satu kalimat bahasa Inggris, lalu mengetik
+        persis apa yang kamu dengar. Setelah itu kamu langsung lihat kata mana
+        yang sudah benar, mana yang salah, dan mana yang terlewat.
+    </p>
+
+    <ol class="dk-steps">
+        <li><b>1. Dengar</b>Tekan tombol putar. Boleh diulang, dan ada versi pelan.</li>
+        <li><b>2. Ketik</b>Tulis kalimatnya. Huruf besar dan tanda baca tidak dinilai.</li>
+        <li><b>3. Cek</b>Lihat koreksinya kata per kata, lalu lanjut ke kalimat berikutnya.</li>
+    </ol>
+
+    <div class="dk-warn" id="dkWarn" role="alert"></div>
+
+    <div class="dk-levels" id="dkLevels" role="tablist" aria-label="Pilih level"></div>
+
+    <section class="dk-card" aria-live="polite">
+        <div class="dk-card-top">
+            <span class="dk-count" id="dkCount">KALIMAT 1 / 10</span>
+            <div class="dk-dots" id="dkDots"></div>
+        </div>
+
+        <div class="dk-play-row">
+            <button type="button" class="dk-btn big" id="dkPlay">▶ Putar kalimat</button>
+            <button type="button" class="dk-btn" id="dkSlow">🐢 Pelan</button>
+            <span class="dk-plays" id="dkPlays">Belum diputar</span>
+            <label class="dk-voice">Suara
+                <select id="dkVoice" aria-label="Pilih suara"></select>
+            </label>
+        </div>
+
+        <label class="dk-label" for="dkInput">Ketik kalimat yang kamu dengar</label>
+        <textarea class="dk-input" id="dkInput" rows="2" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="Type what you hear…"></textarea>
+        <p class="dk-hint" id="dkHint"></p>
+
+        <div class="dk-actions">
+            <button type="button" class="dk-btn dark" id="dkCheck">Cek jawaban →</button>
+            <button type="button" class="dk-btn" id="dkHintBtn">💡 Petunjuk</button>
+            <button type="button" class="dk-btn soft" id="dkNext">Berikutnya →</button>
+        </div>
+
+        <div class="dk-result" id="dkResult">
+            <div class="dk-score"><strong id="dkScore">0%</strong><span id="dkVerdict"></span></div>
+            <div class="dk-legend">
+                <span><i class="dk-w ok">benar</i></span>
+                <span><i class="dk-w bad">salah</i> <i class="dk-w fix">seharusnya</i></span>
+                <span><i class="dk-w miss">terlewat</i></span>
+                <span><i class="dk-w extra">kelebihan</i></span>
+            </div>
+            <p class="dk-diff" id="dkDiff"></p>
+            <p class="dk-answer"><small>KALIMAT YANG BENAR</small><span id="dkAnswer"></span></p>
+            <p class="dk-tip" id="dkTip"></p>
+        </div>
+
+        <div class="dk-summary" id="dkSummary">
+            <h3 id="dkSumTitle">Level selesai!</h3>
+            <p id="dkSumText"></p>
+            <div class="dk-actions">
+                <button type="button" class="dk-btn dark" id="dkNextLevel">Lanjut ke level berikutnya →</button>
+                <button type="button" class="dk-btn" id="dkRetry">Ulangi level ini ↻</button>
+            </div>
+        </div>
+    </section>
+
+    <section class="dk-more">
+        <h2>Mau lanjut ke listening yang lebih menantang?</h2>
+        <p>Kalau dikte ini sudah terasa mudah, coba latihan listening ala TOEFL dan IELTS, atau perkuat grammar dulu supaya lebih cepat menangkap kalimat.</p>
+        <div class="dk-more-links">
+            <a class="dk-btn" href="belajar.html">Lihat semua materi</a>
+            <a class="dk-btn" href="tes-level.html">Tes level gratis</a>
+        </div>
+    </section>
+
+</div>
+</div>
+</main>
+
+<script>
+(function () {
+    var LEVELS = [
+        { name: "Level 1", title: "Kalimat pendek", sub: "3–6 kata", s: [
+            "I like green tea.",
+            "She is my sister.",
+            "We live in a small house.",
+            "The cat is on the bed.",
+            "He drinks coffee every morning.",
+            "They play football after school.",
+            "My bag is very heavy.",
+            "Please open the window.",
+            "It is cold today.",
+            "I have two brothers."
+        ]},
+        { name: "Level 2", title: "Kegiatan sehari-hari", sub: "6–8 kata", s: [
+            "I wake up at seven every day.",
+            "She went to the market yesterday.",
+            "We are watching a movie now.",
+            "My father works in a hospital.",
+            "Can you help me with my homework?",
+            "The bus was late this morning.",
+            "I did not sleep well last night.",
+            "He usually walks to his office.",
+            "Where do you want to eat?",
+            "They visited their grandmother on Sunday."
+        ]},
+        { name: "Level 3", title: "Kampus & perjalanan", sub: "8–10 kata", s: [
+            "I need to buy a ticket to Bandung.",
+            "The library closes at nine in the evening.",
+            "Could you speak a little more slowly, please?",
+            "Our teacher gave us a lot of homework.",
+            "I have been learning English for two years.",
+            "The weather was beautiful, so we went to the beach.",
+            "Please turn off your phone during the exam.",
+            "She is going to study abroad next year.",
+            "How long does it take to get to the airport?",
+            "I forgot my umbrella, and it started to rain."
+        ]},
+        { name: "Level 4", title: "Kalimat lebih panjang", sub: "9–12 kata", s: [
+            "If you practise every day, your listening will improve.",
+            "The flight was delayed because of the bad weather.",
+            "I would like to apply for a scholarship in Germany.",
+            "He has already finished his assignment, but I haven't.",
+            "Remember to bring your passport and your student card.",
+            "The museum we visited last week was really interesting.",
+            "Many students feel nervous before an important test.",
+            "We should leave early to avoid the traffic.",
+            "She told me that the meeting had been cancelled.",
+            "Learning a new language takes time and patience."
+        ]}
+    ];
+    var PASS = 80;
+    var DONE_KEY = "tatsyafira_dictation_v1";
+    var SCORE_KEY = "tatsyafira_dictation_scores_v1";
+
+    function load(k, d) { try { var v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } }
+    function save(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+
+    var scores = load(SCORE_KEY, {});
+    if (!scores || typeof scores !== "object") scores = {};
+    var level = 0, idx = 0, plays = 0, checked = false;
+
+    var $ = function (id) { return document.getElementById(id); };
+    var elLevels = $("dkLevels"), elDots = $("dkDots"), elCount = $("dkCount"), elInput = $("dkInput"),
+        elPlays = $("dkPlays"), elHint = $("dkHint"), elResult = $("dkResult"), elSummary = $("dkSummary"),
+        elVoice = $("dkVoice"), elWarn = $("dkWarn");
+
+    /* ---------- normalising for comparison ---------- */
+    var NUM = { "0": "zero", "1": "one", "2": "two", "3": "three", "4": "four", "5": "five", "6": "six", "7": "seven", "8": "eight", "9": "nine", "10": "ten", "11": "eleven", "12": "twelve" };
+    var CONTR = {
+        "i'm": "i am", "you're": "you are", "we're": "we are", "they're": "they are", "he's": "he is", "she's": "she is", "it's": "it is",
+        "i've": "i have", "you've": "you have", "we've": "we have", "they've": "they have", "i'll": "i will", "you'll": "you will",
+        "we'll": "we will", "they'll": "they will", "he'll": "he will", "she'll": "she will", "i'd": "i would",
+        "don't": "do not", "doesn't": "does not", "didn't": "did not", "isn't": "is not", "aren't": "are not", "wasn't": "was not",
+        "weren't": "were not", "haven't": "have not", "hasn't": "has not", "hadn't": "had not", "can't": "can not", "cannot": "can not",
+        "couldn't": "could not", "won't": "will not", "wouldn't": "would not", "shouldn't": "should not", "let's": "let us"
+    };
+    var SPELL = { "practice": "practise", "canceled": "cancelled", "color": "colour", "favorite": "favourite", "traveling": "travelling" };
+    function words(s) {
+        s = String(s).toLowerCase().replace(/[’‘`]/g, "'").replace(/[^a-z0-9' ]+/g, " ");
+        var out = [];
+        s.split(/\s+/).forEach(function (w) {
+            w = w.replace(/^'+|'+$/g, "");
+            if (!w) return;
+            if (CONTR[w]) { out.push.apply(out, CONTR[w].split(" ")); return; }
+            if (NUM[w]) w = NUM[w];
+            if (SPELL[w]) w = SPELL[w];
+            out.push(w);
+        });
+        return out;
+    }
+    // word-level alignment (LCS), then pair neighbouring missing/extra words as substitutions
+    function align(target, typed) {
+        var n = target.length, m = typed.length, i, j, L = [];
+        for (i = 0; i <= n; i++) { L.push(new Array(m + 1).fill(0)); }
+        for (i = n - 1; i >= 0; i--) for (j = m - 1; j >= 0; j--)
+            L[i][j] = target[i] === typed[j] ? L[i + 1][j + 1] + 1 : Math.max(L[i + 1][j], L[i][j + 1]);
+        var ops = []; i = 0; j = 0;
+        while (i < n || j < m) {
+            if (i < n && j < m && target[i] === typed[j]) { ops.push({ t: "ok", w: target[i] }); i++; j++; }
+            else if (j < m && (i >= n || L[i][j + 1] >= L[i + 1][j])) { ops.push({ t: "extra", w: typed[j] }); j++; }
+            else { ops.push({ t: "miss", w: target[i] }); i++; }
+        }
+        // merge runs of extra + miss into substitutions
+        var res = [], k = 0;
+        while (k < ops.length) {
+            if (ops[k].t === "ok") { res.push(ops[k]); k++; continue; }
+            var ex = [], ms = [];
+            while (k < ops.length && ops[k].t !== "ok") { (ops[k].t === "extra" ? ex : ms).push(ops[k].w); k++; }
+            var p = Math.min(ex.length, ms.length), q;
+            for (q = 0; q < p; q++) res.push({ t: "sub", w: ms[q], typed: ex[q] });
+            for (q = p; q < ms.length; q++) res.push({ t: "miss", w: ms[q] });
+            for (q = p; q < ex.length; q++) res.push({ t: "extra", w: ex[q] });
+        }
+        return res;
+    }
+    function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+
+    /* ---------- speech ---------- */
+    var synth = window.speechSynthesis, voices = [], VOICE_KEY = "tatsyafira_dictation_voice";
+    function listVoices() {
+        if (!synth) return;
+        var all = synth.getVoices() || [];
+        voices = all.filter(function (v) { return /^en[-_]/i.test(v.lang) || v.lang === "en"; });
+        voices.sort(function (a, b) {
+            function rank(v) { return (/en[-_](US|GB)/i.test(v.lang) ? 0 : 1) + (v.localService ? 0 : .5); }
+            return rank(a) - rank(b);
+        });
+        var saved = null; try { saved = localStorage.getItem(VOICE_KEY); } catch (e) {}
+        elVoice.innerHTML = voices.length ? voices.map(function (v, i) {
+            var tag = /GB/i.test(v.lang) ? "🇬🇧" : /US/i.test(v.lang) ? "🇺🇸" : /AU/i.test(v.lang) ? "🇦🇺" : "🌐";
+            return '<option value="' + i + '"' + (saved && saved === v.name ? " selected" : "") + ">" + tag + " " + esc(v.name.replace(/\s*\(.*\)$/, "")) + "</option>";
+        }).join("") : '<option value="">Suara bawaan</option>';
+    }
+    if (!synth || typeof SpeechSynthesisUtterance === "undefined") {
+        elWarn.textContent = "Browser ini belum bisa memutar suara. Coba buka halaman ini di Google Chrome, Safari, atau Microsoft Edge versi terbaru.";
+        elWarn.classList.add("show");
+    } else {
+        listVoices();
+        if (synth.onvoiceschanged !== undefined) synth.onvoiceschanged = listVoices;
+        setTimeout(function () {
+            if (!voices.length) { listVoices(); }
+            if (!voices.length && synth.getVoices().length) {
+                elWarn.textContent = "Perangkat ini tidak punya suara bahasa Inggris, jadi pengucapannya mungkin kurang tepat. Kamu bisa menambahkan suara English di pengaturan bahasa HP/laptop.";
+                elWarn.classList.add("show");
+            }
+        }, 1500);
+    }
+    elVoice.addEventListener("change", function () {
+        var v = voices[+elVoice.value]; if (v) { try { localStorage.setItem(VOICE_KEY, v.name); } catch (e) {} }
+    });
+    function speak(rate) {
+        if (!synth) return;
+        synth.cancel();
+        var u = new SpeechSynthesisUtterance(LEVELS[level].s[idx]);
+        var v = voices[+elVoice.value];
+        if (v) { u.voice = v; u.lang = v.lang; } else { u.lang = "en-US"; }
+        u.rate = rate; u.pitch = 1;
+        synth.speak(u);
+        plays++;
+        elPlays.textContent = "Diputar " + plays + "×";
+    }
+
+    /* ---------- state & rendering ---------- */
+    function sKey(l, i) { return l + "-" + i; }
+    function levelDone(l) {
+        return LEVELS[l].s.every(function (_, i) { return (scores[sKey(l, i)] || 0) >= PASS; });
+    }
+    function saveDone() {
+        save(SCORE_KEY, scores);
+        save(DONE_KEY, LEVELS.map(function (_, l) { return levelDone(l); }));
+    }
+    function renderLevels() {
+        elLevels.innerHTML = LEVELS.map(function (L, l) {
+            return '<button type="button" role="tab" class="dk-level' + (l === level ? " on" : "") + (levelDone(l) ? " done" : "") +
+                '" data-l="' + l + '" aria-selected="' + (l === level) + '"><span>' + L.name.toUpperCase() + "</span><strong>" + L.title + "</strong><small>" + L.sub + "</small></button>";
+        }).join("");
+    }
+    function renderDots() {
+        elDots.innerHTML = LEVELS[level].s.map(function (_, i) {
+            var sc = scores[sKey(level, i)];
+            var c = i === idx ? "cur" : sc >= PASS ? "ok" : sc != null ? "try" : "";
+            return '<button type="button" class="dk-dot ' + c + '" data-i="' + i + '" aria-label="Kalimat ' + (i + 1) + '"></button>';
+        }).join("");
+        elCount.textContent = "KALIMAT " + (idx + 1) + " / " + LEVELS[level].s.length;
+    }
+    function show() {
+        if (synth) synth.cancel();
+        plays = 0; checked = false;
+        elPlays.textContent = "Belum diputar";
+        elInput.value = ""; elHint.textContent = "";
+        elResult.classList.remove("show"); elSummary.classList.remove("show");
+        $("dkNext").textContent = idx === LEVELS[level].s.length - 1 ? "Selesai →" : "Berikutnya →";
+        renderLevels(); renderDots();
+    }
+    function check() {
+        var typed = elInput.value.trim();
+        if (!typed) { elHint.textContent = "Ketik dulu apa yang kamu dengar, baru cek jawabannya."; elInput.focus(); return; }
+        var target = LEVELS[level].s[idx];
+        var tw = words(target), ops = align(tw, words(typed));
+        var ok = ops.filter(function (o) { return o.t === "ok"; }).length;
+        var extra = ops.filter(function (o) { return o.t === "extra"; }).length;
+        var pct = Math.max(0, Math.round((ok - extra * 0.5) / tw.length * 100));
+        pct = Math.min(100, pct);
+        $("dkScore").textContent = pct + "%";
+        $("dkVerdict").textContent = pct === 100 ? "Sempurna! 🎉" : pct >= PASS ? "Bagus, hampir sempurna." : pct >= 50 ? "Lumayan, dengarkan sekali lagi." : "Coba putar versi pelan.";
+        $("dkDiff").innerHTML = ops.map(function (o) {
+            if (o.t === "ok") return '<span class="dk-w ok">' + esc(o.w) + "</span>";
+            if (o.t === "miss") return '<span class="dk-w miss" title="terlewat">' + esc(o.w) + "</span>";
+            if (o.t === "extra") return '<span class="dk-w extra" title="kelebihan">' + esc(o.w) + "</span>";
+            return '<span class="dk-w bad">' + esc(o.typed) + '</span><span class="dk-w fix">' + esc(o.w) + "</span>";
+        }).join(" ");
+        $("dkAnswer").textContent = target;
+        var miss = ops.filter(function (o) { return o.t === "miss"; }).length, sub = ops.filter(function (o) { return o.t === "sub"; }).length;
+        var tips = [];
+        if (miss) tips.push("Ada kata yang terlewat. Kata pendek seperti <em>a, the, to, at</em> sering tidak terdengar jelas, jadi dengarkan bagian itu sekali lagi.");
+        if (sub) tips.push("Kata yang dicoret mungkin bunyinya mirip. Putar ulang dan perhatikan akhiran seperti <em>-s</em> dan <em>-ed</em>.");
+        if (pct === 100) tips.push("Lanjut ke kalimat berikutnya.");
+        $("dkTip").innerHTML = tips.join(" ");
+        elResult.classList.add("show");
+        var k = sKey(level, idx);
+        scores[k] = Math.max(scores[k] || 0, pct);
+        checked = true;
+        saveDone(); renderLevels(); renderDots();
+    }
+    function next() {
+        if (!checked && elInput.value.trim()) { check(); return; }
+        if (idx < LEVELS[level].s.length - 1) { idx++; show(); elInput.focus(); return; }
+        summary();
+    }
+    function summary() {
+        var L = LEVELS[level], passed = L.s.filter(function (_, i) { return (scores[sKey(level, i)] || 0) >= PASS; }).length;
+        var avg = Math.round(L.s.reduce(function (a, _, i) { return a + (scores[sKey(level, i)] || 0); }, 0) / L.s.length);
+        $("dkSumTitle").textContent = passed === L.s.length ? L.name + " selesai! 🎉" : L.name + ": " + passed + " / " + L.s.length + " kalimat lolos";
+        $("dkSumText").textContent = "Rata-rata ketepatanmu " + avg + "%. " + (passed === L.s.length
+            ? (level < LEVELS.length - 1 ? "Kamu siap untuk level berikutnya." : "Kamu sudah menyelesaikan semua level dikte. Saatnya coba latihan listening yang lebih panjang.")
+            : "Kalimat dianggap lolos kalau ketepatannya minimal " + PASS + "%. Ulangi kalimat yang titiknya masih kuning.");
+        $("dkNextLevel").style.display = level < LEVELS.length - 1 ? "" : "none";
+        elSummary.classList.add("show");
+        elSummary.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+
+    /* ---------- events ---------- */
+    $("dkPlay").addEventListener("click", function () { speak(0.9); });
+    $("dkSlow").addEventListener("click", function () { speak(0.6); });
+    $("dkCheck").addEventListener("click", check);
+    $("dkNext").addEventListener("click", next);
+    $("dkHintBtn").addEventListener("click", function () {
+        var t = LEVELS[level].s[idx].replace(/[.,?!]/g, "").split(/\s+/);
+        elHint.textContent = t.length + " kata: " + t.map(function (w) { return w[0] + w.slice(1).replace(/[a-z]/gi, "_"); }).join("  ");
+    });
+    $("dkNextLevel").addEventListener("click", function () { if (level < LEVELS.length - 1) { level++; idx = 0; show(); window.scrollTo({ top: elLevels.getBoundingClientRect().top + window.scrollY - 90, behavior: "smooth" }); } });
+    $("dkRetry").addEventListener("click", function () { idx = 0; show(); });
+    elInput.addEventListener("keydown", function (e) {
+        if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); checked ? next() : check(); }
+    });
+    elLevels.addEventListener("click", function (e) {
+        var b = e.target.closest(".dk-level"); if (!b) return;
+        level = +b.dataset.l; idx = 0;
+        // start at the first sentence not yet passed
+        for (var i = 0; i < LEVELS[level].s.length; i++) { if ((scores[sKey(level, i)] || 0) < PASS) { idx = i; break; } }
+        show();
+    });
+    elDots.addEventListener("click", function (e) {
+        var b = e.target.closest(".dk-dot"); if (!b) return;
+        idx = +b.dataset.i; show();
+    });
+
+    // open at the first level that is not finished yet
+    for (var l = 0; l < LEVELS.length; l++) { if (!levelDone(l)) { level = l; break; } }
+    for (var i = 0; i < LEVELS[level].s.length; i++) { if ((scores[sKey(level, i)] || 0) < PASS) { idx = i; break; } }
+    show();
+    window.DK = { words: words, align: align, LEVELS: LEVELS };
+})();
+</script>
+<script src="hc-track.js" data-page="listening-dikte"></script>
+</body>
+</html>

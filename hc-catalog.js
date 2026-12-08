@@ -94,6 +94,136 @@ window.HC_CATALOG = {
    "topic": "Subject–Verb Agreement"
   },
   {
+   "id": "learn-active-passive",
+   "name": "Learn Active & Passive Voice",
+   "key": "tatsyafira_passive_mastery_v1",
+   "type": "count",
+   "items": [
+    "Why This Matters For TOEFL",
+    "What Is Active & Passive?",
+    "The Basic Structure",
+    "How To Change Active → Passive",
+    "Passive In Present Tenses",
+    "Passive In Past Tenses",
+    "Passive In Future Tenses",
+    "Natural vs Not Natural",
+    "When To Use Passive",
+    "Common Mistakes & The TOEFL Check"
+   ],
+   "topic": "Active & Passive Voice"
+  },
+  {
+   "id": "learn-v1-v2-v3",
+   "name": "Learn V1, V2, V3",
+   "key": "tatsyafira_verbforms_mastery_v1",
+   "type": "count",
+   "items": [
+    "What Is V1, V2, V3?",
+    "V1 — Base Form",
+    "V2 — Past Form",
+    "V3 — Past Participle",
+    "Irregular Verb Patterns",
+    "When To Use Each Form"
+   ],
+   "topic": "V1, V2, V3"
+  },
+  {
+   "id": "listening-dikte",
+   "name": "Listening Dikte",
+   "key": "tatsyafira_dictation_v1",
+   "type": "array",
+   "items": ["Level 1 — Kalimat pendek", "Level 2 — Kegiatan sehari-hari", "Level 3 — Kampus & perjalanan", "Level 4 — Kalimat lebih panjang"],
+   "topic": "Listening"
+  },
+  {
+   "id": "learn-parts-of-speech",
+   "name": "Learn Parts of Speech",
+   "key": "tatsyafira_wordforms_mastery_v1",
+   "type": "count",
+   "items": ["The 8 Word Classes", "Noun And Verb Positions", "Adjectives", "Adverbs", "Word Families & Suffixes", "Choosing The Right Form"],
+   "topic": "Parts of Speech"
+  },
+  {
+   "id": "learn-articles",
+   "name": "Learn Articles (a, an, the)",
+   "key": "tatsyafira_articles_mastery_v1",
+   "type": "count",
+   "items": ["A Or An?", "A/An vs The", "A/An To Describe & Classify", "No Article For General Meaning", "School, Work, Bed & Time Phrases", "Names Of People & Places"],
+   "topic": "Articles (a, an, the)"
+  },
+  {
+   "id": "learn-countable-quantifiers",
+   "name": "Learn Countable & Quantifiers",
+   "key": "tatsyafira_quantifiers_mastery_v1",
+   "type": "count",
+   "items": ["Countable vs Uncountable", "How Uncountable Nouns Behave", "Many, Much, A Lot Of", "Few, A Few, Little, A Little", "Some, Any, No", "Fewer vs Less & Enough"],
+   "topic": "Countable & Quantifiers"
+  },
+  {
+   "id": "learn-gerund-infinitive",
+   "name": "Learn Gerund & Infinitive",
+   "key": "tatsyafira_gerund_mastery_v1",
+   "type": "count",
+   "items": ["Gerund & To-Infinitive", "Verbs Followed By A Gerund", "Verbs Followed By A To-Infinitive", "Verb + Object + To / Bare Infinitive", "Same Verb, Different Meaning", "Purpose, Adjectives & 'To' Traps"],
+   "topic": "Gerund & Infinitive"
+  },
+  {
+   "id": "learn-conjunctions-parallel",
+   "name": "Learn Conjunctions & Parallel",
+   "key": "tatsyafira_conjunctions_mastery_v1",
+   "type": "count",
+   "items": ["And, But, Or, So", "Although, Despite, However", "Because vs Because Of", "When, Until, Unless", "Paired Conjunctions", "Parallel Structure"],
+   "topic": "Conjunctions & Parallel"
+  },
+  {
+   "id": "learn-relative-clauses",
+   "name": "Learn Relative Clauses",
+   "key": "tatsyafira_relative_mastery_v1",
+   "type": "count",
+   "items": ["What Is A Relative Clause?", "Who, Which, That", "With Or Without Commas", "Whose, Whom, Prepositions", "Where, When, Which (Clause)", "Reduced Relative Clauses"],
+   "topic": "Relative Clauses"
+  },
+  {
+   "id": "learn-noun-clauses",
+   "name": "Learn Noun Clauses & Reported Speech",
+   "key": "tatsyafira_nounclause_mastery_v1",
+   "type": "count",
+   "items": ["What Is A Noun Clause?", "Indirect Questions: Word Order", "Reported Speech: Say & Tell", "Tenses In Reported Speech", "Reporting Questions & Requests", "Noun Clauses As Subjects"],
+   "topic": "Noun Clauses & Reported Speech"
+  },
+  {
+   "id": "learn-comparison",
+   "name": "Learn Comparison",
+   "key": "tatsyafira_comparison_mastery_v1",
+   "type": "count",
+   "items": ["Comparative & Superlative Forms", "Irregular Forms", "Than, As … As, The", "Much Better, A Bit Cheaper", "The More … The Better", "Comparing Adverbs"],
+   "topic": "Comparison"
+  },
+  {
+   "id": "learn-participles",
+   "name": "Learn Participles",
+   "key": "tatsyafira_participles_mastery_v1",
+   "type": "count",
+   "items": ["What Are Participles?", "-Ing vs -Ed Adjectives", "-Ing Participle Clauses", "V3 & Having + V3 Clauses", "See Someone Doing", "Have / Get Something Done"],
+   "topic": "Participles"
+  },
+  {
+   "id": "learn-modals",
+   "name": "Learn Modal Verbs",
+   "key": "tatsyafira_modals_mastery_v1",
+   "type": "count",
+   "items": ["How Modal Verbs Work", "Can, Could, Be Able To", "Permission & Requests", "Must, Have To, Should", "May, Might, Must, Can'T", "Must Have Done, Should Have Done"],
+   "topic": "Modal Verbs"
+  },
+  {
+   "id": "learn-inversion",
+   "name": "Learn Inversion",
+   "key": "tatsyafira_inversion_mastery_v1",
+   "type": "count",
+   "items": ["What Is Inversion?", "Never, Rarely, Seldom, At No Time", "Only & Not Only", "No Sooner, Hardly", "Had I Known, Should You Need", "So Do I, Neither Can She"],
+   "topic": "Inversion"
+  },
+  {
    "id": "learn-preposition",
    "name": "Learn Prepositions",
    "key": "hc_prep_v1",

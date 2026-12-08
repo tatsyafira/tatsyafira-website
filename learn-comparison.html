@@ -1,0 +1,3892 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Comparison — Tatsyafira</title>
+<meta name="description" content="Belajar comparatives dan superlatives untuk TOEFL: -er/-est vs more/most, irregular forms, as…as, much better, the more…the better.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com">
+<link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+
+<style>
+:root {
+    --sva-ivory: #fffdfa;
+    --sva-white: #ffffff;
+    --sva-ink: #171717;
+    --sva-muted: #77736d;
+    --sva-line: #e5e1db;
+    --sva-blue: #73a9ea;
+    --sva-blue-dark: #4d8fe0;
+    --sva-blue-pale: #eef6ff;
+    --sva-blue-soft: #dcecff;
+    --sva-yellow: #f7e8ad;
+    --sva-green: #e2eee5;
+    --sva-pink: #f4dce6;
+}
+
+.learn-sva-page {
+    min-height: 100vh;
+    background: var(--sva-ivory);
+    color: var(--sva-ink);
+    overflow-x: hidden;
+}
+
+.learn-sva-page *,
+.learn-sva-page *::before,
+.learn-sva-page *::after {
+    box-sizing: border-box;
+}
+
+/* HEADER */
+
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 500;
+    background: rgba(255, 253, 250, .92);
+    border-bottom: 1px solid rgba(229, 225, 219, .85);
+    backdrop-filter: blur(14px);
+}
+
+.header-inner {
+    width: min(1180px, calc(100% - 64px));
+    min-height: 72px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+}
+
+.site-logo {
+    display: inline-flex;
+    align-items: center;
+}
+
+.site-logo img {
+    width: 155px;
+    height: auto;
+    display: block;
+}
+
+.site-nav {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.site-nav a {
+    color: #6c6964;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 700;
+    transition: color .25s ease, transform .25s ease;
+}
+
+.site-nav a:hover {
+    color: var(--sva-ink);
+    transform: translateY(-1px);
+}
+
+/* ACCESS HERO */
+
+.access-preview {
+    position: relative;
+    min-height: 720px;
+    display: flex;
+    align-items: center;
+    padding: 110px 7vw 100px;
+    overflow: hidden;
+    background:
+        radial-gradient(ellipse at 52% 38%, rgba(220,236,255,.98), transparent 33%),
+        radial-gradient(ellipse at 12% 80%, rgba(244,220,230,.55), transparent 27%),
+        radial-gradient(ellipse at 90% 20%, rgba(247,232,173,.50), transparent 24%),
+        var(--sva-ivory);
+}
+
+.access-preview::before {
+    content: "";
+    position: absolute;
+    width: 620px;
+    height: 620px;
+    left: 70%;
+    top: 50%;
+    border: 1px solid rgba(115,169,234,.20);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    animation: svaOrbit 15s linear infinite;
+}
+
+.access-preview::after {
+    content: "";
+    position: absolute;
+    width: 850px;
+    height: 850px;
+    left: 70%;
+    top: 50%;
+    border: 1px dashed rgba(115,169,234,.14);
+    border-radius: 50%;
+    transform: translate(-50%, -50%) rotate(20deg);
+    animation: svaOrbitReverse 22s linear infinite;
+}
+
+.access-inner {
+    position: relative;
+    z-index: 2;
+    width: min(1180px, 100%);
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: minmax(0, 1.08fr) minmax(360px, .92fr);
+    align-items: center;
+    gap: 70px;
+}
+
+.access-copy {
+    animation: svaRise .8s cubic-bezier(.22,1,.36,1) both;
+}
+
+.access-kicker,
+.practice-label,
+.course-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0 0 22px;
+    color: var(--sva-muted);
+    font-size: 10px;
+    line-height: 1;
+    letter-spacing: 3px;
+    font-weight: 700;
+}
+
+.access-kicker::before,
+.practice-label::before,
+.course-kicker::before {
+    content: "";
+    width: 34px;
+    height: 1px;
+    background: var(--sva-blue-dark);
+}
+
+.access-copy h1 {
+    max-width: 760px;
+    margin: 0;
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: clamp(55px, 7vw, 102px);
+    line-height: .94;
+    letter-spacing: -5px;
+    font-weight: 500;
+}
+
+.access-copy h1 em,
+.course-hero h1 em,
+.practice-header h2 em {
+    font-weight: 400;
+}
+
+.access-description {
+    max-width: 640px;
+    margin: 30px 0 0;
+    color: #66625d;
+    font-size: 17px;
+    line-height: 1.8;
+}
+
+.access-path {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 30px;
+}
+
+.access-path span {
+    padding: 8px 11px;
+    border: 1px solid rgba(0,0,0,.08);
+    border-radius: 999px;
+    background: rgba(255,255,255,.72);
+    color: #6d6964;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .5px;
+}
+
+.access-card {
+    position: relative;
+    min-height: 455px;
+    padding: 35px;
+    border: 1px solid rgba(0,0,0,.08);
+    border-radius: 32px;
+    background: rgba(255,255,255,.86);
+    box-shadow: 0 28px 80px rgba(40,70,100,.12);
+    backdrop-filter: blur(12px);
+    animation: svaFloat 5.5s ease-in-out infinite;
+}
+
+.access-card::before {
+    content: "";
+    position: absolute;
+    width: 190px;
+    height: 190px;
+    right: -75px;
+    bottom: -80px;
+    border-radius: 50%;
+    background: var(--sva-blue-pale);
+}
+
+.access-card-top {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.access-icon {
+    width: 55px;
+    height: 55px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: var(--sva-blue-pale);
+    font-size: 23px;
+}
+
+.access-card small {
+    color: var(--sva-muted);
+    font-size: 10px;
+    letter-spacing: 2px;
+    font-weight: 700;
+}
+
+.access-card h2 {
+    position: relative;
+    z-index: 2;
+    margin: 55px 0 10px;
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: 39px;
+    line-height: 1;
+    font-weight: 500;
+}
+
+.access-card h2 em {
+    font-weight: 400;
+}
+
+.access-card p {
+    position: relative;
+    z-index: 2;
+    margin: 0;
+    color: var(--sva-muted);
+    font-size: 14px;
+    line-height: 1.75;
+}
+
+.access-features {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-top: 26px;
+}
+
+.access-feature {
+    padding: 13px 14px;
+    border-radius: 15px;
+    background: rgba(238,246,255,.80);
+    font-size: 11px;
+    line-height: 1.4;
+}
+
+.access-lock {
+    position: relative;
+    z-index: 2;
+    margin-top: 24px;
+    padding: 13px 15px;
+    border-left: 3px solid var(--sva-blue);
+    border-radius: 0 14px 14px 0;
+    background: rgba(247,232,173,.55);
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.access-form {
+    position: relative;
+    z-index: 3;
+    display: grid;
+    gap: 9px;
+    margin-top: 17px;
+}
+
+.access-label {
+    color: var(--sva-muted);
+    font-size: 9px;
+    letter-spacing: 2px;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.access-input-row {
+    display: flex;
+    gap: 9px;
+}
+
+.access-input {
+    flex: 1;
+    min-height: 48px;
+    padding: 0 15px;
+    border: 1px solid var(--sva-line);
+    border-radius: 13px;
+    background: rgba(255,255,255,.92);
+    color: var(--sva-ink);
+    outline: none;
+    font: inherit;
+}
+
+.access-input:focus {
+    border-color: var(--sva-blue);
+    box-shadow: 0 0 0 4px rgba(115,169,234,.12);
+}
+
+.access-submit,
+.mastery-submit,
+.practice-check-button {
+    min-height: 48px;
+    padding: 0 18px;
+    border: 1px solid var(--sva-ink);
+    border-radius: 13px;
+    background: var(--sva-ink);
+    color: white;
+    font: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform .25s ease, background .25s ease, border-color .25s ease, gap .25s ease;
+}
+
+.access-submit:hover,
+.mastery-submit:hover,
+.practice-check-button:hover {
+    transform: translateY(-2px);
+    background: var(--sva-blue-dark);
+    border-color: var(--sva-blue-dark);
+}
+
+.access-message {
+    min-height: 18px;
+    margin: 0;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.access-message.error {
+    color: #a14c4c;
+}
+
+.access-message.success {
+    color: #4f785b;
+}
+
+/* PREVIEW */
+
+.preview-strip {
+    padding: 0 7vw 95px;
+    background: var(--sva-ivory);
+}
+
+.preview-strip-inner {
+    width: min(1180px,100%);
+    margin: 0 auto;
+    padding: 35px;
+    border: 1px solid var(--sva-line);
+    border-radius: 28px;
+    background: linear-gradient(135deg,#ffffff,rgba(238,246,255,.92));
+    box-shadow: 0 24px 65px rgba(35,55,75,.08);
+}
+
+.preview-strip-label {
+    margin: 0 0 10px;
+    color: var(--sva-muted);
+    font-size: 10px;
+    letter-spacing: 3px;
+    font-weight: 700;
+}
+
+.preview-strip h2 {
+    margin: 0;
+    max-width: 800px;
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: clamp(34px,5vw,58px);
+    line-height: 1;
+    font-weight: 500;
+}
+
+.preview-strip h2 em {
+    font-weight: 400;
+}
+
+.preview-strip-grid {
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    gap: 10px;
+    margin-top: 30px;
+}
+
+.preview-mini {
+    min-height: 130px;
+    padding: 20px;
+    border: 1px solid rgba(0,0,0,.07);
+    border-radius: 20px;
+    background: rgba(255,255,255,.76);
+    transition: transform .35s ease, box-shadow .35s ease;
+}
+
+.preview-mini:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 18px 40px rgba(40,70,100,.08);
+}
+
+.preview-mini span {
+    color: var(--sva-blue-dark);
+    font-size: 10px;
+    letter-spacing: 2px;
+    font-weight: 700;
+}
+
+.preview-mini strong {
+    display: block;
+    margin-top: 14px;
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: 21px;
+    font-weight: 500;
+}
+
+.preview-mini small {
+    display: block;
+    margin-top: 7px;
+    color: var(--sva-muted);
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+/* COURSE */
+
+.course-shell {
+    display: none;
+    background: var(--sva-ivory);
+}
+
+.course-shell.unlocked {
+    display: block;
+    animation: courseEnter .8s cubic-bezier(.22,1,.36,1);
+}
+
+.course-hero {
+    position: relative;
+    padding: 100px 7vw 80px;
+    overflow: hidden;
+    background:
+        radial-gradient(ellipse at 80% 20%,rgba(220,236,255,.88),transparent 30%),
+        radial-gradient(ellipse at 10% 75%,rgba(247,232,173,.35),transparent 24%),
+        var(--sva-ivory);
+}
+
+.course-hero::before {
+    content: "";
+    position: absolute;
+    width: 520px;
+    height: 520px;
+    right: -180px;
+    top: -170px;
+    border: 1px solid rgba(115,169,234,.15);
+    border-radius: 50%;
+    animation: svaOrbit 16s linear infinite;
+}
+
+.course-hero-inner {
+    position: relative;
+    z-index: 2;
+    width: min(1180px,100%);
+    margin: 0 auto;
+}
+
+.course-hero h1 {
+    max-width: 930px;
+    margin: 0;
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: clamp(52px,7vw,96px);
+    line-height: .94;
+    letter-spacing: -4px;
+    font-weight: 500;
+}
+
+.course-hero-copy {
+    max-width: 680px;
+    margin: 25px 0 0;
+    color: var(--sva-muted);
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+.course-status-bar {
+    margin-top: 36px;
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 18px;
+    max-width: 900px;
+    padding: 15px 18px;
+    border: 1px solid var(--sva-line);
+    border-radius: 999px;
+    background: rgba(255,255,255,.82);
+    box-shadow: 0 15px 40px rgba(40,70,100,.06);
+}
+
+.course-status-label {
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    font-weight: 700;
+    color: var(--sva-muted);
+}
+
+.course-progress-track,
+.practice-progress-track {
+    height: 7px;
+    border-radius: 999px;
+    background: #edf0f2;
+    overflow: hidden;
+}
+
+.course-progress-fill,
+.practice-progress-fill {
+    width: 0%;
+    height: 100%;
+    border-radius: inherit;
+    background: linear-gradient(90deg,var(--sva-blue),var(--sva-blue-dark));
+    transition: width .65s cubic-bezier(.22,1,.36,1);
+}
+
+.course-progress-text {
+    min-width: 75px;
+    text-align: right;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+/* NAVIGATION */
+
+.course-navigation {
+    padding: 0 7vw 80px;
+}
+
+.course-navigation-inner {
+    width: min(1180px,100%);
+    margin: 0 auto;
+    padding: 28px;
+    border: 1px solid var(--sva-line);
+    border-radius: 28px;
+    background: white;
+    box-shadow: 0 24px 65px rgba(35,55,75,.08);
+}
+
+.course-navigation-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 30px;
+}
+
+.course-navigation-header h2 {
+    margin: 0;
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: clamp(32px,4vw,52px);
+    line-height: 1;
+    font-weight: 500;
+}
+
+.course-navigation-header p {
+    max-width: 440px;
+    margin: 0;
+    color: var(--sva-muted);
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.roadmap {
+    display: grid;
+    grid-template-columns: repeat(14,minmax(62px,1fr));
+    gap: 7px;
+    margin-top: 25px;
+    overflow-x: auto;
+    padding-bottom: 4px;
+}
+
+.roadmap-item {
+    min-width: 62px;
+    padding: 12px 8px;
+    border: 1px solid var(--sva-line);
+    border-radius: 17px;
+    background: var(--sva-ivory);
+    color: #aaa59d;
+    text-align: center;
+    cursor: pointer;
+    transition: transform .3s ease,border-color .3s ease,background .3s ease,color .3s ease;
+}
+
+.roadmap-item.active {
+    border-color: rgba(115,169,234,.45);
+    background: var(--sva-blue-pale);
+    color: var(--sva-blue-dark);
+    transform: translateY(-3px);
+}
+
+.roadmap-item.complete {
+    border-color: rgba(102,145,116,.25);
+    background: var(--sva-green);
+    color: #4f785b;
+}
+
+.roadmap-item.locked {
+    cursor: not-allowed;
+    opacity: .45;
+}
+
+.roadmap-item-number {
+    display: block;
+    font-size: 10px;
+    letter-spacing: 1px;
+    font-weight: 700;
+}
+
+.roadmap-item-name {
+    display: block;
+    margin-top: 5px;
+    font-size: 9px;
+    line-height: 1.2;
+    font-weight: 700;
+}
+
+/* LESSONS */
+
+.lessons-section {
+    padding: 0 7vw 110px;
+}
+
+.lessons-inner {
+    width: min(1180px,100%);
+    margin: 0 auto;
+}
+
+.lesson-module {
+    position: relative;
+    margin-bottom: 32px;
+    padding: 38px;
+    border: 1px solid var(--sva-line);
+    border-radius: 32px;
+    background: white;
+    box-shadow: 0 18px 55px rgba(30,45,60,.045);
+    scroll-margin-top: 105px;
+    overflow: hidden;
+    transition: transform .45s cubic-bezier(.22,1,.36,1),box-shadow .45s ease,border-color .35s ease,opacity .35s ease;
+}
+
+.lesson-module:hover {
+    box-shadow: 0 25px 70px rgba(30,45,60,.08);
+}
+
+.lesson-module.locked {
+    opacity: .58;
+}
+
+.lesson-module.locked .lesson-content {
+    position: relative;
+    max-height: 250px;
+    overflow: hidden;
+}
+
+.lesson-module.locked .lesson-content::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 170px;
+    background: linear-gradient(to bottom,rgba(255,255,255,0),rgba(255,255,255,.98));
+    pointer-events: none;
+}
+
+.lesson-module.locked .mastery-panel {
+    display: none;
+}
+
+.lesson-module.current {
+    border-color: rgba(115,169,234,.42);
+    box-shadow: 0 28px 80px rgba(70,120,180,.10);
+}
+
+.lesson-module.complete {
+    border-color: rgba(112,157,124,.30);
+}
+
+.lesson-module.complete .lesson-module-status {
+    background: var(--sva-green);
+    color: #52745a;
+}
+
+.lesson-module-top {
+    display: grid;
+    grid-template-columns: 66px minmax(0,1fr) auto;
+    align-items: start;
+    gap: 22px;
+    padding-bottom: 30px;
+    border-bottom: 1px solid var(--sva-line);
+}
+
+.lesson-module-number {
+    width: 66px;
+    height: 66px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 21px;
+    background: linear-gradient(145deg,var(--sva-blue-pale),#ffffff);
+    border: 1px solid rgba(115,169,234,.20);
+    color: var(--sva-blue-dark);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.lesson-module-kicker {
+    margin: 2px 0 7px;
+    color: var(--sva-muted);
+    font-size: 9px;
+    letter-spacing: 2.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.lesson-module-top h2 {
+    margin: 0;
+    font-family: "Playfair Display",Georgia,serif;
+    font-size: clamp(32px,4vw,50px);
+    line-height: .98;
+    letter-spacing: -1.5px;
+    font-weight: 500;
+}
+
+.lesson-module-description {
+    max-width: 620px;
+    margin: 12px 0 0;
+    color: var(--sva-muted);
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.lesson-module-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 8px 11px;
+    border-radius: 999px;
+    background: var(--sva-blue-pale);
+    color: var(--sva-blue-dark);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: .8px;
+    text-transform: uppercase;
+}
+
+.status-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: currentColor;
+    animation: statusPulse 2s ease-in-out infinite;
+}
+
+.lesson-content {
+    padding-top: 36px;
+}
+
+.lesson-paragraph {
+    max-width: 850px;
+    margin: 0 0 22px;
+    font-family: Georgia,"Times New Roman",serif;
+    color: #242321;
+    font-size: 18px;
+    line-height: 1.9;
+}
+
+.lesson-heading {
+    max-width: 850px;
+    margin: 50px 0 20px;
+    font-family: "Playfair Display",Georgia,serif;
+    font-weight: 500;
+    line-height: 1.05;
+}
+
+.lesson-heading.level-3 {
+    font-size: 31px;
+}
+
+.lesson-heading.level-4 {
+    font-size: 24px;
+}
+
+.lesson-heading.level-5 {
+    font-size: 18px;
+    color: var(--sva-muted);
+}
+
+.lesson-list {
+    max-width: 800px;
+    margin: 0 0 26px;
+    padding-left: 24px;
+}
+
+.lesson-list li {
+    margin: 8px 0;
+    color: #2a2927;
+    font-family: Georgia,"Times New Roman",serif;
+    font-size: 17px;
+    line-height: 1.7;
+}
+
+.lesson-quote {
+    max-width: 850px;
+    display: flex;
+    gap: 17px;
+    margin: 28px 0;
+    padding: 25px 28px;
+    border-left: 4px solid #f0cd4e;
+    border-radius: 0 20px 20px 0;
+    background: linear-gradient(135deg,rgba(255,249,214,.96),rgba(247,232,173,.66));
+    box-shadow: 0 13px 30px rgba(130,105,35,.06);
+}
+
+.lesson-quote-mark {
+    flex: 0 0 auto;
+    color: #c8a82f;
+    font-family: "Playfair Display",Georgia,serif;
+    font-size: 42px;
+    line-height: .8;
+}
+
+.lesson-quote-text {
+    min-width: 0;
+}
+
+.lesson-quote p {
+    margin: 0 0 8px;
+    font-family: Georgia,"Times New Roman",serif;
+    font-size: 17px;
+    line-height: 1.7;
+    font-style: italic;
+}
+
+.lesson-quote p:last-child {
+    margin-bottom: 0;
+}
+
+.lesson-paragraph code {
+    padding: 2px 7px;
+    border-radius: 7px;
+    background: var(--sva-blue-pale);
+    color: var(--sva-blue-dark);
+    font-family: "DM Sans",sans-serif;
+    font-size: .82em;
+}
+
+.lesson-table-wrap {
+    max-width: 850px;
+    margin: 28px 0;
+    overflow-x: auto;
+    border: 1px solid var(--sva-line);
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(30,45,60,.04);
+}
+
+.lesson-table {
+    width: 100%;
+    min-width: 520px;
+    border-collapse: collapse;
+    background: white;
+}
+
+.lesson-table th,
+.lesson-table td {
+    padding: 15px 17px;
+    border-bottom: 1px solid var(--sva-line);
+    text-align: left;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.lesson-table th {
+    background: var(--sva-blue-pale);
+    color: #4d5965;
+    font-weight: 700;
+}
+
+.lesson-table td {
+    font-family: Georgia,"Times New Roman",serif;
+    font-size: 15px;
+}
+
+.lesson-table tr:last-child td {
+    border-bottom: none;
+}
+
+.lesson-divider {
+    height: 1px;
+    max-width: 850px;
+    margin: 38px 0;
+    background: var(--sva-line);
+}
+
+/* MASTERY */
+
+.mastery-panel {
+    margin-top: 45px;
+    padding: 28px;
+    border: 1px solid rgba(115,169,234,.20);
+    border-radius: 25px;
+    background: linear-gradient(135deg,rgba(238,246,255,.82),rgba(255,255,255,.98));
+}
+
+.mastery-panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 25px;
+}
+
+.mastery-kicker {
+    margin: 0 0 7px;
+    color: var(--sva-blue-dark);
+    font-size: 9px;
+    letter-spacing: 2.5px;
+    font-weight: 700;
+}
+
+.mastery-panel-header h3 {
+    margin: 0;
+    font-family: "Playfair Display",Georgia,serif;
+    font-size: 30px;
+    font-weight: 500;
+}
+
+.mastery-panel-header p {
+    max-width: 600px;
+    margin: 8px 0 0;
+    color: var(--sva-muted);
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.mastery-score {
+    min-width: 80px;
+    padding: 12px;
+    border-radius: 17px;
+    background: white;
+    border: 1px solid var(--sva-line);
+    text-align: center;
+}
+
+.mastery-score strong {
+    display: block;
+    font-family: "Playfair Display",Georgia,serif;
+    font-size: 25px;
+    font-weight: 500;
+}
+
+.mastery-score span {
+    display: block;
+    margin-top: 2px;
+    color: var(--sva-muted);
+    font-size: 8px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.checkpoint-question {
+    margin-top: 18px;
+    padding: 20px;
+    border: 1px solid var(--sva-line);
+    border-radius: 18px;
+    background: white;
+}
+
+.checkpoint-question.correct {
+    border-color: rgba(79,120,91,.35);
+    background: rgba(226,238,229,.55);
+}
+
+.checkpoint-question.incorrect {
+    border-color: rgba(161,76,76,.25);
+    background: rgba(244,220,230,.30);
+}
+
+.checkpoint-question p {
+    margin: 0 0 14px;
+    font-family: Georgia,"Times New Roman",serif;
+    font-size: 17px;
+    line-height: 1.7;
+}
+
+.checkpoint-options {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 9px;
+}
+
+.checkpoint-option {
+    padding: 12px 14px;
+    border: 1px solid var(--sva-line);
+    border-radius: 12px;
+    background: #fff;
+    color: var(--sva-ink);
+    font: inherit;
+    font-size: 12px;
+    text-align: left;
+    cursor: pointer;
+    transition: transform .25s ease,border-color .25s ease,background .25s ease;
+}
+
+.checkpoint-option:hover {
+    transform: translateY(-2px);
+    border-color: var(--sva-blue);
+    background: var(--sva-blue-pale);
+}
+
+.checkpoint-option.selected {
+    border-color: var(--sva-blue-dark);
+    background: var(--sva-blue-pale);
+    box-shadow: 0 0 0 3px rgba(115,169,234,.10);
+}
+
+.mastery-submit {
+    margin-top: 18px;
+    display: inline-flex;
+    align-items: center;
+    gap: 13px;
+    min-height: 46px;
+    border-radius: 999px;
+}
+
+.mastery-feedback {
+    min-height: 22px;
+    margin-top: 13px;
+    color: var(--sva-muted);
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.mastery-feedback.success {
+    color: #52745a;
+    font-weight: 700;
+}
+
+.mastery-feedback.retry {
+    color: #9a5d4d;
+    font-weight: 700;
+}
+
+/* QUICK REFERENCE */
+
+.quick-reference-module {
+    background: linear-gradient(145deg,#fff,#eef6ff);
+}
+
+/* PRACTICE */
+
+.practice-section {
+    padding: 120px 7vw 130px;
+    background:
+        radial-gradient(ellipse at 80% 10%,rgba(220,236,255,.85),transparent 28%),
+        radial-gradient(ellipse at 12% 70%,rgba(247,232,173,.38),transparent 23%),
+        var(--sva-ivory);
+}
+
+.practice-inner {
+    width: min(1180px,100%);
+    margin: 0 auto;
+}
+
+.practice-header {
+    max-width: 900px;
+}
+
+.practice-header h2 {
+    margin: 0;
+    font-family: "Playfair Display",Georgia,serif;
+    font-size: clamp(50px,7vw,92px);
+    line-height: .94;
+    letter-spacing: -4px;
+    font-weight: 500;
+}
+
+.practice-header p {
+    max-width: 680px;
+    margin: 25px 0 0;
+    color: var(--sva-muted);
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+.practice-level-grid {
+    display: grid;
+    grid-template-columns: 1.15fr repeat(5,1fr);
+    gap: 9px;
+    margin-top: 40px;
+}
+
+.practice-level-card {
+    min-height: 120px;
+    padding: 17px;
+    border: 1px solid var(--sva-line);
+    border-radius: 20px;
+    background: white;
+    color: var(--sva-ink);
+    text-align: left;
+    cursor: pointer;
+    transition: transform .3s ease,box-shadow .3s ease,border-color .3s ease,background .3s ease;
+}
+
+.practice-level-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 18px 45px rgba(30,45,60,.08);
+}
+
+.practice-level-card.active {
+    border-color: rgba(115,169,234,.50);
+    background: var(--sva-blue-pale);
+}
+
+.practice-level-card span {
+    display: block;
+    color: var(--sva-muted);
+    font-size: 8px;
+    letter-spacing: 1.7px;
+    font-weight: 700;
+}
+
+.practice-level-card strong {
+    display: block;
+    margin-top: 16px;
+    font-family: "Playfair Display",Georgia,serif;
+    font-size: 28px;
+    font-weight: 500;
+}
+
+.practice-level-card small {
+    display: block;
+    margin-top: 2px;
+    color: var(--sva-muted);
+    font-size: 9px;
+}
+
+.practice-progress {
+    position: sticky;
+    top: 90px;
+    z-index: 100;
+    margin-top: 35px;
+    padding: 14px 17px;
+    border: 1px solid var(--sva-line);
+    border-radius: 999px;
+    background: rgba(255,255,255,.90);
+    box-shadow: 0 12px 35px rgba(0,0,0,.06);
+    backdrop-filter: blur(10px);
+}
+
+.practice-progress-row {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 13px;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.practice-grid {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 14px;
+    margin-top: 18px;
+}
+
+.practice-question {
+    padding: 25px;
+    border: 1px solid var(--sva-line);
+    border-radius: 23px;
+    background: white;
+    box-shadow: 0 10px 32px rgba(30,45,60,.035);
+    transition: transform .35s cubic-bezier(.22,1,.36,1),box-shadow .35s ease,border-color .3s ease;
+}
+
+.practice-question:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 20px 48px rgba(30,45,60,.08);
+}
+
+.practice-question.correct {
+    border-color: rgba(79,120,91,.35);
+    background: linear-gradient(145deg,#fff,rgba(226,238,229,.65));
+}
+
+.practice-question.incorrect {
+    border-color: rgba(161,76,76,.25);
+    background: linear-gradient(145deg,#fff,rgba(244,220,230,.28));
+}
+
+.practice-question-number {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 18px;
+}
+
+.practice-question-number span:first-child {
+    color: var(--sva-muted);
+    font-size: 9px;
+    letter-spacing: 1.8px;
+    font-weight: 700;
+}
+
+.practice-level-tag {
+    padding: 6px 8px;
+    border-radius: 999px;
+    background: var(--sva-blue-pale);
+    color: var(--sva-blue-dark);
+    font-size: 8px;
+    font-weight: 700;
+}
+
+.practice-question-text {
+    min-height: 75px;
+    margin: 0;
+    font-family: Georgia,"Times New Roman",serif;
+    font-size: 18px;
+    line-height: 1.65;
+}
+
+.practice-options {
+    display: grid;
+    gap: 8px;
+    margin-top: 18px;
+}
+
+.practice-option {
+    width: 100%;
+    padding: 13px 14px;
+    border: 1px solid var(--sva-line);
+    border-radius: 12px;
+    background: white;
+    color: var(--sva-ink);
+    font: inherit;
+    font-size: 12px;
+    text-align: left;
+    cursor: pointer;
+    transition: transform .25s ease,border-color .25s ease,background .25s ease;
+}
+
+.practice-option:hover {
+    transform: translateX(3px);
+    border-color: var(--sva-blue);
+    background: var(--sva-blue-pale);
+}
+
+.practice-option.selected {
+    border-color: var(--sva-blue-dark);
+    background: var(--sva-blue-pale);
+}
+
+.practice-feedback {
+    min-height: 38px;
+    margin: 12px 0 0;
+    color: var(--sva-muted);
+    font-size: 11px;
+    line-height: 1.55;
+}
+
+.practice-check-button {
+    margin-top: 28px;
+    display: inline-flex;
+    align-items: center;
+    gap: 13px;
+    border-radius: 999px;
+}
+
+.practice-results {
+    display: none;
+    margin-top: 30px;
+    padding: 35px;
+    border: 1px solid var(--sva-line);
+    border-radius: 28px;
+    background: linear-gradient(135deg,#fff,var(--sva-blue-pale));
+    box-shadow: 0 24px 65px rgba(35,55,75,.08);
+}
+
+.practice-results.show {
+    display: block;
+    animation: resultUp .5s ease both;
+}
+
+.practice-results-grid {
+    display: grid;
+    grid-template-columns: 160px 1fr;
+    gap: 35px;
+    align-items: center;
+}
+
+.practice-result-score {
+    width: 150px;
+    height: 150px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(115,169,234,.30);
+    border-radius: 50%;
+    background: white;
+    box-shadow: 0 15px 40px rgba(40,70,100,.08);
+}
+
+.practice-result-score strong {
+    font-family: "Playfair Display",Georgia,serif;
+    font-size: 46px;
+    font-weight: 500;
+    line-height: 1;
+}
+
+.practice-result-score span {
+    margin-top: 6px;
+    color: var(--sva-muted);
+    font-size: 9px;
+    letter-spacing: 1.5px;
+}
+
+.practice-results h3 {
+    margin: 0;
+    font-family: "Playfair Display",Georgia,serif;
+    font-size: 38px;
+    font-weight: 500;
+}
+
+.practice-results p {
+    max-width: 620px;
+    margin: 12px 0 0;
+    color: var(--sva-muted);
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.practice-restart {
+    margin-top: 20px;
+    min-height: 44px;
+    padding: 0 17px;
+    border: 1px solid var(--sva-ink);
+    border-radius: 999px;
+    background: var(--sva-ink);
+    color: white;
+    font: inherit;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.answer-key {
+    margin-top: 22px;
+    border: 1px solid var(--sva-line);
+    border-radius: 24px;
+    background: white;
+    overflow: hidden;
+}
+
+.answer-key summary {
+    padding: 20px 24px;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 700;
+    list-style: none;
+}
+
+.answer-key summary::-webkit-details-marker {
+    display: none;
+}
+
+.answer-key summary::after {
+    content: "＋";
+    float: right;
+    font-size: 18px;
+    font-weight: 400;
+}
+
+.answer-key[open] summary::after {
+    content: "−";
+}
+
+.answer-key-content {
+    padding: 0 24px 25px;
+    border-top: 1px solid var(--sva-line);
+}
+
+.answer-key-grid {
+    display: grid;
+    grid-template-columns: repeat(5,1fr);
+    gap: 8px;
+    margin-top: 20px;
+}
+
+.answer-key-item {
+    padding: 10px;
+    border-radius: 12px;
+    background: var(--sva-blue-pale);
+    font-size: 10px;
+    line-height: 1.45;
+}
+
+.answer-key-item strong {
+    display: block;
+    font-family: "Playfair Display",Georgia,serif;
+    font-size: 17px;
+    font-weight: 500;
+}
+
+/* FOOTER */
+
+.course-footer {
+    padding: 70px 7vw 90px;
+    border-top: 1px solid var(--sva-line);
+    background: var(--sva-ivory);
+    text-align: center;
+}
+
+.course-footer p {
+    margin: 0;
+    color: var(--sva-muted);
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+.course-footer strong {
+    color: var(--sva-ink);
+}
+
+/* ANIMATIONS */
+
+.learn-reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity .75s ease,transform .75s cubic-bezier(.22,1,.36,1);
+}
+
+.learn-reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+@keyframes svaOrbit {
+    from { transform: translate(-50%,-50%) rotate(0deg); }
+    to { transform: translate(-50%,-50%) rotate(360deg); }
+}
+
+@keyframes svaOrbitReverse {
+    from { transform: translate(-50%,-50%) rotate(20deg); }
+    to { transform: translate(-50%,-50%) rotate(-340deg); }
+}
+
+@keyframes svaFloat {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+@keyframes svaRise {
+    from { opacity: 0; transform: translateY(28px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes courseEnter {
+    from { opacity: 0; transform: translateY(18px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes resultUp {
+    from { opacity: 0; transform: translateY(18px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes statusPulse {
+    0%,100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.45); opacity: .55; }
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 980px) {
+    .access-inner {
+        grid-template-columns: 1fr;
+        gap: 45px;
+    }
+
+    .access-card {
+        max-width: 700px;
+    }
+
+    .preview-strip-grid {
+        grid-template-columns: repeat(2,1fr);
+    }
+
+    .practice-level-grid {
+        grid-template-columns: repeat(3,1fr);
+    }
+
+    .practice-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .answer-key-grid {
+        grid-template-columns: repeat(4,1fr);
+    }
+}
+
+@media (max-width: 720px) {
+    .header-inner {
+        width: min(100% - 32px,1180px);
+    }
+
+    .site-nav {
+        gap: 13px;
+    }
+
+    .site-nav a {
+        font-size: 11px;
+    }
+
+    .site-logo img {
+        width: 125px;
+    }
+
+    .access-preview {
+        min-height: auto;
+        padding: 85px 5vw 70px;
+    }
+
+    .access-copy h1 {
+        font-size: clamp(48px,15vw,76px);
+        letter-spacing: -3px;
+    }
+
+    .access-input-row {
+        flex-direction: column;
+    }
+
+    .access-submit {
+        width: 100%;
+    }
+
+    .access-features {
+        grid-template-columns: 1fr;
+    }
+
+    .preview-strip {
+        padding: 0 5vw 70px;
+    }
+
+    .preview-strip-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .course-hero,
+    .lessons-section,
+    .course-navigation,
+    .practice-section {
+        padding-left: 5vw;
+        padding-right: 5vw;
+    }
+
+    .course-hero {
+        padding-top: 75px;
+        padding-bottom: 65px;
+    }
+
+    .course-hero h1 {
+        font-size: clamp(46px,13vw,72px);
+        letter-spacing: -3px;
+    }
+
+    .course-status-bar {
+        grid-template-columns: 1fr;
+        border-radius: 20px;
+        gap: 9px;
+    }
+
+    .course-progress-text {
+        text-align: left;
+    }
+
+    .course-navigation-header {
+        display: block;
+    }
+
+    .course-navigation-header p {
+        margin-top: 15px;
+    }
+
+    .roadmap {
+        grid-template-columns: repeat(7,minmax(62px,1fr));
+    }
+
+    .lesson-module {
+        padding: 24px;
+        border-radius: 25px;
+    }
+
+    .lesson-module-top {
+        grid-template-columns: 55px minmax(0,1fr);
+    }
+
+    .lesson-module-number {
+        width: 55px;
+        height: 55px;
+        border-radius: 17px;
+    }
+
+    .lesson-module-status {
+        grid-column: 2;
+        justify-self: start;
+    }
+
+    .lesson-paragraph {
+        font-size: 16px;
+        line-height: 1.85;
+    }
+
+    .lesson-heading.level-3 {
+        font-size: 27px;
+    }
+
+    .mastery-panel-header {
+        display: block;
+    }
+
+    .mastery-score {
+        margin-top: 18px;
+        width: 90px;
+    }
+
+    .checkpoint-options {
+        grid-template-columns: 1fr;
+    }
+
+    .practice-section {
+        padding-top: 85px;
+        padding-bottom: 90px;
+    }
+
+    .practice-header h2 {
+        font-size: clamp(46px,13vw,72px);
+        letter-spacing: -3px;
+    }
+
+    .practice-level-grid {
+        grid-template-columns: repeat(2,1fr);
+    }
+
+    .practice-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .practice-results-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .answer-key-grid {
+        grid-template-columns: repeat(3,1fr);
+    }
+}
+
+@media (max-width: 480px) {
+    .site-nav {
+        gap: 9px;
+    }
+
+    .site-nav a:nth-child(3) {
+        display: none;
+    }
+
+    .access-preview {
+        padding-top: 65px;
+    }
+
+    .access-card {
+        padding: 25px;
+        border-radius: 25px;
+    }
+
+    .preview-strip-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .lesson-module {
+        padding: 20px;
+    }
+
+    .lesson-module-top {
+        gap: 15px;
+    }
+
+    .lesson-module-top h2 {
+        font-size: 30px;
+    }
+
+    .lesson-quote {
+        padding: 20px;
+    }
+
+    .lesson-table th,
+    .lesson-table td {
+        padding: 12px;
+    }
+
+    .mastery-panel {
+        padding: 21px;
+    }
+
+    .practice-level-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .practice-question {
+        padding: 21px;
+    }
+
+    .practice-question-text {
+        font-size: 16px;
+    }
+
+    .answer-key-grid {
+        grid-template-columns: repeat(2,1fr);
+    }
+}
+.access-buy { display: inline-block; margin-top: 16px; padding: 11px 18px; border: 2px solid #171717; border-radius: 999px; background: #f7e8ad; box-shadow: 3px 3px 0 #171717; color: #171717 !important; font: 500 14px/1.4 "DM Sans", system-ui, sans-serif; text-decoration: none; }
+.access-buy b { font-weight: 700; white-space: nowrap; }
+.access-buy:hover { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 #171717; }
+</style>
+</head>
+
+<body class="learn-sva-page">
+
+<header class="site-header">
+    <div class="header-inner">
+        <a href="index.html" class="site-logo">
+            <img src="images/tatsyafira-logo.png" alt="Tatsyafira">
+        </a>
+
+        <nav class="site-nav" aria-label="Main navigation">
+            <a href="catatan.html">Catatan</a>
+            <a href="belajar.html">Belajar</a>
+            <a href="index.html#resources">Resources</a>
+            <a href="belajar.html">← Belajar</a>
+        </nav>
+    </div>
+</header>
+
+<main>
+
+<section class="access-preview">
+    <div class="access-inner">
+
+        <div class="access-copy">
+            <p class="access-kicker">GRAMMAR INTENSIVE · MEMBERS LIBRARY</p>
+
+            <h1>
+                Comparatives &amp;
+                <br>
+                <em>Superlatives.</em>
+            </h1>
+
+            <p class="access-description">
+                <em>Bigger</em> atau <em>more big</em>? <em>Very better</em> atau <em>much better</em>?
+                Pelajari cara membandingkan dengan benar, sesuai aturan
+                Oxford Guide to English Grammar.
+            </p>
+
+            <div class="access-path">
+                <span>LEARN</span>
+                <span>CHECK</span>
+                <span>MASTER</span>
+                <span>MOVE FORWARD</span>
+            </div>
+        </div>
+
+        <div class="access-card">
+
+            <div class="access-card-top">
+                <span class="access-icon">Aa</span>
+                <small>GRAMMAR INTENSIVE LIBRARY</small>
+            </div>
+
+            <h2>
+                Learn it
+                <em>properly.</em>
+            </h2>
+
+            <p>
+                6 guided lessons + mastery checkpoints
+                + a 30-question final practice.
+            </p>
+
+            <div class="access-features"><div class="access-feature">01–02 · Forms</div><div class="access-feature">03 · than, as … as</div><div class="access-feature">04 · much better</div><div class="access-feature">05–06 · the more …</div></div>
+
+            <div class="access-lock">
+                🔒 Members-only resource.
+                Enter your Grammar Intensive access code
+                to begin.
+            </div>
+
+            <form class="access-form" id="accessForm">
+                <label class="access-label" for="accessPassword">
+                    Access code
+                </label>
+
+                <div class="access-input-row">
+                    <input
+                        type="password"
+                        id="accessPassword"
+                        class="access-input"
+                        placeholder="Enter your access code"
+                        autocomplete="off"
+                        required
+                    >
+
+                    <button type="submit" class="access-submit">
+                        Unlock →
+                    </button>
+                </div>
+
+                <p
+                    class="access-message"
+                    id="accessMessage"
+                    aria-live="polite"
+                ></p>
+                <a class="access-buy" href="https://lynk.id/tatsyafira/pq22gdgwq7yv/checkout" target="_blank" rel="noopener" data-link="fullAccess">Belum punya passcode? <b>Full akses di sini →</b></a>
+            </form>
+
+        </div>
+
+    </div>
+</section>
+
+<section class="preview-strip">
+    <div class="preview-strip-inner learn-reveal">
+        <p class="preview-strip-label">INSIDE THIS RESOURCE</p>
+
+        <h2>
+            From bigger
+            <em>to the more, the better.</em>
+        </h2>
+
+        <div class="preview-strip-grid">
+            <div class="preview-mini">
+                <span>01</span>
+                <strong>-er or more?</strong>
+                <small>cheaper, more expensive.</small>
+            </div>
+            <div class="preview-mini">
+                <span>02</span>
+                <strong>Irregular</strong>
+                <small>better, worse, further.</small>
+            </div>
+            <div class="preview-mini">
+                <span>03</span>
+                <strong>as … as</strong>
+                <small>as big as yours.</small>
+            </div>
+            <div class="preview-mini">
+                <span>04</span>
+                <strong>The more …</strong>
+                <small>the more, the better.</small>
+            </div>
+        </div>
+    </div>
+</section>
+
+<div class="course-shell" id="courseShell">
+
+<section class="course-hero">
+    <div class="course-hero-inner">
+
+        <p class="course-kicker">
+            01 → 7 · COMPARISON
+        </p>
+
+        <h1>
+            Learn.
+            <em>Check.</em>
+            Master.
+        </h1>
+
+        <p class="course-hero-copy">
+            Jangan lompat ke soal terakhir. Setiap bagian
+            dibuka secara bertahap. Pelajari konsepnya,
+            kerjakan mastery check, lalu lanjut ke tahap berikutnya.
+        </p>
+
+        <div class="course-status-bar">
+            <span class="course-status-label">YOUR PROGRESS</span>
+
+            <div class="course-progress-track">
+                <div
+                    class="course-progress-fill"
+                    id="courseProgressFill"
+                ></div>
+            </div>
+
+            <span
+                class="course-progress-text"
+                id="courseProgressText"
+            >
+                0 / 6 mastered
+            </span>
+        </div>
+
+    </div>
+</section>
+
+<section class="course-navigation">
+    <div class="course-navigation-inner learn-reveal">
+
+        <div class="course-navigation-header">
+
+            <div>
+                <p class="course-kicker">YOUR LEARNING PATH</p>
+                <h2>One step at a time.</h2>
+            </div>
+
+            <p>
+                Complete a section's mastery check to unlock
+                the next section. You can revisit anything
+                you have already mastered.
+            </p>
+
+        </div>
+
+        <div class="roadmap" id="roadmap">
+
+<button type="button" class="roadmap-item" data-roadmap="1" aria-label="Go to section 1">
+    <span class="roadmap-item-number">01</span>
+    <span class="roadmap-item-name">Forms</span>
+</button>
+
+<button type="button" class="roadmap-item" data-roadmap="2" aria-label="Go to section 2">
+    <span class="roadmap-item-number">02</span>
+    <span class="roadmap-item-name">Irregular</span>
+</button>
+
+<button type="button" class="roadmap-item" data-roadmap="3" aria-label="Go to section 3">
+    <span class="roadmap-item-number">03</span>
+    <span class="roadmap-item-name">Patterns</span>
+</button>
+
+<button type="button" class="roadmap-item" data-roadmap="4" aria-label="Go to section 4">
+    <span class="roadmap-item-number">04</span>
+    <span class="roadmap-item-name">Degree</span>
+</button>
+
+<button type="button" class="roadmap-item" data-roadmap="5" aria-label="Go to section 5">
+    <span class="roadmap-item-number">05</span>
+    <span class="roadmap-item-name">Double comparatives</span>
+</button>
+
+<button type="button" class="roadmap-item" data-roadmap="6" aria-label="Go to section 6">
+    <span class="roadmap-item-number">06</span>
+    <span class="roadmap-item-name">Adverbs</span>
+</button>
+
+<button type="button" class="roadmap-item" data-roadmap="7" aria-label="Go to final practice">
+    <span class="roadmap-item-number">7</span>
+    <span class="roadmap-item-name">Practice</span>
+</button>
+
+        </div>
+
+    </div>
+</section>
+
+<section class="lessons-section">
+    <div class="lessons-inner">
+        
+<article class="lesson-module" id="lesson-1" data-section="1">
+    <div class="lesson-module-top">
+        <div class="lesson-module-number">01</div>
+        <div>
+            <p class="lesson-module-kicker">Forms</p>
+            <h2>COMPARATIVE &amp; SUPERLATIVE FORMS</h2>
+            <p class="lesson-module-description">-er/-est or more/most?</p>
+        </div>
+        <div class="lesson-module-status">
+            <span class="status-dot"></span>
+            <span class="status-text">Locked</span>
+        </div>
+    </div>
+
+    <div class="lesson-content">
+        <p class="lesson-paragraph"><strong>Comparative</strong> membandingkan dua hal (lebih …). <strong>Superlative</strong> menunjukkan yang paling (paling …) dari tiga atau lebih.</p>
+<div class="lesson-table-wrap"><table class="lesson-table"><thead><tr><th>Jenis adjective</th><th>Comparative</th><th>Superlative</th></tr></thead><tbody><tr><td>1 suku kata: tall, cheap</td><td>tall<strong>er</strong>, cheap<strong>er</strong></td><td>the tall<strong>est</strong>, the cheap<strong>est</strong></td></tr><tr><td>2 suku kata berakhir -y: easy, happy</td><td>eas<strong>ier</strong>, happ<strong>ier</strong></td><td>the eas<strong>iest</strong>, the happ<strong>iest</strong></td></tr><tr><td>2 suku kata lainnya: careful, modern, famous</td><td><strong>more</strong> careful</td><td>the <strong>most</strong> careful</td></tr><tr><td>3+ suku kata: expensive, difficult</td><td><strong>more</strong> expensive</td><td>the <strong>most</strong> expensive</td></tr></tbody></table></div>
+<div class="lesson-divider"></div>
+<h4 class="lesson-heading level-4">Ejaan</h4>
+<ul class="lesson-list">
+<li>Berakhir -e: large → larg<strong>er</strong> → larg<strong>est</strong></li>
+<li>Satu vokal + satu konsonan: big → bi<strong>gg</strong>er, hot → ho<strong>tt</strong>est</li>
+<li>Konsonan + y: busy → bus<strong>ier</strong></li>
+</ul>
+<h4 class="lesson-heading level-4">Pengecualian dari Oxford</h4>
+<p class="lesson-paragraph">Adjective satu suku kata berakhiran <strong>-ed</strong> serta <em>real, right, wrong</em> memakai <strong>more/most</strong>: <em>more bored, more real</em>. Beberapa adjective seperti <em>simple, polite, narrow, common, clear</em> bisa pakai dua bentuk.</p>
+<div class="lesson-quote"><div class="lesson-quote-mark">“</div><div class="lesson-quote-text">
+<p>❌ more cheaper</p>
+<p>✅ cheaper</p>
+<p>❌ the most easiest</p>
+<p>✅ the easiest</p>
+</div></div>
+<div class="lesson-divider"></div>
+    </div>
+
+    <div class="mastery-panel" data-checkpoint="1">
+        <div class="mastery-panel-header">
+            <div>
+                <p class="mastery-kicker">MASTER THIS SECTION</p>
+                <h3>Quick mastery check</h3>
+                <p>Get both questions right to unlock the next section.</p>
+            </div>
+            <div class="mastery-score">
+                <strong>0 / 2</strong>
+                <span>correct</span>
+            </div>
+        </div>
+        <div class="checkpoint-questions"></div>
+        <button type="button" class="mastery-submit" data-section="1">
+            Check my answers <span>→</span>
+        </button>
+        <div class="mastery-feedback" aria-live="polite"></div>
+    </div>
+</article>
+
+
+<article class="lesson-module" id="lesson-2" data-section="2">
+    <div class="lesson-module-top">
+        <div class="lesson-module-number">02</div>
+        <div>
+            <p class="lesson-module-kicker">Irregular</p>
+            <h2>IRREGULAR FORMS</h2>
+            <p class="lesson-module-description">good, bad, far…</p>
+        </div>
+        <div class="lesson-module-status">
+            <span class="status-dot"></span>
+            <span class="status-text">Locked</span>
+        </div>
+    </div>
+
+    <div class="lesson-content">
+        <div class="lesson-table-wrap"><table class="lesson-table"><thead><tr><th>Kata</th><th>Comparative</th><th>Superlative</th></tr></thead><tbody><tr><td>good / well</td><td>better</td><td>the best</td></tr><tr><td>bad / badly</td><td>worse</td><td>the worst</td></tr><tr><td>far</td><td>farther / further</td><td>the farthest / the furthest</td></tr><tr><td>many / much</td><td>more</td><td>the most</td></tr><tr><td>little (jumlah)</td><td>less</td><td>the least</td></tr></tbody></table></div>
+<div class="lesson-quote"><div class="lesson-quote-mark">“</div><div class="lesson-quote-text">
+<p>❌ gooder, more good, badder</p>
+<p>✅ better, worse</p>
+</div></div>
+<div class="lesson-divider"></div>
+<h4 class="lesson-heading level-4">Pasangan yang sering tertukar</h4>
+<ul class="lesson-list">
+<li><strong>further</strong> juga berarti "tambahan": <em>no <strong>further</strong> questions</em> (bukan farther)</li>
+<li><strong>elder/eldest</strong> hanya untuk anggota keluarga, sebelum noun: <em>my <strong>elder</strong> brother</em>. Untuk perbandingan dengan than: <em>He is <strong>older</strong> than me.</em></li>
+<li><strong>latest</strong> = terbaru; <strong>last</strong> = terakhir/sebelumnya</li>
+<li><strong>nearest</strong> = paling dekat; <strong>next</strong> = berikutnya</li>
+</ul>
+<div class="lesson-divider"></div>
+    </div>
+
+    <div class="mastery-panel" data-checkpoint="2">
+        <div class="mastery-panel-header">
+            <div>
+                <p class="mastery-kicker">MASTER THIS SECTION</p>
+                <h3>Quick mastery check</h3>
+                <p>Get both questions right to unlock the next section.</p>
+            </div>
+            <div class="mastery-score">
+                <strong>0 / 2</strong>
+                <span>correct</span>
+            </div>
+        </div>
+        <div class="checkpoint-questions"></div>
+        <button type="button" class="mastery-submit" data-section="2">
+            Check my answers <span>→</span>
+        </button>
+        <div class="mastery-feedback" aria-live="polite"></div>
+    </div>
+</article>
+
+
+<article class="lesson-module" id="lesson-3" data-section="3">
+    <div class="lesson-module-top">
+        <div class="lesson-module-number">03</div>
+        <div>
+            <p class="lesson-module-kicker">Patterns</p>
+            <h2>THAN, AS … AS, THE</h2>
+            <p class="lesson-module-description">Building comparison sentences.</p>
+        </div>
+        <div class="lesson-module-status">
+            <span class="status-dot"></span>
+            <span class="status-text">Locked</span>
+        </div>
+    </div>
+
+    <div class="lesson-content">
+        <h4 class="lesson-heading level-4">Comparative + than</h4>
+<div class="lesson-quote"><div class="lesson-quote-mark">“</div><div class="lesson-quote-text">
+<p>Jakarta is <strong>bigger than</strong> Bandung.</p>
+<p>This book is <strong>more interesting than</strong> that one.</p>
+</div></div>
+<div class="lesson-quote"><div class="lesson-quote-mark">“</div><div class="lesson-quote-text">
+<p>❌ bigger from, bigger as</p>
+<p>✅ bigger <strong>than</strong></p>
+</div></div>
+<h4 class="lesson-heading level-4">Superlative + the + in/of</h4>
+<div class="lesson-quote"><div class="lesson-quote-mark">“</div><div class="lesson-quote-text">
+<p>It's <strong>the tallest</strong> building <strong>in</strong> the city.</p>
+<p>She is <strong>the youngest of</strong> the three sisters.</p>
+</div></div>
+<div class="lesson-divider"></div>
+<h4 class="lesson-heading level-4">as … as (sama)</h4>
+<div class="lesson-quote"><div class="lesson-quote-mark">“</div><div class="lesson-quote-text">
+<p>My bag is <strong>as heavy as</strong> yours.</p>
+<p>He doesn't run <strong>as fast as</strong> his brother. <em>(tidak secepat)</em></p>
+</div></div>
+<div class="lesson-quote"><div class="lesson-quote-mark">“</div><div class="lesson-quote-text">
+<p>❌ as heavy than</p>
+<p>✅ as heavy <strong>as</strong></p>
+</div></div>
+<p class="lesson-paragraph">Untuk bentuk negatif, <em>not as … as</em> dan <em>not so … as</em> keduanya bisa.</p>
+<div class="lesson-divider"></div>
+    </div>
+
+    <div class="mastery-panel" data-checkpoint="3">
+        <div class="mastery-panel-header">
+            <div>
+                <p class="mastery-kicker">MASTER THIS SECTION</p>
+                <h3>Quick mastery check</h3>
+                <p>Get both questions right to unlock the next section.</p>
+            </div>
+            <div class="mastery-score">
+                <strong>0 / 2</strong>
+                <span>correct</span>
+            </div>
+        </div>
+        <div class="checkpoint-questions"></div>
+        <button type="button" class="mastery-submit" data-section="3">
+            Check my answers <span>→</span>
+        </button>
+        <div class="mastery-feedback" aria-live="polite"></div>
+    </div>
+</article>
+
+
+<article class="lesson-module" id="lesson-4" data-section="4">
+    <div class="lesson-module-top">
+        <div class="lesson-module-number">04</div>
+        <div>
+            <p class="lesson-module-kicker">Degree</p>
+            <h2>MUCH BETTER, A BIT CHEAPER</h2>
+            <p class="lesson-module-description">How big is the difference?</p>
+        </div>
+        <div class="lesson-module-status">
+            <span class="status-dot"></span>
+            <span class="status-text">Locked</span>
+        </div>
+    </div>
+
+    <div class="lesson-content">
+        <p class="lesson-paragraph">Untuk menunjukkan <strong>besar-kecilnya</strong> perbedaan, pakai kata ini <strong>sebelum</strong> comparative:</p>
+<div class="lesson-table-wrap"><table class="lesson-table"><thead><tr><th>Perbedaan besar</th><th>Perbedaan kecil</th></tr></thead><tbody><tr><td><strong>much / far / a lot</strong> better</td><td><strong>a bit / a little / slightly</strong> cheaper</td></tr></tbody></table></div>
+<div class="lesson-quote"><div class="lesson-quote-mark">“</div><div class="lesson-quote-text">
+<p>❌ very better, very more expensive</p>
+<p>✅ <strong>much</strong> better, <strong>far</strong> more expensive</p>
+</div></div>
+<p class="lesson-paragraph"><em>Very</em> hanya dipakai dengan adjective biasa (very good), bukan dengan comparative.</p>
+<div class="lesson-divider"></div>
+<h4 class="lesson-heading level-4">Twice as … as</h4>
+<div class="lesson-quote"><div class="lesson-quote-mark">“</div><div class="lesson-quote-text">
+<p>This phone is <strong>twice as expensive as</strong> that one.</p>
+<p>The new road is <strong>three times as long as</strong> the old one.</p>
+</div></div>
+<div class="lesson-divider"></div>
+    </div>
+
+    <div class="mastery-panel" data-checkpoint="4">
+        <div class="mastery-panel-header">
+            <div>
+                <p class="mastery-kicker">MASTER THIS SECTION</p>
+                <h3>Quick mastery check</h3>
+                <p>Get both questions right to unlock the next section.</p>
+            </div>
+            <div class="mastery-score">
+                <strong>0 / 2</strong>
+                <span>correct</span>
+            </div>
+        </div>
+        <div class="checkpoint-questions"></div>
+        <button type="button" class="mastery-submit" data-section="4">
+            Check my answers <span>→</span>
+        </button>
+        <div class="mastery-feedback" aria-live="polite"></div>
+    </div>
+</article>
+
+
+<article class="lesson-module" id="lesson-5" data-section="5">
+    <div class="lesson-module-top">
+        <div class="lesson-module-number">05</div>
+        <div>
+            <p class="lesson-module-kicker">Double comparatives</p>
+            <h2>THE MORE … THE BETTER</h2>
+            <p class="lesson-module-description">Two changes happening together.</p>
+        </div>
+        <div class="lesson-module-status">
+            <span class="status-dot"></span>
+            <span class="status-text">Locked</span>
+        </div>
+    </div>
+
+    <div class="lesson-content">
+        <p class="lesson-paragraph">Pola <strong>the + comparative …, the + comparative …</strong> menunjukkan bahwa satu perubahan menyebabkan perubahan lain.</p>
+<div class="lesson-quote"><div class="lesson-quote-mark">“</div><div class="lesson-quote-text">
+<p><strong>The more</strong> you practise, <strong>the better</strong> you get.</p>
+<p><strong>The earlier</strong> we leave, <strong>the sooner</strong> we'll arrive.</p>
+<p><strong>The older</strong> he gets, <strong>the wiser</strong> he becomes.</p>
+</div></div>
+<div class="lesson-quote"><div class="lesson-quote-mark">“</div><div class="lesson-quote-text">
+<p>❌ More you practise, better you get.</p>
+<p>❌ The more you practise, the more better you get.</p>
+</div></div>
+<div class="lesson-divider"></div>
+<h4 class="lesson-heading level-4">Comparative and comparative</h4>
+<p class="lesson-paragraph">Untuk perubahan yang terus berlangsung:</p>
+<div class="lesson-quote"><div class="lesson-quote-mark">“</div><div class="lesson-quote-text">
+<p>It's getting <strong>hotter and hotter</strong>.</p>
+<p>English is becoming <strong>more and more important</strong>.</p>
+</div></div>
+<div class="lesson-divider"></div>
+    </div>
+
+    <div class="mastery-panel" data-checkpoint="5">
+        <div class="mastery-panel-header">
+            <div>
+                <p class="mastery-kicker">MASTER THIS SECTION</p>
+                <h3>Quick mastery check</h3>
+                <p>Get both questions right to unlock the next section.</p>
+            </div>
+            <div class="mastery-score">
+                <strong>0 / 2</strong>
+                <span>correct</span>
+            </div>
+        </div>
+        <div class="checkpoint-questions"></div>
+        <button type="button" class="mastery-submit" data-section="5">
+            Check my answers <span>→</span>
+        </button>
+        <div class="mastery-feedback" aria-live="polite"></div>
+    </div>
+</article>
+
+
+<article class="lesson-module" id="lesson-6" data-section="6">
+    <div class="lesson-module-top">
+        <div class="lesson-module-number">06</div>
+        <div>
+            <p class="lesson-module-kicker">Adverbs</p>
+            <h2>COMPARING ADVERBS</h2>
+            <p class="lesson-module-description">harder, more carefully.</p>
+        </div>
+        <div class="lesson-module-status">
+            <span class="status-dot"></span>
+            <span class="status-text">Locked</span>
+        </div>
+    </div>
+
+    <div class="lesson-content">
+        <ul class="lesson-list">
+<li>Adverb yang sama dengan adjective pakai -er/-est: <em>hard → harder, fast → faster, early → earlier, soon → sooner</em></li>
+<li>Adverb berakhiran -ly pakai more/most: <em>more carefully, most clearly</em></li>
+<li>Irregular: <em>well → better → best, badly → worse → worst</em></li>
+</ul>
+<div class="lesson-quote"><div class="lesson-quote-mark">“</div><div class="lesson-quote-text">
+<p>You'll have to work <strong>harder</strong> if you want to pass.</p>
+<p>Please speak <strong>more slowly</strong>.</p>
+<p>These pills work <strong>best</strong>.</p>
+</div></div>
+<div class="lesson-quote"><div class="lesson-quote-mark">“</div><div class="lesson-quote-text">
+<p>❌ more faster, slowlier</p>
+<p>✅ faster, more slowly</p>
+</div></div>
+<div class="lesson-divider"></div>
+<h4 class="lesson-heading level-4">Kesalahan umum di TOEFL</h4>
+<div class="lesson-quote"><div class="lesson-quote-mark">“</div><div class="lesson-quote-text">
+<p>❌ the most fastest</p>
+<p>❌ more better</p>
+<p>❌ the same as big as</p>
+<p>✅ the fastest, better, the same size as / as big as</p>
+</div></div>
+<div class="lesson-divider"></div>
+    </div>
+
+    <div class="mastery-panel" data-checkpoint="6">
+        <div class="mastery-panel-header">
+            <div>
+                <p class="mastery-kicker">MASTER THIS SECTION</p>
+                <h3>Quick mastery check</h3>
+                <p>Get both questions right to unlock the next section.</p>
+            </div>
+            <div class="mastery-score">
+                <strong>0 / 2</strong>
+                <span>correct</span>
+            </div>
+        </div>
+        <div class="checkpoint-questions"></div>
+        <button type="button" class="mastery-submit" data-section="6">
+            Check my answers <span>→</span>
+        </button>
+        <div class="mastery-feedback" aria-live="polite"></div>
+    </div>
+</article>
+
+
+    </div>
+</section>
+
+<section class="practice-section" id="final-practice">
+    <div class="practice-inner">
+
+        <div class="practice-header learn-reveal">
+
+            <p class="practice-label">7 — PRACTICE</p>
+
+            <h2>
+                Now prove
+                <em>you can use it.</em>
+            </h2>
+
+            <p>
+                Jangan hanya merasa paham. Kerjakan 30 soal
+                dari level dasar sampai TOEFL-style
+                dan lihat bagian mana yang masih perlu diulang.
+            </p>
+
+        </div>
+
+        <div class="practice-level-grid">
+
+            <button type="button" class="practice-level-card active" data-level="all">
+                <span>ALL</span>
+                <strong>30</strong>
+                <small>questions</small>
+            </button>
+
+            <button type="button" class="practice-level-card" data-level="Forms">
+                <span>LEVEL 1</span>
+                <strong>06</strong>
+                <small>Forms</small>
+            </button>
+
+            <button type="button" class="practice-level-card" data-level="Irregular">
+                <span>LEVEL 2</span>
+                <strong>06</strong>
+                <small>Irregular</small>
+            </button>
+
+            <button type="button" class="practice-level-card" data-level="Patterns">
+                <span>LEVEL 3</span>
+                <strong>06</strong>
+                <small>Patterns</small>
+            </button>
+
+            <button type="button" class="practice-level-card" data-level="Adverbs">
+                <span>LEVEL 4</span>
+                <strong>06</strong>
+                <small>Adverbs</small>
+            </button>
+
+            <button type="button" class="practice-level-card" data-level="TOEFL">
+                <span>LEVEL 5</span>
+                <strong>06</strong>
+                <small>TOEFL</small>
+            </button>
+
+        </div>
+
+        <div class="practice-progress">
+            <div class="practice-progress-row">
+                <span>PRACTICE</span>
+
+                <div class="practice-progress-track">
+                    <div
+                        class="practice-progress-fill"
+                        id="practiceProgressFill"
+                    ></div>
+                </div>
+
+                <span id="practiceProgressText">
+                    0 / 30
+                </span>
+            </div>
+        </div>
+
+        <div
+            class="practice-grid"
+            id="practiceGrid"
+        ></div>
+
+        <button
+            type="button"
+            class="practice-check-button"
+            id="practiceCheckButton"
+        >
+            Check all 30 answers
+            <span>→</span>
+        </button>
+
+        <div
+            class="practice-results"
+            id="practiceResults"
+        >
+            <div class="practice-results-grid">
+
+                <div class="practice-result-score">
+                    <strong id="practiceScore">0</strong>
+                    <span>/ 30</span>
+                </div>
+
+                <div>
+                    <h3 id="practiceResultTitle">Your result</h3>
+
+                    <p id="practiceResultText">
+                        Complete the practice to see your result.
+                    </p>
+
+                    <button
+                        type="button"
+                        class="practice-restart"
+                        id="practiceRestart"
+                    >
+                        Restart practice ↻
+                    </button>
+                </div>
+
+            </div>
+        </div>
+
+        <details class="answer-key">
+            <summary>Open answer key</summary>
+
+            <div class="answer-key-content">
+
+                <p class="lesson-paragraph" style="margin-top:20px;">
+                    Gunakan answer key setelah kamu benar-benar
+                    mencoba soal.
+                </p>
+
+                <div class="answer-key-grid" id="answerKeyGrid">
+<div class="answer-key-item"><strong>1</strong><span>hotter</span></div>
+<div class="answer-key-item"><strong>2</strong><span>highest</span></div>
+<div class="answer-key-item"><strong>3</strong><span>more comfortable</span></div>
+<div class="answer-key-item"><strong>4</strong><span>funniest</span></div>
+<div class="answer-key-item"><strong>5</strong><span>more bored</span></div>
+<div class="answer-key-item"><strong>6</strong><span>happiest</span></div>
+<div class="answer-key-item"><strong>7</strong><span>worse</span></div>
+<div class="answer-key-item"><strong>8</strong><span>best</span></div>
+<div class="answer-key-item"><strong>9</strong><span>further</span></div>
+<div class="answer-key-item"><strong>10</strong><span>latest</span></div>
+<div class="answer-key-item"><strong>11</strong><span>next</span></div>
+<div class="answer-key-item"><strong>12</strong><span>fewest</span></div>
+<div class="answer-key-item"><strong>13</strong><span>than</span></div>
+<div class="answer-key-item"><strong>14</strong><span>as</span></div>
+<div class="answer-key-item"><strong>15</strong><span>in</span></div>
+<div class="answer-key-item"><strong>16</strong><span>much</span></div>
+<div class="answer-key-item"><strong>17</strong><span>less</span></div>
+<div class="answer-key-item"><strong>18</strong><span>as</span></div>
+<div class="answer-key-item"><strong>19</strong><span>faster</span></div>
+<div class="answer-key-item"><strong>20</strong><span>more accurately</span></div>
+<div class="answer-key-item"><strong>21</strong><span>fastest</span></div>
+<div class="answer-key-item"><strong>22</strong><span>better</span></div>
+<div class="answer-key-item"><strong>23</strong><span>earlier</span></div>
+<div class="answer-key-item"><strong>24</strong><span>more and more difficult</span></div>
+<div class="answer-key-item"><strong>25</strong><span>most deepest → deepest</span></div>
+<div class="answer-key-item"><strong>26</strong><span>very → much</span></div>
+<div class="answer-key-item"><strong>27</strong><span>healthier → the healthier</span></div>
+<div class="answer-key-item"><strong>28</strong><span>as → than</span></div>
+<div class="answer-key-item"><strong>29</strong><span>more better → better</span></div>
+<div class="answer-key-item"><strong>30</strong><span>any → any other</span></div>
+                </div>
+
+            </div>
+        </details>
+
+    </div>
+</section>
+
+<footer class="course-footer">
+    <p><strong>Tatsyafira · Grammar Intensive Library</strong></p>
+    <p>
+        Free resources help you understand.
+        Grammar Intensive helps you use it.
+    </p>
+</footer>
+
+</div>
+
+</main>
+
+<script>
+
+const ACCESS_PASSWORD =
+    atob(
+        "a2VkaXNldmVy"
+    );
+
+const checkpointData =
+    [{"section": 1, "questions": [{"question": "This exam is ___ than the last one.", "options": ["easier", "more easy"], "answer": 0, "explanation": "Dua suku kata berakhir -y → -ier."}, {"question": "It's the ___ restaurant in town.", "options": ["most expensive", "expensivest"], "answer": 0, "explanation": "Tiga suku kata → most."}]}, {"section": 2, "questions": [{"question": "Her English is ___ than mine.", "options": ["gooder", "better"], "answer": 1, "explanation": "Good → better."}, {"question": "He is my ___ brother.", "options": ["elder", "older than"], "answer": 0, "explanation": "Keluarga, sebelum noun → elder."}]}, {"section": 3, "questions": [{"question": "My phone is as new ___ yours.", "options": ["than", "as"], "answer": 1, "explanation": "as … as."}, {"question": "Bali is ___ than Lombok.", "options": ["famouser", "more famous"], "answer": 1, "explanation": "Famous → more famous."}]}, {"section": 4, "questions": [{"question": "This laptop is ___ faster than my old one.", "options": ["very", "much"], "answer": 1, "explanation": "Much + comparative."}, {"question": "A taxi costs ___ as much as the bus.", "options": ["two", "twice"], "answer": 1, "explanation": "Twice as … as."}]}, {"section": 5, "questions": [{"question": "The more you read, ___ your vocabulary becomes.", "options": ["the richer", "richer"], "answer": 0, "explanation": "The more …, the + comparative."}, {"question": "Prices are getting ___.", "options": ["more high and high", "higher and higher"], "answer": 1, "explanation": "Comparative and comparative."}]}, {"section": 6, "questions": [{"question": "Could you speak ___?", "options": ["more slowly", "slowlier"], "answer": 0, "explanation": "Adverb -ly → more."}, {"question": "She works ___ than anyone else.", "options": ["harder", "more hardly"], "answer": 0, "explanation": "Hard → harder."}]}];
+
+const practiceData =
+    [{"number": 1, "level": "Forms", "question": "Today is ___ than yesterday.", "options": ["hottest", "hot", "hotter"], "answer": 2, "explanation": "Dua hal → comparative; t didobel."}, {"number": 2, "level": "Forms", "question": "Mount Everest is the ___ mountain in the world.", "options": ["most high", "higher", "highest"], "answer": 2, "explanation": "Superlative."}, {"number": 3, "level": "Forms", "question": "This chair is ___ than that one.", "options": ["more comfortable", "most comfortable", "comfortabler"], "answer": 0, "explanation": "Adjective panjang → more."}, {"number": 4, "level": "Forms", "question": "She is the ___ person I know.", "options": ["most funny", "funniest", "funnier"], "answer": 1, "explanation": "Dua suku kata -y → -iest."}, {"number": 5, "level": "Forms", "question": "I was ___ by the film than I expected.", "options": ["more bored", "boreder", "most bored"], "answer": 0, "explanation": "Adjective -ed → more (Oxford 218)."}, {"number": 6, "level": "Forms", "question": "This is the ___ day of my life.", "options": ["most happiest", "happyest", "happiest"], "answer": 2, "explanation": "Happy → the happiest."}, {"number": 7, "level": "Irregular", "question": "My cooking is bad, but his is ___.", "options": ["worse", "worst", "badder"], "answer": 0, "explanation": "Bad → worse."}, {"number": 8, "level": "Irregular", "question": "That was the ___ meal I've ever had.", "options": ["best", "goodest", "better"], "answer": 0, "explanation": "Superlative of good."}, {"number": 9, "level": "Irregular", "question": "If you have any ___ questions, please email me.", "options": ["furthest", "further", "farther"], "answer": 1, "explanation": "Further = tambahan."}, {"number": 10, "level": "Irregular", "question": "Have you seen her ___ video? It came out yesterday.", "options": ["latest", "lastest", "last"], "answer": 0, "explanation": "Latest = terbaru."}, {"number": 11, "level": "Irregular", "question": "Get off at the ___ stop. It's the one after this.", "options": ["next", "nearer", "nearest"], "answer": 0, "explanation": "Next = berikutnya."}, {"number": 12, "level": "Irregular", "question": "Of all the students, Dina made the ___ mistakes.", "options": ["less", "fewest", "least"], "answer": 1, "explanation": "Mistakes plural → fewest."}, {"number": 13, "level": "Patterns", "question": "My brother is taller ___ me.", "options": ["than", "from", "as"], "answer": 0, "explanation": "Comparative + than."}, {"number": 14, "level": "Patterns", "question": "This bag isn't as big ___ that one.", "options": ["than", "like", "as"], "answer": 2, "explanation": "as … as."}, {"number": 15, "level": "Patterns", "question": "She is the smartest student ___ the class.", "options": ["of", "than", "in"], "answer": 2, "explanation": "Tempat/kelompok → in."}, {"number": 16, "level": "Patterns", "question": "The new building is ___ taller than the old one.", "options": ["much", "more", "very"], "answer": 0, "explanation": "Much + comparative."}, {"number": 17, "level": "Patterns", "question": "The ___ you sleep, the more tired you feel.", "options": ["less", "lesser", "little"], "answer": 0, "explanation": "The less …, the more …"}, {"number": 18, "level": "Patterns", "question": "Flights in December are three times ___ expensive as flights in March.", "options": ["more", "as", "so"], "answer": 1, "explanation": "Three times as … as."}, {"number": 19, "level": "Adverbs", "question": "Can you walk a bit ___? We're late.", "options": ["faster", "fastly", "fast"], "answer": 0, "explanation": "Fast → faster."}, {"number": 20, "level": "Adverbs", "question": "She answered the questions ___ than the other students.", "options": ["most accurately", "more accurately", "accurater"], "answer": 1, "explanation": "Adverb -ly → more."}, {"number": 21, "level": "Adverbs", "question": "Of all the runners, Budi ran the ___.", "options": ["most fast", "fastest", "faster"], "answer": 1, "explanation": "Superlative adverb fast."}, {"number": 22, "level": "Adverbs", "question": "He sings ___ than his sister.", "options": ["more well", "better", "gooder"], "answer": 1, "explanation": "Well → better."}, {"number": 23, "level": "Adverbs", "question": "We arrived ___ than we expected.", "options": ["earlier", "more early", "earliest"], "answer": 0, "explanation": "Early → earlier."}, {"number": 24, "level": "Adverbs", "question": "It's getting ___ to find a cheap flat in this city.", "options": ["more and more difficult", "most and most difficult", "difficulter and difficulter"], "answer": 0, "explanation": "More and more + adjective panjang."}, {"number": 25, "level": "TOEFL", "question": "Find the error: 'The Pacific is the [most deepest] [of] all the [world's] oceans.'", "options": ["most deepest → deepest", "world's → worlds", "of → in"], "answer": 0, "explanation": "Jangan pakai most dan -est bersamaan."}, {"number": 26, "level": "TOEFL", "question": "Find the error: 'Online courses are [very] cheaper [than] [traditional] classes.'", "options": ["very → much", "than → as", "traditional → tradition"], "answer": 0, "explanation": "Very tidak dipakai dengan comparative."}, {"number": 27, "level": "TOEFL", "question": "Find the error: 'The [more] you exercise, [healthier] you [become].'", "options": ["healthier → the healthier", "become → becomes", "more → most"], "answer": 0, "explanation": "The + comparative di kedua bagian."}, {"number": 28, "level": "TOEFL", "question": "Find the error: 'Gold is [heavier] [as] [most] other metals.'", "options": ["heavier → heavy", "most → more", "as → than"], "answer": 2, "explanation": "Comparative + than."}, {"number": 29, "level": "TOEFL", "question": "Find the error: 'This year's results are [more better] [than] [last] year's.'", "options": ["than → as", "more better → better", "last → the last"], "answer": 1, "explanation": "Better sudah comparative."}, {"number": 30, "level": "TOEFL", "question": "Find the error: 'Jupiter is [larger] [than] [any] planet in the solar system.'", "options": ["than → as", "larger → largest", "any → any other"], "answer": 2, "explanation": "Jupiter sendiri planet → any other planet."}];
+
+const accessForm =
+    document.getElementById(
+        "accessForm"
+    );
+
+const accessPassword =
+    document.getElementById(
+        "accessPassword"
+    );
+
+const accessMessage =
+    document.getElementById(
+        "accessMessage"
+    );
+
+const courseShell =
+    document.getElementById(
+        "courseShell"
+    );
+
+const roadmap =
+    document.getElementById(
+        "roadmap"
+    );
+
+const courseProgressFill =
+    document.getElementById(
+        "courseProgressFill"
+    );
+
+const courseProgressText =
+    document.getElementById(
+        "courseProgressText"
+    );
+
+const MASTERY_KEY =
+    "tatsyafira_comparison_mastery_v1";
+
+let masteredSections =
+    Number(
+        localStorage.getItem(
+            MASTERY_KEY
+        ) || 0
+    );
+
+if (
+    Number.isNaN(
+        masteredSections
+    )
+) {
+    masteredSections = 0;
+}
+
+masteredSections =
+    Math.max(
+        0,
+        Math.min(
+            6,
+            masteredSections
+        )
+    );
+
+let practiceAnswers = {};
+let practiceChecked = false;
+let currentPracticeLevel = "all";
+
+
+function showCourse() {
+
+    courseShell.classList.add(
+        "unlocked"
+    );
+
+    updateCourseState();
+
+    window.setTimeout(
+        function () {
+
+            const current =
+                document.querySelector(
+                    '[data-section="' +
+                    (
+                        masteredSections + 1
+                    ) +
+                    '"]'
+                );
+
+            if (
+                current
+            ) {
+                current.scrollIntoView(
+                    {
+                        behavior: "smooth",
+                        block: "start"
+                    }
+                );
+            }
+
+        },
+        350
+    );
+}
+
+
+accessForm.addEventListener(
+    "submit",
+    function (event) {
+
+        event.preventDefault();
+
+        const entered =
+            accessPassword.value.trim();
+
+        if (
+            entered ===
+            ACCESS_PASSWORD
+        ) {
+
+            accessMessage.textContent =
+                "Access granted. Welcome to the library.";
+
+            accessMessage.className =
+                "access-message success";
+
+            accessPassword.value =
+                "";
+
+            showCourse();
+
+        } else {
+
+            accessMessage.textContent =
+                "That access code is not correct. Please try again.";
+
+            accessMessage.className =
+                "access-message error";
+
+            accessPassword.focus();
+
+        }
+
+    }
+);
+
+
+function getCheckpoint(
+    sectionNumber
+) {
+
+    return checkpointData.find(
+        function (item) {
+            return (
+                item.section ===
+                sectionNumber
+            );
+        }
+    );
+
+}
+
+
+function renderCheckpoint(
+    sectionNumber
+) {
+
+    const module =
+        document.querySelector(
+            '[data-section="' +
+            sectionNumber +
+            '"]'
+        );
+
+    if (
+        !module
+    ) {
+        return;
+    }
+
+    const container =
+        module.querySelector(
+            ".checkpoint-questions"
+        );
+
+    const checkpoint =
+        getCheckpoint(
+            sectionNumber
+        );
+
+    container.innerHTML =
+        "";
+
+    checkpoint.questions.forEach(
+        function (
+            question,
+            questionIndex
+        ) {
+
+            const wrapper =
+                document.createElement(
+                    "div"
+                );
+
+            wrapper.className =
+                "checkpoint-question";
+
+            wrapper.dataset.question =
+                questionIndex;
+
+            const questionText =
+                document.createElement(
+                    "p"
+                );
+
+            questionText.textContent =
+                question.question;
+
+            wrapper.appendChild(
+                questionText
+            );
+
+            const options =
+                document.createElement(
+                    "div"
+                );
+
+            options.className =
+                "checkpoint-options";
+
+            question.options.forEach(
+                function (
+                    option,
+                    optionIndex
+                ) {
+
+                    const button =
+                        document.createElement(
+                            "button"
+                        );
+
+                    button.type =
+                        "button";
+
+                    button.className =
+                        "checkpoint-option";
+
+                    button.textContent =
+                        option;
+
+                    button.addEventListener(
+                        "click",
+                        function () {
+
+                            if (
+                                sectionNumber <=
+                                masteredSections
+                            ) {
+                                return;
+                            }
+
+                            options
+                                .querySelectorAll(
+                                    ".checkpoint-option"
+                                )
+                                .forEach(
+                                    function (
+                                        other
+                                    ) {
+                                        other.classList.remove(
+                                            "selected"
+                                        );
+                                    }
+                                );
+
+                            button.classList.add(
+                                "selected"
+                            );
+
+                            wrapper.dataset.answer =
+                                optionIndex;
+
+                        }
+                    );
+
+                    options.appendChild(
+                        button
+                    );
+
+                }
+            );
+
+            wrapper.appendChild(
+                options
+            );
+
+            container.appendChild(
+                wrapper
+            );
+
+        }
+    );
+
+}
+
+
+function renderAllCheckpoints() {
+
+    for (
+        let section = 1;
+        section <= 6;
+        section++
+    ) {
+        renderCheckpoint(
+            section
+        );
+    }
+
+}
+
+
+function updateCourseState() {
+
+    document
+        .querySelectorAll(
+            ".lesson-module[data-section]"
+        )
+        .forEach(
+            function (
+                module
+            ) {
+
+                const number =
+                    Number(
+                        module.dataset.section
+                    );
+
+                const complete =
+                    number <=
+                    masteredSections;
+
+                const unlocked =
+                    number <=
+                    masteredSections + 1;
+
+                module.classList.toggle(
+                    "complete",
+                    complete
+                );
+
+                module.classList.toggle(
+                    "locked",
+                    !unlocked
+                );
+
+                module.classList.toggle(
+                    "current",
+                    number ===
+                    masteredSections + 1
+                );
+
+                const status =
+                    module.querySelector(
+                        ".status-text"
+                    );
+
+                if (
+                    status
+                ) {
+
+                    if (
+                        complete
+                    ) {
+                        status.textContent =
+                            "Mastered";
+                    } else if (
+                        unlocked
+                    ) {
+                        status.textContent =
+                            "Current";
+                    } else {
+                        status.textContent =
+                            "Locked";
+                    }
+
+                }
+
+            }
+        );
+
+
+    document
+        .querySelectorAll(
+            ".roadmap-item"
+        )
+        .forEach(
+            function (
+                item
+            ) {
+
+                const number =
+                    Number(
+                        item.dataset.roadmap
+                    );
+
+                item.classList.remove(
+                    "active",
+                    "complete",
+                    "locked"
+                );
+
+                if (
+                    number <=
+                    masteredSections
+                ) {
+
+                    item.classList.add(
+                        "complete"
+                    );
+
+                } else if (
+                    number ===
+                    masteredSections + 1
+                ) {
+
+                    item.classList.add(
+                        "active"
+                    );
+
+                } else {
+
+                    item.classList.add(
+                        "locked"
+                    );
+
+                }
+
+            }
+        );
+
+
+    const percent =
+        (
+            masteredSections /
+            6
+        ) *
+        100;
+
+    courseProgressFill.style.width =
+        percent +
+        "%";
+
+    courseProgressText.textContent =
+        masteredSections +
+        " / 6 mastered";
+
+}
+
+
+document
+    .querySelectorAll(
+        ".mastery-submit"
+    )
+    .forEach(
+        function (
+            button
+        ) {
+
+            button.addEventListener(
+                "click",
+                function () {
+
+                    const sectionNumber =
+                        Number(
+                            button.dataset.section
+                        );
+
+                    if (
+                        sectionNumber !==
+                        masteredSections + 1
+                    ) {
+                        return;
+                    }
+
+                    const module =
+                        document.querySelector(
+                            '[data-section="' +
+                            sectionNumber +
+                            '"]'
+                        );
+
+                    const questions =
+                        module.querySelectorAll(
+                            ".checkpoint-question"
+                        );
+
+                    let score =
+                        0;
+
+                    let answered =
+                        0;
+
+                    questions.forEach(
+                        function (
+                            questionElement,
+                            index
+                        ) {
+
+                            const selected =
+                                Number(
+                                    questionElement.dataset.answer
+                                );
+
+                            if (
+                                !Number.isNaN(
+                                    selected
+                                )
+                            ) {
+                                answered++;
+                            }
+
+                            const correct =
+                                getCheckpoint(
+                                    sectionNumber
+                                ).questions[index]
+                                    .answer;
+
+                            questionElement.classList.remove(
+                                "correct",
+                                "incorrect"
+                            );
+
+                            if (
+                                selected ===
+                                correct
+                            ) {
+
+                                score++;
+
+                                questionElement.classList.add(
+                                    "correct"
+                                );
+
+                            } else {
+
+                                questionElement.classList.add(
+                                    "incorrect"
+                                );
+
+                            }
+
+                        }
+                    );
+
+                    module.querySelector(
+                        ".mastery-score strong"
+                    ).textContent =
+                        score +
+                        " / 2";
+
+                    const feedback =
+                        module.querySelector(
+                            ".mastery-feedback"
+                        );
+
+                    if (
+                        answered < 2
+                    ) {
+
+                        feedback.textContent =
+                            "Answer both questions before checking.";
+
+                        feedback.className =
+                            "mastery-feedback retry";
+
+                        return;
+
+                    }
+
+                    if (
+                        score === 2
+                    ) {
+
+                        masteredSections =
+                            sectionNumber;
+
+                        localStorage.setItem(
+                            MASTERY_KEY,
+                            masteredSections
+                        );
+
+                        feedback.textContent =
+                            "Mastered. The next section is now unlocked.";
+
+                        feedback.className =
+                            "mastery-feedback success";
+
+                        updateCourseState();
+
+                        const next =
+                            document.querySelector(
+                                '[data-section="' +
+                                (
+                                    sectionNumber + 1
+                                ) +
+                                '"]'
+                            );
+
+                        window.setTimeout(
+                            function () {
+
+                                if (
+                                    next
+                                ) {
+
+                                    next.scrollIntoView(
+                                        {
+                                            behavior: "smooth",
+                                            block: "start"
+                                        }
+                                    );
+
+                                } else {
+
+                                    document
+                                        .getElementById(
+                                            "final-practice"
+                                        )
+                                        .scrollIntoView(
+                                            {
+                                                behavior: "smooth",
+                                                block: "start"
+                                            }
+                                        );
+
+                                }
+
+                            },
+                            450
+                        );
+
+                    } else {
+
+                        feedback.textContent =
+                            "Not quite yet. Review this section and try again.";
+
+                        feedback.className =
+                            "mastery-feedback retry";
+
+                    }
+
+                }
+            );
+
+        }
+    );
+
+
+roadmap.addEventListener(
+    "click",
+    function (event) {
+
+        const item =
+            event.target.closest(
+                ".roadmap-item"
+            );
+
+        if (
+            !item
+        ) {
+            return;
+        }
+
+        const number =
+            Number(
+                item.dataset.roadmap
+            );
+
+        if (
+            number >
+            masteredSections + 1
+        ) {
+            return;
+        }
+
+        if (
+            number ===
+            7
+        ) {
+
+            if (
+                masteredSections >=
+                6
+            ) {
+
+                document
+                    .getElementById(
+                        "final-practice"
+                    )
+                    .scrollIntoView(
+                        {
+                            behavior: "smooth",
+                            block: "start"
+                        }
+                    );
+
+            }
+
+            return;
+        }
+
+        const target =
+            document.querySelector(
+                '[data-section="' +
+                number +
+                '"]'
+            );
+
+        if (
+            target
+        ) {
+
+            target.scrollIntoView(
+                {
+                    behavior: "smooth",
+                    block: "start"
+                }
+            );
+
+        }
+
+    }
+);
+
+
+/* FINAL PRACTICE */
+
+function renderPractice() {
+
+    const grid =
+        document.getElementById(
+            "practiceGrid"
+        );
+
+    grid.innerHTML =
+        "";
+
+    practiceData.forEach(
+        function (
+            item
+        ) {
+
+            if (
+                currentPracticeLevel !==
+                "all"
+                &&
+                item.level !==
+                currentPracticeLevel
+            ) {
+                return;
+            }
+
+            const card =
+                document.createElement(
+                    "article"
+                );
+
+            card.className =
+                "practice-question";
+
+            card.dataset.number =
+                item.number;
+
+            const top =
+                document.createElement(
+                    "div"
+                );
+
+            top.className =
+                "practice-question-number";
+
+            top.innerHTML =
+                "<span>QUESTION " +
+                String(
+                    item.number
+                ).padStart(
+                    2,
+                    "0"
+                ) +
+                "</span>" +
+                "<span class=\"practice-level-tag\">" +
+                escapeHtml(
+                    item.level
+                ) +
+                "</span>";
+
+            const question =
+                document.createElement(
+                    "p"
+                );
+
+            question.className =
+                "practice-question-text";
+
+            question.textContent =
+                item.question;
+
+            const options =
+                document.createElement(
+                    "div"
+                );
+
+            options.className =
+                "practice-options";
+
+            item.options.forEach(
+                function (
+                    option,
+                    optionIndex
+                ) {
+
+                    const button =
+                        document.createElement(
+                            "button"
+                        );
+
+                    button.type =
+                        "button";
+
+                    button.className =
+                        "practice-option";
+
+                    button.textContent =
+                        option;
+
+                    button.addEventListener(
+                        "click",
+                        function () {
+
+                            if (
+                                practiceChecked
+                            ) {
+                                return;
+                            }
+
+                            options
+                                .querySelectorAll(
+                                    ".practice-option"
+                                )
+                                .forEach(
+                                    function (
+                                        other
+                                    ) {
+                                        other.classList.remove(
+                                            "selected"
+                                        );
+                                    }
+                                );
+
+                            button.classList.add(
+                                "selected"
+                            );
+
+                            practiceAnswers[
+                                item.number
+                            ] =
+                                optionIndex;
+
+                            updatePracticeProgress();
+
+                        }
+                    );
+
+                    options.appendChild(
+                        button
+                    );
+
+                }
+            );
+
+            const feedback =
+                document.createElement(
+                    "p"
+                );
+
+            feedback.className =
+                "practice-feedback";
+
+            card.appendChild(
+                top
+            );
+
+            card.appendChild(
+                question
+            );
+
+            card.appendChild(
+                options
+            );
+
+            card.appendChild(
+                feedback
+            );
+
+            grid.appendChild(
+                card
+            );
+
+        }
+    );
+
+    updatePracticeProgress();
+
+}
+
+
+function updatePracticeProgress() {
+
+    const answered =
+        Object.keys(
+            practiceAnswers
+        ).length;
+
+    const percent =
+        (
+            answered /
+            practiceData.length
+        ) *
+        100;
+
+    document
+        .getElementById(
+            "practiceProgressFill"
+        )
+        .style.width =
+        percent +
+        "%";
+
+    document
+        .getElementById(
+            "practiceProgressText"
+        ).textContent =
+        answered +
+        " / 30";
+
+}
+
+
+function showPracticeResults() {
+
+    let score =
+        0;
+
+    practiceData.forEach(
+        function (
+            item
+        ) {
+
+            if (
+                practiceAnswers[
+                    item.number
+                ] ===
+                item.answer
+            ) {
+                score++;
+            }
+
+        }
+    );
+
+    practiceData.forEach(
+        function (
+            item
+        ) {
+
+            const card =
+                document.querySelector(
+                    '[data-number="' +
+                    item.number +
+                    '"]'
+                );
+
+            if (
+                !card
+            ) {
+                return;
+            }
+
+            const selected =
+                practiceAnswers[
+                    item.number
+                ];
+
+            card.classList.remove(
+                "correct",
+                "incorrect"
+            );
+
+            if (
+                selected ===
+                item.answer
+            ) {
+
+                card.classList.add(
+                    "correct"
+                );
+
+                card.querySelector(
+                    ".practice-feedback"
+                ).textContent =
+                    "✓ Correct. " +
+                    item.explanation;
+
+            } else {
+
+                card.classList.add(
+                    "incorrect"
+                );
+
+                card.querySelector(
+                    ".practice-feedback"
+                ).textContent =
+                    "✗ " +
+                    item.explanation;
+
+            }
+
+        }
+    );
+
+    document
+        .getElementById(
+            "practiceScore"
+        ).textContent =
+        score;
+
+    const title =
+        document.getElementById(
+            "practiceResultTitle"
+        );
+
+    const text =
+        document.getElementById(
+            "practiceResultText"
+        );
+
+    if (
+        score >= 27
+    ) {
+
+        title.textContent =
+            "You mastered it.";
+
+        text.textContent =
+            "Excellent. Your foundation in this topic is strong.";
+
+    } else if (
+        score >= 24
+    ) {
+
+        title.textContent =
+            "Very strong.";
+
+        text.textContent =
+            "You understand most of the system. Review the questions you missed.";
+
+    } else if (
+        score >= 21
+    ) {
+
+        title.textContent =
+            "Good foundation.";
+
+        text.textContent =
+            "You have the core idea. Revisit the sections connected to the questions you missed.";
+
+    } else {
+
+        title.textContent =
+            "Keep practicing.";
+
+        text.textContent =
+            "The goal is not to rush. Review the lessons and try again.";
+
+    }
+
+    document
+        .getElementById(
+            "practiceResults"
+        )
+        .classList.add(
+            "show"
+        );
+
+}
+
+
+document
+    .getElementById(
+        "practiceCheckButton"
+    )
+    .addEventListener(
+        "click",
+        function () {
+
+            const answered =
+                Object.keys(
+                    practiceAnswers
+                ).length;
+
+            if (
+                answered <
+                practiceData.length
+            ) {
+
+                alert(
+                    "Please answer all 30 questions before checking your result."
+                );
+
+                return;
+            }
+
+            practiceChecked =
+                true;
+
+            showPracticeResults();
+
+            document
+                .getElementById(
+                    "practiceResults"
+                )
+                .scrollIntoView(
+                    {
+                        behavior: "smooth",
+                        block: "center"
+                    }
+                );
+
+        }
+    );
+
+
+document
+    .querySelectorAll(
+        ".practice-level-card"
+    )
+    .forEach(
+        function (
+            button
+        ) {
+
+            button.addEventListener(
+                "click",
+                function () {
+
+                    if (
+                        practiceChecked
+                    ) {
+                        return;
+                    }
+
+                    document
+                        .querySelectorAll(
+                            ".practice-level-card"
+                        )
+                        .forEach(
+                            function (
+                                other
+                            ) {
+                                other.classList.remove(
+                                    "active"
+                                );
+                            }
+                        );
+
+                    button.classList.add(
+                        "active"
+                    );
+
+                    currentPracticeLevel =
+                        button.dataset.level;
+
+                    renderPractice();
+
+                }
+            );
+
+        }
+    );
+
+
+document
+    .getElementById(
+        "practiceRestart"
+    )
+    .addEventListener(
+        "click",
+        function () {
+
+            practiceAnswers =
+                {};
+
+            practiceChecked =
+                false;
+
+            currentPracticeLevel =
+                "all";
+
+            document
+                .querySelectorAll(
+                    ".practice-level-card"
+                )
+                .forEach(
+                    function (
+                        button
+                    ) {
+                        button.classList.remove(
+                            "active"
+                        );
+                    }
+                );
+
+            document
+                .querySelector(
+                    '[data-level="all"]'
+                )
+                .classList.add(
+                    "active"
+                );
+
+            document
+                .getElementById(
+                    "practiceResults"
+                )
+                .classList.remove(
+                    "show"
+                );
+
+            renderPractice();
+
+        }
+    );
+
+
+function escapeHtml(
+    value
+) {
+
+    return String(
+        value
+    )
+        .replace(
+            /&/g,
+            "&amp;"
+        )
+        .replace(
+            /</g,
+            "&lt;"
+        )
+        .replace(
+            />/g,
+            "&gt;"
+        )
+        .replace(
+            /"/g,
+            "&quot;"
+        )
+        .replace(
+            /'/g,
+            "&#039;"
+        );
+
+}
+
+
+/* SCROLL REVEAL */
+
+const revealObserver =
+    new IntersectionObserver(
+        function (
+            entries
+        ) {
+
+            entries.forEach(
+                function (
+                    entry
+                ) {
+
+                    if (
+                        entry.isIntersecting
+                    ) {
+
+                        entry.target.classList.add(
+                            "visible"
+                        );
+
+                    }
+
+                }
+            );
+
+        },
+        {
+            threshold: .12
+        }
+    );
+
+document
+    .querySelectorAll(
+        ".learn-reveal"
+    )
+    .forEach(
+        function (
+            element
+        ) {
+            revealObserver.observe(
+                element
+            );
+        }
+    );
+
+
+renderAllCheckpoints();
+renderPractice();
+
+</script>
+
+<script src="hc-track.js" data-page="learn-comparison"></script>
+</body>
+</html>

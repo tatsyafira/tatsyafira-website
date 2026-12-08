@@ -1,0 +1,4158 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Active &amp; Passive Voice — Tatsyafira</title>
+<meta name="description" content="Belajar Active &amp; Passive Voice untuk TOEFL bersama Tatsyafira: rumus to be + V3, passive di semua tense, kesalahan umum, dan 40 soal latihan interaktif.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com">
+<link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+
+<style>
+:root {
+    --sva-ivory: #fffdfa;
+    --sva-white: #ffffff;
+    --sva-ink: #171717;
+    --sva-muted: #77736d;
+    --sva-line: #e5e1db;
+    --sva-blue: #73a9ea;
+    --sva-blue-dark: #4d8fe0;
+    --sva-blue-pale: #eef6ff;
+    --sva-blue-soft: #dcecff;
+    --sva-yellow: #f7e8ad;
+    --sva-green: #e2eee5;
+    --sva-pink: #f4dce6;
+}
+
+.learn-sva-page {
+    min-height: 100vh;
+    background: var(--sva-ivory);
+    color: var(--sva-ink);
+    overflow-x: hidden;
+}
+
+.learn-sva-page *,
+.learn-sva-page *::before,
+.learn-sva-page *::after {
+    box-sizing: border-box;
+}
+
+/* HEADER */
+
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 500;
+    background: rgba(255, 253, 250, .92);
+    border-bottom: 1px solid rgba(229, 225, 219, .85);
+    backdrop-filter: blur(14px);
+}
+
+.header-inner {
+    width: min(1180px, calc(100% - 64px));
+    min-height: 72px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+}
+
+.site-logo {
+    display: inline-flex;
+    align-items: center;
+}
+
+.site-logo img {
+    width: 155px;
+    height: auto;
+    display: block;
+}
+
+.site-nav {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.site-nav a {
+    color: #6c6964;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 700;
+    transition: color .25s ease, transform .25s ease;
+}
+
+.site-nav a:hover {
+    color: var(--sva-ink);
+    transform: translateY(-1px);
+}
+
+/* ACCESS HERO */
+
+.access-preview {
+    position: relative;
+    min-height: 720px;
+    display: flex;
+    align-items: center;
+    padding: 110px 7vw 100px;
+    overflow: hidden;
+    background:
+        radial-gradient(ellipse at 52% 38%, rgba(220,236,255,.98), transparent 33%),
+        radial-gradient(ellipse at 12% 80%, rgba(244,220,230,.55), transparent 27%),
+        radial-gradient(ellipse at 90% 20%, rgba(247,232,173,.50), transparent 24%),
+        var(--sva-ivory);
+}
+
+.access-preview::before {
+    content: "";
+    position: absolute;
+    width: 620px;
+    height: 620px;
+    left: 70%;
+    top: 50%;
+    border: 1px solid rgba(115,169,234,.20);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    animation: svaOrbit 15s linear infinite;
+}
+
+.access-preview::after {
+    content: "";
+    position: absolute;
+    width: 850px;
+    height: 850px;
+    left: 70%;
+    top: 50%;
+    border: 1px dashed rgba(115,169,234,.14);
+    border-radius: 50%;
+    transform: translate(-50%, -50%) rotate(20deg);
+    animation: svaOrbitReverse 22s linear infinite;
+}
+
+.access-inner {
+    position: relative;
+    z-index: 2;
+    width: min(1180px, 100%);
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: minmax(0, 1.08fr) minmax(360px, .92fr);
+    align-items: center;
+    gap: 70px;
+}
+
+.access-copy {
+    animation: svaRise .8s cubic-bezier(.22,1,.36,1) both;
+}
+
+.access-kicker,
+.practice-label,
+.course-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0 0 22px;
+    color: var(--sva-muted);
+    font-size: 10px;
+    line-height: 1;
+    letter-spacing: 3px;
+    font-weight: 700;
+}
+
+.access-kicker::before,
+.practice-label::before,
+.course-kicker::before {
+    content: "";
+    width: 34px;
+    height: 1px;
+    background: var(--sva-blue-dark);
+}
+
+.access-copy h1 {
+    max-width: 760px;
+    margin: 0;
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: clamp(55px, 7vw, 102px);
+    line-height: .94;
+    letter-spacing: -5px;
+    font-weight: 500;
+}
+
+.access-copy h1 em,
+.course-hero h1 em,
+.practice-header h2 em {
+    font-weight: 400;
+}
+
+.access-description {
+    max-width: 640px;
+    margin: 30px 0 0;
+    color: #66625d;
+    font-size: 17px;
+    line-height: 1.8;
+}
+
+.access-path {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 30px;
+}
+
+.access-path span {
+    padding: 8px 11px;
+    border: 1px solid rgba(0,0,0,.08);
+    border-radius: 999px;
+    background: rgba(255,255,255,.72);
+    color: #6d6964;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .5px;
+}
+
+.access-card {
+    position: relative;
+    min-height: 455px;
+    padding: 35px;
+    border: 1px solid rgba(0,0,0,.08);
+    border-radius: 32px;
+    background: rgba(255,255,255,.86);
+    box-shadow: 0 28px 80px rgba(40,70,100,.12);
+    backdrop-filter: blur(12px);
+    animation: svaFloat 5.5s ease-in-out infinite;
+}
+
+.access-card::before {
+    content: "";
+    position: absolute;
+    width: 190px;
+    height: 190px;
+    right: -75px;
+    bottom: -80px;
+    border-radius: 50%;
+    background: var(--sva-blue-pale);
+}
+
+.access-card-top {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.access-icon {
+    width: 55px;
+    height: 55px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: var(--sva-blue-pale);
+    font-size: 23px;
+}
+
+.access-card small {
+    color: var(--sva-muted);
+    font-size: 10px;
+    letter-spacing: 2px;
+    font-weight: 700;
+}
+
+.access-card h2 {
+    position: relative;
+    z-index: 2;
+    margin: 55px 0 10px;
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: 39px;
+    line-height: 1;
+    font-weight: 500;
+}
+
+.access-card h2 em {
+    font-weight: 400;
+}
+
+.access-card p {
+    position: relative;
+    z-index: 2;
+    margin: 0;
+    color: var(--sva-muted);
+    font-size: 14px;
+    line-height: 1.75;
+}
+
+.access-features {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-top: 26px;
+}
+
+.access-feature {
+    padding: 13px 14px;
+    border-radius: 15px;
+    background: rgba(238,246,255,.80);
+    font-size: 11px;
+    line-height: 1.4;
+}
+
+.access-lock {
+    position: relative;
+    z-index: 2;
+    margin-top: 24px;
+    padding: 13px 15px;
+    border-left: 3px solid var(--sva-blue);
+    border-radius: 0 14px 14px 0;
+    background: rgba(247,232,173,.55);
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.access-form {
+    position: relative;
+    z-index: 3;
+    display: grid;
+    gap: 9px;
+    margin-top: 17px;
+}
+
+.access-label {
+    color: var(--sva-muted);
+    font-size: 9px;
+    letter-spacing: 2px;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.access-input-row {
+    display: flex;
+    gap: 9px;
+}
+
+.access-input {
+    flex: 1;
+    min-height: 48px;
+    padding: 0 15px;
+    border: 1px solid var(--sva-line);
+    border-radius: 13px;
+    background: rgba(255,255,255,.92);
+    color: var(--sva-ink);
+    outline: none;
+    font: inherit;
+}
+
+.access-input:focus {
+    border-color: var(--sva-blue);
+    box-shadow: 0 0 0 4px rgba(115,169,234,.12);
+}
+
+.access-submit,
+.mastery-submit,
+.practice-check-button {
+    min-height: 48px;
+    padding: 0 18px;
+    border: 1px solid var(--sva-ink);
+    border-radius: 13px;
+    background: var(--sva-ink);
+    color: white;
+    font: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform .25s ease, background .25s ease, border-color .25s ease, gap .25s ease;
+}
+
+.access-submit:hover,
+.mastery-submit:hover,
+.practice-check-button:hover {
+    transform: translateY(-2px);
+    background: var(--sva-blue-dark);
+    border-color: var(--sva-blue-dark);
+}
+
+.access-message {
+    min-height: 18px;
+    margin: 0;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.access-message.error {
+    color: #a14c4c;
+}
+
+.access-message.success {
+    color: #4f785b;
+}
+
+/* PREVIEW */
+
+.preview-strip {
+    padding: 0 7vw 95px;
+    background: var(--sva-ivory);
+}
+
+.preview-strip-inner {
+    width: min(1180px,100%);
+    margin: 0 auto;
+    padding: 35px;
+    border: 1px solid var(--sva-line);
+    border-radius: 28px;
+    background: linear-gradient(135deg,#ffffff,rgba(238,246,255,.92));
+    box-shadow: 0 24px 65px rgba(35,55,75,.08);
+}
+
+.preview-strip-label {
+    margin: 0 0 10px;
+    color: var(--sva-muted);
+    font-size: 10px;
+    letter-spacing: 3px;
+    font-weight: 700;
+}
+
+.preview-strip h2 {
+    margin: 0;
+    max-width: 800px;
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: clamp(34px,5vw,58px);
+    line-height: 1;
+    font-weight: 500;
+}
+
+.preview-strip h2 em {
+    font-weight: 400;
+}
+
+.preview-strip-grid {
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    gap: 10px;
+    margin-top: 30px;
+}
+
+.preview-mini {
+    min-height: 130px;
+    padding: 20px;
+    border: 1px solid rgba(0,0,0,.07);
+    border-radius: 20px;
+    background: rgba(255,255,255,.76);
+    transition: transform .35s ease, box-shadow .35s ease;
+}
+
+.preview-mini:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 18px 40px rgba(40,70,100,.08);
+}
+
+.preview-mini span {
+    color: var(--sva-blue-dark);
+    font-size: 10px;
+    letter-spacing: 2px;
+    font-weight: 700;
+}
+
+.preview-mini strong {
+    display: block;
+    margin-top: 14px;
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: 21px;
+    font-weight: 500;
+}
+
+.preview-mini small {
+    display: block;
+    margin-top: 7px;
+    color: var(--sva-muted);
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+/* COURSE */
+
+.course-shell {
+    display: none;
+    background: var(--sva-ivory);
+}
+
+.course-shell.unlocked {
+    display: block;
+    animation: courseEnter .8s cubic-bezier(.22,1,.36,1);
+}
+
+.course-hero {
+    position: relative;
+    padding: 100px 7vw 80px;
+    overflow: hidden;
+    background:
+        radial-gradient(ellipse at 80% 20%,rgba(220,236,255,.88),transparent 30%),
+        radial-gradient(ellipse at 10% 75%,rgba(247,232,173,.35),transparent 24%),
+        var(--sva-ivory);
+}
+
+.course-hero::before {
+    content: "";
+    position: absolute;
+    width: 520px;
+    height: 520px;
+    right: -180px;
+    top: -170px;
+    border: 1px solid rgba(115,169,234,.15);
+    border-radius: 50%;
+    animation: svaOrbit 16s linear infinite;
+}
+
+.course-hero-inner {
+    position: relative;
+    z-index: 2;
+    width: min(1180px,100%);
+    margin: 0 auto;
+}
+
+.course-hero h1 {
+    max-width: 930px;
+    margin: 0;
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: clamp(52px,7vw,96px);
+    line-height: .94;
+    letter-spacing: -4px;
+    font-weight: 500;
+}
+
+.course-hero-copy {
+    max-width: 680px;
+    margin: 25px 0 0;
+    color: var(--sva-muted);
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+.course-status-bar {
+    margin-top: 36px;
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 18px;
+    max-width: 900px;
+    padding: 15px 18px;
+    border: 1px solid var(--sva-line);
+    border-radius: 999px;
+    background: rgba(255,255,255,.82);
+    box-shadow: 0 15px 40px rgba(40,70,100,.06);
+}
+
+.course-status-label {
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    font-weight: 700;
+    color: var(--sva-muted);
+}
+
+.course-progress-track,
+.practice-progress-track {
+    height: 7px;
+    border-radius: 999px;
+    background: #edf0f2;
+    overflow: hidden;
+}
+
+.course-progress-fill,
+.practice-progress-fill {
+    width: 0%;
+    height: 100%;
+    border-radius: inherit;
+    background: linear-gradient(90deg,var(--sva-blue),var(--sva-blue-dark));
+    transition: width .65s cubic-bezier(.22,1,.36,1);
+}
+
+.course-progress-text {
+    min-width: 75px;
+    text-align: right;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+/* NAVIGATION */
+
+.course-navigation {
+    padding: 0 7vw 80px;
+}
+
+.course-navigation-inner {
+    width: min(1180px,100%);
+    margin: 0 auto;
+    padding: 28px;
+    border: 1px solid var(--sva-line);
+    border-radius: 28px;
+    background: white;
+    box-shadow: 0 24px 65px rgba(35,55,75,.08);
+}
+
+.course-navigation-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 30px;
+}
+
+.course-navigation-header h2 {
+    margin: 0;
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: clamp(32px,4vw,52px);
+    line-height: 1;
+    font-weight: 500;
+}
+
+.course-navigation-header p {
+    max-width: 440px;
+    margin: 0;
+    color: var(--sva-muted);
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.roadmap {
+    display: grid;
+    grid-template-columns: repeat(14,minmax(62px,1fr));
+    gap: 7px;
+    margin-top: 25px;
+    overflow-x: auto;
+    padding-bottom: 4px;
+}
+
+.roadmap-item {
+    min-width: 62px;
+    padding: 12px 8px;
+    border: 1px solid var(--sva-line);
+    border-radius: 17px;
+    background: var(--sva-ivory);
+    color: #aaa59d;
+    text-align: center;
+    cursor: pointer;
+    transition: transform .3s ease,border-color .3s ease,background .3s ease,color .3s ease;
+}
+
+.roadmap-item.active {
+    border-color: rgba(115,169,234,.45);
+    background: var(--sva-blue-pale);
+    color: var(--sva-blue-dark);
+    transform: translateY(-3px);
+}
+
+.roadmap-item.complete {
+    border-color: rgba(102,145,116,.25);
+    background: var(--sva-green);
+    color: #4f785b;
+}
+
+.roadmap-item.locked {
+    cursor: not-allowed;
+    opacity: .45;
+}
+
+.roadmap-item-number {
+    display: block;
+    font-size: 10px;
+    letter-spacing: 1px;
+    font-weight: 700;
+}
+
+.roadmap-item-name {
+    display: block;
+    margin-top: 5px;
+    font-size: 9px;
+    line-height: 1.2;
+    font-weight: 700;
+}
+
+/* LESSONS */
+
+.lessons-section {
+    padding: 0 7vw 110px;
+}
+
+.lessons-inner {
+    width: min(1180px,100%);
+    margin: 0 auto;
+}
+
+.lesson-module {
+    position: relative;
+    margin-bottom: 32px;
+    padding: 38px;
+    border: 1px solid var(--sva-line);
+    border-radius: 32px;
+    background: white;
+    box-shadow: 0 18px 55px rgba(30,45,60,.045);
+    scroll-margin-top: 105px;
+    overflow: hidden;
+    transition: transform .45s cubic-bezier(.22,1,.36,1),box-shadow .45s ease,border-color .35s ease,opacity .35s ease;
+}
+
+.lesson-module:hover {
+    box-shadow: 0 25px 70px rgba(30,45,60,.08);
+}
+
+.lesson-module.locked {
+    opacity: .58;
+}
+
+.lesson-module.locked .lesson-content {
+    position: relative;
+    max-height: 250px;
+    overflow: hidden;
+}
+
+.lesson-module.locked .lesson-content::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 170px;
+    background: linear-gradient(to bottom,rgba(255,255,255,0),rgba(255,255,255,.98));
+    pointer-events: none;
+}
+
+.lesson-module.locked .mastery-panel {
+    display: none;
+}
+
+.lesson-module.current {
+    border-color: rgba(115,169,234,.42);
+    box-shadow: 0 28px 80px rgba(70,120,180,.10);
+}
+
+.lesson-module.complete {
+    border-color: rgba(112,157,124,.30);
+}
+
+.lesson-module.complete .lesson-module-status {
+    background: var(--sva-green);
+    color: #52745a;
+}
+
+.lesson-module-top {
+    display: grid;
+    grid-template-columns: 66px minmax(0,1fr) auto;
+    align-items: start;
+    gap: 22px;
+    padding-bottom: 30px;
+    border-bottom: 1px solid var(--sva-line);
+}
+
+.lesson-module-number {
+    width: 66px;
+    height: 66px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 21px;
+    background: linear-gradient(145deg,var(--sva-blue-pale),#ffffff);
+    border: 1px solid rgba(115,169,234,.20);
+    color: var(--sva-blue-dark);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.lesson-module-kicker {
+    margin: 2px 0 7px;
+    color: var(--sva-muted);
+    font-size: 9px;
+    letter-spacing: 2.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.lesson-module-top h2 {
+    margin: 0;
+    font-family: "Playfair Display",Georgia,serif;
+    font-size: clamp(32px,4vw,50px);
+    line-height: .98;
+    letter-spacing: -1.5px;
+    font-weight: 500;
+}
+
+.lesson-module-description {
+    max-width: 620px;
+    margin: 12px 0 0;
+    color: var(--sva-muted);
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.lesson-module-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 8px 11px;
+    border-radius: 999px;
+    background: var(--sva-blue-pale);
+    color: var(--sva-blue-dark);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: .8px;
+    text-transform: uppercase;
+}
+
+.status-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: currentColor;
+    animation: statusPulse 2s ease-in-out infinite;
+}
+
+.lesson-content {
+    padding-top: 36px;
+}
+
+.lesson-paragraph {
+    max-width: 850px;
+    margin: 0 0 22px;
+    font-family: Georgia,"Times New Roman",serif;
+    color: #242321;
+    font-size: 18px;
+    line-height: 1.9;
+}
+
+.lesson-heading {
+    max-width: 850px;
+    margin: 50px 0 20px;
+    font-family: "Playfair Display",Georgia,serif;
+    font-weight: 500;
+    line-height: 1.05;
+}
+
+.lesson-heading.level-3 {
+    font-size: 31px;
+}
+
+.lesson-heading.level-4 {
+    font-size: 24px;
+}
+
+.lesson-heading.level-5 {
+    font-size: 18px;
+    color: var(--sva-muted);
+}
+
+.lesson-list {
+    max-width: 800px;
+    margin: 0 0 26px;
+    padding-left: 24px;
+}
+
+.lesson-list li {
+    margin: 8px 0;
+    color: #2a2927;
+    font-family: Georgia,"Times New Roman",serif;
+    font-size: 17px;
+    line-height: 1.7;
+}
+
+.lesson-quote {
+    max-width: 850px;
+    display: flex;
+    gap: 17px;
+    margin: 28px 0;
+    padding: 25px 28px;
+    border-left: 4px solid #f0cd4e;
+    border-radius: 0 20px 20px 0;
+    background: linear-gradient(135deg,rgba(255,249,214,.96),rgba(247,232,173,.66));
+    box-shadow: 0 13px 30px rgba(130,105,35,.06);
+}
+
+.lesson-quote-mark {
+    flex: 0 0 auto;
+    color: #c8a82f;
+    font-family: "Playfair Display",Georgia,serif;
+    font-size: 42px;
+    line-height: .8;
+}
+
+.lesson-quote-text {
+    min-width: 0;
+}
+
+.lesson-quote p {
+    margin: 0 0 8px;
+    font-family: Georgia,"Times New Roman",serif;
+    font-size: 17px;
+    line-height: 1.7;
+    font-style: italic;
+}
+
+.lesson-quote p:last-child {
+    margin-bottom: 0;
+}
+
+.lesson-paragraph code {
+    padding: 2px 7px;
+    border-radius: 7px;
+    background: var(--sva-blue-pale);
+    color: var(--sva-blue-dark);
+    font-family: "DM Sans",sans-serif;
+    font-size: .82em;
+}
+
+.lesson-table-wrap {
+    max-width: 850px;
+    margin: 28px 0;
+    overflow-x: auto;
+    border: 1px solid var(--sva-line);
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(30,45,60,.04);
+}
+
+.lesson-table {
+    width: 100%;
+    min-width: 520px;
+    border-collapse: collapse;
+    background: white;
+}
+
+.lesson-table th,
+.lesson-table td {
+    padding: 15px 17px;
+    border-bottom: 1px solid var(--sva-line);
+    text-align: left;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.lesson-table th {
+    background: var(--sva-blue-pale);
+    color: #4d5965;
+    font-weight: 700;
+}
+
+.lesson-table td {
+    font-family: Georgia,"Times New Roman",serif;
+    font-size: 15px;
+}
+
+.lesson-table tr:last-child td {
+    border-bottom: none;
+}
+
+.lesson-divider {
+    height: 1px;
+    max-width: 850px;
+    margin: 38px 0;
+    background: var(--sva-line);
+}
+
+/* MASTERY */
+
+.mastery-panel {
+    margin-top: 45px;
+    padding: 28px;
+    border: 1px solid rgba(115,169,234,.20);
+    border-radius: 25px;
+    background: linear-gradient(135deg,rgba(238,246,255,.82),rgba(255,255,255,.98));
+}
+
+.mastery-panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 25px;
+}
+
+.mastery-kicker {
+    margin: 0 0 7px;
+    color: var(--sva-blue-dark);
+    font-size: 9px;
+    letter-spacing: 2.5px;
+    font-weight: 700;
+}
+
+.mastery-panel-header h3 {
+    margin: 0;
+    font-family: "Playfair Display",Georgia,serif;
+    font-size: 30px;
+    font-weight: 500;
+}
+
+.mastery-panel-header p {
+    max-width: 600px;
+    margin: 8px 0 0;
+    color: var(--sva-muted);
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.mastery-score {
+    min-width: 80px;
+    padding: 12px;
+    border-radius: 17px;
+    background: white;
+    border: 1px solid var(--sva-line);
+    text-align: center;
+}
+
+.mastery-score strong {
+    display: block;
+    font-family: "Playfair Display",Georgia,serif;
+    font-size: 25px;
+    font-weight: 500;
+}
+
+.mastery-score span {
+    display: block;
+    margin-top: 2px;
+    color: var(--sva-muted);
+    font-size: 8px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.checkpoint-question {
+    margin-top: 18px;
+    padding: 20px;
+    border: 1px solid var(--sva-line);
+    border-radius: 18px;
+    background: white;
+}
+
+.checkpoint-question.correct {
+    border-color: rgba(79,120,91,.35);
+    background: rgba(226,238,229,.55);
+}
+
+.checkpoint-question.incorrect {
+    border-color: rgba(161,76,76,.25);
+    background: rgba(244,220,230,.30);
+}
+
+.checkpoint-question p {
+    margin: 0 0 14px;
+    font-family: Georgia,"Times New Roman",serif;
+    font-size: 17px;
+    line-height: 1.7;
+}
+
+.checkpoint-options {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 9px;
+}
+
+.checkpoint-option {
+    padding: 12px 14px;
+    border: 1px solid var(--sva-line);
+    border-radius: 12px;
+    background: #fff;
+    color: var(--sva-ink);
+    font: inherit;
+    font-size: 12px;
+    text-align: left;
+    cursor: pointer;
+    transition: transform .25s ease,border-color .25s ease,background .25s ease;
+}
+
+.checkpoint-option:hover {
+    transform: translateY(-2px);
+    border-color: var(--sva-blue);
+    background: var(--sva-blue-pale);
+}
+
+.checkpoint-option.selected {
+    border-color: var(--sva-blue-dark);
+    background: var(--sva-blue-pale);
+    box-shadow: 0 0 0 3px rgba(115,169,234,.10);
+}
+
+.mastery-submit {
+    margin-top: 18px;
+    display: inline-flex;
+    align-items: center;
+    gap: 13px;
+    min-height: 46px;
+    border-radius: 999px;
+}
+
+.mastery-feedback {
+    min-height: 22px;
+    margin-top: 13px;
+    color: var(--sva-muted);
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.mastery-feedback.success {
+    color: #52745a;
+    font-weight: 700;
+}
+
+.mastery-feedback.retry {
+    color: #9a5d4d;
+    font-weight: 700;
+}
+
+/* QUICK REFERENCE */
+
+.quick-reference-module {
+    background: linear-gradient(145deg,#fff,#eef6ff);
+}
+
+/* PRACTICE */
+
+.practice-section {
+    padding: 120px 7vw 130px;
+    background:
+        radial-gradient(ellipse at 80% 10%,rgba(220,236,255,.85),transparent 28%),
+        radial-gradient(ellipse at 12% 70%,rgba(247,232,173,.38),transparent 23%),
+        var(--sva-ivory);
+}
+
+.practice-inner {
+    width: min(1180px,100%);
+    margin: 0 auto;
+}
+
+.practice-header {
+    max-width: 900px;
+}
+
+.practice-header h2 {
+    margin: 0;
+    font-family: "Playfair Display",Georgia,serif;
+    font-size: clamp(50px,7vw,92px);
+    line-height: .94;
+    letter-spacing: -4px;
+    font-weight: 500;
+}
+
+.practice-header p {
+    max-width: 680px;
+    margin: 25px 0 0;
+    color: var(--sva-muted);
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+.practice-level-grid {
+    display: grid;
+    grid-template-columns: 1.15fr repeat(5,1fr);
+    gap: 9px;
+    margin-top: 40px;
+}
+
+.practice-level-card {
+    min-height: 120px;
+    padding: 17px;
+    border: 1px solid var(--sva-line);
+    border-radius: 20px;
+    background: white;
+    color: var(--sva-ink);
+    text-align: left;
+    cursor: pointer;
+    transition: transform .3s ease,box-shadow .3s ease,border-color .3s ease,background .3s ease;
+}
+
+.practice-level-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 18px 45px rgba(30,45,60,.08);
+}
+
+.practice-level-card.active {
+    border-color: rgba(115,169,234,.50);
+    background: var(--sva-blue-pale);
+}
+
+.practice-level-card span {
+    display: block;
+    color: var(--sva-muted);
+    font-size: 8px;
+    letter-spacing: 1.7px;
+    font-weight: 700;
+}
+
+.practice-level-card strong {
+    display: block;
+    margin-top: 16px;
+    font-family: "Playfair Display",Georgia,serif;
+    font-size: 28px;
+    font-weight: 500;
+}
+
+.practice-level-card small {
+    display: block;
+    margin-top: 2px;
+    color: var(--sva-muted);
+    font-size: 9px;
+}
+
+.practice-progress {
+    position: sticky;
+    top: 90px;
+    z-index: 100;
+    margin-top: 35px;
+    padding: 14px 17px;
+    border: 1px solid var(--sva-line);
+    border-radius: 999px;
+    background: rgba(255,255,255,.90);
+    box-shadow: 0 12px 35px rgba(0,0,0,.06);
+    backdrop-filter: blur(10px);
+}
+
+.practice-progress-row {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 13px;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.practice-grid {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 14px;
+    margin-top: 18px;
+}
+
+.practice-question {
+    padding: 25px;
+    border: 1px solid var(--sva-line);
+    border-radius: 23px;
+    background: white;
+    box-shadow: 0 10px 32px rgba(30,45,60,.035);
+    transition: transform .35s cubic-bezier(.22,1,.36,1),box-shadow .35s ease,border-color .3s ease;
+}
+
+.practice-question:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 20px 48px rgba(30,45,60,.08);
+}
+
+.practice-question.correct {
+    border-color: rgba(79,120,91,.35);
+    background: linear-gradient(145deg,#fff,rgba(226,238,229,.65));
+}
+
+.practice-question.incorrect {
+    border-color: rgba(161,76,76,.25);
+    background: linear-gradient(145deg,#fff,rgba(244,220,230,.28));
+}
+
+.practice-question-number {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 18px;
+}
+
+.practice-question-number span:first-child {
+    color: var(--sva-muted);
+    font-size: 9px;
+    letter-spacing: 1.8px;
+    font-weight: 700;
+}
+
+.practice-level-tag {
+    padding: 6px 8px;
+    border-radius: 999px;
+    background: var(--sva-blue-pale);
+    color: var(--sva-blue-dark);
+    font-size: 8px;
+    font-weight: 700;
+}
+
+.practice-question-text {
+    min-height: 75px;
+    margin: 0;
+    font-family: Georgia,"Times New Roman",serif;
+    font-size: 18px;
+    line-height: 1.65;
+}
+
+.practice-options {
+    display: grid;
+    gap: 8px;
+    margin-top: 18px;
+}
+
+.practice-option {
+    width: 100%;
+    padding: 13px 14px;
+    border: 1px solid var(--sva-line);
+    border-radius: 12px;
+    background: white;
+    color: var(--sva-ink);
+    font: inherit;
+    font-size: 12px;
+    text-align: left;
+    cursor: pointer;
+    transition: transform .25s ease,border-color .25s ease,background .25s ease;
+}
+
+.practice-option:hover {
+    transform: translateX(3px);
+    border-color: var(--sva-blue);
+    background: var(--sva-blue-pale);
+}
+
+.practice-option.selected {
+    border-color: var(--sva-blue-dark);
+    background: var(--sva-blue-pale);
+}
+
+.practice-feedback {
+    min-height: 38px;
+    margin: 12px 0 0;
+    color: var(--sva-muted);
+    font-size: 11px;
+    line-height: 1.55;
+}
+
+.practice-check-button {
+    margin-top: 28px;
+    display: inline-flex;
+    align-items: center;
+    gap: 13px;
+    border-radius: 999px;
+}
+
+.practice-results {
+    display: none;
+    margin-top: 30px;
+    padding: 35px;
+    border: 1px solid var(--sva-line);
+    border-radius: 28px;
+    background: linear-gradient(135deg,#fff,var(--sva-blue-pale));
+    box-shadow: 0 24px 65px rgba(35,55,75,.08);
+}
+
+.practice-results.show {
+    display: block;
+    animation: resultUp .5s ease both;
+}
+
+.practice-results-grid {
+    display: grid;
+    grid-template-columns: 160px 1fr;
+    gap: 35px;
+    align-items: center;
+}
+
+.practice-result-score {
+    width: 150px;
+    height: 150px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(115,169,234,.30);
+    border-radius: 50%;
+    background: white;
+    box-shadow: 0 15px 40px rgba(40,70,100,.08);
+}
+
+.practice-result-score strong {
+    font-family: "Playfair Display",Georgia,serif;
+    font-size: 46px;
+    font-weight: 500;
+    line-height: 1;
+}
+
+.practice-result-score span {
+    margin-top: 6px;
+    color: var(--sva-muted);
+    font-size: 9px;
+    letter-spacing: 1.5px;
+}
+
+.practice-results h3 {
+    margin: 0;
+    font-family: "Playfair Display",Georgia,serif;
+    font-size: 38px;
+    font-weight: 500;
+}
+
+.practice-results p {
+    max-width: 620px;
+    margin: 12px 0 0;
+    color: var(--sva-muted);
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.practice-restart {
+    margin-top: 20px;
+    min-height: 44px;
+    padding: 0 17px;
+    border: 1px solid var(--sva-ink);
+    border-radius: 999px;
+    background: var(--sva-ink);
+    color: white;
+    font: inherit;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.answer-key {
+    margin-top: 22px;
+    border: 1px solid var(--sva-line);
+    border-radius: 24px;
+    background: white;
+    overflow: hidden;
+}
+
+.answer-key summary {
+    padding: 20px 24px;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 700;
+    list-style: none;
+}
+
+.answer-key summary::-webkit-details-marker {
+    display: none;
+}
+
+.answer-key summary::after {
+    content: "＋";
+    float: right;
+    font-size: 18px;
+    font-weight: 400;
+}
+
+.answer-key[open] summary::after {
+    content: "−";
+}
+
+.answer-key-content {
+    padding: 0 24px 25px;
+    border-top: 1px solid var(--sva-line);
+}
+
+.answer-key-grid {
+    display: grid;
+    grid-template-columns: repeat(5,1fr);
+    gap: 8px;
+    margin-top: 20px;
+}
+
+.answer-key-item {
+    padding: 10px;
+    border-radius: 12px;
+    background: var(--sva-blue-pale);
+    font-size: 10px;
+    line-height: 1.45;
+}
+
+.answer-key-item strong {
+    display: block;
+    font-family: "Playfair Display",Georgia,serif;
+    font-size: 17px;
+    font-weight: 500;
+}
+
+/* FOOTER */
+
+.course-footer {
+    padding: 70px 7vw 90px;
+    border-top: 1px solid var(--sva-line);
+    background: var(--sva-ivory);
+    text-align: center;
+}
+
+.course-footer p {
+    margin: 0;
+    color: var(--sva-muted);
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+.course-footer strong {
+    color: var(--sva-ink);
+}
+
+/* ANIMATIONS */
+
+.learn-reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity .75s ease,transform .75s cubic-bezier(.22,1,.36,1);
+}
+
+.learn-reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+@keyframes svaOrbit {
+    from { transform: translate(-50%,-50%) rotate(0deg); }
+    to { transform: translate(-50%,-50%) rotate(360deg); }
+}
+
+@keyframes svaOrbitReverse {
+    from { transform: translate(-50%,-50%) rotate(20deg); }
+    to { transform: translate(-50%,-50%) rotate(-340deg); }
+}
+
+@keyframes svaFloat {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+@keyframes svaRise {
+    from { opacity: 0; transform: translateY(28px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes courseEnter {
+    from { opacity: 0; transform: translateY(18px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes resultUp {
+    from { opacity: 0; transform: translateY(18px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes statusPulse {
+    0%,100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.45); opacity: .55; }
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 980px) {
+    .access-inner {
+        grid-template-columns: 1fr;
+        gap: 45px;
+    }
+
+    .access-card {
+        max-width: 700px;
+    }
+
+    .preview-strip-grid {
+        grid-template-columns: repeat(2,1fr);
+    }
+
+    .practice-level-grid {
+        grid-template-columns: repeat(3,1fr);
+    }
+
+    .practice-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .answer-key-grid {
+        grid-template-columns: repeat(4,1fr);
+    }
+}
+
+@media (max-width: 720px) {
+    .header-inner {
+        width: min(100% - 32px,1180px);
+    }
+
+    .site-nav {
+        gap: 13px;
+    }
+
+    .site-nav a {
+        font-size: 11px;
+    }
+
+    .site-logo img {
+        width: 125px;
+    }
+
+    .access-preview {
+        min-height: auto;
+        padding: 85px 5vw 70px;
+    }
+
+    .access-copy h1 {
+        font-size: clamp(48px,15vw,76px);
+        letter-spacing: -3px;
+    }
+
+    .access-input-row {
+        flex-direction: column;
+    }
+
+    .access-submit {
+        width: 100%;
+    }
+
+    .access-features {
+        grid-template-columns: 1fr;
+    }
+
+    .preview-strip {
+        padding: 0 5vw 70px;
+    }
+
+    .preview-strip-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .course-hero,
+    .lessons-section,
+    .course-navigation,
+    .practice-section {
+        padding-left: 5vw;
+        padding-right: 5vw;
+    }
+
+    .course-hero {
+        padding-top: 75px;
+        padding-bottom: 65px;
+    }
+
+    .course-hero h1 {
+        font-size: clamp(46px,13vw,72px);
+        letter-spacing: -3px;
+    }
+
+    .course-status-bar {
+        grid-template-columns: 1fr;
+        border-radius: 20px;
+        gap: 9px;
+    }
+
+    .course-progress-text {
+        text-align: left;
+    }
+
+    .course-navigation-header {
+        display: block;
+    }
+
+    .course-navigation-header p {
+        margin-top: 15px;
+    }
+
+    .roadmap {
+        grid-template-columns: repeat(7,minmax(62px,1fr));
+    }
+
+    .lesson-module {
+        padding: 24px;
+        border-radius: 25px;
+    }
+
+    .lesson-module-top {
+        grid-template-columns: 55px minmax(0,1fr);
+    }
+
+    .lesson-module-number {
+        width: 55px;
+        height: 55px;
+        border-radius: 17px;
+    }
+
+    .lesson-module-status {
+        grid-column: 2;
+        justify-self: start;
+    }
+
+    .lesson-paragraph {
+        font-size: 16px;
+        line-height: 1.85;
+    }
+
+    .lesson-heading.level-3 {
+        font-size: 27px;
+    }
+
+    .mastery-panel-header {
+        display: block;
+    }
+
+    .mastery-score {
+        margin-top: 18px;
+        width: 90px;
+    }
+
+    .checkpoint-options {
+        grid-template-columns: 1fr;
+    }
+
+    .practice-section {
+        padding-top: 85px;
+        padding-bottom: 90px;
+    }
+
+    .practice-header h2 {
+        font-size: clamp(46px,13vw,72px);
+        letter-spacing: -3px;
+    }
+
+    .practice-level-grid {
+        grid-template-columns: repeat(2,1fr);
+    }
+
+    .practice-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .practice-results-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .answer-key-grid {
+        grid-template-columns: repeat(3,1fr);
+    }
+}
+
+@media (max-width: 480px) {
+    .site-nav {
+        gap: 9px;
+    }
+
+    .site-nav a:nth-child(3) {
+        display: none;
+    }
+
+    .access-preview {
+        padding-top: 65px;
+    }
+
+    .access-card {
+        padding: 25px;
+        border-radius: 25px;
+    }
+
+    .preview-strip-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .lesson-module {
+        padding: 20px;
+    }
+
+    .lesson-module-top {
+        gap: 15px;
+    }
+
+    .lesson-module-top h2 {
+        font-size: 30px;
+    }
+
+    .lesson-quote {
+        padding: 20px;
+    }
+
+    .lesson-table th,
+    .lesson-table td {
+        padding: 12px;
+    }
+
+    .mastery-panel {
+        padding: 21px;
+    }
+
+    .practice-level-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .practice-question {
+        padding: 21px;
+    }
+
+    .practice-question-text {
+        font-size: 16px;
+    }
+
+    .answer-key-grid {
+        grid-template-columns: repeat(2,1fr);
+    }
+}
+.access-buy { display: inline-block; margin-top: 16px; padding: 11px 18px; border: 2px solid #171717; border-radius: 999px; background: #f7e8ad; box-shadow: 3px 3px 0 #171717; color: #171717 !important; font: 500 14px/1.4 "DM Sans", system-ui, sans-serif; text-decoration: none; }
+.access-buy b { font-weight: 700; white-space: nowrap; }
+.access-buy:hover { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 #171717; }
+</style>
+</head>
+
+<body class="learn-sva-page">
+
+<header class="site-header">
+    <div class="header-inner">
+        <a href="index.html" class="site-logo">
+            <img src="images/tatsyafira-logo.png" alt="Tatsyafira">
+        </a>
+
+        <nav class="site-nav" aria-label="Main navigation">
+            <a href="catatan.html">Catatan</a>
+            <a href="belajar.html">Belajar</a>
+            <a href="index.html#resources">Resources</a>
+            <a href="belajar.html">← Belajar</a>
+        </nav>
+    </div>
+</header>
+
+<main>
+
+<section class="access-preview">
+    <div class="access-inner">
+
+        <div class="access-copy">
+            <p class="access-kicker">GRAMMAR INTENSIVE · MEMBERS LIBRARY</p>
+
+            <h1>
+                Active &amp;
+                <br>
+                <em>Passive Voice.</em>
+            </h1>
+
+            <p class="access-description">
+                Satu rumus inti, <strong>to be + V3</strong>, lalu
+                kita bawa ke semua tense. Pelajari kapan passive
+                dipakai, bentuk mana yang natural, dan kesalahan
+                yang paling sering dijebak di soal TOEFL.
+            </p>
+
+            <div class="access-path">
+                <span>LEARN</span>
+                <span>CHECK</span>
+                <span>MASTER</span>
+                <span>MOVE FORWARD</span>
+            </div>
+        </div>
+
+        <div class="access-card">
+
+            <div class="access-card-top">
+                <span class="access-icon">Aa</span>
+                <small>GRAMMAR INTENSIVE LIBRARY</small>
+            </div>
+
+            <h2>
+                Learn it
+                <em>properly.</em>
+            </h2>
+
+            <p>
+                10 guided lessons + mastery checkpoints
+                + a 40-question final practice.
+            </p>
+
+            <div class="access-features"><div class="access-feature">01–04 · Foundation</div><div class="access-feature">05–07 · Passive in every tense</div><div class="access-feature">08–09 · Natural use &amp; meaning</div><div class="access-feature">10 · TOEFL mistakes</div></div>
+
+            <div class="access-lock">
+                🔒 Members-only resource.
+                Enter your Grammar Intensive access code
+                to begin.
+            </div>
+
+            <form class="access-form" id="accessForm">
+                <label class="access-label" for="accessPassword">
+                    Access code
+                </label>
+
+                <div class="access-input-row">
+                    <input
+                        type="password"
+                        id="accessPassword"
+                        class="access-input"
+                        placeholder="Enter your access code"
+                        autocomplete="off"
+                        required
+                    >
+
+                    <button type="submit" class="access-submit">
+                        Unlock →
+                    </button>
+                </div>
+
+                <p
+                    class="access-message"
+                    id="accessMessage"
+                    aria-live="polite"
+                ></p>
+                <a class="access-buy" href="https://lynk.id/tatsyafira/pq22gdgwq7yv/checkout" target="_blank" rel="noopener" data-link="fullAccess">Belum punya passcode? <b>Full akses di sini →</b></a>
+            </form>
+
+        </div>
+
+    </div>
+</section>
+
+<section class="preview-strip">
+    <div class="preview-strip-inner learn-reveal">
+        <p class="preview-strip-label">INSIDE THIS RESOURCE</p>
+
+        <h2>
+            From one formula
+            <em>to the TOEFL trap.</em>
+        </h2>
+
+        <div class="preview-strip-grid">
+            <div class="preview-mini">
+                <span>01</span>
+                <strong>Spot the focus</strong>
+                <small>Pelaku atau objek yang mau ditonjolkan?</small>
+            </div>
+            <div class="preview-mini">
+                <span>02</span>
+                <strong>to be + V3</strong>
+                <small>Satu rumus untuk semua passive.</small>
+            </div>
+            <div class="preview-mini">
+                <span>03</span>
+                <strong>Follow the tense</strong>
+                <small>Yang berubah hanya to be-nya.</small>
+            </div>
+            <div class="preview-mini">
+                <span>04</span>
+                <strong>Catch the traps</strong>
+                <small>is been, lupa to be, V2 bukan V3.</small>
+            </div>
+        </div>
+    </div>
+</section>
+
+<div class="course-shell" id="courseShell">
+
+<section class="course-hero">
+    <div class="course-hero-inner">
+
+        <p class="course-kicker">
+            01 → 11 · ACTIVE &amp; PASSIVE VOICE
+        </p>
+
+        <h1>
+            Learn.
+            <em>Check.</em>
+            Master.
+        </h1>
+
+        <p class="course-hero-copy">
+            Jangan lompat ke soal terakhir. Setiap bagian
+            dibuka secara bertahap. Pelajari konsepnya,
+            kerjakan mastery check, lalu lanjut ke tahap berikutnya.
+        </p>
+
+        <div class="course-status-bar">
+            <span class="course-status-label">YOUR PROGRESS</span>
+
+            <div class="course-progress-track">
+                <div
+                    class="course-progress-fill"
+                    id="courseProgressFill"
+                ></div>
+            </div>
+
+            <span
+                class="course-progress-text"
+                id="courseProgressText"
+            >
+                0 / 10 mastered
+            </span>
+        </div>
+
+    </div>
+</section>
+
+<section class="course-navigation">
+    <div class="course-navigation-inner learn-reveal">
+
+        <div class="course-navigation-header">
+
+            <div>
+                <p class="course-kicker">YOUR LEARNING PATH</p>
+                <h2>One step at a time.</h2>
+            </div>
+
+            <p>
+                Complete a section's mastery check to unlock
+                the next section. You can revisit anything
+                you have already mastered.
+            </p>
+
+        </div>
+
+        <div class="roadmap" id="roadmap">
+
+<button type="button" class="roadmap-item" data-roadmap="1" aria-label="Go to section 1">
+    <span class="roadmap-item-number">01</span>
+    <span class="roadmap-item-name">Goal</span>
+</button>
+
+<button type="button" class="roadmap-item" data-roadmap="2" aria-label="Go to section 2">
+    <span class="roadmap-item-number">02</span>
+    <span class="roadmap-item-name">Concept</span>
+</button>
+
+<button type="button" class="roadmap-item" data-roadmap="3" aria-label="Go to section 3">
+    <span class="roadmap-item-number">03</span>
+    <span class="roadmap-item-name">Structure</span>
+</button>
+
+<button type="button" class="roadmap-item" data-roadmap="4" aria-label="Go to section 4">
+    <span class="roadmap-item-number">04</span>
+    <span class="roadmap-item-name">Change</span>
+</button>
+
+<button type="button" class="roadmap-item" data-roadmap="5" aria-label="Go to section 5">
+    <span class="roadmap-item-number">05</span>
+    <span class="roadmap-item-name">Present</span>
+</button>
+
+<button type="button" class="roadmap-item" data-roadmap="6" aria-label="Go to section 6">
+    <span class="roadmap-item-number">06</span>
+    <span class="roadmap-item-name">Past</span>
+</button>
+
+<button type="button" class="roadmap-item" data-roadmap="7" aria-label="Go to section 7">
+    <span class="roadmap-item-number">07</span>
+    <span class="roadmap-item-name">Future</span>
+</button>
+
+<button type="button" class="roadmap-item" data-roadmap="8" aria-label="Go to section 8">
+    <span class="roadmap-item-number">08</span>
+    <span class="roadmap-item-name">Natural</span>
+</button>
+
+<button type="button" class="roadmap-item" data-roadmap="9" aria-label="Go to section 9">
+    <span class="roadmap-item-number">09</span>
+    <span class="roadmap-item-name">Meaning</span>
+</button>
+
+<button type="button" class="roadmap-item" data-roadmap="10" aria-label="Go to section 10">
+    <span class="roadmap-item-number">10</span>
+    <span class="roadmap-item-name">Mistakes</span>
+</button>
+
+<button type="button" class="roadmap-item" data-roadmap="11" aria-label="Go to final practice">
+    <span class="roadmap-item-number">11</span>
+    <span class="roadmap-item-name">Practice</span>
+</button>
+
+        </div>
+
+    </div>
+</section>
+
+<section class="lessons-section">
+    <div class="lessons-inner">
+        
+<article class="lesson-module" id="lesson-1" data-section="1">
+    <div class="lesson-module-top">
+        <div class="lesson-module-number">01</div>
+        <div>
+            <p class="lesson-module-kicker">Goal</p>
+            <h2>WHY THIS MATTERS FOR TOEFL</h2>
+            <p class="lesson-module-description">Know what you are training for.</p>
+        </div>
+        <div class="lesson-module-status">
+            <span class="status-dot"></span>
+            <span class="status-text">Locked</span>
+        </div>
+    </div>
+
+    <div class="lesson-content">
+        <h4 class="lesson-heading level-4">Kenapa passive voice penting?</h4>
+<p class="lesson-paragraph">Di TOEFL, passive voice muncul terus: di bagian <strong>Structure &amp; Written Expression</strong> (ITP), di teks reading akademik, dan di kalimat-kalimat formal yang kamu dengar di listening.</p>
+<p class="lesson-paragraph">Setelah menyelesaikan materi ini, kamu diharapkan bisa:</p>
+<ul class="lesson-list">
+<li>Mengenali tipe soal <strong>Structure &amp; Written Expression</strong></li>
+<li>Mengidentifikasi pola grammar yang sering muncul</li>
+<li>Membedakan kalimat yang <strong>benar</strong> dan <strong>salah</strong></li>
+<li>Menjawab soal dengan <strong>cepat dan akurat</strong></li>
+</ul>
+<div class="lesson-divider"></div>
+<h4 class="lesson-heading level-4">Target untuk kamu</h4>
+<div class="lesson-quote"><div class="lesson-quote-mark">“</div><div class="lesson-quote-text">
+<p><strong>Maximum score</strong> di reading dan listening TOEFL iBT dan ITP.</p>
+</div></div>
+<p class="lesson-paragraph">Caranya bukan menghafal puluhan rumus. Cukup satu rumus inti, lalu kamu latih sampai refleks.</p>
+<div class="lesson-divider"></div>
+    </div>
+
+    <div class="mastery-panel" data-checkpoint="1">
+        <div class="mastery-panel-header">
+            <div>
+                <p class="mastery-kicker">MASTER THIS SECTION</p>
+                <h3>Quick mastery check</h3>
+                <p>Get both questions right to unlock the next section.</p>
+            </div>
+            <div class="mastery-score">
+                <strong>0 / 2</strong>
+                <span>correct</span>
+            </div>
+        </div>
+        <div class="checkpoint-questions"></div>
+        <button type="button" class="mastery-submit" data-section="1">
+            Check my answers <span>→</span>
+        </button>
+        <div class="mastery-feedback" aria-live="polite"></div>
+    </div>
+</article>
+
+
+<article class="lesson-module" id="lesson-2" data-section="2">
+    <div class="lesson-module-top">
+        <div class="lesson-module-number">02</div>
+        <div>
+            <p class="lesson-module-kicker">Concept</p>
+            <h2>WHAT IS ACTIVE &amp; PASSIVE?</h2>
+            <p class="lesson-module-description">Two ways to tell the same fact.</p>
+        </div>
+        <div class="lesson-module-status">
+            <span class="status-dot"></span>
+            <span class="status-text">Locked</span>
+        </div>
+    </div>
+
+    <div class="lesson-content">
+        <h4 class="lesson-heading level-4">Fokusnya beda</h4>
+<ul class="lesson-list">
+<li><strong>Active</strong> → fokus ke <strong>pelaku</strong> (subject yang melakukan aksi)</li>
+<li><strong>Passive</strong> → fokus ke <strong>objek</strong> (yang dikenai aksi)</li>
+</ul>
+<p class="lesson-paragraph">Contoh:</p>
+<h5 class="lesson-heading level-5">Active</h5>
+<div class="lesson-quote"><div class="lesson-quote-mark">“</div><div class="lesson-quote-text">
+<p><strong>People</strong> mention social media.</p>
+</div></div>
+<p class="lesson-paragraph">Yang ditonjolkan: <em>people</em>, orang-orang yang menyebut.</p>
+<h5 class="lesson-heading level-5">Passive</h5>
+<div class="lesson-quote"><div class="lesson-quote-mark">“</div><div class="lesson-quote-text">
+<p><strong>Social media</strong> is mentioned.</p>
+</div></div>
+<p class="lesson-paragraph">Yang ditonjolkan: <em>social media</em>, hal yang disebut. Pelakunya bahkan tidak perlu ditulis.</p>
+<div class="lesson-divider"></div>
+<h4 class="lesson-heading level-4">Faktanya sama, sudut pandangnya beda</h4>
+<p class="lesson-paragraph">Dua kalimat di atas sama-sama benar. Pilihannya tergantung apa yang mau kamu jadikan pusat perhatian.</p>
+<div class="lesson-divider"></div>
+    </div>
+
+    <div class="mastery-panel" data-checkpoint="2">
+        <div class="mastery-panel-header">
+            <div>
+                <p class="mastery-kicker">MASTER THIS SECTION</p>
+                <h3>Quick mastery check</h3>
+                <p>Get both questions right to unlock the next section.</p>
+            </div>
+            <div class="mastery-score">
+                <strong>0 / 2</strong>
+                <span>correct</span>
+            </div>
+        </div>
+        <div class="checkpoint-questions"></div>
+        <button type="button" class="mastery-submit" data-section="2">
+            Check my answers <span>→</span>
+        </button>
+        <div class="mastery-feedback" aria-live="polite"></div>
+    </div>
+</article>
+
+
+<article class="lesson-module" id="lesson-3" data-section="3">
+    <div class="lesson-module-top">
+        <div class="lesson-module-number">03</div>
+        <div>
+            <p class="lesson-module-kicker">Structure</p>
+            <h2>THE BASIC STRUCTURE</h2>
+            <p class="lesson-module-description">One formula to remember.</p>
+        </div>
+        <div class="lesson-module-status">
+            <span class="status-dot"></span>
+            <span class="status-text">Locked</span>
+        </div>
+    </div>
+
+    <div class="lesson-content">
+        <h4 class="lesson-heading level-4">Active</h4>
+<div class="lesson-quote"><div class="lesson-quote-mark">“</div><div class="lesson-quote-text">
+<p><strong>S + V + O</strong></p>
+<p>People <strong>mention</strong> social media.</p>
+</div></div>
+<h4 class="lesson-heading level-4">Passive</h4>
+<div class="lesson-quote"><div class="lesson-quote-mark">“</div><div class="lesson-quote-text">
+<p><strong>Object + to be + V3 (+ by subject)</strong></p>
+<p>Social media <strong>is mentioned</strong> (by people).</p>
+</div></div>
+<div class="lesson-divider"></div>
+<h4 class="lesson-heading level-4">Rumus utama</h4>
+<div class="lesson-quote"><div class="lesson-quote-mark">“</div><div class="lesson-quote-text">
+<p><strong>Passive = to be + V3</strong></p>
+</div></div>
+<p class="lesson-paragraph">Dua bagian ini wajib ada. Kalau salah satunya hilang, kalimatnya bukan passive yang benar.</p>
+<ul class="lesson-list">
+<li><strong>to be</strong>: am / is / are / was / were / be / been / being</li>
+<li><strong>V3</strong>: past participle, misalnya <em>written, built, mentioned, completed, read</em></li>
+</ul>
+<p class="lesson-paragraph">Hati-hati dengan verb irregular. V3 dari <em>write</em> adalah <em>written</em>, bukan <em>wrote</em>.</p>
+<div class="lesson-divider"></div>
+    </div>
+
+    <div class="mastery-panel" data-checkpoint="3">
+        <div class="mastery-panel-header">
+            <div>
+                <p class="mastery-kicker">MASTER THIS SECTION</p>
+                <h3>Quick mastery check</h3>
+                <p>Get both questions right to unlock the next section.</p>
+            </div>
+            <div class="mastery-score">
+                <strong>0 / 2</strong>
+                <span>correct</span>
+            </div>
+        </div>
+        <div class="checkpoint-questions"></div>
+        <button type="button" class="mastery-submit" data-section="3">
+            Check my answers <span>→</span>
+        </button>
+        <div class="mastery-feedback" aria-live="polite"></div>
+    </div>
+</article>
+
+
+<article class="lesson-module" id="lesson-4" data-section="4">
+    <div class="lesson-module-top">
+        <div class="lesson-module-number">04</div>
+        <div>
+            <p class="lesson-module-kicker">Change</p>
+            <h2>HOW TO CHANGE ACTIVE → PASSIVE</h2>
+            <p class="lesson-module-description">Three moves, every time.</p>
+        </div>
+        <div class="lesson-module-status">
+            <span class="status-dot"></span>
+            <span class="status-text">Locked</span>
+        </div>
+    </div>
+
+    <div class="lesson-content">
+        <h4 class="lesson-heading level-4">Logika perubahan</h4>
+<ul class="lesson-list">
+<li><strong>1.</strong> Object pindah ke depan</li>
+<li><strong>2.</strong> Verb berubah menjadi <strong>to be + V3</strong></li>
+<li><strong>3.</strong> Subject jadi optional, pakai <strong>by</strong> kalau perlu</li>
+</ul>
+<div class="lesson-divider"></div>
+<h4 class="lesson-heading level-4">Contoh langkah demi langkah</h4>
+<div class="lesson-quote"><div class="lesson-quote-mark">“</div><div class="lesson-quote-text">
+<p>Active: The manager <strong>approved</strong> the plan.</p>
+</div></div>
+<p class="lesson-paragraph">1. Object-nya <em>the plan</em> → pindah ke depan.</p>
+<p class="lesson-paragraph">2. <em>approved</em> (past) → <strong>was approved</strong>.</p>
+<p class="lesson-paragraph">3. <em>the manager</em> → <em>by the manager</em> (boleh dihapus).</p>
+<div class="lesson-quote"><div class="lesson-quote-mark">“</div><div class="lesson-quote-text">
+<p>Passive: The plan <strong>was approved</strong> (by the manager).</p>
+</div></div>
+<div class="lesson-divider"></div>
+<h4 class="lesson-heading level-4">Kalau tidak ada object, tidak bisa di-passive-kan</h4>
+<p class="lesson-paragraph">Verb seperti <em>arrive, happen, sleep, die, occur</em> tidak punya object. Jadi tidak ada passive-nya.</p>
+<div class="lesson-quote"><div class="lesson-quote-mark">“</div><div class="lesson-quote-text">
+<p>❌ The accident was happened.</p>
+<p>✅ The accident <strong>happened</strong>.</p>
+</div></div>
+<div class="lesson-divider"></div>
+    </div>
+
+    <div class="mastery-panel" data-checkpoint="4">
+        <div class="mastery-panel-header">
+            <div>
+                <p class="mastery-kicker">MASTER THIS SECTION</p>
+                <h3>Quick mastery check</h3>
+                <p>Get both questions right to unlock the next section.</p>
+            </div>
+            <div class="mastery-score">
+                <strong>0 / 2</strong>
+                <span>correct</span>
+            </div>
+        </div>
+        <div class="checkpoint-questions"></div>
+        <button type="button" class="mastery-submit" data-section="4">
+            Check my answers <span>→</span>
+        </button>
+        <div class="mastery-feedback" aria-live="polite"></div>
+    </div>
+</article>
+
+
+<article class="lesson-module" id="lesson-5" data-section="5">
+    <div class="lesson-module-top">
+        <div class="lesson-module-number">05</div>
+        <div>
+            <p class="lesson-module-kicker">Present</p>
+            <h2>PASSIVE IN PRESENT TENSES</h2>
+            <p class="lesson-module-description">Only the to be changes.</p>
+        </div>
+        <div class="lesson-module-status">
+            <span class="status-dot"></span>
+            <span class="status-text">Locked</span>
+        </div>
+    </div>
+
+    <div class="lesson-content">
+        <h4 class="lesson-heading level-4">Passive mengikuti tense</h4>
+<p class="lesson-paragraph">Kunci yang harus kamu pegang: <strong>yang berubah hanya to be</strong>. V3-nya tetap.</p>
+<div class="lesson-table-wrap"><table class="lesson-table"><thead><tr><th>Tense</th><th>Passive</th><th>Contoh</th></tr></thead><tbody><tr><td>Simple present</td><td>am / is / are + V3</td><td>Social media <strong>is mentioned</strong> every day.</td></tr><tr><td>Present continuous</td><td>am / is / are <strong>being</strong> + V3</td><td>Social media <strong>is being mentioned</strong> right now.</td></tr><tr><td>Present perfect</td><td>has / have <strong>been</strong> + V3</td><td>Social media <strong>has been mentioned</strong> several times.</td></tr></tbody></table></div>
+<div class="lesson-divider"></div>
+<h4 class="lesson-heading level-4">Cek subject-nya juga</h4>
+<p class="lesson-paragraph">To be tetap harus cocok dengan subject baru (yang dulu object).</p>
+<div class="lesson-quote"><div class="lesson-quote-mark">“</div><div class="lesson-quote-text">
+<p>The report <strong>is</strong> checked.</p>
+<p>The reports <strong>are</strong> checked.</p>
+<p>The data <strong>has</strong> been collected.</p>
+</div></div>
+<div class="lesson-divider"></div>
+    </div>
+
+    <div class="mastery-panel" data-checkpoint="5">
+        <div class="mastery-panel-header">
+            <div>
+                <p class="mastery-kicker">MASTER THIS SECTION</p>
+                <h3>Quick mastery check</h3>
+                <p>Get both questions right to unlock the next section.</p>
+            </div>
+            <div class="mastery-score">
+                <strong>0 / 2</strong>
+                <span>correct</span>
+            </div>
+        </div>
+        <div class="checkpoint-questions"></div>
+        <button type="button" class="mastery-submit" data-section="5">
+            Check my answers <span>→</span>
+        </button>
+        <div class="mastery-feedback" aria-live="polite"></div>
+    </div>
+</article>
+
+
+<article class="lesson-module" id="lesson-6" data-section="6">
+    <div class="lesson-module-top">
+        <div class="lesson-module-number">06</div>
+        <div>
+            <p class="lesson-module-kicker">Past</p>
+            <h2>PASSIVE IN PAST TENSES</h2>
+            <p class="lesson-module-description">Same idea, past form of to be.</p>
+        </div>
+        <div class="lesson-module-status">
+            <span class="status-dot"></span>
+            <span class="status-text">Locked</span>
+        </div>
+    </div>
+
+    <div class="lesson-content">
+        <div class="lesson-table-wrap"><table class="lesson-table"><thead><tr><th>Tense</th><th>Passive</th><th>Contoh</th></tr></thead><tbody><tr><td>Simple past</td><td>was / were + V3</td><td>The book <strong>was written</strong> in 1990.</td></tr><tr><td>Past continuous</td><td>was / were <strong>being</strong> + V3</td><td>The road <strong>was being repaired</strong> when we arrived.</td></tr><tr><td>Past perfect</td><td>had <strong>been</strong> + V3</td><td>The tickets <strong>had been sold</strong> before the event started.</td></tr></tbody></table></div>
+<div class="lesson-divider"></div>
+<h4 class="lesson-heading level-4">Polanya sama dengan present</h4>
+<p class="lesson-paragraph">Bandingkan baris per baris: <em>is → was</em>, <em>is being → was being</em>, <em>has been → had been</em>. Logikanya tidak berubah, hanya waktunya mundur.</p>
+<div class="lesson-divider"></div>
+    </div>
+
+    <div class="mastery-panel" data-checkpoint="6">
+        <div class="mastery-panel-header">
+            <div>
+                <p class="mastery-kicker">MASTER THIS SECTION</p>
+                <h3>Quick mastery check</h3>
+                <p>Get both questions right to unlock the next section.</p>
+            </div>
+            <div class="mastery-score">
+                <strong>0 / 2</strong>
+                <span>correct</span>
+            </div>
+        </div>
+        <div class="checkpoint-questions"></div>
+        <button type="button" class="mastery-submit" data-section="6">
+            Check my answers <span>→</span>
+        </button>
+        <div class="mastery-feedback" aria-live="polite"></div>
+    </div>
+</article>
+
+
+<article class="lesson-module" id="lesson-7" data-section="7">
+    <div class="lesson-module-top">
+        <div class="lesson-module-number">07</div>
+        <div>
+            <p class="lesson-module-kicker">Future</p>
+            <h2>PASSIVE IN FUTURE TENSES</h2>
+            <p class="lesson-module-description">will be / will have been.</p>
+        </div>
+        <div class="lesson-module-status">
+            <span class="status-dot"></span>
+            <span class="status-text">Locked</span>
+        </div>
+    </div>
+
+    <div class="lesson-content">
+        <div class="lesson-table-wrap"><table class="lesson-table"><thead><tr><th>Tense</th><th>Passive</th><th>Contoh</th></tr></thead><tbody><tr><td>Simple future</td><td>will <strong>be</strong> + V3</td><td>The results <strong>will be announced</strong> next week.</td></tr><tr><td>Future perfect</td><td>will have <strong>been</strong> + V3</td><td>The project <strong>will have been completed</strong> by June.</td></tr></tbody></table></div>
+<div class="lesson-divider"></div>
+<h4 class="lesson-heading level-4">Setelah modal, pakai be</h4>
+<p class="lesson-paragraph">Pola yang sama berlaku untuk modal lain: <strong>can / must / should / may + be + V3</strong>.</p>
+<div class="lesson-quote"><div class="lesson-quote-mark">“</div><div class="lesson-quote-text">
+<p>The form <strong>must be signed</strong>.</p>
+<p>This problem <strong>can be solved</strong>.</p>
+</div></div>
+<div class="lesson-quote"><div class="lesson-quote-mark">“</div><div class="lesson-quote-text">
+<p>❌ The form must signed.</p>
+<p>❌ The form must is signed.</p>
+</div></div>
+<div class="lesson-divider"></div>
+    </div>
+
+    <div class="mastery-panel" data-checkpoint="7">
+        <div class="mastery-panel-header">
+            <div>
+                <p class="mastery-kicker">MASTER THIS SECTION</p>
+                <h3>Quick mastery check</h3>
+                <p>Get both questions right to unlock the next section.</p>
+            </div>
+            <div class="mastery-score">
+                <strong>0 / 2</strong>
+                <span>correct</span>
+            </div>
+        </div>
+        <div class="checkpoint-questions"></div>
+        <button type="button" class="mastery-submit" data-section="7">
+            Check my answers <span>→</span>
+        </button>
+        <div class="mastery-feedback" aria-live="polite"></div>
+    </div>
+</article>
+
+
+<article class="lesson-module" id="lesson-8" data-section="8">
+    <div class="lesson-module-top">
+        <div class="lesson-module-number">08</div>
+        <div>
+            <p class="lesson-module-kicker">Natural</p>
+            <h2>NATURAL vs NOT NATURAL</h2>
+            <p class="lesson-module-description">Which passive forms people actually use.</p>
+        </div>
+        <div class="lesson-module-status">
+            <span class="status-dot"></span>
+            <span class="status-text">Locked</span>
+        </div>
+    </div>
+
+    <div class="lesson-content">
+        <h4 class="lesson-heading level-4">Bentuk passive yang natural</h4>
+<h5 class="lesson-heading level-5">Simple — paling sering dipakai</h5>
+<div class="lesson-quote"><div class="lesson-quote-mark">“</div><div class="lesson-quote-text">
+<p>is / are + V3</p>
+<p>was / were + V3</p>
+<p>will be + V3</p>
+</div></div>
+<h5 class="lesson-heading level-5">Perfect — sering di teks akademik</h5>
+<div class="lesson-quote"><div class="lesson-quote-mark">“</div><div class="lesson-quote-text">
+<p>has / have been + V3</p>
+<p>had been + V3</p>
+<p>will have been + V3</p>
+</div></div>
+<h5 class="lesson-heading level-5">Continuous — terbatas</h5>
+<div class="lesson-quote"><div class="lesson-quote-mark">“</div><div class="lesson-quote-text">
+<p>is / are being + V3</p>
+<p>was / were being + V3</p>
+</div></div>
+<div class="lesson-divider"></div>
+<h4 class="lesson-heading level-4">Yang tidak natural</h4>
+<p class="lesson-paragraph"><strong>Perfect continuous passive</strong> secara teori bisa dibentuk, tapi hampir tidak pernah dipakai:</p>
+<div class="lesson-quote"><div class="lesson-quote-mark">“</div><div class="lesson-quote-text">
+<p>❌ The project has been being worked on.</p>
+</div></div>
+<p class="lesson-paragraph">Lebih baik pakai active:</p>
+<div class="lesson-quote"><div class="lesson-quote-mark">“</div><div class="lesson-quote-text">
+<p>✅ People <strong>have been working</strong> on the project.</p>
+</div></div>
+<p class="lesson-paragraph">Hal yang sama berlaku untuk <em>had been being</em> dan <em>will be being</em>. Kalau kamu lihat bentuk ini di soal, curigai sebagai jawaban yang salah.</p>
+<div class="lesson-divider"></div>
+    </div>
+
+    <div class="mastery-panel" data-checkpoint="8">
+        <div class="mastery-panel-header">
+            <div>
+                <p class="mastery-kicker">MASTER THIS SECTION</p>
+                <h3>Quick mastery check</h3>
+                <p>Get both questions right to unlock the next section.</p>
+            </div>
+            <div class="mastery-score">
+                <strong>0 / 2</strong>
+                <span>correct</span>
+            </div>
+        </div>
+        <div class="checkpoint-questions"></div>
+        <button type="button" class="mastery-submit" data-section="8">
+            Check my answers <span>→</span>
+        </button>
+        <div class="mastery-feedback" aria-live="polite"></div>
+    </div>
+</article>
+
+
+<article class="lesson-module" id="lesson-9" data-section="9">
+    <div class="lesson-module-top">
+        <div class="lesson-module-number">09</div>
+        <div>
+            <p class="lesson-module-kicker">Meaning</p>
+            <h2>WHEN TO USE PASSIVE</h2>
+            <p class="lesson-module-description">Focus on meaning, not just form.</p>
+        </div>
+        <div class="lesson-module-status">
+            <span class="status-dot"></span>
+            <span class="status-text">Locked</span>
+        </div>
+    </div>
+
+    <div class="lesson-content">
+        <h4 class="lesson-heading level-4">Pakai passive ketika:</h4>
+<ul class="lesson-list">
+<li><strong>Pelaku tidak penting</strong> → The road was repaired last month.</li>
+<li><strong>Pelaku tidak diketahui</strong> → My phone was stolen.</li>
+<li><strong>Fokus ke hasil</strong> → The project has been completed.</li>
+<li><strong>Konteks formal / akademik</strong> → The data were collected from 200 participants.</li>
+</ul>
+<div class="lesson-divider"></div>
+<h4 class="lesson-heading level-4">Present perfect passive</h4>
+<p class="lesson-paragraph">Artinya: dari masa lalu sampai sekarang, dan <strong>masih relevan</strong> sekarang.</p>
+<div class="lesson-quote"><div class="lesson-quote-mark">“</div><div class="lesson-quote-text">
+<p>Social media <strong>has been mentioned</strong> multiple times.</p>
+<p>The project <strong>has been completed</strong>.</p>
+</div></div>
+<p class="lesson-paragraph">Bandingkan dengan simple past yang menunjuk waktu tertentu di masa lalu:</p>
+<div class="lesson-quote"><div class="lesson-quote-mark">“</div><div class="lesson-quote-text">
+<p>The book <strong>was written</strong> in 1990.</p>
+</div></div>
+<p class="lesson-paragraph">Ada keterangan waktu yang sudah selesai (<em>in 1990, yesterday, last year</em>)? Pakai <strong>was/were + V3</strong>, bukan <em>has been + V3</em>.</p>
+<div class="lesson-divider"></div>
+    </div>
+
+    <div class="mastery-panel" data-checkpoint="9">
+        <div class="mastery-panel-header">
+            <div>
+                <p class="mastery-kicker">MASTER THIS SECTION</p>
+                <h3>Quick mastery check</h3>
+                <p>Get both questions right to unlock the next section.</p>
+            </div>
+            <div class="mastery-score">
+                <strong>0 / 2</strong>
+                <span>correct</span>
+            </div>
+        </div>
+        <div class="checkpoint-questions"></div>
+        <button type="button" class="mastery-submit" data-section="9">
+            Check my answers <span>→</span>
+        </button>
+        <div class="mastery-feedback" aria-live="polite"></div>
+    </div>
+</article>
+
+
+<article class="lesson-module" id="lesson-10" data-section="10">
+    <div class="lesson-module-top">
+        <div class="lesson-module-number">10</div>
+        <div>
+            <p class="lesson-module-kicker">Mistakes</p>
+            <h2>COMMON MISTAKES &amp; THE TOEFL CHECK</h2>
+            <p class="lesson-module-description">The errors the test loves.</p>
+        </div>
+        <div class="lesson-module-status">
+            <span class="status-dot"></span>
+            <span class="status-text">Locked</span>
+        </div>
+    </div>
+
+    <div class="lesson-content">
+        <h4 class="lesson-heading level-4">1. Lupa to be</h4>
+<div class="lesson-quote"><div class="lesson-quote-mark">“</div><div class="lesson-quote-text">
+<p>❌ Social media mentioned in the article.</p>
+<p>✅ Social media <strong>is mentioned</strong> in the article.</p>
+</div></div>
+<h4 class="lesson-heading level-4">2. Tense salah</h4>
+<div class="lesson-quote"><div class="lesson-quote-mark">“</div><div class="lesson-quote-text">
+<p>❌ Social media is been mentioned.</p>
+<p>✅ Social media <strong>has been mentioned</strong>.</p>
+</div></div>
+<p class="lesson-paragraph"><em>been</em> selalu datang setelah <em>has / have / had / will have</em>, tidak pernah setelah <em>is</em>.</p>
+<h4 class="lesson-heading level-4">3. Makna tidak logis</h4>
+<div class="lesson-quote"><div class="lesson-quote-mark">“</div><div class="lesson-quote-text">
+<p>❌ The book has read many people.</p>
+<p>✅ The book <strong>has been read</strong> by many people.</p>
+</div></div>
+<p class="lesson-paragraph">Buku tidak bisa membaca. Kalau subject-nya benda yang tidak mungkin melakukan aksi, hampir pasti butuh passive.</p>
+<h4 class="lesson-heading level-4">4. Pakai V2, bukan V3</h4>
+<div class="lesson-quote"><div class="lesson-quote-mark">“</div><div class="lesson-quote-text">
+<p>❌ The letter was wrote yesterday.</p>
+<p>✅ The letter <strong>was written</strong> yesterday.</p>
+</div></div>
+<div class="lesson-divider"></div>
+<h4 class="lesson-heading level-4">Cara cek cepat di soal TOEFL</h4>
+<ul class="lesson-list">
+<li><strong>Tanya:</strong> subject-nya melakukan aksi atau dikenai aksi?</li>
+<li><strong>Kalau dikenai:</strong> pastikan ada <strong>to be + V3</strong>.</li>
+<li><strong>Cek tense:</strong> ada keterangan waktu? sudah sampai sekarang? sedang terjadi?</li>
+<li><strong>Cek agreement:</strong> to be cocok dengan subject (is/are, was/were, has/have).</li>
+<li><strong>Cek V3:</strong> irregular verb sudah benar (written, built, taken)?</li>
+</ul>
+<div class="lesson-divider"></div>
+    </div>
+
+    <div class="mastery-panel" data-checkpoint="10">
+        <div class="mastery-panel-header">
+            <div>
+                <p class="mastery-kicker">MASTER THIS SECTION</p>
+                <h3>Quick mastery check</h3>
+                <p>Get both questions right to unlock the next section.</p>
+            </div>
+            <div class="mastery-score">
+                <strong>0 / 2</strong>
+                <span>correct</span>
+            </div>
+        </div>
+        <div class="checkpoint-questions"></div>
+        <button type="button" class="mastery-submit" data-section="10">
+            Check my answers <span>→</span>
+        </button>
+        <div class="mastery-feedback" aria-live="polite"></div>
+    </div>
+</article>
+
+
+    </div>
+</section>
+
+<section class="practice-section" id="final-practice">
+    <div class="practice-inner">
+
+        <div class="practice-header learn-reveal">
+
+            <p class="practice-label">11 — PRACTICE</p>
+
+            <h2>
+                Now prove
+                <em>you can use it.</em>
+            </h2>
+
+            <p>
+                Jangan hanya merasa paham. Kerjakan 40 soal
+                dari Beginner sampai Challenge: pilih bentuk
+                passive yang tepat, ubah kalimat active, dan
+                temukan error ala TOEFL.
+            </p>
+
+        </div>
+
+        <div class="practice-level-grid">
+
+            <button type="button" class="practice-level-card active" data-level="all">
+                <span>ALL</span>
+                <strong>40</strong>
+                <small>questions</small>
+            </button>
+
+            <button type="button" class="practice-level-card" data-level="Beginner">
+                <span>LEVEL 1</span>
+                <strong>08</strong>
+                <small>Beginner</small>
+            </button>
+
+            <button type="button" class="practice-level-card" data-level="Tense Match">
+                <span>LEVEL 2</span>
+                <strong>08</strong>
+                <small>Tense match</small>
+            </button>
+
+            <button type="button" class="practice-level-card" data-level="Transform">
+                <span>LEVEL 3</span>
+                <strong>08</strong>
+                <small>Active → passive</small>
+            </button>
+
+            <button type="button" class="practice-level-card" data-level="TOEFL">
+                <span>LEVEL 4</span>
+                <strong>08</strong>
+                <small>TOEFL</small>
+            </button>
+
+            <button type="button" class="practice-level-card" data-level="Challenge">
+                <span>LEVEL 5</span>
+                <strong>08</strong>
+                <small>Challenge</small>
+            </button>
+
+        </div>
+
+        <div class="practice-progress">
+            <div class="practice-progress-row">
+                <span>PRACTICE</span>
+
+                <div class="practice-progress-track">
+                    <div
+                        class="practice-progress-fill"
+                        id="practiceProgressFill"
+                    ></div>
+                </div>
+
+                <span id="practiceProgressText">
+                    0 / 40
+                </span>
+            </div>
+        </div>
+
+        <div
+            class="practice-grid"
+            id="practiceGrid"
+        ></div>
+
+        <button
+            type="button"
+            class="practice-check-button"
+            id="practiceCheckButton"
+        >
+            Check all 40 answers
+            <span>→</span>
+        </button>
+
+        <div
+            class="practice-results"
+            id="practiceResults"
+        >
+            <div class="practice-results-grid">
+
+                <div class="practice-result-score">
+                    <strong id="practiceScore">0</strong>
+                    <span>/ 40</span>
+                </div>
+
+                <div>
+                    <h3 id="practiceResultTitle">Your result</h3>
+
+                    <p id="practiceResultText">
+                        Complete the practice to see your result.
+                    </p>
+
+                    <button
+                        type="button"
+                        class="practice-restart"
+                        id="practiceRestart"
+                    >
+                        Restart practice ↻
+                    </button>
+                </div>
+
+            </div>
+        </div>
+
+        <details class="answer-key">
+            <summary>Open answer key</summary>
+
+            <div class="answer-key-content">
+
+                <p class="lesson-paragraph" style="margin-top:20px;">
+                    Gunakan answer key setelah kamu benar-benar
+                    mencoba soal.
+                </p>
+
+                <div class="answer-key-grid" id="answerKeyGrid">
+<div class="answer-key-item"><strong>1</strong><span>is spoken</span></div>
+<div class="answer-key-item"><strong>2</strong><span>are cleaned</span></div>
+<div class="answer-key-item"><strong>3</strong><span>is loved</span></div>
+<div class="answer-key-item"><strong>4</strong><span>was made</span></div>
+<div class="answer-key-item"><strong>5</strong><span>were sent</span></div>
+<div class="answer-key-item"><strong>6</strong><span>will be built</span></div>
+<div class="answer-key-item"><strong>7</strong><span>are produced</span></div>
+<div class="answer-key-item"><strong>8</strong><span>was caught</span></div>
+<div class="answer-key-item"><strong>9</strong><span>is being cleaned</span></div>
+<div class="answer-key-item"><strong>10</strong><span>have been accepted</span></div>
+<div class="answer-key-item"><strong>11</strong><span>was opened</span></div>
+<div class="answer-key-item"><strong>12</strong><span>was being repaired</span></div>
+<div class="answer-key-item"><strong>13</strong><span>had been eaten</span></div>
+<div class="answer-key-item"><strong>14</strong><span>will have been replaced</span></div>
+<div class="answer-key-item"><strong>15</strong><span>will be announced</span></div>
+<div class="answer-key-item"><strong>16</strong><span>has been sent</span></div>
+<div class="answer-key-item"><strong>17</strong><span>The office is cleaned every day.</span></div>
+<div class="answer-key-item"><strong>18</strong><span>My bike was stolen.</span></div>
+<div class="answer-key-item"><strong>19</strong><span>The report is being prepared by the team.</span></div>
+<div class="answer-key-item"><strong>20</strong><span>Five engineers have been hired by the company.</span></div>
+<div class="answer-key-item"><strong>21</strong><span>The road will be finished soon.</span></div>
+<div class="answer-key-item"><strong>22</strong><span>The essays had been submitted by the students.</span></div>
+<div class="answer-key-item"><strong>23</strong><span>She arrived late.</span></div>
+<div class="answer-key-item"><strong>24</strong><span>Builders have been renovating the house.</span></div>
+<div class="answer-key-item"><strong>25</strong><span>was signed</span></div>
+<div class="answer-key-item"><strong>26</strong><span>have been observed</span></div>
+<div class="answer-key-item"><strong>27</strong><span>will be published</span></div>
+<div class="answer-key-item"><strong>28</strong><span>is grown</span></div>
+<div class="answer-key-item"><strong>29</strong><span>was discover → was discovered</span></div>
+<div class="answer-key-item"><strong>30</strong><span>is been → is being / has been</span></div>
+<div class="answer-key-item"><strong>31</strong><span>collected → were collected</span></div>
+<div class="answer-key-item"><strong>32</strong><span>has sold → has been sold</span></div>
+<div class="answer-key-item"><strong>33</strong><span>was rejected</span></div>
+<div class="answer-key-item"><strong>34</strong><span>has been reduced</span></div>
+<div class="answer-key-item"><strong>35</strong><span>was given</span></div>
+<div class="answer-key-item"><strong>36</strong><span>has been read by</span></div>
+<div class="answer-key-item"><strong>37</strong><span>was built</span></div>
+<div class="answer-key-item"><strong>38</strong><span>will have been planted</span></div>
+<div class="answer-key-item"><strong>39</strong><span>The bridge was being built when the storm hit.</span></div>
+<div class="answer-key-item"><strong>40</strong><span>was cancelled</span></div>
+                </div>
+
+            </div>
+        </details>
+
+    </div>
+</section>
+
+<footer class="course-footer">
+    <p><strong>Tatsyafira · Grammar Intensive Library</strong></p>
+    <p>
+        Free resources help you understand.
+        Grammar Intensive helps you use it.
+    </p>
+</footer>
+
+</div>
+
+</main>
+
+<script>
+
+const ACCESS_PASSWORD =
+    atob(
+        "a2VkaXNldmVy"
+    );
+
+const checkpointData =
+    [{"section": 1, "questions": [{"question": "Which TOEFL ITP section tests grammar patterns like the passive most directly?", "options": ["Structure & Written Expression", "Listening Part A"], "answer": 0, "explanation": "Structure & Written Expression menguji grammar secara langsung."}, {"question": "What is the best way to master the passive?", "options": ["Memorise every tense separately", "Understand one core formula and practise it"], "answer": 1, "explanation": "Satu rumus (to be + V3) yang dilatih sampai refleks."}]}, {"section": 2, "questions": [{"question": "A passive sentence focuses on…", "options": ["the person or thing affected by the action", "the doer of the action"], "answer": 0, "explanation": "Passive memindahkan fokus ke objek."}, {"question": "“People mention social media.” This sentence is…", "options": ["passive", "active"], "answer": 1, "explanation": "Subject-nya pelaku (people) yang melakukan aksi → active."}]}, {"section": 3, "questions": [{"question": "The main passive formula is…", "options": ["to be + V3", "to be + V-ing"], "answer": 0, "explanation": "Passive = to be + V3."}, {"question": "The novel ___ by a young author.", "options": ["was wrote", "was written"], "answer": 1, "explanation": "V3 dari write adalah written."}]}, {"section": 4, "questions": [{"question": "Active: “The committee chose the winner.” The passive is:", "options": ["The winner chose by the committee.", "The winner was chosen by the committee."], "answer": 1, "explanation": "Object ke depan + was + V3 (chosen)."}, {"question": "Which sentence CANNOT be made passive?", "options": ["The accident happened at night.", "The storm destroyed the house."], "answer": 0, "explanation": "Happen tidak punya object, jadi tidak ada passive-nya."}]}, {"section": 5, "questions": [{"question": "The documents ___ right now.", "options": ["are being checked", "are checked being"], "answer": 0, "explanation": "Present continuous passive: am/is/are being + V3."}, {"question": "Three new libraries ___ in our city so far.", "options": ["have been opened", "has been opened"], "answer": 0, "explanation": "Subject plural (libraries) + so far → have been + V3."}]}, {"section": 6, "questions": [{"question": "The bridge ___ in 1995.", "options": ["was built", "has been built"], "answer": 0, "explanation": "Ada waktu spesifik di masa lalu (in 1995) → simple past passive."}, {"question": "When we arrived, the hall ___ for the event.", "options": ["was being decorated", "was decorating"], "answer": 0, "explanation": "Aula sedang didekorasi (dikenai aksi) → was being + V3."}]}, {"section": 7, "questions": [{"question": "The winners ___ tomorrow.", "options": ["will announce", "will be announced"], "answer": 1, "explanation": "Pemenang diumumkan → will be + V3."}, {"question": "This form must ___ before Friday.", "options": ["submitted", "be submitted"], "answer": 1, "explanation": "Modal + be + V3."}]}, {"section": 8, "questions": [{"question": "Which form is the most natural?", "options": ["The house has been painted.", "The house has been being painted."], "answer": 0, "explanation": "Perfect continuous passive tidak natural."}, {"question": "What is a natural way to say “The road has been being repaired”?", "options": ["Workers have been repairing the road.", "The road has being repaired."], "answer": 0, "explanation": "Gunakan active perfect continuous."}]}, {"section": 9, "questions": [{"question": "My wallet ___ on the bus. I don't know who took it.", "options": ["stole", "was stolen"], "answer": 1, "explanation": "Pelaku tidak diketahui → passive."}, {"question": "The project ___ already, so we can start the next one.", "options": ["was being completed", "has been completed"], "answer": 1, "explanation": "Hasilnya masih relevan sekarang → present perfect passive."}]}, {"section": 10, "questions": [{"question": "Find the error: “The results is been published online.”", "options": ["is been → have been", "published → publish"], "answer": 0, "explanation": "Results plural, dan been butuh have: have been published."}, {"question": "Find the error: “Many trees cut down last year.”", "options": ["last year → in last year", "cut → were cut"], "answer": 1, "explanation": "Lupa to be: were cut down."}]}];
+
+const practiceData =
+    [{"number": 1, "level": "Beginner", "question": "English ___ in many countries.", "options": ["is speaking", "speaks", "is spoken"], "answer": 2, "explanation": "Bahasa tidak berbicara sendiri → is + V3."}, {"number": 2, "level": "Beginner", "question": "The windows ___ every Monday.", "options": ["is cleaned", "are cleaned", "clean"], "answer": 1, "explanation": "Windows plural → are cleaned."}, {"number": 3, "level": "Beginner", "question": "This song ___ by millions of people.", "options": ["is loved", "is love", "loves"], "answer": 0, "explanation": "is + V3 (loved)."}, {"number": 4, "level": "Beginner", "question": "The cake ___ by my mother yesterday.", "options": ["was make", "was made", "made"], "answer": 1, "explanation": "Yesterday → was + V3."}, {"number": 5, "level": "Beginner", "question": "The letters ___ last week.", "options": ["were sent", "was sent", "sent"], "answer": 0, "explanation": "Letters plural, past → were sent."}, {"number": 6, "level": "Beginner", "question": "The new hospital ___ next year.", "options": ["will be built", "will built", "will build"], "answer": 0, "explanation": "Future passive: will be + V3."}, {"number": 7, "level": "Beginner", "question": "Cars ___ in this factory.", "options": ["are produced", "are produce", "produce"], "answer": 0, "explanation": "are + V3."}, {"number": 8, "level": "Beginner", "question": "The thief ___ by the police this morning.", "options": ["was caught", "was catch", "caught"], "answer": 0, "explanation": "Pencuri ditangkap → was caught."}, {"number": 9, "level": "Tense Match", "question": "The room ___ at the moment, so please wait outside.", "options": ["has cleaned", "is being cleaned", "is cleaned"], "answer": 1, "explanation": "At the moment → is being + V3."}, {"number": 10, "level": "Tense Match", "question": "Ten new students ___ this semester so far.", "options": ["were being accepted", "has been accepted", "have been accepted"], "answer": 2, "explanation": "So far + plural → have been + V3."}, {"number": 11, "level": "Tense Match", "question": "The museum ___ in 1889.", "options": ["was opened", "is opened", "has been opened"], "answer": 0, "explanation": "Waktu spesifik di masa lalu → was + V3."}, {"number": 12, "level": "Tense Match", "question": "When I called, the car ___.", "options": ["was being repaired", "was repairing", "had repaired"], "answer": 0, "explanation": "Sedang diperbaiki di masa lalu → was being + V3."}, {"number": 13, "level": "Tense Match", "question": "By the time we arrived, all the food ___.", "options": ["has been eaten", "was eating", "had been eaten"], "answer": 2, "explanation": "Sebelum kejadian lampau lain → had been + V3."}, {"number": 14, "level": "Tense Match", "question": "By 2030, the old bridge ___.", "options": ["will be replacing", "has been replaced", "will have been replaced"], "answer": 2, "explanation": "By + waktu di masa depan → will have been + V3."}, {"number": 15, "level": "Tense Match", "question": "The results ___ next Monday.", "options": ["will be announced", "are announcing", "will announce"], "answer": 0, "explanation": "Future passive."}, {"number": 16, "level": "Tense Match", "question": "The email ___ already. Check your inbox.", "options": ["was being sent", "is sent being", "has been sent"], "answer": 2, "explanation": "Already + masih relevan → has been + V3."}, {"number": 17, "level": "Transform", "question": "Active: “They clean the office every day.” → Passive:", "options": ["The office is cleaned every day.", "The office cleaned every day.", "The office is being clean every day."], "answer": 0, "explanation": "Simple present → is + V3."}, {"number": 18, "level": "Transform", "question": "Active: “Someone stole my bike.” → Passive:", "options": ["My bike stolen.", "My bike was stolen.", "My bike has stole."], "answer": 1, "explanation": "Simple past → was + V3; pelaku tidak penting."}, {"number": 19, "level": "Transform", "question": "Active: “The team is preparing the report.” → Passive:", "options": ["The report is prepared being by the team.", "The report is preparing by the team.", "The report is being prepared by the team."], "answer": 2, "explanation": "Present continuous → is being + V3."}, {"number": 20, "level": "Transform", "question": "Active: “The company has hired five engineers.” → Passive:", "options": ["Five engineers have hired by the company.", "Five engineers have been hired by the company.", "Five engineers has been hired by the company."], "answer": 1, "explanation": "Plural → have been + V3."}, {"number": 21, "level": "Transform", "question": "Active: “They will finish the road soon.” → Passive:", "options": ["The road will finished soon.", "The road will be finished soon.", "The road will be finish soon."], "answer": 1, "explanation": "will be + V3."}, {"number": 22, "level": "Transform", "question": "Active: “The students had submitted the essays.” → Passive:", "options": ["The essays had submitted by the students.", "The essays had been submitted by the students.", "The essays have been submitted by the students."], "answer": 1, "explanation": "Past perfect → had been + V3."}, {"number": 23, "level": "Transform", "question": "Which sentence CANNOT be made passive?", "options": ["She wrote a poem.", "She arrived late.", "She opened the door."], "answer": 1, "explanation": "Arrive tidak punya object."}, {"number": 24, "level": "Transform", "question": "What is a natural way to say “The house has been being renovated”?", "options": ["Builders have been renovating the house.", "The house is been renovated.", "The house has being renovated."], "answer": 0, "explanation": "Perfect continuous passive tidak natural → pakai active."}, {"number": 25, "level": "TOEFL", "question": "The Declaration of Independence ___ in 1776.", "options": ["was signed", "signed", "has been signed"], "answer": 0, "explanation": "Waktu spesifik di masa lalu."}, {"number": 26, "level": "TOEFL", "question": "Many species of birds ___ in this region since the 1980s.", "options": ["have been observed", "were observed", "have observed"], "answer": 0, "explanation": "Since → present perfect passive, plural."}, {"number": 27, "level": "TOEFL", "question": "The results of the experiment ___ in a scientific journal next year.", "options": ["will be published", "are publishing", "will publish"], "answer": 0, "explanation": "Hasil dipublikasikan → will be + V3."}, {"number": 28, "level": "TOEFL", "question": "Coffee ___ in more than 70 countries today.", "options": ["grows by", "is growing by", "is grown"], "answer": 2, "explanation": "Fakta umum + dikenai aksi → is + V3."}, {"number": 29, "level": "TOEFL", "question": "Find the error: “The ancient city was discover by archaeologists in 1911.”", "options": ["by → from", "was discover → was discovered", "in 1911 → on 1911"], "answer": 1, "explanation": "Passive butuh V3: discovered."}, {"number": 30, "level": "TOEFL", "question": "Find the error: “The new policy is been discussed by the board.”", "options": ["by → with", "discussed → discuss", "is been → is being / has been"], "answer": 2, "explanation": "is been tidak pernah benar."}, {"number": 31, "level": "TOEFL", "question": "Find the error: “Most of the data collected from online surveys.”", "options": ["collected → were collected", "Most → Many", "from → by"], "answer": 0, "explanation": "Lupa to be: were collected."}, {"number": 32, "level": "TOEFL", "question": "Find the error: “The painting has sold to a private collector.”", "options": ["has sold → has been sold", "private → privately", "to → for"], "answer": 0, "explanation": "Lukisan tidak menjual → has been sold."}, {"number": 33, "level": "Challenge", "question": "The proposal, which ___ by the committee last month, is now being reviewed again.", "options": ["has rejected", "was rejected", "rejected"], "answer": 1, "explanation": "Last month + dikenai aksi → was rejected."}, {"number": 34, "level": "Challenge", "question": "The number of cases ___ significantly since the program began.", "options": ["has reduced by", "have been reduced", "has been reduced"], "answer": 2, "explanation": "The number = singular → has been reduced."}, {"number": 35, "level": "Challenge", "question": "Each of the participants ___ a certificate after the training.", "options": ["gave", "were given", "was given"], "answer": 2, "explanation": "Each = singular, peserta diberi → was given."}, {"number": 36, "level": "Challenge", "question": "The book ___ many people.", "options": ["has been read", "has read", "has been read by"], "answer": 2, "explanation": "Buku dibaca oleh banyak orang → has been read by."}, {"number": 37, "level": "Challenge", "question": "It is believed that the temple ___ more than 1,000 years ago.", "options": ["is built", "was built", "has been built"], "answer": 1, "explanation": "More than 1,000 years ago → was built."}, {"number": 38, "level": "Challenge", "question": "By the end of this year, over a million trees ___ in the area.", "options": ["will be planting", "will have been planted", "have been planted"], "answer": 1, "explanation": "By the end of this year → will have been + V3."}, {"number": 39, "level": "Challenge", "question": "Which sentence is the most natural?", "options": ["The bridge was being built when the storm hit.", "The bridge had been being built when the storm hit.", "The bridge was building when the storm hit."], "answer": 0, "explanation": "had been being tidak natural; jembatan tidak membangun sendiri."}, {"number": 40, "level": "Challenge", "question": "The meeting ___ because the manager was ill.", "options": ["was cancelled", "was cancel", "cancelled"], "answer": 0, "explanation": "Rapat dibatalkan → was + V3."}];
+
+const accessForm =
+    document.getElementById(
+        "accessForm"
+    );
+
+const accessPassword =
+    document.getElementById(
+        "accessPassword"
+    );
+
+const accessMessage =
+    document.getElementById(
+        "accessMessage"
+    );
+
+const courseShell =
+    document.getElementById(
+        "courseShell"
+    );
+
+const roadmap =
+    document.getElementById(
+        "roadmap"
+    );
+
+const courseProgressFill =
+    document.getElementById(
+        "courseProgressFill"
+    );
+
+const courseProgressText =
+    document.getElementById(
+        "courseProgressText"
+    );
+
+const MASTERY_KEY =
+    "tatsyafira_passive_mastery_v1";
+
+let masteredSections =
+    Number(
+        localStorage.getItem(
+            MASTERY_KEY
+        ) || 0
+    );
+
+if (
+    Number.isNaN(
+        masteredSections
+    )
+) {
+    masteredSections = 0;
+}
+
+masteredSections =
+    Math.max(
+        0,
+        Math.min(
+            10,
+            masteredSections
+        )
+    );
+
+let practiceAnswers = {};
+let practiceChecked = false;
+let currentPracticeLevel = "all";
+
+
+function showCourse() {
+
+    courseShell.classList.add(
+        "unlocked"
+    );
+
+    updateCourseState();
+
+    window.setTimeout(
+        function () {
+
+            const current =
+                document.querySelector(
+                    '[data-section="' +
+                    (
+                        masteredSections + 1
+                    ) +
+                    '"]'
+                );
+
+            if (
+                current
+            ) {
+                current.scrollIntoView(
+                    {
+                        behavior: "smooth",
+                        block: "start"
+                    }
+                );
+            }
+
+        },
+        350
+    );
+}
+
+
+accessForm.addEventListener(
+    "submit",
+    function (event) {
+
+        event.preventDefault();
+
+        const entered =
+            accessPassword.value.trim();
+
+        if (
+            entered ===
+            ACCESS_PASSWORD
+        ) {
+
+            accessMessage.textContent =
+                "Access granted. Welcome to the library.";
+
+            accessMessage.className =
+                "access-message success";
+
+            accessPassword.value =
+                "";
+
+            showCourse();
+
+        } else {
+
+            accessMessage.textContent =
+                "That access code is not correct. Please try again.";
+
+            accessMessage.className =
+                "access-message error";
+
+            accessPassword.focus();
+
+        }
+
+    }
+);
+
+
+function getCheckpoint(
+    sectionNumber
+) {
+
+    return checkpointData.find(
+        function (item) {
+            return (
+                item.section ===
+                sectionNumber
+            );
+        }
+    );
+
+}
+
+
+function renderCheckpoint(
+    sectionNumber
+) {
+
+    const module =
+        document.querySelector(
+            '[data-section="' +
+            sectionNumber +
+            '"]'
+        );
+
+    if (
+        !module
+    ) {
+        return;
+    }
+
+    const container =
+        module.querySelector(
+            ".checkpoint-questions"
+        );
+
+    const checkpoint =
+        getCheckpoint(
+            sectionNumber
+        );
+
+    container.innerHTML =
+        "";
+
+    checkpoint.questions.forEach(
+        function (
+            question,
+            questionIndex
+        ) {
+
+            const wrapper =
+                document.createElement(
+                    "div"
+                );
+
+            wrapper.className =
+                "checkpoint-question";
+
+            wrapper.dataset.question =
+                questionIndex;
+
+            const questionText =
+                document.createElement(
+                    "p"
+                );
+
+            questionText.textContent =
+                question.question;
+
+            wrapper.appendChild(
+                questionText
+            );
+
+            const options =
+                document.createElement(
+                    "div"
+                );
+
+            options.className =
+                "checkpoint-options";
+
+            question.options.forEach(
+                function (
+                    option,
+                    optionIndex
+                ) {
+
+                    const button =
+                        document.createElement(
+                            "button"
+                        );
+
+                    button.type =
+                        "button";
+
+                    button.className =
+                        "checkpoint-option";
+
+                    button.textContent =
+                        option;
+
+                    button.addEventListener(
+                        "click",
+                        function () {
+
+                            if (
+                                sectionNumber <=
+                                masteredSections
+                            ) {
+                                return;
+                            }
+
+                            options
+                                .querySelectorAll(
+                                    ".checkpoint-option"
+                                )
+                                .forEach(
+                                    function (
+                                        other
+                                    ) {
+                                        other.classList.remove(
+                                            "selected"
+                                        );
+                                    }
+                                );
+
+                            button.classList.add(
+                                "selected"
+                            );
+
+                            wrapper.dataset.answer =
+                                optionIndex;
+
+                        }
+                    );
+
+                    options.appendChild(
+                        button
+                    );
+
+                }
+            );
+
+            wrapper.appendChild(
+                options
+            );
+
+            container.appendChild(
+                wrapper
+            );
+
+        }
+    );
+
+}
+
+
+function renderAllCheckpoints() {
+
+    for (
+        let section = 1;
+        section <= 10;
+        section++
+    ) {
+        renderCheckpoint(
+            section
+        );
+    }
+
+}
+
+
+function updateCourseState() {
+
+    document
+        .querySelectorAll(
+            ".lesson-module[data-section]"
+        )
+        .forEach(
+            function (
+                module
+            ) {
+
+                const number =
+                    Number(
+                        module.dataset.section
+                    );
+
+                const complete =
+                    number <=
+                    masteredSections;
+
+                const unlocked =
+                    number <=
+                    masteredSections + 1;
+
+                module.classList.toggle(
+                    "complete",
+                    complete
+                );
+
+                module.classList.toggle(
+                    "locked",
+                    !unlocked
+                );
+
+                module.classList.toggle(
+                    "current",
+                    number ===
+                    masteredSections + 1
+                );
+
+                const status =
+                    module.querySelector(
+                        ".status-text"
+                    );
+
+                if (
+                    status
+                ) {
+
+                    if (
+                        complete
+                    ) {
+                        status.textContent =
+                            "Mastered";
+                    } else if (
+                        unlocked
+                    ) {
+                        status.textContent =
+                            "Current";
+                    } else {
+                        status.textContent =
+                            "Locked";
+                    }
+
+                }
+
+            }
+        );
+
+
+    document
+        .querySelectorAll(
+            ".roadmap-item"
+        )
+        .forEach(
+            function (
+                item
+            ) {
+
+                const number =
+                    Number(
+                        item.dataset.roadmap
+                    );
+
+                item.classList.remove(
+                    "active",
+                    "complete",
+                    "locked"
+                );
+
+                if (
+                    number <=
+                    masteredSections
+                ) {
+
+                    item.classList.add(
+                        "complete"
+                    );
+
+                } else if (
+                    number ===
+                    masteredSections + 1
+                ) {
+
+                    item.classList.add(
+                        "active"
+                    );
+
+                } else {
+
+                    item.classList.add(
+                        "locked"
+                    );
+
+                }
+
+            }
+        );
+
+
+    const percent =
+        (
+            masteredSections /
+            10
+        ) *
+        100;
+
+    courseProgressFill.style.width =
+        percent +
+        "%";
+
+    courseProgressText.textContent =
+        masteredSections +
+        " / 10 mastered";
+
+}
+
+
+document
+    .querySelectorAll(
+        ".mastery-submit"
+    )
+    .forEach(
+        function (
+            button
+        ) {
+
+            button.addEventListener(
+                "click",
+                function () {
+
+                    const sectionNumber =
+                        Number(
+                            button.dataset.section
+                        );
+
+                    if (
+                        sectionNumber !==
+                        masteredSections + 1
+                    ) {
+                        return;
+                    }
+
+                    const module =
+                        document.querySelector(
+                            '[data-section="' +
+                            sectionNumber +
+                            '"]'
+                        );
+
+                    const questions =
+                        module.querySelectorAll(
+                            ".checkpoint-question"
+                        );
+
+                    let score =
+                        0;
+
+                    let answered =
+                        0;
+
+                    questions.forEach(
+                        function (
+                            questionElement,
+                            index
+                        ) {
+
+                            const selected =
+                                Number(
+                                    questionElement.dataset.answer
+                                );
+
+                            if (
+                                !Number.isNaN(
+                                    selected
+                                )
+                            ) {
+                                answered++;
+                            }
+
+                            const correct =
+                                getCheckpoint(
+                                    sectionNumber
+                                ).questions[index]
+                                    .answer;
+
+                            questionElement.classList.remove(
+                                "correct",
+                                "incorrect"
+                            );
+
+                            if (
+                                selected ===
+                                correct
+                            ) {
+
+                                score++;
+
+                                questionElement.classList.add(
+                                    "correct"
+                                );
+
+                            } else {
+
+                                questionElement.classList.add(
+                                    "incorrect"
+                                );
+
+                            }
+
+                        }
+                    );
+
+                    module.querySelector(
+                        ".mastery-score strong"
+                    ).textContent =
+                        score +
+                        " / 2";
+
+                    const feedback =
+                        module.querySelector(
+                            ".mastery-feedback"
+                        );
+
+                    if (
+                        answered < 2
+                    ) {
+
+                        feedback.textContent =
+                            "Answer both questions before checking.";
+
+                        feedback.className =
+                            "mastery-feedback retry";
+
+                        return;
+
+                    }
+
+                    if (
+                        score === 2
+                    ) {
+
+                        masteredSections =
+                            sectionNumber;
+
+                        localStorage.setItem(
+                            MASTERY_KEY,
+                            masteredSections
+                        );
+
+                        feedback.textContent =
+                            "Mastered. The next section is now unlocked.";
+
+                        feedback.className =
+                            "mastery-feedback success";
+
+                        updateCourseState();
+
+                        const next =
+                            document.querySelector(
+                                '[data-section="' +
+                                (
+                                    sectionNumber + 1
+                                ) +
+                                '"]'
+                            );
+
+                        window.setTimeout(
+                            function () {
+
+                                if (
+                                    next
+                                ) {
+
+                                    next.scrollIntoView(
+                                        {
+                                            behavior: "smooth",
+                                            block: "start"
+                                        }
+                                    );
+
+                                } else {
+
+                                    document
+                                        .getElementById(
+                                            "final-practice"
+                                        )
+                                        .scrollIntoView(
+                                            {
+                                                behavior: "smooth",
+                                                block: "start"
+                                            }
+                                        );
+
+                                }
+
+                            },
+                            450
+                        );
+
+                    } else {
+
+                        feedback.textContent =
+                            "Not quite yet. Review this section and try again.";
+
+                        feedback.className =
+                            "mastery-feedback retry";
+
+                    }
+
+                }
+            );
+
+        }
+    );
+
+
+roadmap.addEventListener(
+    "click",
+    function (event) {
+
+        const item =
+            event.target.closest(
+                ".roadmap-item"
+            );
+
+        if (
+            !item
+        ) {
+            return;
+        }
+
+        const number =
+            Number(
+                item.dataset.roadmap
+            );
+
+        if (
+            number >
+            masteredSections + 1
+        ) {
+            return;
+        }
+
+        if (
+            number ===
+            11
+        ) {
+
+            if (
+                masteredSections >=
+                10
+            ) {
+
+                document
+                    .getElementById(
+                        "final-practice"
+                    )
+                    .scrollIntoView(
+                        {
+                            behavior: "smooth",
+                            block: "start"
+                        }
+                    );
+
+            }
+
+            return;
+        }
+
+        const target =
+            document.querySelector(
+                '[data-section="' +
+                number +
+                '"]'
+            );
+
+        if (
+            target
+        ) {
+
+            target.scrollIntoView(
+                {
+                    behavior: "smooth",
+                    block: "start"
+                }
+            );
+
+        }
+
+    }
+);
+
+
+/* FINAL PRACTICE */
+
+function renderPractice() {
+
+    const grid =
+        document.getElementById(
+            "practiceGrid"
+        );
+
+    grid.innerHTML =
+        "";
+
+    practiceData.forEach(
+        function (
+            item
+        ) {
+
+            if (
+                currentPracticeLevel !==
+                "all"
+                &&
+                item.level !==
+                currentPracticeLevel
+            ) {
+                return;
+            }
+
+            const card =
+                document.createElement(
+                    "article"
+                );
+
+            card.className =
+                "practice-question";
+
+            card.dataset.number =
+                item.number;
+
+            const top =
+                document.createElement(
+                    "div"
+                );
+
+            top.className =
+                "practice-question-number";
+
+            top.innerHTML =
+                "<span>QUESTION " +
+                String(
+                    item.number
+                ).padStart(
+                    2,
+                    "0"
+                ) +
+                "</span>" +
+                "<span class=\"practice-level-tag\">" +
+                escapeHtml(
+                    item.level
+                ) +
+                "</span>";
+
+            const question =
+                document.createElement(
+                    "p"
+                );
+
+            question.className =
+                "practice-question-text";
+
+            question.textContent =
+                item.question;
+
+            const options =
+                document.createElement(
+                    "div"
+                );
+
+            options.className =
+                "practice-options";
+
+            item.options.forEach(
+                function (
+                    option,
+                    optionIndex
+                ) {
+
+                    const button =
+                        document.createElement(
+                            "button"
+                        );
+
+                    button.type =
+                        "button";
+
+                    button.className =
+                        "practice-option";
+
+                    button.textContent =
+                        option;
+
+                    button.addEventListener(
+                        "click",
+                        function () {
+
+                            if (
+                                practiceChecked
+                            ) {
+                                return;
+                            }
+
+                            options
+                                .querySelectorAll(
+                                    ".practice-option"
+                                )
+                                .forEach(
+                                    function (
+                                        other
+                                    ) {
+                                        other.classList.remove(
+                                            "selected"
+                                        );
+                                    }
+                                );
+
+                            button.classList.add(
+                                "selected"
+                            );
+
+                            practiceAnswers[
+                                item.number
+                            ] =
+                                optionIndex;
+
+                            updatePracticeProgress();
+
+                        }
+                    );
+
+                    options.appendChild(
+                        button
+                    );
+
+                }
+            );
+
+            const feedback =
+                document.createElement(
+                    "p"
+                );
+
+            feedback.className =
+                "practice-feedback";
+
+            card.appendChild(
+                top
+            );
+
+            card.appendChild(
+                question
+            );
+
+            card.appendChild(
+                options
+            );
+
+            card.appendChild(
+                feedback
+            );
+
+            grid.appendChild(
+                card
+            );
+
+        }
+    );
+
+    updatePracticeProgress();
+
+}
+
+
+function updatePracticeProgress() {
+
+    const answered =
+        Object.keys(
+            practiceAnswers
+        ).length;
+
+    const percent =
+        (
+            answered /
+            practiceData.length
+        ) *
+        100;
+
+    document
+        .getElementById(
+            "practiceProgressFill"
+        )
+        .style.width =
+        percent +
+        "%";
+
+    document
+        .getElementById(
+            "practiceProgressText"
+        ).textContent =
+        answered +
+        " / 40";
+
+}
+
+
+function showPracticeResults() {
+
+    let score =
+        0;
+
+    practiceData.forEach(
+        function (
+            item
+        ) {
+
+            if (
+                practiceAnswers[
+                    item.number
+                ] ===
+                item.answer
+            ) {
+                score++;
+            }
+
+        }
+    );
+
+    practiceData.forEach(
+        function (
+            item
+        ) {
+
+            const card =
+                document.querySelector(
+                    '[data-number="' +
+                    item.number +
+                    '"]'
+                );
+
+            if (
+                !card
+            ) {
+                return;
+            }
+
+            const selected =
+                practiceAnswers[
+                    item.number
+                ];
+
+            card.classList.remove(
+                "correct",
+                "incorrect"
+            );
+
+            if (
+                selected ===
+                item.answer
+            ) {
+
+                card.classList.add(
+                    "correct"
+                );
+
+                card.querySelector(
+                    ".practice-feedback"
+                ).textContent =
+                    "✓ Correct. " +
+                    item.explanation;
+
+            } else {
+
+                card.classList.add(
+                    "incorrect"
+                );
+
+                card.querySelector(
+                    ".practice-feedback"
+                ).textContent =
+                    "✗ " +
+                    item.explanation;
+
+            }
+
+        }
+    );
+
+    document
+        .getElementById(
+            "practiceScore"
+        ).textContent =
+        score;
+
+    const title =
+        document.getElementById(
+            "practiceResultTitle"
+        );
+
+    const text =
+        document.getElementById(
+            "practiceResultText"
+        );
+
+    if (
+        score >= 36
+    ) {
+
+        title.textContent =
+            "You mastered it.";
+
+        text.textContent =
+            "Excellent. Your active–passive voice foundation is strong.";
+
+    } else if (
+        score >= 32
+    ) {
+
+        title.textContent =
+            "Very strong.";
+
+        text.textContent =
+            "You understand most of the system. Review the questions you missed.";
+
+    } else if (
+        score >= 28
+    ) {
+
+        title.textContent =
+            "Good foundation.";
+
+        text.textContent =
+            "You have the core idea. Revisit the sections connected to the questions you missed.";
+
+    } else {
+
+        title.textContent =
+            "Keep practicing.";
+
+        text.textContent =
+            "The goal is not to rush. Review the lessons and try again.";
+
+    }
+
+    document
+        .getElementById(
+            "practiceResults"
+        )
+        .classList.add(
+            "show"
+        );
+
+}
+
+
+document
+    .getElementById(
+        "practiceCheckButton"
+    )
+    .addEventListener(
+        "click",
+        function () {
+
+            const answered =
+                Object.keys(
+                    practiceAnswers
+                ).length;
+
+            if (
+                answered <
+                practiceData.length
+            ) {
+
+                alert(
+                    "Please answer all 40 questions before checking your result."
+                );
+
+                return;
+            }
+
+            practiceChecked =
+                true;
+
+            showPracticeResults();
+
+            document
+                .getElementById(
+                    "practiceResults"
+                )
+                .scrollIntoView(
+                    {
+                        behavior: "smooth",
+                        block: "center"
+                    }
+                );
+
+        }
+    );
+
+
+document
+    .querySelectorAll(
+        ".practice-level-card"
+    )
+    .forEach(
+        function (
+            button
+        ) {
+
+            button.addEventListener(
+                "click",
+                function () {
+
+                    if (
+                        practiceChecked
+                    ) {
+                        return;
+                    }
+
+                    document
+                        .querySelectorAll(
+                            ".practice-level-card"
+                        )
+                        .forEach(
+                            function (
+                                other
+                            ) {
+                                other.classList.remove(
+                                    "active"
+                                );
+                            }
+                        );
+
+                    button.classList.add(
+                        "active"
+                    );
+
+                    currentPracticeLevel =
+                        button.dataset.level;
+
+                    renderPractice();
+
+                }
+            );
+
+        }
+    );
+
+
+document
+    .getElementById(
+        "practiceRestart"
+    )
+    .addEventListener(
+        "click",
+        function () {
+
+            practiceAnswers =
+                {};
+
+            practiceChecked =
+                false;
+
+            currentPracticeLevel =
+                "all";
+
+            document
+                .querySelectorAll(
+                    ".practice-level-card"
+                )
+                .forEach(
+                    function (
+                        button
+                    ) {
+                        button.classList.remove(
+                            "active"
+                        );
+                    }
+                );
+
+            document
+                .querySelector(
+                    '[data-level="all"]'
+                )
+                .classList.add(
+                    "active"
+                );
+
+            document
+                .getElementById(
+                    "practiceResults"
+                )
+                .classList.remove(
+                    "show"
+                );
+
+            renderPractice();
+
+        }
+    );
+
+
+function escapeHtml(
+    value
+) {
+
+    return String(
+        value
+    )
+        .replace(
+            /&/g,
+            "&amp;"
+        )
+        .replace(
+            /</g,
+            "&lt;"
+        )
+        .replace(
+            />/g,
+            "&gt;"
+        )
+        .replace(
+            /"/g,
+            "&quot;"
+        )
+        .replace(
+            /'/g,
+            "&#039;"
+        );
+
+}
+
+
+/* SCROLL REVEAL */
+
+const revealObserver =
+    new IntersectionObserver(
+        function (
+            entries
+        ) {
+
+            entries.forEach(
+                function (
+                    entry
+                ) {
+
+                    if (
+                        entry.isIntersecting
+                    ) {
+
+                        entry.target.classList.add(
+                            "visible"
+                        );
+
+                    }
+
+                }
+            );
+
+        },
+        {
+            threshold: .12
+        }
+    );
+
+document
+    .querySelectorAll(
+        ".learn-reveal"
+    )
+    .forEach(
+        function (
+            element
+        ) {
+            revealObserver.observe(
+                element
+            );
+        }
+    );
+
+
+renderAllCheckpoints();
+renderPractice();
+
+</script>
+
+<script src="hc-track.js" data-page="learn-active-passive"></script>
+</body>
+</html>

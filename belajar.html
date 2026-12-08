@@ -155,7 +155,8 @@
 
         /* ================= FOUNDATIONS ================= */
         .bj-found { background: linear-gradient(180deg, var(--bj-ivory), #f8fbff); }
-        .bj-found-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+        .bj-found-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; align-items: start; }
+        .bj-found-grid > :first-child { grid-row: span 3; }
         .bj-fcard { display: flex; flex-direction: column; padding: 34px; border: 1px solid var(--bj-line); border-radius: 30px; background: #fff; transition: box-shadow .35s ease, transform .35s ease; }
         .bj-fcard:hover { transform: translateY(-5px); box-shadow: 0 24px 60px rgba(45,75,110,.1); }
         .bj-fcard-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; }
@@ -245,6 +246,7 @@
             .bj-diag-visual { border-left: 0; border-top: 1px solid rgba(77,143,224,.14); }
             .bj-goal-grid, .bj-loop { grid-template-columns: 1fr 1fr; }
             .bj-found-grid { grid-template-columns: 1fr; }
+            .bj-found-grid > :first-child { grid-row: auto; }
             .bj-price { position: static; }
         }
         @media (max-width: 760px) {
@@ -621,12 +623,25 @@
                 <article class="bj-fcard bj-reveal">
                     <div class="bj-fcard-top"><b class="bj-fcard-icon" style="background:var(--bj-blue-pale)">🧩</b><span class="bj-tag bj-tag--free">Gratis</span></div>
                     <h3>Grammar</h3>
-                    <p>Fondasi kalimat yang benar: tenses, subject–verb agreement, prepositions, dan conditionals.</p>
+                    <p>Fondasi kalimat yang benar, dari V1-V2-V3 sampai inversion. Materi bertanda 🔒 butuh passcode Grammar Intensive.</p>
                     <ul class="bj-links">
-                        <li><a href="learn-12-tenses.html">12 Tenses <small>Materi</small></a></li>
-                        <li><a href="learn-subject-verb.html">Subject–Verb Agreement <small>Materi</small></a></li>
-                        <li><a href="learn-preposition.html">Prepositions <small>Materi</small></a></li>
-                        <li><a href="learn-conditional.html">Conditionals <small>Materi</small></a></li>
+                        <li><a href="learn-v1-v2-v3.html">V1, V2, V3 <small>Gratis</small></a></li>
+                        <li><a href="learn-parts-of-speech.html">Parts of Speech <small>Gratis</small></a></li>
+                        <li><a href="learn-articles.html">Articles (a, an, the) <small>Gratis</small></a></li>
+                        <li><a href="learn-countable-quantifiers.html">Countable &amp; Quantifiers <small>Gratis</small></a></li>
+                        <li><a href="learn-12-tenses.html">12 Tenses <small>🔒 Passcode</small></a></li>
+                        <li><a href="learn-subject-verb.html">Subject–Verb Agreement <small>🔒 Passcode</small></a></li>
+                        <li><a href="learn-active-passive.html">Active &amp; Passive Voice <small>🔒 Passcode</small></a></li>
+                        <li><a href="learn-gerund-infinitive.html">Gerund &amp; Infinitive <small>🔒 Passcode</small></a></li>
+                        <li><a href="learn-conjunctions-parallel.html">Conjunctions &amp; Parallel <small>🔒 Passcode</small></a></li>
+                        <li><a href="learn-relative-clauses.html">Relative Clauses <small>🔒 Passcode</small></a></li>
+                        <li><a href="learn-noun-clauses.html">Noun Clauses &amp; Reported Speech <small>🔒 Passcode</small></a></li>
+                        <li><a href="learn-comparison.html">Comparison <small>🔒 Passcode</small></a></li>
+                        <li><a href="learn-participles.html">Participles <small>🔒 Passcode</small></a></li>
+                        <li><a href="learn-modals.html">Modal Verbs <small>🔒 Passcode</small></a></li>
+                        <li><a href="learn-inversion.html">Inversion <small>🔒 Passcode</small></a></li>
+                        <li><a href="learn-preposition.html">Prepositions <small>Gratis</small></a></li>
+                        <li><a href="learn-conditional.html">Conditionals <small>Gratis</small></a></li>
                         <li><a href="grammar-practice.html">Grammar Practice <small>Latihan</small></a></li>
                         <li><a href="grammar-test.html">Grammar Test <small>50 soal</small></a></li>
                     </ul>
@@ -651,6 +666,15 @@
                         <li><a href="improv-speaking.html">Improv-Speaking Practice <small>Latihan</small></a></li>
                     </ul>
                     <p class="bj-fcard-class">Mau latihan bareng dan dapat feedback? <a href="#kelas">Kelas Improv-Speaking →</a></p>
+                </article>
+                <article class="bj-fcard bj-reveal">
+                    <div class="bj-fcard-top"><b class="bj-fcard-icon" style="background:var(--bj-green)">🎧</b><span class="bj-tag bj-tag--free">Gratis</span></div>
+                    <h3>Listening</h3>
+                    <p>Latihan dikte untuk pemula: dengar kalimat, ketik, lalu lihat koreksinya kata per kata.</p>
+                    <ul class="bj-links">
+                        <li><a href="listening-dikte.html">Listening Dikte <small>4 level · 40 kalimat</small></a></li>
+                    </ul>
+                    <p class="bj-fcard-class">Sudah lancar? Lanjut ke latihan listening TOEFL &amp; IELTS di bagian Test Prep.</p>
                 </article>
             </div>
         </div>
