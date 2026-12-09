@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Improv-Speaking Class — Tatsyafira</title>
+    <meta name="description" content="Improv-Speaking Class bareng Tatjana Syafira: bicara spontan, critical thinking, teknik improv. Target: bicara 1 menit penuh tentang topik acak tanpa persiapan. 8 pertemuan, Rp350.000, mulai 9 Januari 2027.">
+    <meta property="og:title" content="Improv-Speaking Class — Tatsyafira">
+    <meta property="og:description" content="Improv-Speaking Class bareng Tatjana Syafira: bicara spontan, critical thinking, teknik improv. Target: bicara 1 menit penuh tentang topik acak tanpa persiapan. 8 pertemuan, Rp350.000, mulai 9 Januari 2027.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Silkscreen&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+:root{--k-ink:#171717;--k-muted:#6f6b66;--k-line:#e7e2db;--k-ivory:#fffdfa;--k-yellow:#f7e8ad;--k-green:#e2eee5;--k-good:#3f9a68;--k-acc:#d9577e;--k-soft:#fdf0f4;--k-soft2:#f8dbe5}
+.k-page,.k-page *{box-sizing:border-box}
+.k-page{background:var(--k-ivory);color:var(--k-ink);font-family:"DM Sans",sans-serif;overflow:hidden}
+.k-wrap{width:min(1120px,100%);margin:0 auto;padding:0 24px}
+.k-sec{padding:72px 0}
+.k-eyebrow{display:inline-flex;align-items:center;gap:10px;margin:0 0 14px;color:var(--k-muted);font-size:11px;font-weight:700;letter-spacing:3px;text-transform:uppercase}
+.k-eyebrow::before{content:"";width:30px;height:1px;background:var(--k-acc)}
+.k-h2{margin:0;font-family:"Playfair Display",Georgia,serif;font-size:clamp(30px,4vw,44px);font-weight:500;line-height:1.1;letter-spacing:-1px}
+.k-h2 em{font-weight:400;color:var(--k-acc)}
+.k-sub{max-width:620px;margin:14px 0 0;color:var(--k-muted);font-size:16px;line-height:1.7}
+.k-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:15px 24px;border:1px solid var(--k-ink);border-radius:999px;background:var(--k-ink);color:#fff!important;font:700 14px "DM Sans",sans-serif;text-decoration:none;transition:transform .25s ease,background .25s ease}
+.k-btn:hover{transform:translateY(-2px);background:var(--k-acc);border-color:var(--k-acc)}
+.k-btn--ghost{background:#fff;color:var(--k-ink)!important;border-color:var(--k-line)}
+.k-btn--ghost:hover{background:var(--k-soft);border-color:var(--k-acc);color:var(--k-ink)!important}
+/* hero */
+.k-hero{position:relative;padding:118px 0 26px;background:radial-gradient(ellipse at 85% 0%,var(--k-soft2),transparent 50%),radial-gradient(ellipse at 0% 100%,rgba(247,232,173,.45),transparent 40%),var(--k-ivory);text-align:center}
+.k-back{display:inline-flex;margin-bottom:22px;color:var(--k-muted);font-size:13px;font-weight:600;text-decoration:none}
+.k-back:hover{color:var(--k-acc)}
+.k-emoji{display:inline-grid;place-items:center;width:58px;height:58px;margin-bottom:16px;border-radius:18px;background:#fff;border:1px solid var(--k-line);font-size:28px}
+.k-h1{margin:0;font-family:"Playfair Display",Georgia,serif;font-size:clamp(40px,6vw,68px);font-weight:500;line-height:1.02;letter-spacing:-2px}
+.k-h1 em{font-weight:400;color:var(--k-acc)}
+.k-lead{max-width:560px;margin:16px auto 0;color:#4b4844;font-size:17px;line-height:1.65}
+.k-pills{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:22px 0 0;padding:0;list-style:none}
+.k-pills li{padding:8px 14px;border-radius:999px;background:#fff;border:1px solid var(--k-line);font-size:13.5px;font-weight:600}
+.k-ctas{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:12px 18px;margin-top:24px}
+.k-pr{font-size:15px;color:var(--k-muted)}
+.k-pr strong{color:var(--k-ink);font-family:"Playfair Display",Georgia,serif;font-size:24px;font-weight:500}
+/* testimoni berjalan */
+.k-testi{padding:34px 0 64px;background:linear-gradient(180deg,var(--k-ivory),var(--k-soft) 60%,var(--k-ivory))}
+.k-testi-head{text-align:center;margin-bottom:24px}
+.k-testi-head .k-h2{font-size:clamp(24px,3vw,32px)}
+.k-marq{position:relative;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch;-webkit-mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent)}
+.k-marq::-webkit-scrollbar{display:none}
+.k-belt{display:flex;align-items:stretch;gap:18px;width:max-content;padding:6px 9px 14px}
+.k-marq.single{-webkit-mask-image:none;mask-image:none}
+.k-marq.single .k-belt{margin:0 auto}
+.k-tc{flex:0 0 320px;display:flex;flex-direction:column;border-radius:26px;background:#efeae2;border:1px solid var(--k-line);box-shadow:0 16px 36px rgba(40,60,90,.09);overflow:hidden}
+.k-tc-head{display:flex;align-items:center;gap:11px;padding:13px 15px;background:#fff}
+.k-ava{flex:0 0 38px;height:38px;display:grid;place-items:center;border-radius:50%;background:var(--k-acc);color:#fff;font-weight:700;font-size:14px}
+.k-tc-head strong{display:block;font-size:15px;line-height:1.2}
+.k-tc-head small{color:var(--k-muted);font-size:12px}
+.k-score{padding:12px 15px 14px;background:#fff;border-top:1px solid var(--k-line);border-bottom:1px solid var(--k-line)}
+.k-score-top{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.k-score-top span{color:var(--k-muted);font-size:11px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase}
+.k-score-top b{padding:3px 9px;border-radius:999px;background:var(--k-green);color:var(--k-good);font-size:12.5px}
+.k-score-big{display:flex;align-items:center;gap:10px;margin-top:6px;font-family:"Playfair Display",Georgia,serif;font-size:34px;line-height:1}
+.k-score-big s{color:#a8a39c;text-decoration:none}
+.k-score-big i{font-style:normal;font-size:20px;color:var(--k-muted)}
+.k-score-big u{text-decoration:none;color:var(--k-acc)}
+.k-score-bar{position:relative;height:8px;margin-top:10px;border-radius:99px;background:var(--k-line);overflow:hidden}
+.k-score-bar i{position:absolute;left:0;top:0;bottom:0;border-radius:inherit;background:var(--k-acc)}
+.k-score-bar i.pre{background:#b9b4ad;z-index:1}
+.k-score small{display:block;margin-top:6px;color:var(--k-muted);font-size:12px}
+.k-tag{padding:10px 15px;background:#fff;border-top:1px solid var(--k-line);border-bottom:1px solid var(--k-line);font-size:13px;font-weight:700;color:var(--k-acc)}
+.k-msgs{flex:1;display:flex;flex-direction:column;gap:7px;padding:14px 12px 16px}
+.k-msg{align-self:flex-start;max-width:90%;padding:9px 12px;border-radius:4px 15px 15px 15px;background:#fff;font-size:14px;line-height:1.5;box-shadow:0 1px 1px rgba(0,0,0,.05);text-align:left}
+.k-msg em{display:block;margin-top:2px;text-align:right;color:#9a958f;font-size:10.5px;font-style:normal}
+.k-msg.me{align-self:flex-end;background:#dcf5d0;border-radius:15px 4px 15px 15px}
+.k-msg img{display:block;width:100%;margin-bottom:7px;border-radius:10px;cursor:zoom-in}
+.k-hint{margin:10px 0 0;text-align:center;color:var(--k-muted);font-size:12.5px}
+/* materi */
+.k-learn{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:32px}
+.k-l{padding:22px 18px;border-radius:22px;background:#fff;border:1px solid var(--k-line)}
+.k-l b{display:grid;place-items:center;width:44px;height:44px;margin-bottom:12px;border-radius:14px;background:var(--k-soft);font-size:21px}
+.k-l h3{margin:0 0 6px;font-size:16.5px;line-height:1.3}
+.k-l p{margin:0;color:var(--k-muted);font-size:13.5px;line-height:1.55}
+/* struktur */
+.k-meet-sec{background:#fff;border-top:1px solid var(--k-line);border-bottom:1px solid var(--k-line)}
+.k-weeks{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:32px}
+.k-week{padding:16px;border-radius:20px;background:var(--k-ivory);border:1px solid var(--k-line)}
+.k-week>small{display:block;margin-bottom:10px;color:var(--k-acc);font-size:11px;font-weight:700;letter-spacing:1.6px;text-transform:uppercase}
+.k-meet{display:flex;gap:10px;align-items:center;padding:11px 12px;border-radius:14px;background:#fff;border:1px solid var(--k-line);font-size:14.5px;font-weight:600;line-height:1.35}
+.k-meet+.k-meet{margin-top:8px}
+.k-meet i{flex:0 0 26px;height:26px;display:grid;place-items:center;border-radius:50%;background:var(--k-soft);font-style:normal;font-size:12px;font-weight:700}
+.k-meet.k-test i{background:var(--k-yellow)}
+/* cara belajar */
+.k-how{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:32px}
+.k-h{display:flex;gap:12px;align-items:flex-start;padding:18px;border-radius:20px;background:#fff;border:1px solid var(--k-line)}
+.k-h b{flex:0 0 40px;height:40px;display:grid;place-items:center;border-radius:12px;background:var(--k-soft);font-size:19px}
+.k-h strong{display:block;font-size:15px;line-height:1.3}
+.k-h span{display:block;margin-top:4px;color:var(--k-muted);font-size:13.5px;line-height:1.5}
+/* critical thinking */
+.k-think{background:var(--k-ink);color:#fff}
+.k-think .k-h2{color:#fff}.k-think .k-h2 em{color:#f6b9cc}
+.k-think .k-sub{color:rgba(255,255,255,.75)}
+.k-think-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.k-qs{display:grid;gap:12px}
+.k-qs span{display:block;padding:15px 19px;border-radius:18px 18px 18px 4px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);font-family:"Playfair Display",Georgia,serif;font-size:19px;font-style:italic;line-height:1.4}
+.k-qs span:nth-child(even){margin-left:28px;border-radius:18px 18px 4px 18px}
+/* foto kelas */
+.k-gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;margin-top:28px}
+.k-gal figure{margin:0}
+.k-gal img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:18px;cursor:zoom-in}
+.k-gal figcaption{margin-top:6px;color:var(--k-muted);font-size:13px}
+/* pengajar */
+.k-teach{display:grid;grid-template-columns:.7fr 1.3fr;gap:40px;align-items:center}
+.k-photo{position:relative;margin:0}
+.k-photo img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:26px;box-shadow:0 24px 60px rgba(40,60,90,.14)}
+.k-photo figcaption{position:absolute;left:14px;bottom:14px;padding:7px 13px;border-radius:999px;background:#fff;font-size:13px;font-weight:700;box-shadow:0 6px 20px rgba(0,0,0,.12)}
+.k-ach{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:22px 0 0;padding:0;list-style:none}
+.k-ach li{display:flex;gap:11px;padding:12px;border-radius:16px;background:#fff;border:1px solid var(--k-line)}
+.k-ach li>b{flex:0 0 34px;height:34px;display:grid;place-items:center;border-radius:11px;background:var(--k-soft);font-size:17px}
+.k-ach strong{display:block;font-size:13.5px;line-height:1.35}
+.k-ach small{display:block;margin-top:2px;color:var(--k-muted);font-size:12px;line-height:1.4}
+/* daftar */
+.k-final{display:grid;grid-template-columns:1.2fr .8fr;gap:28px;align-items:center;padding:40px;border-radius:30px;background:var(--k-ink);color:#fff;position:relative;overflow:hidden}
+.k-final::before{content:"";position:absolute;width:380px;height:380px;right:-140px;top:-160px;border-radius:50%;background:radial-gradient(circle,#d9577e55,transparent 65%)}
+.k-final>*{position:relative}
+.k-final .k-h2{color:#fff}
+.k-final .k-h2 em{color:#fff;opacity:.85}
+.k-final p{color:rgba(255,255,255,.75);font-size:15.5px;line-height:1.7}
+.k-final .k-btn{background:#fff;color:var(--k-ink)!important;border-color:#fff}
+.k-final .k-btn:hover{background:var(--k-acc);color:#fff!important;border-color:var(--k-acc)}
+.k-price{margin:16px 0 4px;font-family:"Playfair Display",Georgia,serif;font-size:46px;line-height:1;color:#fff}
+.k-price span{font-family:"DM Sans",sans-serif;font-size:15px;color:rgba(255,255,255,.7)}
+.k-final ul{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.k-final li{display:flex;gap:10px;font-size:15px;line-height:1.5}
+/* faq */
+.k-faq{max-width:780px;margin-top:26px}
+.k-faq details{border-bottom:1px solid var(--k-line)}
+.k-faq summary{display:flex;justify-content:space-between;gap:14px;padding:18px 0;font-size:16.5px;font-weight:600;cursor:pointer;list-style:none}
+.k-faq summary::-webkit-details-marker{display:none}
+.k-faq summary::after{content:"+";color:var(--k-acc);font-size:22px;line-height:1}
+.k-faq details[open] summary::after{content:"–"}
+.k-faq p{margin:0 0 18px;color:var(--k-muted);font-size:15px;line-height:1.7}
+.k-faq a{color:var(--k-acc);font-weight:700}
+.k-other{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;margin-top:44px;padding:22px 26px;border-radius:22px;border:1px solid var(--k-line);background:#fff}
+.k-other strong{display:block;font-family:"Playfair Display",Georgia,serif;font-size:22px;font-weight:500}
+.k-other span{color:var(--k-muted);font-size:14px}
+.k-zoom{position:fixed;inset:0;z-index:9999;display:none;place-items:center;padding:20px;background:rgba(10,10,10,.85);cursor:zoom-out}
+.k-zoom.open{display:grid}
+.k-zoom img{max-width:100%;max-height:92vh;border-radius:12px}
+.ts-social{display:flex;gap:10px;margin-top:16px}
+.ts-social a{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border:1px solid #e5e1db;border-radius:50%;color:#171717!important;background:#fff;text-decoration:none;transition:background .2s ease,border-color .2s ease,color .2s ease,transform .2s ease}
+.ts-social a:hover{background:#eef6ff;border-color:#73a9ea;color:#4d8fe0!important;transform:translateY(-2px)}
+.ts-social svg{width:17px;height:17px}
+.k-learn--6{grid-template-columns:repeat(3,1fr)}
+/* video reel */
+.k-reel-sec{padding:64px 0;border-bottom:var(--b);background:var(--k-ivory)}
+.k-reel-grid{display:grid;grid-template-columns:1fr 400px;gap:48px;align-items:center}
+.k-reel{position:relative;width:100%;max-width:400px;margin:0 auto;border:var(--b);border-radius:24px;box-shadow:8px 8px 0 var(--k-acc);background:#fff;overflow:hidden}
+.k-reel iframe{display:block;width:100%;height:640px;border:0}
+.k-reel-tag{position:absolute;top:12px;left:12px;z-index:2;padding:4px 10px;border-radius:999px;border:2px solid var(--k-ink);background:var(--k-yellow);font-size:12px;font-weight:700;transform:rotate(-3deg);pointer-events:none}
+.k-reel-link{display:inline-block;margin-top:18px}
+[hidden]{display:none!important}
+/* ===== gaya komik ala Circle of Hope ===== */
+.k-page{--b:2.5px solid var(--k-ink);--sh:6px 6px 0 var(--k-ink);--sh-sm:4px 4px 0 var(--k-ink);--pix:"Silkscreen","Courier New",monospace;--hand:"Caveat","Segoe Print",cursive}
+.k-hero{background:var(--k-ivory);border-bottom:var(--b);overflow:hidden}
+.k-hero::before,.k-hero::after{content:"";position:absolute;border-radius:50%;z-index:0}
+.k-hero::before{width:300px;height:300px;right:-90px;top:30px;background:var(--k-soft2)}
+.k-hero::after{width:200px;height:200px;left:-70px;bottom:-90px;background:var(--k-yellow)}
+.k-hero>.k-wrap{position:relative;z-index:1}
+.k-emoji{border:var(--b);box-shadow:var(--sh-sm);background:var(--k-soft)}
+.k-pills li{border:2px solid var(--k-ink)}
+.k-btn{box-shadow:4px 4px 0 var(--k-acc)}
+.k-btn:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--k-acc);background:var(--k-ink);border-color:var(--k-ink)}
+.k-btn--ghost{border:2px solid var(--k-ink);box-shadow:var(--sh-sm)}
+.k-btn--ghost:hover{box-shadow:var(--sh);background:var(--k-soft)}
+.k-hand{margin:6px 0 0;font-family:var(--hand);font-size:24px;line-height:1.1;color:var(--k-acc)}
+.k-testi{background-color:var(--k-soft);background-image:radial-gradient(rgba(23,23,23,.09) 1.3px,transparent 1.4px);background-size:18px 18px;border-bottom:var(--b)}
+.k-belt{padding:8px 10px 22px}
+.k-tc{background:#fff;border:var(--b);border-radius:22px;box-shadow:var(--sh)}
+.k-tc-head{background:var(--k-soft2);border-bottom:var(--b)}
+.k-ava{border:2px solid var(--k-ink);border-radius:10px;font-family:var(--pix);font-size:13px;font-weight:400}
+.k-score{border-top:0;border-bottom:var(--b)}
+.k-score-top span{font-size:11px;font-weight:700;letter-spacing:1.2px;color:var(--k-ink)}
+.k-score-top b{padding:3px 8px;border:2px solid var(--k-ink);border-radius:6px;background:#bfe3c9;color:var(--k-ink);font-size:12.5px;font-weight:700}
+.k-score-big{font-family:"DM Sans",sans-serif;font-size:32px;font-weight:700;letter-spacing:-.5px;gap:8px}
+.k-score-big s{color:#a39d95}
+.k-score-big i{font-family:"DM Sans",sans-serif;font-size:20px}
+.k-score-bar{height:16px;border:2px solid var(--k-ink);border-radius:4px;background:#fff}
+.k-score-bar i{border-radius:0;-webkit-mask-image:repeating-linear-gradient(90deg,#000 0 8px,transparent 8px 10px);mask-image:repeating-linear-gradient(90deg,#000 0 8px,transparent 8px 10px)}
+.k-tag{border-top:0;border-bottom:var(--b);font-family:var(--pix);font-weight:400;font-size:12px}
+.k-msgs{background-color:var(--k-ivory);background-image:radial-gradient(rgba(23,23,23,.07) 1.2px,transparent 1.3px);background-size:14px 14px}
+.k-msg{border:2px solid var(--k-ink);border-radius:14px 14px 14px 4px;box-shadow:2px 2px 0 var(--k-ink)}
+.k-msg.me{background:var(--k-yellow);border-radius:14px 14px 4px 14px}
+.k-msg em{font-family:var(--pix);font-size:9px;color:#8a847c}
+.k-msg img{height:150px;object-fit:cover;object-position:top;border:2px solid var(--k-ink);border-radius:8px}
+.k-learn{counter-reset:kl;row-gap:26px;margin-top:40px}
+.k-l{position:relative;border:var(--b);box-shadow:var(--sh-sm);padding-top:26px}
+.k-l::before{counter-increment:kl;content:"MATERI #" counter(kl);position:absolute;top:-13px;left:16px;padding:3px 10px;border:2px solid var(--k-ink);border-radius:999px;background:var(--k-soft2);font:700 10.5px "DM Sans",sans-serif;letter-spacing:1px}
+.k-l b,.k-h b,.k-ach li>b{border:2px solid var(--k-ink)}
+.k-meet-sec{border-top:0;border-bottom:var(--b);background:#fff}
+.k-week{background:var(--k-soft);border:var(--b);box-shadow:var(--sh-sm)}
+.k-week>small{font-family:var(--pix);font-weight:400;font-size:12px;letter-spacing:.5px;color:var(--k-ink)}
+.k-meet{border:2px solid var(--k-ink)}
+.k-meet i{border:2px solid var(--k-ink);border-radius:6px;background:#fff;font-family:var(--pix);font-weight:400}
+.k-h{border:var(--b);box-shadow:var(--sh-sm)}
+.k-think{border-bottom:var(--b)}
+.k-qs span{border:2px solid #fff;box-shadow:4px 4px 0 var(--k-acc)}
+.k-photo img{border:var(--b);border-radius:22px;box-shadow:var(--sh)}
+.k-photo figcaption{border:2px solid var(--k-ink);box-shadow:none}
+.k-ach li{border:2px solid var(--k-ink);box-shadow:3px 3px 0 var(--k-ink)}
+.k-final{border:var(--b);box-shadow:8px 8px 0 var(--k-acc)}
+.k-final .k-btn{box-shadow:4px 4px 0 var(--k-acc)}
+.k-other{border:var(--b);box-shadow:var(--sh-sm)}
+.k-gal img{border:var(--b);box-shadow:var(--sh-sm)}
+/* kalender */
+.k-cal-sec{padding:64px 0 30px}
+.k-cal-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:34px}
+.k-cal-head .k-hand{margin:0;transform:rotate(-2deg);text-align:right;color:#c9566e}
+.k-cal{position:relative;padding:44px 30px 28px;border-radius:28px;background:#fff;border:var(--b);box-shadow:8px 8px 0 var(--k-ink);background-image:linear-gradient(rgba(77,143,224,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(77,143,224,.08) 1px,transparent 1px);background-size:26px 26px}
+.k-cal-rings{position:absolute;top:-16px;left:40px;right:40px;display:flex;justify-content:space-between;pointer-events:none}
+.k-cal-rings i{width:14px;height:30px;border-radius:8px;background:var(--k-ivory);border:2.5px solid var(--k-ink)}
+.k-cal-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px 16px;margin-bottom:18px}
+.k-cal-top b{font-family:"Playfair Display",Georgia,serif;font-size:30px;font-weight:500}
+.k-cal-top span{color:var(--k-muted);font-size:13px;font-weight:600}
+.k-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
+.k-dow{padding-bottom:4px;text-align:center;color:var(--k-muted);font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase}
+.k-dow.we{color:var(--k-acc)}
+.k-d{position:relative;min-height:84px;padding:8px;border-radius:14px;background:var(--k-ivory);border:1.5px solid rgba(23,23,23,.1);font-size:15px;font-weight:600;color:#8d8780}
+.k-d.blank{background:transparent;border-color:transparent}
+.k-d.on{background:var(--k-soft);border:2.5px solid var(--k-ink);color:var(--k-ink);box-shadow:3px 3px 0 var(--k-ink)}
+.k-d .n{position:relative;display:inline-grid;place-items:center;width:34px;height:34px;font-family:"Playfair Display",Georgia,serif;font-size:20px}
+.k-d .n svg{position:absolute;inset:-6px;width:calc(100% + 12px);height:calc(100% + 12px);overflow:visible}
+.k-d .n svg path{fill:none;stroke:var(--k-acc);stroke-width:3.5;stroke-linecap:round;stroke-dasharray:200;stroke-dashoffset:200;animation:k-draw 1s ease forwards;animation-delay:var(--dl,.2s)}
+@keyframes k-draw{to{stroke-dashoffset:0}}
+.k-d .t{display:block;margin-top:4px;padding:3px 6px;border-radius:8px;border:2px solid var(--k-ink);background:#fff;font-size:11.5px;font-weight:700;line-height:1.2;text-align:center}
+.k-d.first .t{background:var(--k-yellow);transform:rotate(-2deg)}
+.k-d.last .t{background:#bfe3c9;transform:rotate(2deg)}
+.k-d.first::after{content:"mulai!";position:absolute;top:-13px;right:-6px;padding:1px 9px;border-radius:999px;background:var(--k-ink);color:#fff;font:700 11px "DM Sans",sans-serif;transform:rotate(6deg)}
+.k-cal-foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px 24px;margin-top:24px}
+.k-cal-info{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.k-cal-info li{padding:7px 12px;border-radius:999px;border:2px solid var(--k-ink);background:#fff;font-size:13.5px;font-weight:600}
+.k-urgent{display:inline-flex;align-items:center;gap:8px;margin-top:14px;padding:7px 14px;border-radius:999px;border:2px solid var(--k-ink);background:#ffe1e6;font-size:13.5px;font-weight:700;box-shadow:3px 3px 0 var(--k-ink);transform:rotate(-1deg)}
+.k-urgent i{width:9px;height:9px;border-radius:50%;background:#d6345a;animation:k-pulse 1.3s ease-in-out infinite}
+@keyframes k-pulse{50%{opacity:.25;transform:scale(.7)}}
+@media (max-width:640px){
+ .k-cal-head{flex-direction:column;align-items:flex-start;gap:10px}
+ .k-cal-head .k-hand{text-align:left}
+ .k-cal{padding:34px 10px 18px;border-radius:22px;box-shadow:5px 5px 0 var(--k-ink)}
+ .k-cal-rings{left:20px;right:20px}
+ .k-cal-top{padding:0 6px}
+ .k-cal-top b{font-size:23px}
+ .k-grid{gap:4px}
+ .k-dow{font-size:9.5px;letter-spacing:.5px}
+ .k-d{min-height:52px;padding:4px 2px;border-radius:10px;text-align:center;font-size:13px}
+ .k-d .n{width:26px;height:26px;font-size:16px}
+ .k-d .t{margin-top:2px;padding:1px 2px;border-width:1.5px;border-radius:6px;font-size:9.5px}
+ .k-d.first::after{top:-12px;right:-4px;font-size:9.5px;padding:1px 6px}
+ .k-cal-foot{padding:0 6px}
+}
+@media (prefers-reduced-motion:reduce){.k-d .n svg path{animation:none;stroke-dashoffset:0}.k-urgent i{animation:none}}
+@media (max-width:980px){
+ .k-learn{grid-template-columns:repeat(3,1fr)}
+ .k-weeks,.k-how{grid-template-columns:1fr 1fr}
+ .k-final,.k-teach,.k-think-grid,.k-reel-grid{grid-template-columns:1fr}
+ .k-photo{max-width:380px}
+}
+@media (max-width:640px){
+ .k-wrap{padding:0 16px}
+ .k-sec{padding:56px 0}
+ .k-hero{padding:92px 0 10px}
+ .k-back{margin-bottom:12px}
+ .k-emoji{display:none}
+ .k-h1{font-size:38px;letter-spacing:-1px}
+ .k-lead{margin-top:10px;font-size:15px;line-height:1.55}
+ .k-pills{gap:6px;margin-top:14px}
+ .k-pills li{padding:6px 10px;font-size:12px}
+ .k-ctas{margin-top:16px;gap:10px 14px}
+ .k-hero .k-btn{padding:12px 18px}
+ .k-pr strong{font-size:20px}
+ .k-testi{padding:22px 0 48px}
+ .k-testi-head{margin-bottom:16px}
+ .k-hand{font-size:21px}
+ .k-hero::before{width:180px;height:180px;right:-80px;top:60px}
+ .k-learn,.k-learn--6{grid-template-columns:1fr 1fr}
+ .k-learn .k-l:last-child:nth-child(odd){grid-column:1/-1}
+ .k-weeks,.k-how,.k-ach{grid-template-columns:1fr}
+ .k-tc{flex-basis:282px}
+ .k-qs span{font-size:17px}.k-qs span:nth-child(even){margin-left:14px}
+ .k-final{padding:28px 22px;border-radius:26px}
+ .k-reel iframe{height:580px}
+ .k-reel{box-shadow:5px 5px 0 var(--k-acc)}
+}
+</style>
+    <style id="mobile-nav-fix">
+        /* Menu atas tetap lengkap di HP (Tentang · Catatan · Belajar · Toko) */
+        @media (max-width: 760px) {
+            .site-header .header-inner { display: flex !important; align-items: center; justify-content: space-between; gap: 10px; padding-left: 16px; padding-right: 16px; }
+            .site-header .site-logo { flex: 0 1 auto; min-width: 0; }
+            .site-header .site-logo img { max-height: 30px; width: auto; }
+            .site-header .site-nav { display: flex !important; position: static !important; transform: none !important; visibility: visible !important; opacity: 1 !important; flex-direction: row !important; gap: clamp(9px, 3vw, 16px) !important; background: none !important; width: auto !important; height: auto !important; padding: 0 !important; margin: 0 !important; }
+            .site-header .site-nav a { display: inline-block !important; font-size: 13.5px !important; white-space: nowrap; padding: 6px 0 !important; margin: 0 !important; }
+        }
+        @media (max-width: 350px) {
+            .site-header .site-nav a { font-size: 12.5px !important; }
+            .site-header .site-logo img { max-height: 26px; }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="site-header site-header-overlay">
+    <div class="header-inner">
+        <a href="index.html" class="site-logo"><img src="images/tatsyafira-logo.png" alt="Tatsyafira"></a>
+        <nav class="site-nav" aria-label="Main navigation">
+            <a href="catatan.html">Catatan</a>
+            <a href="belajar.html" class="active">Belajar</a>
+            <a href="index.html#toko">Toko</a>
+        </nav>
+    </div>
+</header>
+
+<main class="k-page">
+
+    <!-- ================= HERO ================= -->
+    <section class="k-hero">
+        <div class="k-wrap">
+            <a href="belajar.html#kelas" class="k-back">← Kembali ke Belajar</a><br>
+            <span class="k-emoji">🎙️</span>
+            <h1 class="k-h1">Improv-Speaking <em>Class</em></h1>
+            <p class="k-lead">Untuk yang ngerti bahasa Inggris tapi sering freeze. Target akhir: bicara 1 menit penuh tentang topik acak, tanpa persiapan.</p>
+            <ul class="k-pills"><li>📅 Mulai 9 Januari 2027</li><li>🗓️ 8× · Sabtu &amp; Minggu</li><li>⏰ 14.00–15.30 WIB</li><li>👥 10–15 orang</li></ul>
+            <a class="k-urgent" href="#jadwal" style="color:inherit;text-decoration:none"><i></i><span class="k-seat">Kursi batch Januari terbatas, cepat penuh!</span></a>
+            <div class="k-ctas">
+                <a class="k-btn" data-link="speakingClass" href="https://forms.gle/gDQ6zHSFSPEvU6Z49" target="_blank" rel="noopener">Daftar sekarang →</a>
+                <span class="k-pr"><strong>Rp350.000</strong> / 8 pertemuan</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= TESTIMONI ================= -->
+    <section class="k-testi" id="kTesti" hidden>
+        <div class="k-wrap k-testi-head">
+            <h2 class="k-h2">Kata <em>alumni.</em></h2>
+            <p class="k-hand">chat asli dari alumni 💬</p>
+        </div>
+        <div class="k-marq" id="kMarq"><div class="k-belt" id="kBelt"></div></div>
+        <p class="k-hint" id="kHint" hidden>Geser untuk lihat lainnya · ketuk foto untuk memperbesar</p>
+    </section>
+
+
+    <!-- ================= VIDEO DARI KELAS ================= -->
+    <section class="k-reel-sec">
+        <div class="k-wrap k-reel-grid">
+            <div>
+                <p class="k-eyebrow">Lihat langsung</p>
+                <h2 class="k-h2">Progres alumni, <em>dari kelas.</em></h2>
+                <p class="k-sub">Bukan cuma kata-kata. Ini video perkembangan bicara peserta selama kelas berlangsung.</p>
+                <a class="k-btn k-btn--ghost k-reel-link" href="https://www.instagram.com/reel/DdVFzo3C_Dd/" target="_blank" rel="noopener">Tonton di Instagram →</a>
+            </div>
+            <div class="k-reel">
+                <span class="k-reel-tag">🎬 video kelas</span>
+                <iframe src="https://www.instagram.com/reel/DdVFzo3C_Dd/embed/" title="Video progres peserta kelas di Instagram" loading="lazy" allowtransparency="true" allow="encrypted-media; autoplay; clipboard-write; picture-in-picture" scrolling="no"></iframe>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= KALENDER ================= -->
+    <section class="k-cal-sec" id="jadwal">
+        <div class="k-wrap">
+            <div class="k-cal-head">
+                <div>
+                    <p class="k-eyebrow">Jadwal batch berikutnya</p>
+                    <h2 class="k-h2">Mulai <em>9 Januari 2027.</em></h2>
+                    <span class="k-urgent"><i></i><span class="k-seat">Kursi batch Januari terbatas, cepat penuh!</span></span>
+                </div>
+                <p class="k-hand">tandai kalendermu<br>dari sekarang ✦</p>
+            </div>
+            <div class="k-cal" aria-label="Kalender kelas Januari 2027">
+                <div class="k-cal-rings" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+                <div class="k-cal-top"><b>Januari 2027</b><span>8 pertemuan · setiap Sabtu &amp; Minggu</span></div>
+                <div class="k-grid"><div class="k-dow">Sen</div><div class="k-dow">Sel</div><div class="k-dow">Rab</div><div class="k-dow">Kam</div><div class="k-dow">Jum</div><div class="k-dow we">Sab</div><div class="k-dow we">Min</div><div class="k-d blank"></div><div class="k-d blank"></div><div class="k-d blank"></div><div class="k-d blank"></div><div class="k-d"><span class="n">1</span></div><div class="k-d"><span class="n">2</span></div><div class="k-d"><span class="n">3</span></div><div class="k-d"><span class="n">4</span></div><div class="k-d"><span class="n">5</span></div><div class="k-d"><span class="n">6</span></div><div class="k-d"><span class="n">7</span></div><div class="k-d"><span class="n">8</span></div><div class="k-d on first" style="--dl:0.15s"><span class="n">9<svg viewBox="0 0 50 50" aria-hidden="true"><path d="M25 4C12 4 4 13 5 25s10 21 21 20 20-10 19-22S36 5 22 6"/></svg></span><span class="t">Pre-test</span></div><div class="k-d on" style="--dl:0.27s"><span class="n">10<svg viewBox="0 0 50 50" aria-hidden="true"><path d="M25 4C12 4 4 13 5 25s10 21 21 20 20-10 19-22S36 5 22 6"/></svg></span><span class="t">P2</span></div><div class="k-d"><span class="n">11</span></div><div class="k-d"><span class="n">12</span></div><div class="k-d"><span class="n">13</span></div><div class="k-d"><span class="n">14</span></div><div class="k-d"><span class="n">15</span></div><div class="k-d on" style="--dl:0.39s"><span class="n">16<svg viewBox="0 0 50 50" aria-hidden="true"><path d="M25 4C12 4 4 13 5 25s10 21 21 20 20-10 19-22S36 5 22 6"/></svg></span><span class="t">P3</span></div><div class="k-d on" style="--dl:0.51s"><span class="n">17<svg viewBox="0 0 50 50" aria-hidden="true"><path d="M25 4C12 4 4 13 5 25s10 21 21 20 20-10 19-22S36 5 22 6"/></svg></span><span class="t">P4</span></div><div class="k-d"><span class="n">18</span></div><div class="k-d"><span class="n">19</span></div><div class="k-d"><span class="n">20</span></div><div class="k-d"><span class="n">21</span></div><div class="k-d"><span class="n">22</span></div><div class="k-d on" style="--dl:0.63s"><span class="n">23<svg viewBox="0 0 50 50" aria-hidden="true"><path d="M25 4C12 4 4 13 5 25s10 21 21 20 20-10 19-22S36 5 22 6"/></svg></span><span class="t">P5</span></div><div class="k-d on" style="--dl:0.75s"><span class="n">24<svg viewBox="0 0 50 50" aria-hidden="true"><path d="M25 4C12 4 4 13 5 25s10 21 21 20 20-10 19-22S36 5 22 6"/></svg></span><span class="t">P6</span></div><div class="k-d"><span class="n">25</span></div><div class="k-d"><span class="n">26</span></div><div class="k-d"><span class="n">27</span></div><div class="k-d"><span class="n">28</span></div><div class="k-d"><span class="n">29</span></div><div class="k-d on" style="--dl:0.87s"><span class="n">30<svg viewBox="0 0 50 50" aria-hidden="true"><path d="M25 4C12 4 4 13 5 25s10 21 21 20 20-10 19-22S36 5 22 6"/></svg></span><span class="t">P7</span></div><div class="k-d on last" style="--dl:0.99s"><span class="n">31<svg viewBox="0 0 50 50" aria-hidden="true"><path d="M25 4C12 4 4 13 5 25s10 21 21 20 20-10 19-22S36 5 22 6"/></svg></span><span class="t">Post-test</span></div></div>
+                <div class="k-cal-foot">
+                    <ul class="k-cal-info"><li>📅 Sab, 9 Jan – Min, 31 Jan</li><li>⏰ 14.00–15.30 WIB</li><li>💻 Online via Zoom</li></ul>
+                    <a class="k-btn k-btn--ghost" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Improv-Speaking+Class+%E2%80%94+Tatsyafira&amp;dates=20270109T070000Z%2F20270109T083000Z&amp;details=8+pertemuan%2C+setiap+Sabtu+%26+Minggu.+Info%3A+tatsyafira.com%2Fkelas-improv-speaking.html&amp;recur=RRULE%3AFREQ%3DWEEKLY%3BBYDAY%3DSA%2CSU%3BCOUNT%3D8" target="_blank" rel="noopener">📅 Simpan ke Google Calendar</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= MATERI ================= -->
+    <section class="k-sec">
+        <div class="k-wrap">
+            <p class="k-eyebrow">Materi</p>
+            <h2 class="k-h2">Yang <em>dipelajari.</em></h2>
+            <div class="k-learn"><div class="k-l"><b>🛟</b><h3>Fluency Survival System</h3><p>Connectors, pengganti filler, transisi, dan cara pulih saat stuck.</p></div><div class="k-l"><b>🎭</b><h3>Improv Techniques</h3><p>Opinion → reason → example, 3-layer expansion, storytelling.</p></div><div class="k-l"><b>🧠</b><h3>Critical Thinking</h3><p>Menjawab pertanyaan sulit dengan analisis yang logis.</p></div><div class="k-l"><b>💪</b><h3>Confidence Building</h3><p>Kurangi takut salah, latihan bicara di bawah tekanan.</p></div><div class="k-l"><b>🧰</b><h3>Speaking Pack</h3><p>Vocab, connector, template, dan prompt sebelum tiap kelas.</p></div></div>
+        </div>
+    </section>
+
+    <!-- ================= STRUKTUR ================= -->
+    <section class="k-sec k-meet-sec" id="struktur">
+        <div class="k-wrap">
+            <p class="k-eyebrow">Struktur kelas</p>
+            <h2 class="k-h2">8 pertemuan, <em>4 pekan.</em></h2>
+            <p class="k-sub">Setiap Sabtu dan Minggu. Dibuka dengan pre-test, ditutup dengan post-test.</p>
+            <div class="k-weeks"><div class="k-week"><small>Pekan 1</small><div class="k-meet k-test"><i>1</i><span>Pre-test 1 menit + connectors &amp; filler</span></div><div class="k-meet"><i>2</i><span>Opening, closing, transisi, recovery</span></div></div><div class="k-week"><small>Pekan 2</small><div class="k-meet"><i>3</i><span>Opinion → reason → example</span></div><div class="k-meet"><i>4</i><span>3-layer expansion</span></div></div><div class="k-week"><small>Pekan 3</small><div class="k-meet"><i>5</i><span>Storytelling structures</span></div><div class="k-meet"><i>6</i><span>Critical thinking</span></div></div><div class="k-week"><small>Pekan 4</small><div class="k-meet"><i>7</i><span>Speaking under pressure</span></div><div class="k-meet k-test"><i>8</i><span>Showcase + post-test</span></div></div></div>
+        </div>
+    </section>
+
+    <!-- ================= CARA BELAJAR ================= -->
+    <section class="k-sec">
+        <div class="k-wrap">
+            <p class="k-eyebrow">Cara belajarnya</p>
+            <h2 class="k-h2">Metode <em>Tatsyafira.</em></h2>
+            <div class="k-how"><div class="k-h"><b>🎤</b><div><strong>Kamu yang paling banyak bicara</strong><span>Latihan spontan tanpa naskah di setiap sesi.</span></div></div><div class="k-h"><b>👥</b><div><strong>Kelas kecil</strong><span>Hanya 10–15 orang, semua dapat giliran.</span></div></div><div class="k-h"><b>🧰</b><div><strong>Speaking pack</strong><span>Pemula pun tetap punya “speaking tools”.</span></div></div><div class="k-h"><b>📈</b><div><strong>Pre-test &amp; post-test</strong><span>Bicara 1 menit, sebelum dan sesudah kelas.</span></div></div></div>
+        </div>
+    </section>
+
+    <section class="k-sec k-think">
+        <div class="k-wrap k-think-grid">
+            <div>
+                <p class="k-eyebrow" style="color:rgba(255,255,255,.7)">Bukan cuma bahasa Inggris</p>
+                <h2 class="k-h2">Kamu juga dilatih <em>berpikir kritis.</em></h2>
+                <p class="k-sub">Jawab pertanyaan sulit dengan posisi yang jelas, alasan yang kuat, dan contoh. Langsung terpakai untuk speaking TOEFL &amp; IELTS dan interview.</p>
+            </div>
+            <div class="k-qs">
+                <span>Do you think a university degree is worth it?</span>
+                <span>Is money more important than passion?</span>
+                <span>Should we always follow our dreams?</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= FOTO KELAS ================= -->
+    <section class="k-sec" id="kGalSec" hidden>
+        <div class="k-wrap">
+            <p class="k-eyebrow">Suasana kelas</p>
+            <h2 class="k-h2">Di dalam <em>kelas.</em></h2>
+            <div class="k-gal" id="kGal"></div>
+        </div>
+    </section>
+
+    <!-- ================= PENGAJAR ================= -->
+    <section class="k-sec">
+        <div class="k-wrap k-teach">
+            <figure class="k-photo">
+                <img src="images/syafira-oxford.jpg" alt="Tatjana Syafira" loading="lazy" onerror="this.onerror=null;this.src='images/syafira.jpg'">
+                <figcaption>Tatjana Syafira · Pengajar</figcaption>
+            </figure>
+            <div>
+                <p class="k-eyebrow">Pengajar</p>
+                <h2 class="k-h2">Halo, aku <em>Tatjana.</em></h2>
+                <p class="k-sub">Aku bukan lulusan SMA internasional. Aku berkembang lewat latihan debat, lomba storytelling, dan latihan bicara tanpa naskah secara konsisten.</p>
+                <ul class="k-ach"><li><b>🇯🇵</b><div><strong>Incentive Scholarship Social Contribution Award</strong><small>Jepang, 2022</small></div></li><li><b>🏆</b><div><strong>Semifinalis &amp; 4th Novice Best Speaker, Momiji Cup</strong><small>Mengalahkan University of Tokyo, Waseda, dan Keio</small></div></li><li><b>🇺🇸</b><div><strong>Leader Scholar Awardee</strong><small>Ithaca College, New York</small></div></li><li><b>🇺🇸</b><div><strong>President Scholar Awardee</strong><small>Bard College, New York</small></div></li><li><b>✍️</b><div><strong>Melting Pot Essay Winner</strong><small>World Link USA</small></div></li><li><b>🇩🇪</b><div><strong>Erasmus+</strong><small>Jerman</small></div></li></ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= DAFTAR ================= -->
+    <section class="k-sec" id="daftar" style="padding-top:0">
+        <div class="k-wrap">
+            <div class="k-final">
+                <div>
+                    <p class="k-eyebrow" style="color:rgba(255,255,255,.7)">Batch berikutnya</p>
+                    <h2 class="k-h2">Improv-Speaking <em>Class</em></h2>
+                    <p class="k-price">Rp350.000 <span>/ orang</span></p>
+                    <p>8 pertemuan, sekitar Rp43.750 per pertemuan.</p>
+                    <div class="k-ctas" style="justify-content:flex-start"><a class="k-btn" data-link="speakingClass" href="https://forms.gle/gDQ6zHSFSPEvU6Z49" target="_blank" rel="noopener">Daftar sekarang →</a></div>
+                </div>
+                <ul><li>📅 Mulai 9 Januari 2027</li><li>🗓️ 8× · Sabtu &amp; Minggu</li><li>⏰ 14.00–15.30 WIB</li><li>👥 10–15 orang</li></ul>
+            </div>
+            <div class="k-faq"><details><summary>Kapan mulainya?</summary><p>Sabtu, 9 Januari 2027. 8 pertemuan, setiap Sabtu dan Minggu, pukul 14.00–15.30 WIB.</p></details><details><summary>Aku belum lancar. Boleh ikut?</summary><p>Boleh, asal sudah cukup ngerti bahasa Inggris. Sebelum tiap kelas kamu dapat speaking pack, jadi tetap punya bekal.</p></details><details><summary>Membantu untuk TOEFL dan IELTS?</summary><p>Ya. Menjawab dengan opini, alasan, dan contoh adalah inti speaking TOEFL dan IELTS.</p></details></div>
+            <div class="k-other">
+                <div><strong>Grammar Intensive Class</strong><span>Masih ragu dengan tenses? Rapikan fondasinya dulu.</span></div>
+                <a class="k-btn k-btn--ghost" href="kelas-grammar-intensive.html">Lihat kelasnya →</a>
+            </div>
+        </div>
+    </section>
+
+</main>
+
+<div class="k-zoom" id="kZoom" role="dialog" aria-label="Foto diperbesar"><img src="" alt=""></div>
+
+<footer class="site-footer">
+    <div class="footer-inner">
+        <div class="footer-brand">
+            <img src="images/tatsyafira-logo.png" alt="Tatsyafira">
+            <p>Menulis. Mengajar. Bertumbuh.</p>
+            <div class="ts-social" aria-label="Media sosial Tatsyafira"><a href="https://www.instagram.com/tatsyafira" target="_blank" rel="noopener" aria-label="Instagram @tatsyafira"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.4" cy="6.6" r="1.2" fill="currentColor"/></svg></a><a href="https://www.tiktok.com/@tatsyafira" target="_blank" rel="noopener" aria-label="TikTok @tatsyafira"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.6 3c.4 2.3 1.8 3.8 4.1 4v3.1c-1.5.1-2.9-.4-4.1-1.2v6.3c0 3.6-2.6 5.8-5.7 5.8-3.4 0-5.6-2.6-5.6-5.6 0-3.4 3-6 6.5-5.5v3.2c-1.6-.4-3.4.6-3.4 2.3 0 1.4 1.1 2.5 2.5 2.5 1.5 0 2.6-1 2.6-2.9V3h3.1z"/></svg></a><a href="https://www.linkedin.com/in/tatjanasyafira/" target="_blank" rel="noopener" aria-label="LinkedIn Tatjana Syafira"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4.5 9h3.2v11H4.5zM6.1 3.6a1.9 1.9 0 1 1 0 3.8 1.9 1.9 0 0 1 0-3.8zM10 9h3.1v1.6c.5-.9 1.6-1.9 3.4-1.9 3.4 0 4 2.2 4 5.1V20h-3.2v-5.5c0-1.3 0-3-1.8-3s-2.2 1.4-2.2 2.9V20H10z"/></svg></a></div>
+        </div>
+        <div class="footer-links">
+            <a href="catatan.html">Catatan</a>
+            <a href="belajar.html">Belajar</a>
+            <a href="belajar.html#kelas">Kelas</a>
+            <a href="tantangan.html">Writing Challenge</a>
+            <a href="index.html#toko">Toko</a>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <span>© 2026 Tatsyafira</span>
+        <span>Made with curiosity.</span>
+    </div>
+</footer>
+
+<script src="links.js"></script>
+<script>
+/* =====================================================================
+   DATA ALUMNI. Bagian testimoni dan foto kelas hanya muncul kalau ada isinya.
+
+   KELAS_TESTI, satu alumni per baris:
+     {"name": "Nama", "batch": "Batch Januari 2027", "pre": [19, 40], "post": [47, 50],
+      "msgs": [ {"t": "pesan alumni", "time": "16.36"}, {"me": 1, "t": "balasan Kak Syafira"} ]}
+     - pre / post = [skor, skor maksimal]. Ditampilkan sebagai persen.
+     - Tanpa skor? Hapus pre & post, boleh ganti dengan "tag": "kalimat singkat".
+     - Pesan boleh pakai foto: {"t": "...", "img": "images/kelas/nama-file.jpg"}
+
+   KELAS_FOTO, foto suasana kelas:
+     {"src": "images/kelas/speaking-1.jpg", "cap": "Keterangan singkat"}
+   ===================================================================== */
+/* Sisa kursi batch Januari. Isi angka (misal 5) untuk menampilkan "Sisa 5 kursi lagi!", atau biarkan null. */
+window.KELAS_SISA = null;
+window.KELAS_SCORE_LABEL = "Skor speaking";
+window.KELAS_TESTI = [
+  {"name": "Maura", "batch": "Batch September 2026", "tag": "Presentasi 1 jam di depan CEO", "msgs": [{"t": "kakak thank you for teaching us how to give a good argument and also fluent in speaking ya kaa, it means a lot for me 🥹"}, {"t": "at the beginning of class, i remember 1 minute was hard for me and feel it's too long to speak in english"}, {"t": "2 weeks ago i got a chance to do my probation presentation in front of CEO in my company for 1 hour long… the pressure was reaal but i'm glad i pass this presentation 😭"}, {"t": "you're such inspiring teacher ka fir, thank youu for teaching us!! 💗"}]},
+  {"name": "Tiara", "batch": "Batch Oktober 2026", "tag": "Berani bicara lagi", "msgs": [{"t": "Dari hanya dengan mengikuti kelas pertama kamu… my spark is suddenly back 🥹🥹 dan aku bisa ngomong bahasa Inggris lagiiiii"}, {"t": "Aku udah ga mau takut lagi kak, dan aku bakal nyoba ambil tes IELTS. I will make my dream come true ❣️"}, {"t": "Thank you for being such an inspiring figure and bringing back the spark of my dream 💗"}]},
+  {"name": "Pitri", "batch": "Batch Oktober 2026", "tag": "Banyak terinspirasi", "msgs": [{"t": "btw kak i just want to say thank u sooo much for the last 1 month, i get a lot of inspiration from u!!"}, {"t": "u are amazing kakk, hopefully one day i also can get so many opportunities like yours"}, {"t": "stay healthy in oxford yaa kak 🫶", "time": "09.54"}]},
+  {"name": "Yuni", "batch": "Batch Oktober 2026", "tag": "Sangat bermanfaat", "msgs": [{"t": "haii kaaa, makasii banyakk banyakk buat 1 bulan di kelas speaking nya ☺️🌻 doain yaa kaa biar teruss istiqomah belajar mwehehe."}, {"t": "bneran sangattt bermanfaattt 💗 makasi banyak kaaa sekali lagiii 📚💗", "time": "11.08"}]}
+];
+window.KELAS_FOTO = [
+];
+</script>
+<script>
+(function () {
+    function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+    function initials(n) { return String(n || "?").trim().split(/\s+/).slice(0, 2).map(function (w) { return w.charAt(0).toUpperCase(); }).join(""); }
+    function pct(a) { return a && +a[1] ? Math.round(+a[0] / +a[1] * 100) : null; }
+
+    /* ---------- testimoni yang bergerak sendiri ---------- */
+    var list = (window.KELAS_TESTI || []).filter(function (t) { return t && t.name && t.msgs && t.msgs.length; });
+    var sec = document.getElementById("kTesti");
+    if (list.length) {
+        function card(t) {
+            var pre = pct(t.pre), post = pct(t.post), top = "";
+            if (pre != null && post != null) {
+                top = '<div class="k-score"><div class="k-score-top"><span>' + esc(window.KELAS_SCORE_LABEL || "Skor tes") + "</span>" +
+                    (post > pre ? "<b>+" + (post - pre) + "%</b>" : "") + '</div><div class="k-score-big"><s>' + pre + '%</s><i>→</i><u>' + post + "%</u></div>" +
+                    '<div class="k-score-bar"><i style="width:' + post + '%"></i><i class="pre" style="width:' + pre + '%"></i></div>' +
+                    "<small>Sebelum " + esc(t.pre[0]) + "/" + esc(t.pre[1]) + " · Sesudah " + esc(t.post[0]) + "/" + esc(t.post[1]) + "</small></div>";
+            } else if (t.tag) top = '<div class="k-tag">✨ ' + esc(t.tag) + "</div>";
+            var msgs = t.msgs.map(function (m) {
+                m = typeof m === "string" ? { t: m } : m;
+                return '<div class="k-msg' + (m.me ? " me" : "") + '">' + (m.img ? '<img src="' + esc(m.img) + '" alt="Hasil tes ' + esc(t.name) + '" loading="lazy" onerror="this.remove()">' : "") +
+                    "<span>" + esc(m.t) + "</span>" + (m.time ? "<em>" + esc(m.time) + "</em>" : "") + "</div>";
+            }).join("");
+            return '<article class="k-tc"><div class="k-tc-head"><span class="k-ava">' + esc(initials(t.name)) + "</span><div><strong>" + esc(t.name) + "</strong><small>" + esc(t.batch || "") + "</small></div></div>" +
+                top + '<div class="k-msgs">' + msgs + "</div></article>";
+        }
+        var marq = document.getElementById("kMarq"), belt = document.getElementById("kBelt");
+        var set = list.map(card).join("");
+        sec.hidden = false;
+        if (list.length === 1) {
+            marq.classList.add("single");
+            belt.innerHTML = set;
+        } else {
+            /* kartu diulang supaya bisa berputar terus tanpa ruang kosong; digerakkan pakai JS supaya jalan di semua browser */
+            belt.innerHTML = set;
+            var one = belt.scrollWidth || list.length * 338;
+            var reps = 2 + Math.ceil(window.innerWidth / one);
+            var clone = set.replace(/<article class="k-tc"/g, '<article class="k-tc" aria-hidden="true"');
+            belt.innerHTML = set + new Array(reps).join(clone);
+            var n = list.length, pos = 0, last = 0, hold = false, holdT;
+            function loopW() { var c = belt.children; return c[n] ? c[n].offsetLeft - c[0].offsetLeft : one; }
+            var still = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+            function tick(t) {
+                var dt = last ? Math.min(64, t - last) : 0; last = t;
+                if (!hold && !still) {
+                    pos += dt * 0.035;
+                    var w = loopW();
+                    if (pos >= w) pos -= w;
+                    marq.scrollLeft = pos;
+                }
+                window.requestAnimationFrame(tick);
+            }
+            function pause() { hold = true; clearTimeout(holdT); }
+            function resume(ms) { clearTimeout(holdT); holdT = setTimeout(function () { var w = loopW(); pos = marq.scrollLeft % w; marq.scrollLeft = pos; hold = false; }, ms); }
+            marq.addEventListener("mouseenter", pause);
+            marq.addEventListener("mouseleave", function () { resume(300); });
+            marq.addEventListener("touchstart", pause, { passive: true });
+            marq.addEventListener("touchend", function () { resume(2500); }, { passive: true });
+            marq.addEventListener("wheel", function () { pause(); resume(2500); }, { passive: true });
+            window.requestAnimationFrame(tick);
+            document.getElementById("kHint").hidden = false;
+        }
+        sec.hidden = false;
+    }
+
+    /* ---------- sisa kursi ---------- */
+    var sisa = parseInt(window.KELAS_SISA, 10);
+    if (sisa > 0) [].forEach.call(document.querySelectorAll(".k-seat"), function (el) { el.textContent = "Sisa " + sisa + " kursi lagi untuk batch Januari!"; });
+
+    /* ---------- foto kelas ---------- */
+    var fotos = (window.KELAS_FOTO || []).filter(function (f) { return f && f.src; });
+    if (fotos.length) {
+        document.getElementById("kGal").innerHTML = fotos.map(function (f) {
+            return '<figure><img src="' + esc(f.src) + '" alt="' + esc(f.cap || "Suasana kelas") + '" loading="lazy" onerror="this.parentNode.remove()">' + (f.cap ? "<figcaption>" + esc(f.cap) + "</figcaption>" : "") + "</figure>";
+        }).join("");
+        document.getElementById("kGalSec").hidden = false;
+    }
+
+    /* ---------- perbesar foto ---------- */
+    var zoom = document.getElementById("kZoom");
+    document.addEventListener("click", function (e) {
+        var img = e.target.closest(".k-msg img, .k-gal img");
+        if (img) { zoom.querySelector("img").src = img.src; zoom.classList.add("open"); return; }
+        if (e.target.closest("#kZoom")) zoom.classList.remove("open");
+    });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") zoom.classList.remove("open"); });
+    if (window.tatsyafiraApplyLinks) window.tatsyafiraApplyLinks();
+})();
+</script>
+<script src="hc-track.js" data-page="kelas-improv-speaking"></script>
+</body>
+</html>
