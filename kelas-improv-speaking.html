@@ -244,6 +244,13 @@
 .k-cal-info{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
 .k-cal-info li{padding:7px 12px;border-radius:999px;border:2px solid var(--k-ink);background:#fff;font-size:13.5px;font-weight:600}
 .k-urgent{display:inline-flex;align-items:center;gap:8px;margin-top:14px;padding:7px 14px;border-radius:999px;border:2px solid var(--k-ink);background:#ffe1e6;font-size:13.5px;font-weight:700;box-shadow:3px 3px 0 var(--k-ink);transform:rotate(-1deg)}
+.k-slots{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:10px;margin-top:22px}
+.k-slot{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;border:2px solid var(--k-ink);border-radius:16px;background:#fff;font-weight:700;font-size:15px}
+.k-slot small{display:block;font-size:12px;font-weight:600;opacity:.65}
+.k-slot-b{display:inline-flex;align-items:center;gap:7px;flex:none;padding:5px 11px;border-radius:999px;border:2px solid var(--k-ink);font-size:12.5px;white-space:nowrap}
+.k-slot.full{background:#f1efea;color:#6f6b64}.k-slot.full .k-slot-t{text-decoration:line-through}.k-slot.full .k-slot-b{background:var(--k-ink);color:#fff}
+.k-slot.new{box-shadow:4px 4px 0 var(--k-ink)}.k-slot.new .k-slot-b{background:#ffe1e6}
+.k-slot-b i{width:8px;height:8px;border-radius:50%;background:#d6345a;animation:k-pulse 1.3s ease-in-out infinite}
 .k-urgent i{width:9px;height:9px;border-radius:50%;background:#d6345a;animation:k-pulse 1.3s ease-in-out infinite}
 @keyframes k-pulse{50%{opacity:.25;transform:scale(.7)}}
 @media (max-width:640px){
@@ -261,7 +268,7 @@
  .k-d.first::after{top:-12px;right:-4px;font-size:9.5px;padding:1px 6px}
  .k-cal-foot{padding:0 6px}
 }
-@media (prefers-reduced-motion:reduce){.k-d .n svg path{animation:none;stroke-dashoffset:0}.k-urgent i{animation:none}}
+@media (prefers-reduced-motion:reduce){.k-d .n svg path{animation:none;stroke-dashoffset:0}.k-urgent i,.k-slot-b i{animation:none}}
 @media (max-width:980px){
  .k-learn{grid-template-columns:repeat(3,1fr)}
  .k-weeks,.k-how{grid-template-columns:1fr 1fr}
@@ -333,8 +340,8 @@
             <span class="k-emoji">🎙️</span>
             <h1 class="k-h1">Improv-Speaking <em>Class</em></h1>
             <p class="k-lead">Untuk yang ngerti bahasa Inggris tapi sering freeze. Target akhir: bicara 1 menit penuh tentang topik acak, tanpa persiapan.</p>
-            <ul class="k-pills"><li>📅 Mulai 9 Januari 2027</li><li>🗓️ 8× · Sabtu &amp; Minggu</li><li>⏰ 14.00–15.30 WIB</li><li>👥 10–15 orang</li></ul>
-            <a class="k-urgent" href="#jadwal" style="color:inherit;text-decoration:none"><i></i><span class="k-seat">Kursi batch Januari terbatas, cepat penuh!</span></a>
+            <ul class="k-pills"><li>📅 Mulai 9 Januari 2027</li><li>🗓️ 8× · Sabtu &amp; Minggu</li><li>⏰ 18.00–19.30 WIB</li><li>👥 10–15 orang</li></ul>
+            <a class="k-urgent" href="#jadwal" style="color:inherit;text-decoration:none"><i></i><span class="k-seat">Kelas 14.00 sudah penuh. Kelas baru 18.00 hampir penuh!</span></a>
             <div class="k-ctas">
                 <a class="k-btn" data-link="speakingClass" href="https://forms.gle/gDQ6zHSFSPEvU6Z49" target="_blank" rel="noopener">Daftar sekarang →</a>
                 <span class="k-pr"><strong>Rp350.000</strong> / 8 pertemuan</span>
@@ -376,7 +383,7 @@
                 <div>
                     <p class="k-eyebrow">Jadwal batch berikutnya</p>
                     <h2 class="k-h2">Mulai <em>9 Januari 2027.</em></h2>
-                    <span class="k-urgent"><i></i><span class="k-seat">Kursi batch Januari terbatas, cepat penuh!</span></span>
+                    <span class="k-urgent"><i></i><span class="k-seat">Kelas 14.00 sudah penuh. Kelas baru 18.00 hampir penuh!</span></span>
                 </div>
                 <p class="k-hand">tandai kalendermu<br>dari sekarang ✦</p>
             </div>
@@ -384,9 +391,10 @@
                 <div class="k-cal-rings" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
                 <div class="k-cal-top"><b>Januari 2027</b><span>8 pertemuan · setiap Sabtu &amp; Minggu</span></div>
                 <div class="k-grid"><div class="k-dow">Sen</div><div class="k-dow">Sel</div><div class="k-dow">Rab</div><div class="k-dow">Kam</div><div class="k-dow">Jum</div><div class="k-dow we">Sab</div><div class="k-dow we">Min</div><div class="k-d blank"></div><div class="k-d blank"></div><div class="k-d blank"></div><div class="k-d blank"></div><div class="k-d"><span class="n">1</span></div><div class="k-d"><span class="n">2</span></div><div class="k-d"><span class="n">3</span></div><div class="k-d"><span class="n">4</span></div><div class="k-d"><span class="n">5</span></div><div class="k-d"><span class="n">6</span></div><div class="k-d"><span class="n">7</span></div><div class="k-d"><span class="n">8</span></div><div class="k-d on first" style="--dl:0.15s"><span class="n">9<svg viewBox="0 0 50 50" aria-hidden="true"><path d="M25 4C12 4 4 13 5 25s10 21 21 20 20-10 19-22S36 5 22 6"/></svg></span><span class="t">Pre-test</span></div><div class="k-d on" style="--dl:0.27s"><span class="n">10<svg viewBox="0 0 50 50" aria-hidden="true"><path d="M25 4C12 4 4 13 5 25s10 21 21 20 20-10 19-22S36 5 22 6"/></svg></span><span class="t">P2</span></div><div class="k-d"><span class="n">11</span></div><div class="k-d"><span class="n">12</span></div><div class="k-d"><span class="n">13</span></div><div class="k-d"><span class="n">14</span></div><div class="k-d"><span class="n">15</span></div><div class="k-d on" style="--dl:0.39s"><span class="n">16<svg viewBox="0 0 50 50" aria-hidden="true"><path d="M25 4C12 4 4 13 5 25s10 21 21 20 20-10 19-22S36 5 22 6"/></svg></span><span class="t">P3</span></div><div class="k-d on" style="--dl:0.51s"><span class="n">17<svg viewBox="0 0 50 50" aria-hidden="true"><path d="M25 4C12 4 4 13 5 25s10 21 21 20 20-10 19-22S36 5 22 6"/></svg></span><span class="t">P4</span></div><div class="k-d"><span class="n">18</span></div><div class="k-d"><span class="n">19</span></div><div class="k-d"><span class="n">20</span></div><div class="k-d"><span class="n">21</span></div><div class="k-d"><span class="n">22</span></div><div class="k-d on" style="--dl:0.63s"><span class="n">23<svg viewBox="0 0 50 50" aria-hidden="true"><path d="M25 4C12 4 4 13 5 25s10 21 21 20 20-10 19-22S36 5 22 6"/></svg></span><span class="t">P5</span></div><div class="k-d on" style="--dl:0.75s"><span class="n">24<svg viewBox="0 0 50 50" aria-hidden="true"><path d="M25 4C12 4 4 13 5 25s10 21 21 20 20-10 19-22S36 5 22 6"/></svg></span><span class="t">P6</span></div><div class="k-d"><span class="n">25</span></div><div class="k-d"><span class="n">26</span></div><div class="k-d"><span class="n">27</span></div><div class="k-d"><span class="n">28</span></div><div class="k-d"><span class="n">29</span></div><div class="k-d on" style="--dl:0.87s"><span class="n">30<svg viewBox="0 0 50 50" aria-hidden="true"><path d="M25 4C12 4 4 13 5 25s10 21 21 20 20-10 19-22S36 5 22 6"/></svg></span><span class="t">P7</span></div><div class="k-d on last" style="--dl:0.99s"><span class="n">31<svg viewBox="0 0 50 50" aria-hidden="true"><path d="M25 4C12 4 4 13 5 25s10 21 21 20 20-10 19-22S36 5 22 6"/></svg></span><span class="t">Post-test</span></div></div>
+                <div class="k-slots" aria-label="Pilihan jam kelas"><div class="k-slot full"><span class="k-slot-t">14.00–15.30 WIB</span><span class="k-slot-b">Penuh</span></div><div class="k-slot new"><span class="k-slot-t">18.00–19.30 WIB <small>kelas baru</small></span><span class="k-slot-b"><i></i>Hampir penuh</span></div></div>
                 <div class="k-cal-foot">
-                    <ul class="k-cal-info"><li>📅 Sab, 9 Jan – Min, 31 Jan</li><li>⏰ 14.00–15.30 WIB</li><li>💻 Online via Zoom</li></ul>
-                    <a class="k-btn k-btn--ghost" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Improv-Speaking+Class+%E2%80%94+Tatsyafira&amp;dates=20270109T070000Z%2F20270109T083000Z&amp;details=8+pertemuan%2C+setiap+Sabtu+%26+Minggu.+Info%3A+tatsyafira.com%2Fkelas-improv-speaking.html&amp;recur=RRULE%3AFREQ%3DWEEKLY%3BBYDAY%3DSA%2CSU%3BCOUNT%3D8" target="_blank" rel="noopener">📅 Simpan ke Google Calendar</a>
+                    <ul class="k-cal-info"><li>📅 Sab, 9 Jan – Min, 31 Jan</li><li>⏰ 18.00–19.30 WIB</li><li>💻 Online via Zoom</li></ul>
+                    <a class="k-btn k-btn--ghost" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Improv-Speaking+Class+%E2%80%94+Tatsyafira&amp;dates=20270109T110000Z%2F20270109T123000Z&amp;details=8+pertemuan%2C+setiap+Sabtu+%26+Minggu.+Info%3A+tatsyafira.com%2Fkelas-improv-speaking.html&amp;recur=RRULE%3AFREQ%3DWEEKLY%3BBYDAY%3DSA%2CSU%3BCOUNT%3D8" target="_blank" rel="noopener">📅 Simpan ke Google Calendar</a>
                 </div>
             </div>
         </div>
@@ -471,9 +479,9 @@
                     <p>8 pertemuan, sekitar Rp43.750 per pertemuan.</p>
                     <div class="k-ctas" style="justify-content:flex-start"><a class="k-btn" data-link="speakingClass" href="https://forms.gle/gDQ6zHSFSPEvU6Z49" target="_blank" rel="noopener">Daftar sekarang →</a></div>
                 </div>
-                <ul><li>📅 Mulai 9 Januari 2027</li><li>🗓️ 8× · Sabtu &amp; Minggu</li><li>⏰ 14.00–15.30 WIB</li><li>👥 10–15 orang</li></ul>
+                <ul><li>📅 Mulai 9 Januari 2027</li><li>🗓️ 8× · Sabtu &amp; Minggu</li><li>⏰ 18.00–19.30 WIB <small>(14.00 penuh)</small></li><li>👥 10–15 orang</li></ul>
             </div>
-            <div class="k-faq"><details><summary>Kapan mulainya?</summary><p>Sabtu, 9 Januari 2027. 8 pertemuan, setiap Sabtu dan Minggu, pukul 14.00–15.30 WIB.</p></details><details><summary>Aku belum lancar. Boleh ikut?</summary><p>Boleh, asal sudah cukup ngerti bahasa Inggris. Sebelum tiap kelas kamu dapat speaking pack, jadi tetap punya bekal.</p></details><details><summary>Membantu untuk TOEFL dan IELTS?</summary><p>Ya. Menjawab dengan opini, alasan, dan contoh adalah inti speaking TOEFL dan IELTS.</p></details></div>
+            <div class="k-faq"><details><summary>Kapan mulainya?</summary><p>Sabtu, 9 Januari 2027. 8 pertemuan, setiap Sabtu dan Minggu. Kelas pukul 14.00–15.30 WIB sudah penuh, jadi pendaftaran sekarang untuk kelas baru pukul 18.00–19.30 WIB, yang juga hampir penuh.</p></details><details><summary>Aku belum lancar. Boleh ikut?</summary><p>Boleh, asal sudah cukup ngerti bahasa Inggris. Sebelum tiap kelas kamu dapat speaking pack, jadi tetap punya bekal.</p></details><details><summary>Membantu untuk TOEFL dan IELTS?</summary><p>Ya. Menjawab dengan opini, alasan, dan contoh adalah inti speaking TOEFL dan IELTS.</p></details></div>
             <div class="k-other">
                 <div><strong>Grammar Intensive Class</strong><span>Masih ragu dengan tenses? Rapikan fondasinya dulu.</span></div>
                 <a class="k-btn k-btn--ghost" href="kelas-grammar-intensive.html">Lihat kelasnya →</a>
