@@ -149,6 +149,7 @@
         .tc-vocab span.ok::before { content: "✓"; opacity: 1; }
         .tc-paper { position: relative; border-radius: 20px; background: var(--ivory); overflow: hidden; border: 2.5px solid var(--ink); box-shadow: 6px 6px 0 var(--ink);
             background-image: linear-gradient(transparent 33px, rgba(77,143,224,.16) 34px); background-size: 100% 34px; background-position: 0 14px; }
+        .tc-ai-note { margin: 14px 0 0; font-size: 14px; line-height: 1.5; font-weight: 600; opacity: .85; }
         .tc-paper::before { content: ""; position: absolute; left: 54px; top: 0; bottom: 0; width: 1.5px; background: rgba(224,86,111,.35); }
         .tc-paper textarea { display: block; width: 100%; min-height: 272px; padding: 14px 24px 18px 72px; border: 0; background: transparent; resize: vertical; color: var(--ink); font: 500 18px/34px var(--sans); outline: none; }
         .tc-write-foot { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-top: 18px; }
@@ -1018,7 +1019,7 @@
             '<ul class="tc-rules">' +
             "<li><span>⏱</span><div><b>3 menit</b> sejak kamu menekan Mulai. Tulisan terkirim otomatis saat waktu habis.</div></li>" +
             "<li><span>🗝</span><div>Pakai <b>3 kata wajib</b> yang muncul bersama prompt.</div></li>" +
-            "<li><span>🚫</span><div><b>Tanpa AI &amp; copy-paste.</b> Paste dimatikan, dan pindah tab mengurangi poin.</div></li>" +
+            "<li><span>🚫</span><div><b>Tanpa AI &amp; copy-paste.</b> Paste dimatikan, dan pindah tab mengurangi poin. Tulisan yang terindikasi dibuat dengan AI <b>akan dihapus</b> dan tidak bisa jadi juara.</div></li>" +
             "<li><span>💬</span><div>Setelah mengirim, kamu bisa membaca tulisan peserta lain.</div></li></ul>" +
             '</div><form class="tc-form" id="tcForm" novalidate>' +
             '<label>Nama kamu<input id="tcName" maxlength="30" autocomplete="nickname" required value="' + esc(store.name || qstore.name || "") + '" placeholder="mis. Rina"></label>' +
@@ -1050,6 +1051,7 @@
             '<div class="tc-ring" id="tcRing"><svg viewBox="0 0 112 112"><circle class="bg" cx="56" cy="56" r="50"/><circle class="fg" id="tcArc" cx="56" cy="56" r="50" stroke-dasharray="' + C + '" stroke-dashoffset="0"/></svg><strong id="tcTime">3:00</strong></div></div>' +
             '<div class="tc-vocab" id="tcVocab">' + store.vocab.map(function (v) { return "<span data-v=\"" + esc(v) + "\">" + esc(v) + "</span>"; }).join("") + "</div>" +
             '<div class="tc-paper"><textarea id="tcText" spellcheck="false" autocorrect="off" autocapitalize="sentences" autocomplete="off" placeholder="Mulai menulis di sini…" aria-label="Tulisanmu">' + esc(store.draft || "") + "</textarea></div>" +
+            '<p class="tc-ai-note">🚫 Tulis sendiri, ya. Tulisan yang terindikasi dibuat dengan AI akan dihapus dan tidak bisa jadi juara.</p>' +
             '<div class="tc-write-foot"><span class="tc-count"><b id="tcWords">0</b> kata · minimal 10</span><button class="tc-btn tc-btn--yellow" id="tcSend" type="button">Kirim tulisan →</button></div>';
         var ta = document.getElementById("tcText"), send = document.getElementById("tcSend"), arc = document.getElementById("tcArc"), ring = document.getElementById("tcRing"), tl = document.getElementById("tcTime");
         function update() {
