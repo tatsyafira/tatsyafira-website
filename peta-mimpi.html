@@ -63,7 +63,7 @@
         .pm-cost li small { grid-column: 1 / -1; color: var(--muted); }
         .pm-cost li.c b { color: var(--muted); text-decoration: line-through; }
         .pm-who { display: inline-block; margin-left: 6px; padding: 1px 9px; border: 1.5px solid var(--ink); border-radius: 999px; font-size: 12px; font-weight: 700; vertical-align: 1px; white-space: nowrap; }
-        .pm-who.s { background: var(--pink); } .pm-who.r, .pm-who.g, .pm-who.t { background: var(--yellow); } .pm-who.c { background: var(--green); }
+        .pm-who.s { background: var(--pink); } .pm-who.r, .pm-who.g, .pm-who.t { background: var(--yellow); } .pm-who.c { background: var(--green); } .pm-who.k { background: var(--blue-pale, #dcecff); }
         .pm-cost-total { display: flex; justify-content: space-between; gap: 16px; padding: 14px 0 0; font-weight: 700; }
         .pm-zero { margin: 0 0 8px; font: 600 22px/1.3 var(--serif); }
         .pm-section > .hc-h2 { margin-bottom: 20px; font-size: clamp(28px, 3.6vw, 40px); }
@@ -189,7 +189,8 @@
         { id: "study", ico: "🎓", name: "Kuliah di luar negeri", hint: "S1, S2, atau S3 dengan beasiswa" },
         { id: "exchange", ico: "✈️", name: "Exchange, summer & magang", hint: "Pertukaran semester, summer school, magang luar negeri, pertukaran SMA" },
         { id: "english", ico: "📈", name: "Naikkan bahasa Inggrisku", hint: "Target level atau skor IELTS/TOEFL" },
-        { id: "work", ico: "💼", name: "Kerja di luar negeri", hint: "Ausbildung, au pair, atau perawat ke Jerman" }
+        { id: "german", ico: "🇩🇪", name: "Naikkan bahasa Jermanku", hint: "Target A1 sampai B2, termasuk Goethe-Zertifikat" },
+        { id: "work", ico: "💼", name: "Kerja di luar negeri", hint: "Ausbildung, au pair, perawat ke Jerman, atau WHV Australia" }
     ];
     var DEGREES = [["S1", "S1 (Sarjana)", "Lulus SMA atau sedang kuliah awal"], ["S2", "S2 (Master)", "Sudah atau hampir lulus S1"], ["S3", "S3 (PhD)", "Sudah punya S2 atau ingin riset"]];
     var XKINDS = [["exchange", "Exchange semester", "1 semester di kampus luar negeri"], ["short", "Program pendek", "Summer program Jepang & China, fellowship, festival pemuda"], ["internship", "Magang & riset", "UTokyo, CERN, Erasmus+ Traineeship, PBB, dll."], ["highschool", "Pertukaran SMA", "Untuk siswa SMA (mis. KL-YES)"]];
@@ -204,6 +205,8 @@
           tip: "Batas usia beda tiap negara (Norwegia & Denmark 18–29, Prancis 18–30, Belanda tergantung agensi). Prancis meminta dasar bahasa Prancis dan kursus di sana. Selalu lewat agensi resmi." },
         { id: "aupair-us", t: "Au pair di Amerika (J-1)", h: "Usia 18–26, bahasa Inggris lancar, pengalaman jaga anak", lang: "en", targets: ["cefr-B1", "cefr-B2"], dream: "Au pair di Amerika",
           tip: "Wajib lewat agensi sponsor resmi Departemen Luar Negeri AS. Maks. 45 jam/minggu, plus kuliah 6 SKS. Tanyakan ke agensinya apakah menerima WNI." },
+        { id: "whv-au", t: "Working Holiday (WHV) Australia", h: "Usia 18–30, minimal 2 tahun kuliah, bahasa Inggris functional (umumnya setara IELTS 4.5)", lang: "en", targets: ["ielts-4.5", "ielts-6.0", "cefr-B2"], dream: "Working Holiday di Australia",
+          tip: 'Visa 462 untuk WNI usia 18–30: kerja dan liburan sampai 12 bulan. Mulai 1 Desember 2026 kamu wajib daftar ballot dulu dan baru bisa apply kalau terpilih. Surat rekomendasi Imigrasi tidak diperlukan lagi. Syarat lain: ijazah diploma/sarjana atau minimal 2 tahun kuliah, bukti bahasa Inggris functional, dan dana di rekening (umumnya ±AUD 5.000). Cek detailnya di <a href="https://immi.homeaffairs.gov.au/what-we-do/whm-program/indonesian-passport-holders" target="_blank" rel="noopener">situs Home Affairs</a>. Latihan IELTS-nya di <a href="test-prep.html">Full Access</a>.' },
         { id: "pro-en", t: "Kerja profesional (bahasa Inggris)", h: "Kantor internasional, remote, atau negara berbahasa Inggris", lang: "en", targets: ["cefr-B2", "ielts-6.5", "cefr-C1"], dream: "Kerja di luar negeri",
           tip: "Banyak visa kerja meminta skor IELTS resmi. Cek syarat negara tujuanmu." }
     ];
@@ -215,7 +218,7 @@
         var v = { "Pre-A1": -1, A1: 0, A2: 1, B1: 2, B2: 3 }[d.level];
         return v == null ? null : { v: v, level: d.level, date: d.date };
     }
-    function isDe() { return S.goal === "work" && WK().lang === "de"; }
+    function isDe() { return S.goal === "german" || (S.goal === "work" && WK().lang === "de"); }
     var LEVELS_EN = [
         [0, "A1 · Pemula", "Bisa perkenalan diri dan kalimat sangat sederhana"],
         [1, "A2 · Dasar", "Paham kalimat sehari-hari, masih sering bingung tenses"],
@@ -231,9 +234,9 @@
         if (S.goal === "study") s.push("degree", "field", "country", "program");
         if (S.goal === "exchange") s.push("xkind", "program");
         if (S.goal === "work") s.push("wkind");
-        if (S.goal === "english" || S.goal === "work") s.push("target");
+        if (S.goal === "english" || S.goal === "german" || S.goal === "work") s.push("target");
         s.push("level", "hours");
-        if (S.goal === "english" || S.goal === "work") s.push("when");
+        if (S.goal === "english" || S.goal === "german" || S.goal === "work") s.push("when");
         return s;
     }
 
@@ -272,9 +275,9 @@
                     }).join("") : '<div class="pm-empty">Belum ada program yang cocok. Coba pilih negara lain.</div>' };
             case "wkind": return { h: 'Rencana kerja seperti <em>apa?</em>', help: "Bahasa yang perlu kamu siapkan tergantung negara tujuan.", key: "wkind",
                 body: WKINDS.map(function (w) { return opt(w.id, S.wkind, w.t, w.h + " · bahasa " + (w.lang === "de" ? "Jerman" : "Inggris")); }).join("") };
-            case "target": var langs = HC.LANG_TARGETS.filter(function (t) { return S.goal === "work" ? WK().targets.indexOf(t.id) >= 0 : t.lang === "en"; });
+            case "target": var langs = HC.LANG_TARGETS.filter(function (t) { return S.goal === "work" ? WK().targets.indexOf(t.id) >= 0 : S.goal === "german" ? t.lang === "de" : t.lang === "en" && t.id !== "ielts-4.5"; });
                 return { h: isDe() ? 'Target bahasa <em>Jerman-mu?</em>' : 'Target bahasa <em>Inggrismu?</em>',
-                    help: S.goal === "work" ? WK().h + "." : "Pilih level, atau skor tes kalau kamu butuh sertifikat.", key: "target",
+                    help: S.goal === "work" ? WK().h + "." : S.goal === "german" ? "Au pair umumnya minimal A1, Ausbildung B1, perawat B2. Semua level bisa disertifikasi dengan Goethe-Zertifikat." : "Pilih level, atau skor tes kalau kamu butuh sertifikat.", key: "target",
                     body: langs.map(function (t) { return opt(t.id, S.target, t.label, t.test ? "Butuh skor resmi " + t.test : "Level CEFR"); }).join("") };
             case "level": var L = isDe() ? LEVELS_DE : LEVELS_EN, dg = isDe() ? deDiag() : null;
                 if (dg && S.level == null) { S.level = dg.v; S.levelKnown = true; save(); }
@@ -323,7 +326,7 @@
     }
 
     function choose(key, v) {
-        if (key === "goal" && S.goal !== v) { var keep = { goal: v, hours: S.hours, level: S.level, levelKnown: S.levelKnown }; if (v === "work" || S.goal === "work") { keep.level = null; keep.levelKnown = null; } S = keep; }
+        if (key === "goal" && S.goal !== v) { var keep = { goal: v, hours: S.hours, level: S.level, levelKnown: S.levelKnown }; if (v === "work" || S.goal === "work" || v === "german" || S.goal === "german") { keep.level = null; keep.levelKnown = null; } S = keep; }
         else if (key === "wkind") { var was = isDe(); S.wkind = v; if (WK().targets.indexOf(S.target) < 0) S.target = null; if (was !== isDe()) { S.level = null; S.levelKnown = null; } }
         else if (key === "level") { if (v === "unknown") { S.level = 1; S.levelKnown = false; } else { S.level = +v; S.levelKnown = true; } }
         else if (key === "hours") S.hours = +v;
@@ -356,6 +359,7 @@
         if (S.goal === "study") return "Kuliah " + S.degree + (r.prog.country && r.prog.country !== "Mana saja" ? " di " + r.prog.country : " di luar negeri") + " lewat " + r.prog.name;
         if (S.goal === "exchange") return ((XKINDS.filter(function (x) { return x[0] === S.xkind; })[0] || ["", "Program"])[1]) + ": " + r.prog.name + (r.prog.country && r.prog.country !== "Mana saja" ? " (" + r.prog.country + ")" : "");
         if (S.goal === "work") return WK().dream + ", bahasa " + (isDe() ? "Jerman " : "Inggris ") + r.target;
+        if (S.goal === "german") return "Bahasa Jerman sampai " + String(r.target).replace(/^Deutsch\s*/, "").replace(/\s*\(.*\)$/, "");
         return "Bahasa Inggris " + r.target;
     }
     function compute() {
@@ -390,11 +394,12 @@
             r.tip = l.verdict === "raise" ? "Kalau " + l.hoursNeeded + " jam/minggu terlalu berat, pilih tanggal lain: dengan " + S.hours + " jam/minggu, targetmu realistis ±" + HC.fmtM(l.suggestedEnd) + "."
                 : l.verdict === "move" ? "Dengan " + S.hours + " jam/minggu kamu butuh ±" + l.needWeeks + " minggu. Menambah jam belajar juga mempercepat."
                     : S.goal === "work" ? WK().tip
+                        : S.goal === "german" ? "Cek levelmu tiap akhir bulan dengan diagnosis Jerman gratis, supaya rencanamu tetap akurat."
                         : "Cek levelmu lagi tiap akhir bulan dengan tes level gratis, supaya rencanamu tetap akurat.";
             r.stats = [[l.needWeeks, "minggu yang kamu butuh"], [l.hours, "jam belajar total"], [l.weeksLeft != null ? l.weeksLeft : "–", "minggu sampai targetmu"], [HC.fmtM(l.verdict === "suggested" || l.verdict === "move" ? l.suggestedEnd : l.end), l.verdict === "suggested" || l.verdict === "move" ? "perkiraan tercapai" : "target tanggalmu"]];
             r.phases = l.phases;
             r.focus = isDe() ? "german" : l.gap > 0 ? "lang" : "test";
-            r.summary = [S.goal === "work" ? WK().t : "Naikkan bahasa Inggris", l.target.label];
+            r.summary = [S.goal === "work" ? WK().t : S.goal === "german" ? "Naikkan bahasa Jerman" : "Naikkan bahasa Inggris", l.target.label];
             r.gap = l.gap; r.target = l.target.label; r.test = l.target.test; r.end = l.verdict === "suggested" || l.verdict === "move" ? l.suggestedEnd : l.end;
         }
         r.missions = HC.missions(r.focus, S.hours);
@@ -482,13 +487,14 @@
     }
     function money(r) {
         var c = costOf(r), R = HC.rupiah;
-        var WHO = { s: "kamu bayar", r: "talangi dulu, diganti", g: "talangi dulu, dari tunjangan", c: "ditanggung", t: "bisa dapat travel grant" };
+        var WHO = { s: "kamu bayar", r: "talangi dulu, diganti", g: "talangi dulu, dari tunjangan", c: "ditanggung", t: "bisa dapat travel grant", k: "tetap milikmu" };
         if (!c.items.length) return '<div class="hc-card pm-money"><p class="pm-zero">Rp 0.</p><p style="margin:0">Target ini tidak butuh sertifikat berbayar. Semua latihan di website ini gratis, dan levelmu bisa dicek kapan saja lewat <a href="tes-level.html">tes level gratis</a>. Uangnya bisa ditabung untuk langkah berikutnya.</p></div>';
         var rows = c.items.map(function (it) {
             return '<li class="' + it.who + '"><span>' + esc(it.label) + ' <span class="pm-who ' + it.who + '">' + WHO[it.who] + "</span></span><b>" + (it.est ? "± " : "") + R(it.rp) + "</b>" + (it.note ? "<small>" + esc(it.note) + "</small>" : "") + "</li>";
         }).join("");
         var stats = [[R(c.monthlyA), "ditabung per bulan, mulai sekarang"], [R(c.lost), "uang keluar, tidak kembali"]];
         if (c.front) stats.push([R(c.front), "ditalangi dulu, nanti kembali"]);
+        if (c.kept) stats.push([R(c.kept), "dana di rekening, tetap milikmu"]);
         if (c.covered) stats.push([R(c.covered), "ditanggung beasiswa"]);
         var when = r.kind === "program" ? "deadline " + HC.fmtM(c.deadline) : "tes/target " + HC.fmtM(c.deadline);
         var plan = c.post && c.monthlyB !== c.monthlyA
@@ -547,7 +553,7 @@
 
         var classes = [];
         if (r.focus === "german") {
-            classes.push(['<a href="http://lynk.id/tatsyafira/4p00gy790gw0/checkout" target="_blank" rel="noopener">Full Materi Bahasa Jerman</a>', "Rp 40.000 seumur hidup · materi A1–B2 + latihan ujian A1–B2 (Pre-A1 dan diagnosis gratis)"]);
+            classes.push(['<a href="http://lynk.id/tatsyafira/4p00gy790gw0/checkout" target="_blank" rel="noopener">Full Materi Bahasa Jerman</a>', "Rp 50.000 seumur hidup · materi A1–B2 + latihan ujian A1–B2 (Pre-A1 dan diagnosis gratis)"]);
             classes.push(['<a href="https://www.instagram.com/hilman_haqani/" target="_blank" rel="noopener">Kelas langsung dengan Kak Hilman</a>', "tanya jadwal dan biaya lewat Instagram"]);
         }
         else {
@@ -589,9 +595,9 @@
         var st = steps(); stepIdx = S.goal === "study" ? st.indexOf("degree") : st.indexOf("level");
         renderStep();
         toast("Target dipilih: " + tp.name + " ✓");
-    } else if (/^(study|exchange|english|work)$/.test(params.get("goal") || "")) {
-        var g = params.get("goal");
-        if (S.goal !== g) S = { goal: g, hours: S.hours, level: g === "work" || S.goal === "work" ? null : S.level, levelKnown: g === "work" || S.goal === "work" ? null : S.levelKnown };
+    } else if (/^(study|exchange|english|german|work)$/.test(params.get("goal") || "")) {
+        var g = params.get("goal"), langSwitch = /^(work|german)$/.test(g) || /^(work|german)$/.test(S.goal || "");
+        if (S.goal !== g) S = { goal: g, hours: S.hours, level: langSwitch ? null : S.level, levelKnown: langSwitch ? null : S.levelKnown };
         if (g === "work" && WKINDS.some(function (w) { return w.id === params.get("wkind"); })) { S.wkind = params.get("wkind"); S.target = null; }
         S.done = false; stepIdx = S.wkind && g === "work" && params.get("wkind") ? 2 : 1; save();
         history.replaceState(null, "", location.pathname);

@@ -205,6 +205,7 @@
         ["UWC (United World Colleges)", "Pantau", "Mana saja", "SMA 2 tahun (IB Diploma) di sekolah UWC", "SMA", "Penuh/sebagian sesuai kebutuhan", "Seleksi Indonesia biasanya ±Okt–Nov untuk masuk tahun berikutnya", "https://id.uwc.org/apply-to-uwc", "uwc", [2027, 9, 31]],
         ["Ausbildung di Jerman", "Buka", "Jerman", "Pelatihan kerja bergaji 2–3,5 tahun", "Kerja", "Digaji selama pelatihan", "Sepanjang tahun, cari kontrak dari perusahaan. Deutsch B1, usia maks. 35", "https://www.make-it-in-germany.com/en/visa-recognition/visa-types/training", null, null, "peta-mimpi.html?goal=work&wkind=ausbildung"],
         ["Au pair di Jerman", "Buka", "Jerman", "Tinggal dengan keluarga, bantu jaga anak 6–12 bulan", "Kerja", "Uang saku ±€280/bulan + kursus", "Sepanjang tahun. Usia 18–26, Deutsch min. A1", "https://www.make-it-in-germany.com/en/", null, null, "peta-mimpi.html?goal=work&wkind=aupair-de"],
+        ["Working Holiday (WHV) Australia", "Buka", "Australia", "Kerja sambil liburan sampai 12 bulan", "Kerja", "Digaji sesuai upah Australia", "Mulai 1 Des 2026 wajib daftar ballot dulu (tanpa surat rekomendasi). Undian 4 Jan–30 Apr 2027. Usia 18–30, min. 2 tahun kuliah, bahasa Inggris functional", "https://immi.homeaffairs.gov.au/what-we-do/whm-program/indonesian-passport-holders", null, null, "peta-mimpi.html?goal=work&wkind=whv-au"],
         ["Au pair di Belanda, Denmark, Norwegia, Prancis", "Cek", "Eropa", "Tinggal dengan keluarga, 6–12 bulan", "Kerja", "Uang saku + kamar + makan", "Sepanjang tahun lewat agensi resmi. Usia umumnya 18–30", "https://youth.europa.eu/go-abroad/working/au-pair-abroad-if-you-love-working-kids_en", null, null, "peta-mimpi.html?goal=work&wkind=aupair-eu"],
         ["Au pair di Amerika (J-1)", "Cek", "Amerika", "Jaga anak 12 bulan + kuliah 6 SKS", "Kerja", "Gaji mingguan + bantuan kuliah", "Lewat agensi sponsor resmi. Usia 18–26. Tanyakan apakah menerima WNI", "https://j1visa.state.gov/programs/au-pair", null, null, "peta-mimpi.html?goal=work&wkind=aupair-us"],
         ["Perawat ke Jerman", "Buka", "Jerman", "Kerja sebagai perawat (dengan pengakuan ijazah)", "Kerja", "Digaji penuh", "Sepanjang tahun. Umumnya Deutsch B2 + Anerkennung", "https://www.make-it-in-germany.com/en/working-in-germany/professions-in-demand/nursing", null, null, "peta-mimpi.html?goal=work&wkind=pflege"],
@@ -267,6 +268,7 @@
         { id: "ielts-7.0", label: "IELTS 7.0", cefr: 5, test: "IELTS", lang: "en" },
         { id: "toefl-80", label: "TOEFL iBT 80", cefr: 4, test: "TOEFL", lang: "en" },
         { id: "toefl-100", label: "TOEFL iBT 100", cefr: 5, test: "TOEFL", lang: "en" },
+        { id: "ielts-4.5", label: "IELTS 4.5 (functional English, WHV)", cefr: 3, test: "IELTS", lang: "en" },
         { id: "de-A1", label: "Deutsch A1 (au pair)", cefr: 1, lang: "de" },
         { id: "de-A2", label: "Deutsch A2", cefr: 2, lang: "de" },
         { id: "de-B1", label: "Deutsch B1 (Ausbildung)", cefr: 3, lang: "de" },
@@ -527,8 +529,8 @@
             "erasmus-icm": { light: true, buf: [3000000, "Bekal minggu pertama (hibah Erasmus+ cair ±1 minggu setelah tiba)"] }, "erasmus-traineeship": { f: "g", light: true, buf: [3000000, "Bekal minggu pertama (hibah Erasmus+ cair ±1 minggu setelah tiba)"] }
         },
         /* bekerja / au pair: negara tujuan untuk visa & tiket */
-        work: { ausbildung: "Jerman", pflege: "Jerman", "aupair-de": "Jerman", "aupair-eu": "Eropa", "aupair-us": "Amerika" },
-        workTest: { ausbildung: "de-B1", pflege: "de-B2", "aupair-de": "de-A1" }
+        work: { ausbildung: "Jerman", pflege: "Jerman", "aupair-de": "Jerman", "aupair-eu": "Eropa", "aupair-us": "Amerika", "whv-au": "Australia" },
+        workTest: { ausbildung: "de-B1", pflege: "de-B2", "aupair-de": "de-A1", "whv-au": "ielts" }
     };
     /* modal untuk satu kartu Opportunities (dipakai untuk daftar "paling hemat") */
     function oppCost(o, today) {
@@ -583,6 +585,7 @@
         if (abroad && country) {
             var V = COST.visa[country], years = q.degree === "S1" || q.degree === "S3" ? 3.5 : grp === "study" ? 1.5 : 0.5;
             if ((grp === "short" || grp === "internship") && !rule.light && region === "eu" && country !== "Inggris" && country !== "Rusia") V = { n: "Visa Schengen kunjungan singkat €90", eur: 90 };
+            if (q.wkind === "whv-au") V = { n: "Work and Holiday visa (462) ±AUD 840 + daftar ballot ±AUD 25", aud: 865, est: true };
             if (V) add("visa", /visa/i.test(V.n) ? V.n : "Visa: " + V.n, V.f ? V.f(years) : conv(V), rule.v || "s", V.est);
         } else if (abroad) add("visa", "Visa (tergantung negara tujuan)", 2000000, rule.v || "s", true);
         // 5. tiket pesawat
@@ -595,13 +598,14 @@
             var short = grp === "short" || grp === "internship";
             var buf = short ? 2000000 : COST.buffer[country === "Inggris" ? "uk" : region] || COST.buffer.eu;
             if (grp === "work" && /aupair/.test(q.wkind || "")) buf = 3000000;
+            if (q.wkind === "whv-au") { add("buffer", "Dana minimal di rekening (syarat visa, umumnya ±AUD 5.000)", 5000 * COST.rate.AUD, "k", true, "Bukan biaya hangus: ini uang hidupmu di awal sampai dapat kerja."); buf = 0; }
             if (!short && rule.f === "c" && rule.v === "c") buf = 3000000; // beasiswa penuh: uang saku biasanya cair minggu pertama
             if (rule.buf) { buf = rule.buf[0]; }
-            add("buffer", rule.buf ? rule.buf[1] : short ? "Uang saku pegangan" : "Bekal hidup bulan pertama (sebelum uang saku cair)", buf, "s", true);
+            if (buf) add("buffer", rule.buf ? rule.buf[1] : short ? "Uang saku pegangan" : "Bekal hidup bulan pertama (sebelum uang saku cair)", buf, "s", true);
         }
         // kelompokkan
-        var lost = 0, front = 0, covered = 0;
-        items.forEach(function (it) { if (it.who === "s" || it.who === "t") lost += it.rp; else if (it.who === "r" || it.who === "g") front += it.rp; else covered += it.rp; });
+        var lost = 0, front = 0, covered = 0, kept = 0;
+        items.forEach(function (it) { if (it.who === "s" || it.who === "t") lost += it.rp; else if (it.who === "r" || it.who === "g") front += it.rp; else if (it.who === "k") kept += it.rp; else covered += it.rp; });
         var pre = 0, post = 0;
         items.forEach(function (it) { if (it.who === "c") return; if (it.k === "test" || it.k === "app" || (it.k === "docs" && /Paspor|Legalisir/.test(it.label))) pre += it.rp; else post += it.rp; });
         var dl0 = day0(q.deadline || addWeeks(today, 26));
@@ -610,7 +614,7 @@
         var mPre = months(dl0), mDep = Math.max(months(dep), mPre);
         var monthlyA = Math.ceil((pre / mPre + post / mDep) / 10000) * 10000, monthlyB = Math.ceil(post / mDep / 10000) * 10000;
         var retake = tests.length ? rp(conv(COST.tests[tests[0]])) : 0;
-        return { items: items, lost: lost, front: front, covered: covered, total: lost + front, pre: pre, post: post,
+        return { items: items, lost: lost, front: front, covered: covered, kept: kept, total: lost + front + kept, pre: pre, post: post,
             mPre: mPre, mDep: mDep, deadline: dl0, depart: dep, monthlyA: monthlyA, monthlyB: monthlyB, retake: retake, country: country, abroad: abroad };
     }
 
