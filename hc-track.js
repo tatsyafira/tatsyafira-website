@@ -46,10 +46,16 @@
         /^tatsyafiraLearnedVocabulary$/,
         /^tatsyafira_level_v1$/,
         /^tatsyafira_petamimpi_v1$/,
+        // Bahasa Jerman (never the unlock key or the voice choice)
+        /^tatsyafira_pre_a1_progress_v2$/,
+        /^tatsyafira_german_(a1|a2|b1|b2)_(modules|final)_v1$/,
+        /^tatsyafira_german_test_(a1|a2|b1|b2)_v1$/,
+        /^tatsyafira_german_write_(a1|a2|b1|b2)_\d{1,2}$/,
+        /^tatsyafira_german_level_v1$/,
         /^hc_(time|prep|gp|tests|speak|profile|last)_v1$/
     ];
     // whole value is replaced by the newest copy instead of being combined
-    var REPLACE = /^(hc_profile_v1|hc_last_v1|tatsyafira_petamimpi_v1|tatsyafira_level_v1|tatsyafira_(ielts|toefl)_writing_draft_v1_.*)$/;
+    var REPLACE = /^(hc_profile_v1|hc_last_v1|tatsyafira_petamimpi_v1|tatsyafira_level_v1|tatsyafira_german_level_v1|tatsyafira_german_write_.*|tatsyafira_(ielts|toefl)_writing_draft_v1_.*)$/;
     // pushed at most every 5 minutes
     var SLOW = { hc_time_v1: 300000 };
 
@@ -151,6 +157,27 @@
         }
         if (k === "tatsyafiraLearnedVocabulary") {
             if (Array.isArray(b) && b.length > (Array.isArray(a) ? a.length : 0)) addEvent({ id: "vocab:" + today, kind: "vocab", page: "learn-vocab", score: b.length });
+            return;
+        }
+        var de = k.match(/^tatsyafira_(?:pre_a1_progress_v2|german_(a1|a2|b1|b2)_(modules|final)_v1|german_test_(a1|a2|b1|b2)_v1|german_level_v1)$/);
+        if (de) {
+            if (k === "tatsyafira_pre_a1_progress_v2" || de[2] === "modules") {
+                var lv = de[1] || "pre-a1", MAX = { "pre-a1": 7, a1: 29, a2: 16, b1: 16, b2: 16 };
+                var cnt = function (v) { return !Array.isArray(v) ? 0 : lv === "pre-a1" ? v.length : v.filter(function (x) { return x === true || typeof x === "number"; }).length; };
+                if (cnt(b) > cnt(a)) addEvent({ id: "lesson:learn-" + lv + ":" + today, kind: "lesson", page: "learn-" + lv, score: Math.min(cnt(b), MAX[lv]), max: MAX[lv] });
+            } else if (de[2] === "final") {
+                if (b && typeof b.last === "number" && (!a || a.date !== b.date))
+                    addEvent({ id: "defin:" + de[1] + ":" + (b.date || today), kind: "test", page: "learn-" + de[1], item: "final", score: b.last, max: 100, at: b.date || undefined });
+            } else if (de[3]) {
+                a = a && typeof a === "object" ? a : {};
+                Object.keys(b || {}).forEach(function (pane) {
+                    var y = b[pane];
+                    if (!y || typeof y.p !== "number" || JSON.stringify(a[pane]) === JSON.stringify(y)) return;
+                    addEvent({ id: "detest:" + de[3] + ":" + pane + ":" + (y.date || today), kind: "test", page: "test-" + de[3], item: pane.replace(/^p-/, ""), score: y.p, max: 100, at: y.date || undefined });
+                });
+            } else if (b && b.date && b.level) {
+                addEvent({ id: "delevel:" + b.date, kind: "level", page: "diagnosis-jerman", item: b.level, detail: { level: b.level, scores: b.scores || null, lang: "de" }, at: b.date });
+            }
             return;
         }
         if (k === "tatsyafira_level_v1" && b && b.date) {

@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#fffdfa">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tes Diagnosis Bahasa Jerman · Tatsyafira</title>
+<meta name="description" content="Tes penempatan Bahasa Jerman gratis: 40 soal grammar dan listening dari A1 sampai B2, dengan rekomendasi materi yang tepat.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+:root{--de-ivory:#fffdfa;--de-white:#fff;--de-ink:#171717;--de-muted:#6f6a64;--de-line:#e8e2da;
+--de-red:#d1202f;--de-red-dark:#a8121f;--de-red-pale:#fdeeee;--de-orange:#f08a24;--de-orange-pale:#fff2e4;
+--de-gold:#ffcc00;--de-gold-soft:#ffe98a;--de-gold-pale:#fff8dc;--de-green:#e3f1e6;--de-green-ink:#1f6b3a;
+--de-serif:"Playfair Display",Georgia,serif;--de-sans:"DM Sans",system-ui,sans-serif}
+*{box-sizing:border-box}
+body.de-page{margin:0;background:var(--de-ivory);color:var(--de-ink);font-family:var(--de-sans);overflow-x:hidden}
+.de-page em{font-family:var(--de-serif);font-style:italic}
+.de-flag{display:flex;height:6px;width:100%}.de-flag i{flex:1}.de-flag i:nth-child(1){background:var(--de-ink)}.de-flag i:nth-child(2){background:var(--de-red)}.de-flag i:nth-child(3){background:var(--de-gold)}
+.de-wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+/* hero */
+.de-hero{position:relative;padding:120px 0 72px;overflow:hidden}
+.de-hero::before{content:"";position:absolute;inset:0;background:radial-gradient(520px 360px at 8% 85%,rgba(209,32,47,.10),transparent 70%),radial-gradient(560px 380px at 92% 12%,rgba(255,204,0,.22),transparent 70%),radial-gradient(420px 320px at 70% 80%,rgba(240,138,36,.12),transparent 70%);pointer-events:none}
+.de-hero-grid{position:relative;display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center}
+.de-eyebrow{display:flex;align-items:center;gap:12px;font-size:11px;font-weight:700;letter-spacing:.26em;text-transform:uppercase;color:var(--de-muted)}
+.de-eyebrow::before{content:"";width:40px;height:2px;background:linear-gradient(90deg,var(--de-ink) 33%,var(--de-red) 33% 66%,var(--de-gold) 66%)}
+.de-hero h1{font-family:var(--de-serif);font-weight:500;font-size:clamp(46px,7vw,92px);line-height:.95;letter-spacing:-.03em;margin:22px 0 22px}
+.de-hero h1 em{display:block;color:var(--de-red)}
+.de-hero p.lead{font-size:17px;line-height:1.75;color:#4d4945;max-width:560px;margin:0}
+.de-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+.de-chips span{border:1px solid var(--de-line);background:#fff;border-radius:999px;padding:7px 13px;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+.de-card{position:relative;background:#fff;border:1.5px solid var(--de-ink);border-radius:26px;padding:32px;box-shadow:8px 8px 0 var(--de-gold)}
+.de-card .de-card-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:24px}
+.de-badge{width:58px;height:58px;border-radius:50%;background:var(--de-ink);color:var(--de-gold);display:grid;place-items:center;font-family:var(--de-serif);font-size:22px}
+.de-card small.de-tag{font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:var(--de-muted);font-weight:700}
+.de-card h2{font-family:var(--de-serif);font-weight:500;font-size:34px;margin:0 0 8px;letter-spacing:-.02em}
+.de-card h2 em{color:var(--de-red)}
+.de-card p{margin:0 0 20px;color:var(--de-muted);line-height:1.6;font-size:14px}
+.de-mini{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:20px}
+.de-mini span{background:var(--de-gold-pale);border-radius:12px;padding:11px 12px;font-size:12px;font-weight:600}
+.de-mini span:nth-child(2n){background:var(--de-orange-pale)}
+.de-btn{display:inline-flex;justify-content:center;align-items:center;gap:8px;background:var(--de-ink);color:#fff;border:0;border-radius:14px;padding:15px 22px;font:700 14px var(--de-sans);text-decoration:none;cursor:pointer;transition:transform .15s,box-shadow .15s}
+.de-btn:hover{transform:translateY(-2px);box-shadow:0 4px 0 var(--de-red)}
+.de-btn.full{width:100%}
+.de-btn.ghost{background:#fff;color:var(--de-ink);border:1.5px solid var(--de-ink)}
+.de-btn:disabled{opacity:.4;cursor:not-allowed;transform:none;box-shadow:none}
+/* course */
+.de-course{padding:40px 0 90px}
+.de-course-head{display:grid;grid-template-columns:1fr 340px;gap:40px;align-items:end;margin-bottom:28px}
+.de-label{font-size:11px;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:var(--de-red)}
+.de-course-head h2{font-family:var(--de-serif);font-weight:500;font-size:clamp(34px,4.6vw,54px);line-height:1.02;letter-spacing:-.02em;margin:12px 0 14px}
+.de-course-head p{color:var(--de-muted);line-height:1.7;margin:0;max-width:600px}
+.de-progress{background:#fff;border:1.5px solid var(--de-ink);border-radius:18px;padding:18px 20px}
+.de-progress-top{display:flex;justify-content:space-between;font-size:13px;font-weight:700;margin-bottom:10px}
+.de-track{height:10px;border-radius:99px;background:var(--de-line);overflow:hidden}
+.de-fill{height:100%;width:0;background:linear-gradient(90deg,var(--de-ink),var(--de-red),var(--de-orange),var(--de-gold));transition:width .5s}
+.de-reset{margin-top:10px;background:none;border:0;color:var(--de-muted);font:600 12px var(--de-sans);text-decoration:underline;cursor:pointer;padding:0}
+.de-note{background:var(--de-gold-pale);border-left:4px solid var(--de-orange);border-radius:0 14px 14px 0;padding:16px 20px;line-height:1.7;font-size:14px;margin-bottom:26px}
+.de-source{background:#fff;border:1px solid var(--de-line);border-radius:16px;padding:16px 20px;font-size:13px;line-height:1.7;color:#4d4945;margin-bottom:26px}
+.de-source b{color:var(--de-ink)}
+.de-road{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:40px}
+.de-road a{display:block;background:#fff;border:1px solid var(--de-line);border-radius:16px;padding:16px;text-decoration:none;color:inherit;transition:border-color .2s}
+.de-road a:hover{border-color:var(--de-ink)}
+.de-road span{font-size:11px;font-weight:700;color:var(--de-red);letter-spacing:.1em}
+.de-road strong{display:block;font-family:var(--de-serif);font-size:19px;font-weight:500;margin:6px 0 4px}
+.de-road small{color:var(--de-muted);font-size:12px;line-height:1.5}
+/* module */
+.de-mod{background:#fff;border:1.5px solid var(--de-ink);border-radius:26px;margin-bottom:26px;overflow:hidden;scroll-margin-top:90px}
+.de-mod-bar{display:flex;justify-content:space-between;align-items:center;background:var(--de-ink);color:#fff;padding:12px 24px;font-size:11px;font-weight:700;letter-spacing:.2em}
+.de-mod-status{background:rgba(255,255,255,.12);padding:5px 10px;border-radius:99px}
+.de-mod.is-open .de-mod-status{background:var(--de-gold);color:var(--de-ink)}
+.de-mod.is-done .de-mod-status{background:#3aa35b;color:#fff}
+.de-mod-head{display:flex;justify-content:space-between;gap:24px;padding:28px 30px 22px;border-bottom:1px solid var(--de-line)}
+.de-mod-kicker{font-size:13px;font-weight:600;color:var(--de-orange)}
+.de-mod-head h2{font-family:var(--de-serif);font-weight:500;font-size:clamp(26px,3.4vw,36px);line-height:1.1;margin:8px 0 10px;letter-spacing:-.01em}
+.de-mod-head p{margin:0;color:var(--de-muted);line-height:1.65;max-width:680px}
+.de-mod-num{font-family:var(--de-serif);font-size:64px;line-height:1;color:var(--de-gold);-webkit-text-stroke:1.5px var(--de-ink)}
+.de-mod-body{padding:8px 30px 30px}
+.de-mod.is-locked .de-mod-body{display:none}
+.de-mod.is-locked{opacity:.62}
+.de-mod.is-locked .de-mod-head::after{content:"🔒 Selesaikan modul sebelumnya untuk membuka.";display:block}
+.de-mod-locknote{display:none}
+.de-sec{padding:24px 0;border-bottom:1px dashed var(--de-line)}
+.de-sec-head{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.de-sec-head span{flex:none;width:34px;height:34px;border-radius:50%;background:var(--de-red);color:#fff;display:grid;place-items:center;font-size:12px;font-weight:700}
+.de-sec-head h3{margin:0;font-family:var(--de-serif);font-weight:500;font-size:23px}
+.de-copy p{margin:0 0 12px;line-height:1.8;color:#34312e;font-size:15.5px}
+.de-copy b{font-weight:700;color:var(--de-red-dark)}
+.de-tip{background:var(--de-orange-pale);border-radius:14px;padding:12px 16px;font-size:14px;line-height:1.7;margin:6px 0 14px}
+.de-tip::before{content:"Tipp · ";font-weight:700;color:var(--de-orange)}
+.de-table-wrap{overflow-x:auto;margin:8px 0 16px;border:1px solid var(--de-line);border-radius:14px}
+.de-table{border-collapse:collapse;width:100%;min-width:420px;font-size:14px}
+.de-table th{background:var(--de-gold-pale);text-align:left;padding:10px 14px;font-size:12px;letter-spacing:.06em}
+.de-table td{padding:9px 14px;border-top:1px solid var(--de-line)}
+.de-table td:first-child{font-weight:700}
+.de-ex{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px;margin-top:10px}
+.de-ex-card{border:1px solid var(--de-line);border-radius:14px;padding:13px 14px;background:var(--de-ivory)}
+.de-ex-top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.de-ex-de{font-weight:700;line-height:1.45}
+.de-ex-card small{display:block;color:var(--de-muted);margin-top:5px;line-height:1.5;font-size:13px}
+.de-speak{flex:none;border:1px solid var(--de-ink);background:#fff;border-radius:99px;padding:5px 10px;font:700 11px var(--de-sans);cursor:pointer}
+.de-speak:hover,.de-speak.playing{background:var(--de-gold)}
+.de-flow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;background:var(--de-ink);color:#fff;border-radius:16px;padding:16px 18px;margin-top:14px;font-size:14px}
+.de-flow b{background:#fff;color:var(--de-ink);border-radius:10px;padding:6px 10px}
+.de-flow i{font-style:normal;color:var(--de-gold)}
+.de-practice{margin-top:24px;background:var(--de-gold-pale);border-radius:20px;padding:24px}
+.de-practice-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:16px}
+.de-practice-head span{font-size:11px;font-weight:700;letter-spacing:.2em;color:var(--de-red)}
+.de-practice-head h3{font-family:var(--de-serif);font-weight:500;font-size:24px;margin:6px 0 0}
+.de-practice-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.de-q{background:#fff;border:1.5px solid var(--de-ink);border-radius:16px;padding:18px}
+.de-q-label{font-size:10px;font-weight:700;letter-spacing:.2em;color:var(--de-muted)}
+.de-q h4{margin:8px 0 14px;font-size:16px;line-height:1.5}
+.de-opts{display:grid;gap:8px}
+.de-opt{display:flex;gap:10px;align-items:center;text-align:left;border:1px solid var(--de-line);background:#fff;border-radius:12px;padding:10px 12px;font:500 14px var(--de-sans);cursor:pointer;color:var(--de-ink)}
+.de-opt b{flex:none;width:24px;height:24px;border-radius:50%;background:var(--de-ivory);display:grid;place-items:center;font-size:11px}
+.de-opt.sel{border-color:var(--de-ink);background:var(--de-gold-pale)}
+.de-opt.ok{border-color:#3aa35b;background:var(--de-green)}
+.de-opt.bad{border-color:var(--de-red);background:var(--de-red-pale)}
+.de-typed{width:100%;min-height:76px;border:1px solid var(--de-line);border-radius:12px;padding:12px;font:500 15px var(--de-sans);resize:vertical}
+.de-typed:focus{outline:2px solid var(--de-gold);border-color:var(--de-ink)}
+.de-check{margin-top:12px;background:var(--de-ink);color:#fff;border:0;border-radius:10px;padding:10px 16px;font:700 13px var(--de-sans);cursor:pointer}
+.de-fb{display:none;margin-top:10px;font-weight:700;font-size:14px}
+.de-fb.show{display:block}.de-fb.ok{color:var(--de-green-ink)}.de-fb.bad{color:var(--de-red)}
+.de-reveal{display:none;margin-top:10px;border:1.5px solid var(--de-red);background:var(--de-red-pale);border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.6}
+.de-reveal.show{display:block}
+.de-reveal strong{display:block;font-size:10px;letter-spacing:.2em;color:var(--de-red)}
+.de-reveal span{display:block;font-weight:700;margin:4px 0}
+.de-reveal small{color:#4d4945}
+.de-reveal.good{border-color:#3aa35b;background:var(--de-green)}.de-reveal.good strong{color:var(--de-green-ink)}
+.de-next-row{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-top:18px;flex-wrap:wrap}
+.de-next-row small{color:var(--de-muted)}
+/* final */
+.de-final{background:var(--de-ink);color:#fff;border-radius:28px;padding:40px;margin-top:30px;scroll-margin-top:90px}
+.de-final h2{font-family:var(--de-serif);font-weight:500;font-size:clamp(32px,4vw,48px);margin:10px 0 10px}
+.de-final h2 em{color:var(--de-gold)}
+.de-final>p{color:#cfcac3;line-height:1.7;max-width:640px}
+.de-final .de-label{color:var(--de-gold)}
+.de-final .de-btn{background:var(--de-gold);color:var(--de-ink)}
+.de-final-box{display:none;background:#fff;color:var(--de-ink);border-radius:20px;padding:26px;margin-top:20px}
+.de-final-box.show{display:block}
+.de-final-top{display:flex;justify-content:space-between;font-size:12px;font-weight:700;color:var(--de-muted);margin-bottom:8px}
+.de-final-box h3{font-size:19px;line-height:1.5;margin:14px 0 16px}
+.de-final-cat{display:inline-block;background:var(--de-orange-pale);color:var(--de-orange);font-size:11px;font-weight:700;letter-spacing:.1em;padding:5px 10px;border-radius:99px}
+.de-result{text-align:center;padding:10px 0}
+.de-result strong{display:block;font-family:var(--de-serif);font-size:64px;font-weight:500}
+.de-result p{color:var(--de-muted)}
+.de-review{text-align:left;margin-top:18px;display:grid;gap:8px}
+.de-review div{border:1px solid var(--de-line);border-radius:12px;padding:10px 12px;font-size:13px;line-height:1.55}
+.de-review div.bad{border-color:var(--de-red);background:var(--de-red-pale)}
+.de-foot{border-top:1px solid var(--de-line);padding:34px 0 120px;text-align:center;color:var(--de-muted);font-size:13px;line-height:1.7}
+.de-foot strong{color:var(--de-ink)}
+.de-voice{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:13px;color:var(--de-muted);margin-bottom:26px}
+.de-voice select{border:1px solid var(--de-line);border-radius:10px;padding:8px 10px;font:500 13px var(--de-sans);background:#fff;max-width:100%}
+@media(max-width:900px){.de-hero{padding:96px 0 48px}.de-hero-grid,.de-course-head{grid-template-columns:1fr;gap:30px}.de-practice-grid{grid-template-columns:1fr}}
+@media(max-width:600px){.de-wrap{padding:0 16px}.de-mod-head,.de-mod-body{padding-left:18px;padding-right:18px}.de-mod-num{font-size:42px}.de-card{padding:24px;box-shadow:5px 5px 0 var(--de-gold)}.de-final{padding:26px 20px}.de-final-box{padding:18px}.de-practice{padding:16px}.de-mod-bar{padding:10px 18px;letter-spacing:.12em}.de-ex{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+/* test + diagnosis */
+.de-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px;position:sticky;top:0;z-index:5;background:var(--de-ivory);box-shadow:0 0 0 100vmax var(--de-ivory);clip-path:inset(0 -100vmax);padding:10px 0;transition:top .25s ease}body:has(.hcs-top:not(.hide)) .de-tabs{top:calc(var(--hcs-h,64px) + 2px)}
+.de-tabs button{border:1.5px solid var(--de-ink);background:#fff;border-radius:99px;padding:9px 16px;font:700 13px var(--de-sans);cursor:pointer}
+.de-tabs button.on{background:var(--de-ink);color:var(--de-gold)}
+.de-pane{display:none}.de-pane.on{display:block}
+.de-teil{background:#fff;border:1.5px solid var(--de-ink);border-radius:22px;padding:26px;margin-bottom:22px}
+.de-teil-head span{font-size:11px;font-weight:700;letter-spacing:.2em;color:var(--de-red)}
+.de-teil-head h3{font-family:var(--de-serif);font-weight:500;font-size:26px;margin:6px 0 6px}
+.de-teil-head p{margin:0 0 16px;color:var(--de-muted);line-height:1.6;font-size:14px}
+.de-instr{font-weight:600;font-size:14px;background:var(--de-gold-pale);border-radius:12px;padding:10px 14px;margin-bottom:16px}
+.de-text{background:var(--de-ivory);border:1px solid var(--de-line);border-radius:16px;padding:18px 20px;line-height:1.85;font-size:15px;margin-bottom:16px}
+.de-text h4{margin:0 0 8px;font-family:var(--de-serif);font-weight:500;font-size:20px}
+.de-text p{margin:0 0 10px}
+.de-ads{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;margin-bottom:16px}
+.de-ads div{border:1px dashed var(--de-ink);border-radius:14px;padding:12px 14px;font-size:13.5px;line-height:1.6;background:#fff}
+.de-ads b{color:var(--de-red)}
+.de-items{display:grid;gap:12px}
+.de-item{border:1px solid var(--de-line);border-radius:14px;padding:14px 16px}
+.de-item p{margin:0 0 10px;font-weight:600;line-height:1.55}
+.de-item .de-opts{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.de-item.ok{border-color:#3aa35b;background:var(--de-green)}
+.de-item.bad{border-color:var(--de-red);background:var(--de-red-pale)}
+.de-item .de-why{display:none;font-size:13px;color:#4d4945;margin-top:8px;line-height:1.55}
+.de-item.ok .de-why,.de-item.bad .de-why{display:block}
+.de-audio{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:var(--de-ink);color:#fff;border-radius:16px;padding:14px 16px;margin-bottom:14px}
+.de-audio button{background:var(--de-gold);color:var(--de-ink);border:0;border-radius:99px;padding:9px 16px;font:700 13px var(--de-sans);cursor:pointer}
+.de-audio small{color:#cfcac3}
+.de-script{display:none;margin-top:12px;background:var(--de-ivory);border-radius:12px;padding:14px;font-size:14px;line-height:1.75}
+.de-script.show{display:block}
+.de-showscript{background:none;border:0;text-decoration:underline;color:var(--de-muted);font:600 12px var(--de-sans);cursor:pointer;padding:0}
+.de-score{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;background:var(--de-ink);color:#fff;border-radius:18px;padding:18px 22px;margin-top:10px}
+.de-score:empty{display:none}.de-score strong{font-family:var(--de-serif);font-size:30px;font-weight:500;color:var(--de-gold)}
+.de-write{width:100%;min-height:220px;border:1px solid var(--de-line);border-radius:14px;padding:14px;font:500 15px/1.7 var(--de-sans)}
+.de-count{font-size:12px;color:var(--de-muted);margin-top:6px}
+.de-check-list{list-style:none;padding:0;margin:14px 0;display:grid;gap:8px}
+.de-check-list label{display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.5;cursor:pointer}
+.de-model{display:none;border-left:4px solid var(--de-gold);background:var(--de-gold-pale);border-radius:0 14px 14px 0;padding:14px 18px;line-height:1.8;font-size:14.5px;margin-top:12px}
+.de-model.show{display:block}
+.de-slides{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px;margin:10px 0 14px}
+.de-slides div{border:1.5px solid var(--de-ink);border-radius:14px;padding:12px;font-size:13.5px;line-height:1.5;background:#fff}
+.de-slides b{display:block;color:var(--de-red);font-size:11px;letter-spacing:.14em;margin-bottom:4px}
+.de-timer{font-variant-numeric:tabular-nums;font-weight:700}
+.de-level{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:16px 0}
+.de-level div{border-radius:14px;padding:14px 10px;text-align:center;background:var(--de-ivory);border:1px solid var(--de-line)}
+.de-level div strong{display:block;font-family:var(--de-serif);font-size:24px;font-weight:500}
+.de-level div.on{background:var(--de-gold);border-color:var(--de-ink)}
+@media(max-width:600px){.de-teil{padding:18px}.de-level{grid-template-columns:repeat(2,1fr)}.de-tabs button{padding:8px 12px}}
+</style>
+</head>
+<body class="de-page">
+<main>
+<section class="de-hero"><div class="de-wrap de-hero-grid">
+<div><div class="de-eyebrow">EINSTUFUNGSTEST · GRATIS</div>
+<h1>Wo stehst <em>du?</em></h1>
+<p class="lead">Tes diagnosis ini mengukur level Bahasa Jerman kamu dari A1 sampai B2 dengan 10 soal per level, termasuk soal listening. Hasilnya langsung berupa rekomendasi materi yang tepat. Tidak perlu login.</p>
+<div class="de-chips"><span>± 15 menit</span><span>40 soal</span><span>Grammatik</span><span>Hören</span></div></div>
+<div class="de-card"><div class="de-card-top"><div class="de-badge">?</div><small class="de-tag">Einstufung</small></div>
+<h2>Cara <em>kerja</em></h2><p>Soal dimulai dari A1 dan makin sulit. Jika satu level skornya di bawah 50%, tes berhenti otomatis supaya kamu tidak menebak soal yang terlalu sulit. Jujurlah: pilih <b>Saya belum tahu</b> jika memang belum tahu.</p>
+<div class="de-level"><div><strong>A1</strong><small>10 soal</small></div><div><strong>A2</strong><small>10 soal</small></div><div><strong>B1</strong><small>10 soal</small></div><div><strong>B2</strong><small>10 soal</small></div></div>
+<a class="de-btn full" href="#tes">Mulai tes →</a></div>
+</div></section>
+<div class="de-flag"><i></i><i></i><i></i></div>
+<section class="de-course" id="tes"><div class="de-wrap" style="max-width:820px">
+<div class="de-voice">🔊 Suara audio: <select id="deVoice" aria-label="Pilih suara Bahasa Jerman"></select><span>Nyalakan suara untuk soal listening.</span></div>
+<div class="de-final-box show" id="deDiag" style="border:1.5px solid var(--de-ink)"></div>
+</div></section>
+</main>
+
+<footer class="de-foot"><div class="de-wrap">
+<p><strong>Tatsyafira · Belajar Bahasa Jerman</strong></p>
+<p>Disusun mengikuti standar CEFR dan dokumen resmi Goethe-Zertifikat (Prüfungsziele, Modellsätze, Wortliste).<br>Materi ini bukan produk resmi Goethe-Institut.</p>
+</div></footer>
+<script>
+(function(){
+var synth=window.speechSynthesis,voice=null,VKEY="tatsyafira_german_voice_v1";
+function pick(){if(!synth)return;var vs=synth.getVoices().filter(function(v){return /^de/i.test(v.lang)});
+var saved=null;try{saved=localStorage.getItem(VKEY)}catch(e){}
+voice=vs.filter(function(v){return v.name===saved})[0]||vs.filter(function(v){return /google|natural|neural|anna|petra|markus/i.test(v.name)})[0]||vs[0]||null;
+var sel=document.getElementById("deVoice");if(sel){sel.innerHTML="";if(!vs.length){sel.innerHTML='<option>Suara Jerman bawaan perangkat</option>';}
+vs.forEach(function(v){var o=document.createElement("option");o.value=v.name;o.textContent=v.name+" ("+v.lang+")";if(voice&&v.name===voice.name)o.selected=true;sel.appendChild(o)});
+sel.onchange=function(){voice=vs.filter(function(v){return v.name===sel.value})[0]||voice;try{localStorage.setItem(VKEY,sel.value)}catch(e){}}}}
+if(synth){pick();synth.onvoiceschanged=pick}
+window.deSpeak=function(text,btn,rate,onend){if(!synth){alert("Browser ini belum mendukung audio. Coba Chrome atau Safari terbaru.");return}
+synth.cancel();document.querySelectorAll(".playing").forEach(function(b){b.classList.remove("playing")});
+var all=synth.getVoices().filter(function(v){return /^de/i.test(v.lang)}),parts=String(text).split(/\n+/).filter(Boolean),i=0,spk={},n=0;if(btn)btn.classList.add("playing");
+(function next(){if(i>=parts.length){if(btn)btn.classList.remove("playing");if(onend)onend();return}
+var line=parts[i++],who=null,m=line.match(/^([^:\d]{1,24}):\s*(.+)$/);if(m){who=m[1];line=m[2]}
+var u=new SpeechSynthesisUtterance(line);u.lang="de-DE";u.rate=rate||0.9;if(voice)u.voice=voice;
+if(who){if(!(who in spk))spk[who]=n++;var k=spk[who];if(all.length>1&&voice){u.voice=all[(all.indexOf(voice)+k)%all.length]}u.pitch=[1,0.8,1.2,0.92][k%4]}
+u.onend=function(){setTimeout(next,who?450:300)};u.onerror=function(){if(btn)btn.classList.remove("playing")};synth.speak(u)})()};
+window.deNorm=function(s){return String(s).toLowerCase().replace(/ä/g,"ae").replace(/ö/g,"oe").replace(/ü/g,"ue").replace(/ß/g,"ss").replace(/[.,!?;:„“"'’‚‘()\-–—]/g," ").replace(/\s+/g," ").trim()};
+window.deGet=function(k,d){try{var v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}};
+window.deSet=function(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+document.addEventListener("click",function(e){var b=e.target.closest("[data-say]");if(b)deSpeak(b.getAttribute("data-say"),b)});
+})();
+
+(function(){
+var B=[[{"L":"A1","q":"Wie ___ du? – Ich heiße Maria.","o":["heißt","heiße","heißen","bist"],"a":0},{"L":"A1","q":"Ich ___ aus Indonesien.","o":["komme","kommst","kommt","kommen"],"a":0},{"L":"A1","q":"Das ist ___ Tisch.","o":["die","der","das","den"],"a":1},{"L":"A1","q":"Ich habe ___ Bruder.","o":["ein","eine","einen","einem"],"a":2},{"L":"A1","q":"Wir ___ heute keine Zeit.","o":["hat","haben","habt","hast"],"a":1},{"L":"A1","q":"Der Film fängt um acht Uhr ___.","o":["auf","an","ab","aus"],"a":1},{"L":"A1","q":"Ich möchte ein Brot, aber ich habe ___ Geld.","o":["nicht","kein","keine","keinen"],"a":1},{"L":"A1","q":"___ wohnst du? – In Berlin.","o":["Wer","Wo","Was","Wann"],"a":1},{"L":"A1","audio":"Der Kaffee kostet zwei Euro fünfzig.","q":"Wie viel kostet der Kaffee?","o":["2,15 €","2,50 €","5,20 €","25 €"],"a":1},{"L":"A1","audio":"Mein Deutschkurs ist am Dienstag und am Donnerstag.","q":"Wann ist der Kurs?","o":["Montag und Mittwoch","Dienstag und Donnerstag","Dienstag und Freitag","nur Donnerstag"],"a":1}],[{"L":"A2","q":"Gestern ___ ich ins Kino gegangen.","o":["habe","bin","war","hatte"],"a":1},{"L":"A2","q":"Ich ___ gestern leider nicht kommen.","o":["kann","konnte","könnte","gekonnt"],"a":1},{"L":"A2","q":"Kannst du ___ bitte helfen?","o":["mich","mir","ich","mein"],"a":1},{"L":"A2","q":"Ich hänge das Bild an ___ Wand.","o":["der","die","dem","den"],"a":1},{"L":"A2","q":"Ich komme nicht, weil ich krank ___.","o":["bin","ist","sein","bin ich"],"a":0},{"L":"A2","q":"Meine Schwester ist ___ als ich.","o":["alt","älter","am ältesten","alter"],"a":1},{"L":"A2","q":"Ich nehme den ___ Pullover.","o":["rote","roten","roter","rotes"],"a":1},{"L":"A2","q":"Ich wohne ___ zwei Jahren in Jakarta.","o":["vor","seit","für","in"],"a":1},{"L":"A2","audio":"Frau: Hast du am Samstag Zeit?\nMann: Samstag geht leider nicht, ich muss arbeiten. Aber am Sonntag habe ich frei.","q":"Wann hat der Mann Zeit?","o":["Am Samstag","Am Sonntag","Am Freitag","Gar nicht"],"a":1},{"L":"A2","audio":"Der Zug nach Hamburg fährt heute nicht von Gleis vier, sondern von Gleis sieben.","q":"Von welchem Gleis fährt der Zug?","o":["4","7","14","17"],"a":1}],[{"L":"B1","q":"Wenn ich mehr Zeit ___, würde ich mehr lesen.","o":["habe","hätte","hatte","haben"],"a":1},{"L":"B1","q":"Das Haus ___ 1950 gebaut.","o":["wird","wurde","hat","ist"],"a":1},{"L":"B1","q":"Der Mann, ___ ich geholfen habe, war sehr nett.","o":["der","den","dem","dessen"],"a":2},{"L":"B1","q":"Ich lerne Deutsch, ___ in Deutschland zu studieren.","o":["damit","um","für","dass"],"a":1},{"L":"B1","q":"___ es regnete, gingen wir spazieren.","o":["Trotzdem","Obwohl","Deshalb","Weil"],"a":1},{"L":"B1","q":"Als ich ankam, ___ der Zug schon abgefahren.","o":["hatte","war","ist","wurde"],"a":1},{"L":"B1","q":"Ich freue mich ___ die Ferien.","o":["über","auf","für","an"],"a":1},{"L":"B1","q":"Wegen ___ Regens fällt das Spiel aus.","o":["der","dem","des","den"],"a":2},{"L":"B1","audio":"Liebe Fahrgäste, wegen einer Störung fällt der Zug um acht Uhr zehn aus. Bitte nehmen Sie den nächsten Zug um acht Uhr vierzig.","q":"Welchen Zug sollen die Fahrgäste nehmen?","o":["8.10 Uhr","8.40 Uhr","8.14 Uhr","18.40 Uhr"],"a":1},{"L":"B1","audio":"Ich fand den Film zwar etwas lang, aber die Schauspieler waren wirklich großartig.","q":"Was meint die Person über den Film?","o":["Er war zu kurz.","Die Schauspieler waren gut.","Er war langweilig und schlecht.","Sie hat ihn nicht gesehen."],"a":1}],[{"L":"B2","q":"Wenn ich das gewusst ___, wäre ich früher gekommen.","o":["habe","hätte","wäre","würde"],"a":1},{"L":"B2","q":"Er sagte, er ___ keine Zeit.","o":["hat","habe","hatte gehabt","haben"],"a":1},{"L":"B2","q":"Das Problem lässt sich leicht ___.","o":["lösen","gelöst","zu lösen","lösbar"],"a":0},{"L":"B2","q":"Je mehr du übst, ___ sicherer wirst du.","o":["je","desto","so","als"],"a":1},{"L":"B2","q":"Die ___ Preise belasten viele Familien. (= die Preise, die ständig steigen)","o":["ständig gestiegenen","ständig steigenden","ständig steigen","ständig gestiegene"],"a":1},{"L":"B2","q":"___ des Streiks fielen viele Flüge aus.","o":["Aufgrund","Laut","Gemäß","Entgegen"],"a":0},{"L":"B2","q":"Wir müssen bald eine Entscheidung ___.","o":["machen","treffen","geben","stellen"],"a":1},{"L":"B2","q":"Er tut so, als ob er alles ___.","o":["weiß","wüsste","wusste","wisse"],"a":1},{"L":"B2","audio":"Die Ergebnisse der Studie sind zwar interessant, allerdings wurden nur zweihundert Personen befragt. Man sollte daher vorsichtig sein, bevor man allgemeine Schlüsse zieht.","q":"Was kritisiert die Sprecherin?","o":["Die Studie ist zu alt.","Die Zahl der Befragten ist klein.","Die Ergebnisse sind uninteressant.","Die Studie wurde nicht veröffentlicht."],"a":1},{"L":"B2","audio":"Ursprünglich wollte ich Medizin studieren, habe mich dann aber für Architektur entschieden, weil mich das Gestalten von Räumen mehr fasziniert hat.","q":"Warum studiert die Person Architektur?","o":["Medizin war zu schwer.","Gestaltung interessiert sie mehr.","Ihre Eltern wollten es.","Sie hat keinen Medizinplatz bekommen."],"a":1}]],R={"Pre-A1":{"h":"Mulai dari <em>Pre-A1.</em>","p":"Fondasi dulu: alfabet, pengucapan, angka, dan kalimat pertama. Gratis dan cocok untuk pemula total.","href":"learn-pre-a1.html","btn":"Buka Pre-A1 →"},"A1":{"h":"Level kamu: <em>A1.</em>","p":"Kamu sudah mengenal dasar. Lanjutkan ke A2 untuk bercerita tentang masa lalu, memakai Dativ, dan anak kalimat. Jika beberapa soal A1 terasa ragu, ulangi modul A1 yang relevan dulu.","href":"learn-a2.html","btn":"Lanjut ke A2 →","alt":["learn-a1.html","Ulang A1"]},"A2":{"h":"Level kamu: <em>A2.</em>","p":"Dasarmu kuat. Saatnya B1: Konjunktiv II, Passiv, Relativsätze, dan menulis pendapat, level yang dibutuhkan untuk Ausbildung dan banyak visa kerja.","href":"learn-b1.html","btn":"Lanjut ke B1 →","alt":["test-a2.html","Coba latihan ujian A2"]},"B1":{"h":"Level kamu: <em>B1.</em>","p":"Kamu sudah mandiri. B2 akan melatih gaya bahasa tulis, Konjunktiv I, Partizipialattribute, dan argumentasi untuk kuliah dan kerja profesional.","href":"learn-b2.html","btn":"Lanjut ke B2 →","alt":["test-b1.html","Coba latihan ujian B1"]},"B2":{"h":"Level kamu: <em>B2.</em>","p":"Hebat! Asah dengan latihan ujian B2 lengkap supaya siap mengambil Goethe-Zertifikat B2.","href":"test-b2.html","btn":"Latihan ujian B2 →","alt":["learn-b2.html","Ulang materi B2"]}},box=document.getElementById("deDiag"),lv=0,qi=0,score=[0,0,0,0],KEY="tatsyafira_german_level_v1";
+var prev=deGet(KEY,null);
+function intro(){box.innerHTML='<span class="de-label">SIAP?</span><h3 style="font-family:var(--de-serif);font-weight:500;font-size:30px;margin:10px 0">40 soal, satu per satu.</h3><p style="color:var(--de-muted);line-height:1.7">Untuk soal listening, tekan ▶ dan dengarkan (boleh diulang). Hasil disimpan di perangkat ini.'+(prev?' Hasil terakhirmu: <b>'+prev.level+'</b>.':'')+'</p><button type="button" class="de-btn" id="dgGo">Mulai →</button>';document.getElementById("dgGo").onclick=function(){lv=0;qi=0;score=[0,0,0,0];show()}}
+function show(){var q=B[lv][qi],n=lv*10+qi,picked=null;
+box.innerHTML='<div class="de-final-top"><span>Soal '+(n+1)+' / 40</span><span>Level '+q.L+'</span></div><div class="de-track"><div class="de-fill" style="width:'+(n/40*100)+'%"></div></div>'+(q.audio?'<div class="de-audio" style="margin-top:16px"><button type="button" id="dgPlay">▶ Putar audio</button><small>Dengarkan, lalu jawab.</small></div>':'')+'<h3>'+q.q+'</h3><div class="de-opts">'+q.o.map(function(o,i){return '<button type="button" class="de-opt" data-i="'+i+'"><b>'+"ABCD"[i]+'</b><span>'+o+'</span></button>'}).join("")+'<button type="button" class="de-opt" data-i="-1"><b>?</b><span>Saya belum tahu</span></button></div><button type="button" class="de-btn" id="dgNext" style="margin-top:16px" disabled>Lanjut →</button>';
+if(q.audio)document.getElementById("dgPlay").onclick=function(){deSpeak(q.audio,this,0.9)};
+var nx=document.getElementById("dgNext");box.querySelectorAll(".de-opt").forEach(function(o){o.onclick=function(){box.querySelectorAll(".de-opt").forEach(function(x){x.classList.remove("sel")});o.classList.add("sel");picked=+o.dataset.i;nx.disabled=false}});
+nx.onclick=function(){if(window.speechSynthesis)speechSynthesis.cancel();if(picked===q.a)score[lv]++;qi++;if(qi<10){show();return}
+if(score[lv]<5||lv===3){result();return}lv++;qi=0;show()};}
+function result(){var names=["A1","A2","B1","B2"],level="Pre-A1";for(var i=0;i<4;i++){if(score[i]>=6)level=names[i];else break}
+var r=R[level];deSet(KEY,{level:level,scores:score,date:new Date().toISOString()});
+box.innerHTML='<div class="de-result"><span class="de-label">HASIL DIAGNOSIS</span><h3 style="font-family:var(--de-serif);font-weight:500;font-size:40px;margin:12px 0">'+r.h+'</h3><p style="max-width:560px;margin:0 auto 10px;line-height:1.7">'+r.p+'</p></div><div class="de-level">'+names.map(function(n,i){var done=i<=lv;return '<div class="'+(n===level?"on":"")+'"><strong>'+n+'</strong><small>'+(done?score[i]+" / 10":"tidak diuji")+'</small></div>'}).join("")+'</div><p style="font-size:13px;color:var(--de-muted);line-height:1.6">Satu level dianggap dikuasai jika minimal 6 dari 10 benar (60%, sama seperti batas lulus Goethe-Zertifikat). Tes ini adalah perkiraan cepat, bukan sertifikat resmi.</p><div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px"><a class="de-btn" href="'+r.href+'">'+r.btn+'</a>'+(r.alt?'<a class="de-btn ghost" href="'+r.alt[0]+'">'+r.alt[1]+'</a>':'')+'<button type="button" class="de-btn ghost" id="dgAgain">Ulangi tes</button></div>';
+document.getElementById("dgAgain").onclick=function(){prev=deGet(KEY,null);intro()};box.scrollIntoView({behavior:"smooth",block:"start"})}
+intro();
+})();
+</script>
+<script src="hc-track.js" data-page="diagnosis-jerman"></script>
+</body>
+</html>

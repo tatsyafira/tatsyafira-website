@@ -657,5 +657,210 @@ window.HC_CATALOG = {
     }
    ]
   }
- }
+ },
+ "german": {
+ "levelKey": "tatsyafira_german_level_v1",
+ "diagnosis": "diagnosis-jerman",
+ "levels": [
+  {
+   "lv": "pre-a1",
+   "name": "German Pre-A1",
+   "page": "learn-pre-a1",
+   "key": "tatsyafira_pre_a1_progress_v2",
+   "type": "index",
+   "items": [
+    "Apa yang berbeda dari Bahasa Jerman?",
+    "Alfabet Bahasa Jerman",
+    "Bunyi & pengucapan Bahasa Jerman",
+    "Membaca Bahasa Jerman",
+    "Kata-kata dasar Bahasa Jerman",
+    "Kalimat Bahasa Jerman pertamamu",
+    "Cara kerja kalimat Bahasa Jerman"
+   ],
+   "free": true
+  },
+  {
+   "lv": "a1",
+   "name": "German A1",
+   "page": "learn-a1",
+   "key": "tatsyafira_german_a1_modules_v1",
+   "type": "bool",
+   "items": [
+    "Begrüßung & Vorstellung",
+    "Herkunft, Wohnort & Sprachen",
+    "Personalpronomen & Verba Präsens",
+    "sein, haben & Verba Tidak Beraturan Dasar",
+    "Fragen & Grundlegende Wortstellung",
+    "Familie, Personen & Possessivartikel",
+    "Nomen, Gender & Artikel",
+    "Plural & Nominativ",
+    "Akkusativ",
+    "Einkaufen & Preise",
+    "Essen, Trinken & möchten/können",
+    "Negation: nicht & kein",
+    "Uhrzeit, Datum & Alltag",
+    "Trennbare Verben",
+    "Modalverben",
+    "Imperativ & Bitten",
+    "Dativ & Preposisi Dasar",
+    "Personalpronomen im Akkusativ & Dativ",
+    "Reflexive Verben & Alltag",
+    "Freizeit, gern & Vergleich",
+    "Perfekt: Masa Lalu",
+    "Zukunft mit werden",
+    "Präpositionen A1",
+    "Adjektiv & Adjektivendungen Dasar",
+    "Genitiv Dasar & Kepemilikan",
+    "Satzklammer & Struktur Kalimat",
+    "Konjunktionen & Nebensätze",
+    "Sprechen, Hören, Lesen & Schreiben A1",
+    "A1 Mastery: Semua Pola dalam Satu Sistem"
+   ]
+  },
+  {
+   "lv": "a2",
+   "name": "German A2",
+   "page": "learn-a2",
+   "key": "tatsyafira_german_a2_modules_v1",
+   "final": "tatsyafira_german_a2_final_v1",
+   "type": "num",
+   "items": [
+    "Perfekt mit haben und sein",
+    "Präteritum: war, hatte, konnte",
+    "Dativ: mir, dir, ihm…",
+    "Wechselpräpositionen: wo? oder wohin?",
+    "Orte: nach, zu, in, bei, aus, von",
+    "Zeitangaben: am, um, im, seit, vor",
+    "Adjektive nach der, die, das",
+    "Adjektive nach ein, kein, mein",
+    "Komparativ und Superlativ",
+    "Reflexive Verben: sich freuen, sich treffen",
+    "Nebensätze: weil, dass, wenn",
+    "deshalb, denn, aber · indirekte Fragen",
+    "Höflich: hätte, könnte, möchte · Imperativ",
+    "Pronomen: man, jemand, nichts · Genitiv",
+    "Wortbildung: -ung, -in, un-, -los",
+    "Prüfung A2: Schreiben und Sprechen"
+   ]
+  },
+  {
+   "lv": "b1",
+   "name": "German B1",
+   "page": "learn-b1",
+   "key": "tatsyafira_german_b1_modules_v1",
+   "final": "tatsyafira_german_b1_final_v1",
+   "type": "num",
+   "items": [
+    "Präteritum und Plusquamperfekt",
+    "als, wenn, während, bevor, nachdem",
+    "Konjunktiv II: würde, wäre, hätte",
+    "Passiv: wird gemacht",
+    "Relativsätze: der, den, dem…",
+    "Infinitiv mit zu · um … zu · damit",
+    "obwohl, trotzdem, deshalb, da",
+    "sowohl … als auch, weder … noch",
+    "Worauf wartest du? Darauf!",
+    "Genitiv: wegen, trotz, während",
+    "n-Deklination: den Kollegen",
+    "ob · lassen · Futur I",
+    "Ich wasche mir die Hände",
+    "Meinung äußern und diskutieren",
+    "Sprechen B1: planen und präsentieren",
+    "Prüfung B1: Format und Strategie"
+   ]
+  },
+  {
+   "lv": "b2",
+   "name": "German B2",
+   "page": "learn-b2",
+   "key": "tatsyafira_german_b2_modules_v1",
+   "final": "tatsyafira_german_b2_final_v1",
+   "type": "num",
+   "items": [
+    "Zustandspassiv und Passiversatz",
+    "Konjunktiv II der Vergangenheit",
+    "Konjunktiv I: indirekte Rede",
+    "Modalverben subjektiv · Futur II",
+    "Partizipialattribute",
+    "Nominalstil ↔ Verbalstil",
+    "Nomen-Verb-Verbindungen",
+    "je … desto, indem, sodass, falls",
+    "folglich, dennoch, allerdings, nämlich",
+    "aufgrund, angesichts, laut",
+    "Relativsätze mit wer, was, worüber, dessen",
+    "stolz auf, sich einsetzen für",
+    "Modalpartikeln und Register",
+    "Forumsbeitrag und formelle Nachricht",
+    "Vortrag halten und diskutieren",
+    "Prüfung B2: Format und Strategie"
+   ]
+  }
+ ],
+ "tests": [
+  {
+   "lv": "a1",
+   "name": "Start Deutsch 1",
+   "page": "test-a1",
+   "key": "tatsyafira_german_test_a1_v1",
+   "panes": [
+    [
+     "p-lesen",
+     "Lesen"
+    ],
+    [
+     "p-hoeren",
+     "Hören"
+    ]
+   ]
+  },
+  {
+   "lv": "a2",
+   "name": "Goethe-Zertifikat A2",
+   "page": "test-a2",
+   "key": "tatsyafira_german_test_a2_v1",
+   "panes": [
+    [
+     "p-lesen",
+     "Lesen"
+    ],
+    [
+     "p-hoeren",
+     "Hören"
+    ]
+   ]
+  },
+  {
+   "lv": "b1",
+   "name": "Goethe-Zertifikat B1",
+   "page": "test-b1",
+   "key": "tatsyafira_german_test_b1_v1",
+   "panes": [
+    [
+     "p-lesen",
+     "Lesen"
+    ],
+    [
+     "p-hoeren",
+     "Hören"
+    ]
+   ]
+  },
+  {
+   "lv": "b2",
+   "name": "Goethe-Zertifikat B2",
+   "page": "test-b2",
+   "key": "tatsyafira_german_test_b2_v1",
+   "panes": [
+    [
+     "p-lesen",
+     "Lesen"
+    ],
+    [
+     "p-hoeren",
+     "Hören"
+    ]
+   ]
+  }
+ ]
+}
 };

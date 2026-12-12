@@ -191,7 +191,9 @@
     function band(x) { return x == null ? "–" : (Math.round(x * 2) / 2).toFixed(1); }
     var SEC_NAME = { reading: "Reading", listening: "Listening", writing: "Writing", speaking: "Speaking" };
     var PAGE_NAME = { "learn-12-tenses": "Learn 12 Tenses", "learn-conditional": "Learn Conditionals", "learn-subject-verb": "Learn Subject–Verb Agreement", "learn-active-passive": "Learn Active & Passive Voice", "learn-v1-v2-v3": "Learn V1, V2, V3", "listening-dikte": "Listening Dikte", "learn-parts-of-speech": "Learn Parts of Speech", "learn-articles": "Learn Articles (a, an, the)", "learn-countable-quantifiers": "Learn Countable & Quantifiers", "learn-gerund-infinitive": "Learn Gerund & Infinitive", "learn-conjunctions-parallel": "Learn Conjunctions & Parallel", "learn-relative-clauses": "Learn Relative Clauses", "learn-noun-clauses": "Learn Noun Clauses & Reported Speech", "learn-comparison": "Learn Comparison", "learn-participles": "Learn Participles", "learn-modals": "Learn Modal Verbs", "learn-inversion": "Learn Inversion", "learn-preposition": "Learn Prepositions",
-        "learn-vocab": "Learn Vocab", "grammar-practice": "Grammar Practice", "grammar-test": "Grammar Test", "vocabulary-practice": "Vocabulary Practice", "vocabulary-test": "Vocabulary Test", "improv-speaking": "Improv Speaking", "tes-level": "Tes level", "ielts-mock-test": "IELTS Mock", "toefl-mock-test": "TOEFL Mock" };
+        "learn-vocab": "Learn Vocab", "grammar-practice": "Grammar Practice", "grammar-test": "Grammar Test", "vocabulary-practice": "Vocabulary Practice", "vocabulary-test": "Vocabulary Test", "improv-speaking": "Improv Speaking", "tes-level": "Tes level", "ielts-mock-test": "IELTS Mock", "toefl-mock-test": "TOEFL Mock",
+        "learn-pre-a1": "German Pre-A1", "learn-a1": "German A1", "learn-a2": "German A2", "learn-b1": "German B1", "learn-b2": "German B2",
+        "test-a1": "Latihan ujian Jerman A1", "test-a2": "Latihan ujian Jerman A2", "test-b1": "Latihan ujian Jerman B1", "test-b2": "Latihan ujian Jerman B2", "diagnosis-jerman": "Diagnosis Jerman", "belajar-jerman": "Bahasa Jerman" };
     var TOPIC_LINK = { "Tenses": "learn-12-tenses.html", "Conditionals": "learn-conditional.html", "Prepositions": "learn-preposition.html",
         "Subject–Verb Agreement": "learn-subject-verb.html", "Subject-Verb Agreement": "learn-subject-verb.html", "Active–Passive Voice": "learn-active-passive.html", "Active & Passive Voice": "learn-active-passive.html", "Passive Voice": "learn-active-passive.html",
         "V1-V2-V3": "learn-v1-v2-v3.html", "Articles": "learn-articles.html", "Countable & Quantifiers": "learn-countable-quantifiers.html", "Parts of Speech": "learn-parts-of-speech.html",
@@ -212,6 +214,18 @@
 
     /* ---------------- data helpers ---------------- */
     function plan() { return T.read("tatsyafira_petamimpi_v1", null); }
+    /* ---------- Bahasa Jerman ---------- */
+    var G = C.german, DE_PANE = { lesen: "Lesen", hoeren: "Hören", schreiben: "Schreiben", sprechen: "Sprechen" };
+    function deDone(L) {
+        var v = T.read(L.key, null), arr = Array.isArray(v) ? v : [];
+        return L.items.map(function (t, i) { return L.type === "index" ? arr.indexOf(i) >= 0 : L.type === "bool" ? arr[i] === true : arr.indexOf(i + 1) >= 0; });
+    }
+    function deFocus() { var p = plan(); return !!(p && p.out && p.out.focus === "german"); }
+    function deActive() {
+        if (!G) return false;
+        if (deFocus() || T.read(G.levelKey, null)) return true;
+        return G.levels.some(function (L) { return deDone(L).some(Boolean) || (L.final && T.read(L.final, null)); }) || G.tests.some(function (t) { var v = T.read(t.key, null); return v && Object.keys(v).length; });
+    }
     function toeflBand(s) { return s >= 114 ? 6 : s >= 107 ? 5.5 : s >= 95 ? 5 : s >= 86 ? 4.5 : s >= 72 ? 4 : s >= 58 ? 3.5 : 3; }
     function target() {
         var p = plan(), m;
@@ -435,6 +449,16 @@
         });
         var pts = mockPoints(exam), goal = tg && tg.exam === exam ? tg.score : exam === "ielts" ? 6.5 : 4.5;
         Object.keys(pts).forEach(function (s) { var p = pts[s]; if (!p.length) return; var v = p[p.length - 1].score; if (goal - v >= 0.5) add(exam.toUpperCase() + " " + SEC_NAME[s], Math.round(v / goal * 100), "Mock terakhir band " + band(v) + " · target " + band(goal), exam + "-" + s + ".html", "Latihan"); });
+        if (G) {
+            G.tests.forEach(function (t) {
+                var v = T.read(t.key, {}) || {};
+                t.panes.forEach(function (pn) { var r = v[pn[0]]; if (r && typeof r.p === "number" && r.p < 60) add("Jerman " + t.lv.toUpperCase() + " · " + pn[1], r.p, "Latihan ujian " + t.name + " · " + dshort(r.date), t.page + ".html", "Ulangi"); });
+            });
+            G.levels.forEach(function (L) {
+                var f = L.final && T.read(L.final, null);
+                if (f && typeof f.best === "number" && f.best < 60) add(L.name + " · ujian akhir", f.best, "Nilai terbaik " + f.best + "% (lulus mulai 60%)", L.page + ".html#ujian", "Pelajari");
+            });
+        }
         var list = Object.keys(out).map(function (k) { return out[k]; }).sort(function (a, b) { return a.p - b.p; }).slice(0, 6);
         $("tkWeak").innerHTML = '<div class="tk-head"><div><p class="hc-kicker">Fokus berikutnya</p><h2 class="hc-h2" id="tkWeakTitle">Topik yang <em>masih lemah.</em></h2></div></div>' +
             (list.length ? '<ol class="tk-weak">' + list.map(function (w) {
@@ -504,9 +528,28 @@
             card("Improv Speaking", spN ? "<p><b>" + spN + (sp.total ? "/" + sp.total : "") + "</b> pertanyaan sudah kamu jawab sampai timer habis. Terakhir " + dshort(sp.last) + ".</p>" : "<p>Belum ada. Putar roda, jawab pertanyaannya, biarkan timer habis.</p>", "improv-speaking.html", spN ? "Latihan lagi" : "Mulai") +
             "</div>";
 
+        var german = "";
+        if (deActive()) {
+            var dlv = T.read(G.levelKey, null), dcourses = "";
+            G.levels.forEach(function (L) {
+                var dn = deDone(L), done = dn.filter(Boolean).length, next = null, f = L.final && T.read(L.final, null);
+                var list = L.items.map(function (t, i) { if (!dn[i] && next == null) next = t; return { c: dn[i] ? "done" : "", s: dn[i] ? "✓" : "belum", t: t }; });
+                var sub = next ? "Berikutnya: " + esc(next) : "Semua modul selesai ✦";
+                if (f && typeof f.best === "number") sub += " · ujian akhir terbaik " + f.best + "%";
+                dcourses += course(L.name + (L.free ? " (gratis)" : ""), done, L.items.length, sub,
+                    '<p class="tk-next"><a href="' + L.page + ".html" + (next ? "" : "#ujian") + '">' + (next ? "Lanjut ke " + esc(next) : L.final ? "Buka ujian akhir" : "Buka materi") + " →</a></p>" + items(list));
+            });
+            var dtests = G.tests.map(function (t) {
+                var v = T.read(t.key, {}) || {}, got = Object.keys(DE_PANE).filter(function (k) { return v["p-" + k] && typeof v["p-" + k].p === "number"; });
+                return card("Latihan ujian " + t.lv.toUpperCase(), got.length ? "<p>" + got.map(function (k) { return DE_PANE[k] + " <b>" + v["p-" + k].p + "%</b>"; }).join(" · ") + '</p><p class="hc-note" style="margin-top:6px">' + esc(t.name) + ". Batas lulus Goethe: 60%.</p>" : "<p>Belum dikerjakan. " + esc(t.name) + ": Lesen, Hören, Schreiben, Sprechen.</p>", t.page + ".html", got.length ? "Kerjakan lagi" : "Mulai");
+            }).join("");
+            var dcard = card("Diagnosis Jerman", dlv ? "<p>Level <b>" + esc(dlv.level) + "</b> pada " + dshort(dlv.date) + '.</p><p class="hc-note" style="margin-top:6px">' + ((Date.now() - Date.parse(dlv.date)) / 864e5 > 30 ? "Sudah lebih dari sebulan. Saatnya cek ulang." : "Cek ulang tiap akhir bulan.") + "</p>" : "<p>Belum pernah. 40 soal A1–B2, berhenti sendiri saat mulai terlalu sulit.</p>", "diagnosis-jerman.html", dlv ? "Cek ulang" : "Mulai diagnosis");
+            german = '<h3 class="hc-h3" style="margin-top:10px">Bahasa Jerman</h3><div class="tk-courses hc-rainbow">' + dcourses + '</div><div class="tk-grid2 hc-rainbow" style="margin-bottom:22px">' + dcard + dtests + "</div>";
+        }
         $("tkCourses").innerHTML = '<div class="tk-head"><div><p class="hc-kicker">Sudah & belum</p><h2 class="hc-h2" id="tkCoursesTitle">Checklist <em>belajarmu.</em></h2></div><p class="hc-note">Ketuk untuk melihat daftarnya.</p></div>' +
             '<h3 class="hc-h3">' + exam.toUpperCase() + ' <span class="hc-note" style="font:500 15px var(--sans)">(Full Access)</span></h3><div class="tk-courses hc-rainbow">' + h + "</div>" +
             '<h3 class="hc-h3" style="margin-top:10px">Grammar & vocab</h3><div class="tk-courses hc-rainbow">' + learn + "</div>" + tests;
+        if (german) { if (deFocus()) $("tkCourses").querySelector(".tk-head").insertAdjacentHTML("afterend", german); else $("tkCourses").insertAdjacentHTML("beforeend", german); }
     }
 
     /* ---------------- history ---------------- */
@@ -515,6 +558,9 @@
         if (e.kind === "mock") return where + " " + (e.detail && e.detail.mock) + " · " + SEC_NAME[e.item] + " band " + band(e.score);
         if (e.kind === "lesson") return where + " · " + e.score + (e.max ? "/" + e.max : "") + " bab selesai";
         if (e.kind === "vocab") return "Learn Vocab · " + e.score + " kata dipelajari";
+        if (e.page === "diagnosis-jerman") return "Diagnosis Jerman · level " + (e.item || "");
+        if (e.kind === "test" && /^test-(a1|a2|b1|b2)$/.test(e.page)) return where + " · " + (DE_PANE[e.item] || e.item) + " " + e.score + "%";
+        if (e.kind === "test" && e.item === "final") return where + " · ujian akhir " + e.score + "%";
         if (e.kind === "level") return "Tes level · " + (e.detail && e.detail.level) + " " + (e.item || "") + " (" + e.score + "/" + e.max + ")";
         if (e.kind === "speaking" && e.page === "improv-speaking") return "Improv Speaking · pertanyaan #" + e.item + " dijawab";
         if (e.kind === "test") return where + " · " + e.score + "/" + e.max + " benar";

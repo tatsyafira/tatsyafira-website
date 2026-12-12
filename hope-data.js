@@ -344,7 +344,7 @@
         var phases = [], off = 0;
         for (var lv = p.cefrIndex + 2; lv <= t.cefr; lv++) {
             var w = Math.ceil(perLevel / pace);
-            phases.push({ name: "Naik ke " + CEFR[lv - 1] + (t.lang === "de" ? " (Deutsch)" : ""), weeks: w, from: addWeeks(start, off), to: addWeeks(start, off + w), check: "Level test menunjukkan " + CEFR[lv - 1] });
+            phases.push({ name: "Naik ke " + CEFR[lv - 1] + (t.lang === "de" ? " (Deutsch)" : ""), weeks: w, from: addWeeks(start, off), to: addWeeks(start, off + w), check: t.lang === "de" ? deCheck(CEFR[lv - 1]) : "Level test menunjukkan " + CEFR[lv - 1] });
             off += w;
         }
         if (t.test) {
@@ -401,9 +401,54 @@
     function weekStart(d) { var x = day0(d || new Date()); x.setDate(x.getDate() - ((x.getDay() + 6) % 7)); return x; }
     function missions(focus, hoursPerWeek, today) {
         if (focus === "lang") focus = weekIndex(today || new Date()) % 2 ? "vocab" : "grammar"; // gantian tiap minggu
+        if (focus === "german") return germanMissions(hoursPerWeek);
         var list = (MISSION_BANK[focus] || MISSION_BANK.grammar).slice(0, missionCount(hoursPerWeek));
         return personalise(list);
     }
+    function deCheck(lvName) { return lvName === "A1" ? "Semua 29 modul German A1 selesai dan diagnosis Jerman menunjukkan A1" : "Ujian akhir German " + lvName + " lulus (≥60%) dan diagnosis Jerman menunjukkan " + lvName; }
+    /* Rencana lama (dibuat sebelum materi A2–B2 ada): tujuan kerja di Jerman tetap pakai rekomendasi bahasa Jerman per level */
+    var DE_WORK = { ausbildung: 1, pflege: 1, "aupair-de": 1 };
+    function upgradeGermanPlan() {
+        var raw = null, p;
+        try { raw = localStorage.getItem("tatsyafira_petamimpi_v1"); p = JSON.parse(raw); } catch (e) { return; }
+        if (!p || !p.out || p.goal !== "work" || !DE_WORK[p.wkind]) return;
+        p.out.focus = "german";
+        (p.out.phases || []).forEach(function (ph) { var m = /^Naik ke (A1|A2|B1|B2) \(Deutsch\)$/.exec(ph.name || ""); if (m) ph.check = deCheck(m[1]); });
+        p.out.missions = germanMissions(p.hours || 3);
+        var next = JSON.stringify(p);
+        if (next !== raw) try { localStorage.setItem("tatsyafira_petamimpi_v1", next); } catch (e) {}
+    }
+
+    /* ---------- Bahasa Jerman: level kerja dari diagnosis, rencana, dan modul yang sudah selesai ---------- */
+    var DE_LV = ["pre-a1", "a1", "a2", "b1", "b2"], DE_N = { "pre-a1": 7, a1: 29, a2: 16, b1: 16, b2: 16 };
+    function lsJ(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } }
+    function deModulesDone(lv) {
+        var v = lsJ(lv === "pre-a1" ? "tatsyafira_pre_a1_progress_v2" : "tatsyafira_german_" + lv + "_modules_v1");
+        if (!Array.isArray(v)) return 0;
+        return lv === "pre-a1" ? v.length : v.filter(function (x) { return x === true || typeof x === "number"; }).length;
+    }
+    // index in DE_LV of the level to study now
+    function germanStudyLevel() {
+        var d = lsJ("tatsyafira_german_level_v1"), plan = lsJ("tatsyafira_petamimpi_v1") || {}, i;
+        if (d && d.level) i = { "Pre-A1": 0, A1: 2, A2: 3, B1: 4, B2: 4 }[d.level];
+        else if (typeof plan.level === "number") i = plan.level < 0 ? 0 : Math.min(4, plan.level + 2);   // nol → Pre-A1, sudah A1 → A2, dst.
+        if (i == null) i = 0;
+        if (i === 0 && d && d.level === "Pre-A1" && deModulesDone("pre-a1") >= 7) i = 1;
+        while (i < 4 && deModulesDone(DE_LV[i]) >= DE_N[DE_LV[i]]) i++;
+        return i;
+    }
+    function germanMissions(h) {
+        var i = germanStudyLevel(), lv = DE_LV[i], name = lv === "pre-a1" ? "Pre-A1" : lv.toUpperCase(), test = lv === "pre-a1" ? "a1" : lv;
+        var list = [];
+        if (!lsJ("tatsyafira_german_level_v1")) list.push({ t: "Ikut tes diagnosis bahasa Jerman (gratis, ±20 menit)", link: "diagnosis-jerman.html", min: 20, auto: true });
+        list.push({ t: "Selesaikan " + (h > 6 ? 2 : 1) + " bab German " + name, link: "learn-" + lv + ".html", min: h > 6 ? 90 : 45, auto: true });
+        if (lv !== "pre-a1") list.push({ t: "Kerjakan 1 set Lesen atau Hören di latihan ujian " + test.toUpperCase(), link: "test-" + test + ".html", min: 30, auto: true });
+        list.push({ t: "Hafalkan 30 kata Jerman baru (pakai flashcard)", link: null, min: 30 });
+        list.push({ t: "Tulis 5 kalimat tentang harimu dalam bahasa Jerman", link: null, min: 20 });
+        list.push({ t: "Latihan bicara 10 menit (rekam dirimu)", link: null, min: 10 });
+        return list.slice(0, missionCount(h));
+    }
+
     /* Kalau sudah pernah tes level: ganti bab "12 Tenses" dengan topik terlemah, dan tambah dikte kalau listening lemah */
     var TOPIC_PAGE = { "Tenses": "learn-12-tenses.html", "Subject–Verb Agreement": "learn-subject-verb.html", "Prepositions": "learn-preposition.html", "Conditionals": "learn-conditional.html",
         "Active & Passive Voice": "learn-active-passive.html", "V1-V2-V3": "learn-v1-v2-v3.html", "Articles": "learn-articles.html", "Countable & Quantifiers": "learn-countable-quantifiers.html",
@@ -577,9 +622,10 @@
     function flag(c) { return FLAGS[c] || "🌍"; }
     /* Program yang sudah tidak ada (mis. IISMA) diganti label umumnya */
     function cleanDream(t) { return t ? String(t).replace(/Exchange semester:\s*IISMA[^·]*/i, "Exchange semester").replace(/\bIISMA\b/gi, "Exchange") : t; }
+    try { upgradeGermanPlan(); } catch (e) {}
     window.HC = { CEFR: CEFR, SETTINGS: SETTINGS, PROGRAMS: PROGRAMS, OPPORTUNITIES: OPPORTUNITIES, OPP_CHECKED: OPP_CHECKED, PARTNERS: PARTNERS,
         FIELDS: FIELDS, PORTFOLIO_WHEN: PORTFOLIO_WHEN, LANG_TARGETS: LANG_TARGETS,
-        planProgram: planProgram, planLanguage: planLanguage, missions: missions, weekStart: weekStart,
+        planProgram: planProgram, planLanguage: planLanguage, missions: missions, germanStudyLevel: germanStudyLevel, weekStart: weekStart,
         addWeeks: addWeeks, fmt: fmt, fmtS: fmtS, fmtM: fmtM, dl: dl, flag: flag, FLAGS: FLAGS, cleanDream: cleanDream,
         COST: COST, estimateCost: estimateCost, oppCost: oppCost, rupiah: rupiah };
 })();

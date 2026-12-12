@@ -458,7 +458,7 @@
     var MON = ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des"];
     var PAGE_NAME = { "learn-12-tenses": "Learn 12 Tenses", "learn-conditional": "Learn Conditionals", "learn-subject-verb": "Learn Subject–Verb Agreement", "learn-active-passive": "Learn Active & Passive Voice", "learn-v1-v2-v3": "Learn V1, V2, V3", "listening-dikte": "Listening Dikte", "learn-parts-of-speech": "Learn Parts of Speech", "learn-articles": "Learn Articles (a, an, the)", "learn-countable-quantifiers": "Learn Countable & Quantifiers", "learn-gerund-infinitive": "Learn Gerund & Infinitive", "learn-conjunctions-parallel": "Learn Conjunctions & Parallel", "learn-relative-clauses": "Learn Relative Clauses", "learn-noun-clauses": "Learn Noun Clauses & Reported Speech", "learn-comparison": "Learn Comparison", "learn-participles": "Learn Participles", "learn-modals": "Learn Modal Verbs", "learn-inversion": "Learn Inversion",
         "learn-preposition": "Learn Prepositions", "learn-vocab": "Learn Vocab", "grammar-practice": "Grammar Practice", "grammar-test": "Grammar Test",
-        "vocabulary-practice": "Vocabulary Practice", "vocabulary-test": "Vocabulary Test", "improv-speaking": "Improv Speaking", "tes-level": "Tes level" };
+        "vocabulary-practice": "Vocabulary Practice", "vocabulary-test": "Vocabulary Test", "improv-speaking": "Improv Speaking", "tes-level": "Tes level" , "learn-pre-a1": "German Pre-A1", "learn-a1": "German A1", "learn-a2": "German A2", "learn-b1": "German B1", "learn-b2": "German B2", "test-a1": "Latihan ujian Jerman A1", "test-a2": "Latihan ujian Jerman A2", "test-b1": "Latihan ujian Jerman B1", "test-b2": "Latihan ujian Jerman B2", "diagnosis-jerman": "Diagnosis Jerman" };
     function $(id) { return document.getElementById(id); }
     function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
     function read(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } }
@@ -609,10 +609,12 @@
         $("rkSteps").innerHTML = '<div class="rk-head"><div><p class="hc-kicker">Langkah awal</p><h2 class="hc-h2" id="rkStepsTitle">Progress</h2><p class="desc">Tiga langkah supaya strategimu mulai jalan.</p></div></div><ol class="rk-steps">' +
             step(1, s1, "Pilih tujuan", "", "Sudah. Strategimu ada di atas.", "") +
             step(2, s2, "Simpan ke akunmu", "Masuk dengan email supaya rute dan progresmu aman di HP atau laptop mana pun.", "Masuk sebagai " + esc(email() || "") + ".", '<button type="button" class="hc-btn hc-btn--sm" data-hc-login>Masuk / Daftar</button>') +
-            step(3, s3, "Selesaikan target pertama", "Mulai dari target pertama di bawah, atau tes level 10 menit kalau belum tahu levelmu.", "Sudah mulai.", '<a class="hc-btn hc-btn--sm' + (now === 3 ? "" : " hc-btn--light") + '" href="tes-level.html">Tes level →</a>') +
+            (isDe() ? step(3, s3, "Selesaikan target pertama", "Mulai dari target pertama di bawah, atau tes diagnosis Jerman kalau belum tahu levelmu.", "Sudah mulai.", '<a class="hc-btn hc-btn--sm' + (now === 3 ? "" : " hc-btn--light") + '" href="diagnosis-jerman.html">Diagnosis Jerman →</a>')
+                : step(3, s3, "Selesaikan target pertama", "Mulai dari target pertama di bawah, atau tes level 10 menit kalau belum tahu levelmu.", "Sudah mulai.", '<a class="hc-btn hc-btn--sm' + (now === 3 ? "" : " hc-btn--light") + '" href="tes-level.html">Tes level →</a>')) +
             "</ol>";
     }
 
+    function isDe() { var p = plan(); return !!(p && p.out && p.out.focus === "german"); }
     function firstMission() {
         var p = plan();
         if (!p || !p.out || !p.out.focus || !window.HC) return null;
@@ -634,7 +636,8 @@
             cont = '<div class="hc-card hc-card--yellow rk-card"><p class="lbl">Target pertama</p><p class="big">' + esc(fm.t) + '</p><p class="sub">±' + fm.min + ' menit. Mulai dari sini.</p>' +
                 '<a class="hc-btn" href="' + esc(fm.link) + '">Mulai sekarang →</a></div>';
 } else {
-            cont = '<div class="hc-card hc-card--yellow rk-card"><p class="lbl">Mulai dari sini</p><p class="big">Tes level gratis</p><p class="sub">32 soal + dikte, ±20 menit. Hasilnya menunjukkan levelmu dan topik grammar yang perlu kamu pelajari dulu.</p>' +
+            cont = isDe() ? '<div class="hc-card hc-card--yellow rk-card"><p class="lbl">Mulai dari sini</p><p class="big">Diagnosis bahasa Jerman</p><p class="sub">40 soal A1–B2, gratis, ±20 menit. Hasilnya menunjukkan level dan modul untuk mulai.</p><a class="hc-btn" href="diagnosis-jerman.html">Mulai diagnosis →</a></div>' :
+            '<div class="hc-card hc-card--yellow rk-card"><p class="lbl">Mulai dari sini</p><p class="big">Tes level gratis</p><p class="sub">32 soal + dikte, ±20 menit. Hasilnya menunjukkan levelmu dan topik grammar yang perlu kamu pelajari dulu.</p>' +
                 '<a class="hc-btn" href="tes-level.html">Mulai tes level →</a></div>';
         }
         var ws = T.weekStart(), days = [], today = T.day();

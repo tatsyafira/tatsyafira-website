@@ -208,6 +208,13 @@
           tip: "Banyak visa kerja meminta skor IELTS resmi. Cek syarat negara tujuanmu." }
     ];
     function WK() { return WKINDS.filter(function (w) { return w.id === S.wkind; })[0] || WKINDS[0]; }
+    // German diagnosis result → value on the level step (-1 nol, 0 A1 … 3 B2)
+    function deDiag() {
+        var d = null; try { d = JSON.parse(localStorage.getItem("tatsyafira_german_level_v1")); } catch (e) {}
+        if (!d || !d.level || !d.date) return null;
+        var v = { "Pre-A1": -1, A1: 0, A2: 1, B1: 2, B2: 3 }[d.level];
+        return v == null ? null : { v: v, level: d.level, date: d.date };
+    }
     function isDe() { return S.goal === "work" && WK().lang === "de"; }
     var LEVELS_EN = [
         [0, "A1 · Pemula", "Bisa perkenalan diri dan kalimat sangat sederhana"],
@@ -269,9 +276,10 @@
                 return { h: isDe() ? 'Target bahasa <em>Jerman-mu?</em>' : 'Target bahasa <em>Inggrismu?</em>',
                     help: S.goal === "work" ? WK().h + "." : "Pilih level, atau skor tes kalau kamu butuh sertifikat.", key: "target",
                     body: langs.map(function (t) { return opt(t.id, S.target, t.label, t.test ? "Butuh skor resmi " + t.test : "Level CEFR"); }).join("") };
-            case "level": var L = isDe() ? LEVELS_DE : LEVELS_EN;
+            case "level": var L = isDe() ? LEVELS_DE : LEVELS_EN, dg = isDe() ? deDiag() : null;
+                if (dg && S.level == null) { S.level = dg.v; S.levelKnown = true; save(); }
                 return { h: isDe() ? 'Level bahasa Jerman-mu <em>sekarang?</em>' : 'Level bahasa Inggrismu <em>sekarang?</em>',
-                    help: isDe() ? "" : 'Belum yakin? <a href="tes-level.html">Tes level gratis 10 menit</a>, lalu kembali ke sini. Atau pilih "Belum tahu" dan kami anggap A2 dulu.', key: "level",
+                    help: isDe() ? (dg ? 'Hasil <a href="diagnosis-jerman.html">diagnosis Jerman</a>-mu: <b>' + esc(dg.level) + "</b> (" + HC.fmt(new Date(dg.date)) + "). Sudah kami pilihkan, boleh diganti." : 'Belum yakin? <a href="diagnosis-jerman.html">Tes diagnosis Jerman gratis</a> (±20 menit), lalu kembali ke sini.') : 'Belum yakin? <a href="tes-level.html">Tes level gratis 10 menit</a>, lalu kembali ke sini. Atau pilih "Belum tahu" dan kami anggap A2 dulu.', key: "level",
                     body: L.map(function (l) { return opt(l[0], S.levelKnown === false ? "" : S.level, l[1], l[2]); }).join("") + (isDe() ? "" : opt("unknown", S.levelKnown === false ? "unknown" : "", "Belum tahu", "Kami anggap A2 dulu. Tes level gratis kapan saja.")) };
             case "hours": return { h: 'Berapa jam per minggu <em>bisa belajar?</em>', help: "Jujur saja. Rencana yang realistis lebih baik daripada rencana yang ditinggal di minggu kedua.", key: "hours",
                 body: HOURS.map(function (h) { return opt(h[0], S.hours, h[1], h[2]); }).join("") };
@@ -502,11 +510,15 @@
 
     function details(r) {
         var out = [];
-        var monthItems = r.focus === "german" ? ["Selesaikan 4 bab bahasa Jerman (1 per minggu)", "Kumpulkan 120 kata kerja & kata kerja profesi", "Cari tahu syarat pengakuan ijazah profesimu"]
+        var deLv = r.focus === "german" && HC.germanStudyLevel ? ["pre-a1", "a1", "a2", "b1", "b2"][HC.germanStudyLevel()] : null, deName = deLv === "pre-a1" ? "Pre-A1" : deLv ? deLv.toUpperCase() : "";
+        var monthItems = r.focus === "german" ? ['Selesaikan 4 bab <a href="learn-' + deLv + '.html">German ' + deName + "</a> (1–2 per minggu)",
+                deLv === "pre-a1" ? "Kuasai alfabet, angka, dan pengucapan dasar" : 'Kerjakan <a href="test-' + deLv + '.html">latihan ujian ' + deName + "</a>, catat skor Lesen & Hören (lulus mulai 60%)",
+                'Akhir bulan: cek ulang levelmu di <a href="diagnosis-jerman.html">diagnosis Jerman</a>',
+                S.wkind === "pflege" ? "Cari tahu syarat pengakuan ijazah (Anerkennung) profesimu" : "Kumpulkan 120 kata kerja & kata yang dipakai di bidangmu"]
             : r.gap > 0 ? ["Kuasai dasar menuju " + r.target + ": 12 Tenses & Conditionals", "Ikut 8 Grammar & Vocab Challenge (Senin dan Rabu)", "Cek levelmu di akhir bulan dengan tes level gratis"]
                 : r.focus === "test" ? ["Kerjakan 2 mock test penuh dan catat skornya", "Ikut 4 Writing Jumat", "Daftar jadwal tes resmi " + (r.test || "")]
                     : ["Tulis draft pertama esai (minimal 500 kata)", "Hubungi 2 calon pemberi rekomendasi", "Lengkapi daftar dokumen di bawah"];
-        out.push(sec("Bulan ini", "<ul>" + monthItems.map(li).join("") + "</ul>", true));
+        out.push(sec("Bulan ini", "<ul>" + monthItems.map(r.focus === "german" ? function (t) { return "<li>" + t + "</li>"; } : li).join("") + "</ul>", true));   // German items hold our own links
 
         var pa = r.prog && HC.PARTNERS && HC.PARTNERS[r.prog.id];
         if (pa) out.push(sec(pa.title, "<ul>" + pa.list.map(li).join("") + '</ul><p class="hc-note" style="margin:12px 0 0">' + esc(pa.note) + "</p>"));
@@ -526,7 +538,7 @@
 
         var start = new Date();
         var cps = [3, 6, 12].map(function (m) {
-            var items = m === 3 ? [r.gap > 0 ? "Level naik satu tingkat (cek di tes level)" : "Skor mock stabil di target", "Ikut 24+ Weekly Challenge", S.goal === "study" ? "1 kegiatan portofolio baru" : "Belajar rutin 12 minggu"]
+            var items = m === 3 ? [r.gap > 0 ? "Level naik satu tingkat (cek di " + (r.focus === "german" ? "diagnosis Jerman" : "tes level") + ")" : "Skor mock stabil di target", "Ikut 24+ Weekly Challenge", S.goal === "study" ? "1 kegiatan portofolio baru" : "Belajar rutin 12 minggu"]
                 : m === 6 ? [r.gap > 1 ? "Naik satu level lagi" : r.test ? "Mock " + r.test + " di target" : "Level target tercapai", S.goal === "study" || S.goal === "exchange" ? "Draft esai v1 selesai" : "Pakai bahasanya tiap hari (tulis/bicara)", S.goal === "study" ? "3 kampus/program final" : "Ulangi tes level"]
                     : [r.prog ? "Dokumen lengkap" : "Target " + r.target + " tercapai", r.prog ? "Esai final + rekomendasi" : "Sertifikat/skor resmi (jika perlu)", r.prog ? "Aplikasi " + r.prog.name + " terkirim" : "Pasang target berikutnya"];
             return "<div><b>" + m + ' bulan</b><small>' + HC.fmt(HC.addWeeks(start, m * 4.35)) + "</small><ul>" + items.map(li).join("") + "</ul></div>";
@@ -534,7 +546,10 @@
         out.push(sec("Checkpoint 3, 6, dan 12 bulan", '<div class="pm-cp">' + cps + "</div>"));
 
         var classes = [];
-        if (r.focus === "german") classes.push(['<a href="belajar-jerman.html">Kelas bahasa Jerman</a>', "belajar terarah sampai B2"]);
+        if (r.focus === "german") {
+            classes.push(['<a href="http://lynk.id/tatsyafira/4p00gy790gw0/checkout" target="_blank" rel="noopener">Full Materi Bahasa Jerman</a>', "Rp 40.000 seumur hidup · materi A1–B2 + latihan ujian A1–B2 (Pre-A1 dan diagnosis gratis)"]);
+            classes.push(['<a href="https://www.instagram.com/hilman_haqani/" target="_blank" rel="noopener">Kelas langsung dengan Kak Hilman</a>', "tanya jadwal dan biaya lewat Instagram"]);
+        }
         else {
             if (r.gap > 0) classes.push(['<a href="kelas-grammar-intensive.html">Grammar Intensive</a>', "Rp 350.000 · mempercepat tahap naik level"]);
             classes.push(['<a href="test-prep.html">Full Access</a>', "Rp 35.000 · 10 mock TOEFL iBT + 10 mock IELTS Academic, termasuk writing"]);
