@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tes Kelas: 12 Tenses · Tatsyafira</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1d1a17;--paper:#fbf7ef;--card:#fff;--accent:#e2553a;--ok:#2f8a57;--bad:#c4372a;--mute:#6f675d;--line:#1d1a17}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:'DM Sans',system-ui,sans-serif;line-height:1.5}
+.wrap{max-width:640px;margin:0 auto;padding:24px 16px 60px}
+a.back{color:var(--mute);font-size:14px;text-decoration:none}
+h1{font-family:'Playfair Display',serif;font-size:30px;margin:14px 0 4px;line-height:1.15}
+h1 em{color:var(--accent)}
+.sub{color:var(--mute);margin:0 0 20px}
+.card{background:var(--card);border:2px solid var(--line);border-radius:14px;box-shadow:4px 4px 0 var(--line);padding:20px;margin-bottom:18px}
+label{display:block;font-weight:600;margin-bottom:6px}
+input{width:100%;padding:12px;border:2px solid var(--line);border-radius:10px;font:inherit;font-size:16px;background:#fff}
+button{font:inherit;font-weight:700;font-size:16px;border:2px solid var(--line);border-radius:10px;padding:12px 18px;background:var(--accent);color:#fff;box-shadow:3px 3px 0 var(--line);cursor:pointer;width:100%;margin-top:12px}
+button:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--line)}
+button.ghost{background:#fff;color:var(--ink)}
+button:disabled{opacity:.5;cursor:not-allowed}
+.err{color:var(--bad);font-size:14px;margin-top:8px;min-height:1em}
+.rules{margin:0;padding-left:18px}.rules li{margin:4px 0}
+.top{display:flex;justify-content:space-between;align-items:center;font-weight:700;margin-bottom:10px}
+.bar{height:10px;border:2px solid var(--line);border-radius:6px;overflow:hidden;background:#fff;margin-bottom:16px}
+.bar i{display:block;height:100%;background:var(--accent);width:100%}
+.q{font-size:20px;font-weight:600;margin:6px 0 16px}
+.opt{display:block;width:100%;text-align:left;background:#fff;color:var(--ink);margin-top:10px;font-weight:600}
+.opt b{display:inline-block;width:26px;color:var(--accent)}
+.big{font-family:'Playfair Display',serif;font-size:54px;font-weight:600;line-height:1;margin:6px 0}
+.pill{display:inline-block;border:2px solid var(--line);border-radius:99px;padding:2px 10px;font-size:13px;font-weight:700;background:#ffe9a8}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{border-bottom:1px solid #ddd;padding:6px 4px;text-align:left}
+.rv{border-top:1px dashed #ccc;padding:10px 0;font-size:14px}
+.rv .ok{color:var(--ok);font-weight:700}.rv .no{color:var(--bad);font-weight:700}
+.hide{display:none}
+.timer{font-variant-numeric:tabular-nums}
+.timer.low{color:var(--bad)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a class="back" href="belajar.html">← Kembali ke Belajar</a>
+<h1>Tes Kelas: <em>12 Tenses</em></h1>
+<p class="sub">Minggu, 13 Desember 2026 · 20.00–21.00 WIB</p>
+
+<!-- 1. LOCK -->
+<div class="card" id="vLock">
+  <label for="pw">Passcode dari kelas</label>
+  <input id="pw" type="password" autocomplete="off" placeholder="Masukkan passcode">
+  <button id="bUnlock">Buka tes</button>
+  <div class="err" id="eLock"></div>
+</div>
+
+<!-- 2. NAME + RULES -->
+<div class="card hide" id="vName">
+  <label for="nm">Nama lengkap kamu</label>
+  <input id="nm" maxlength="60" autocomplete="name" placeholder="Contoh: Annisa Putri">
+  <ul class="rules" style="margin-top:14px">
+    <li>40 soal campuran 12 tenses, pilihan ganda.</li>
+    <li>Tiap soal <b>20 detik</b>. Kalau waktu habis, soal dianggap kosong dan lanjut otomatis.</li>
+    <li>Tidak ada keterangan waktu di kalimat. Baca kata kerja dan konteksnya: kejadiannya sedang berlangsung, sudah selesai, atau terjadi lebih dulu sebelum kejadian lain?</li>
+    <li>Kesempatan cuma <b>satu kali</b>. Jangan refresh atau tutup halaman saat tes.</li>
+    <li>Skor langsung muncul setelah selesai. Ranking kelas dibuka pukul 21.00 WIB.</li>
+  </ul>
+  <div class="err" id="eTime" style="color:var(--ink);font-weight:700"></div>
+  <button id="bStart">Mulai tes</button>
+  <div class="err" id="eName"></div>
+</div>
+
+<!-- 3. QUIZ -->
+<div class="card hide" id="vQuiz">
+  <div class="top"><span id="qNo">Soal 1/40</span><span class="timer" id="qT">20</span></div>
+  <div class="bar"><i id="qBar"></i></div>
+  <div class="q" id="qText"></div>
+  <div id="qOpts"></div>
+</div>
+
+<!-- 4. RESULT -->
+<div class="card hide" id="vRes">
+  <span class="pill">Tes selesai</span>
+  <p style="margin:12px 0 0">Skor kamu, <b id="rName"></b>:</p>
+  <div class="big"><span id="rScore">0</span><span style="font-size:26px">/40</span></div>
+  <p id="rPct" style="margin:0;color:var(--mute)"></p>
+  <div class="err" id="rSave"></div>
+  <button class="ghost hide" id="bRetry">Kirim ulang skor</button>
+  <hr style="border:0;border-top:2px solid var(--line);margin:18px 0">
+  <div id="rRank"><b>Ranking kelas</b><p style="margin:4px 0 0">Ranking dibuka pukul 21.00 WIB, setelah semua teman selesai. Halaman ini akan cek otomatis.</p></div>
+  <button class="ghost" id="bRank">Cek ranking</button>
+</div>
+
+<div class="card hide" id="vReview">
+  <b>Pembahasan</b>
+  <p style="margin:4px 0 0;color:var(--mute);font-size:14px" id="rvNote">Kunci jawaban dibuka pukul 21.00 WIB.</p>
+  <div id="rvList"></div>
+</div>
+
+<!-- ADMIN -->
+<div class="card hide" id="vAdmin">
+  <b>Semua hasil kelas</b> <span class="pill" id="aCount"></span>
+  <button class="ghost" id="bAdmin" style="margin:10px 0">Muat ulang</button>
+  <div style="overflow-x:auto"><table><thead><tr><th>#</th><th>Nama</th><th>Skor</th><th>Durasi</th><th>Kirim (WIB)</th></tr></thead><tbody id="aBody"></tbody></table></div>
+</div>
+
+<!-- CLOSED -->
+<div class="card hide" id="vClosed">
+  <b>Tes sudah ditutup</b>
+  <p style="margin:4px 0 0">Waktu tes 20.00–21.00 WIB sudah lewat.</p>
+</div>
+</div>
+
+<script>
+const PAYLOAD = {"s":"ZqE+x8YxPPVQxiCZfMERow==","v":"HmRpAeVl/jvQ2pRw","i":200000,"c":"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"};
+const TEST_ID = 'tenses-2026-12-13';
+const OPEN = Date.parse('2026-12-13T13:00:00Z');   // 20.00 WIB
+const CLOSE = Date.parse('2026-12-13T14:00:00Z');  // 21.00 WIB
+const SEC = 20;
+const SB = 'https://gtaljywggqalmfqizjhj.supabase.co/rest/v1/rpc/';
+const KEY = 'sb_publishable_Lvgk-7rPMaxhO7TAOdGp6Q_MWACHYtR';
+const LS = 'classtest:' + TEST_ID;
+const $ = id => document.getElementById(id);
+const show = (...ids) => ['vLock','vName','vQuiz','vRes','vReview','vAdmin','vClosed'].forEach(v => $(v).classList.toggle('hide', !ids.includes(v)));
+const store = { get(){ try { return JSON.parse(localStorage.getItem(LS)) || null } catch(e){ return null } }, set(v){ try { localStorage.setItem(LS, JSON.stringify(v)) } catch(e){} } };
+const now = () => Date.now();
+let Q = null, S = null, tick = null;
+
+async function rpc(fn, body){
+  const r = await fetch(SB + fn, { method:'POST', headers:{ 'apikey':KEY, 'Authorization':'Bearer '+KEY, 'Content-Type':'application/json' }, body: JSON.stringify(body) });
+  const t = await r.text(); let j = null; try { j = JSON.parse(t) } catch(e){}
+  if (!r.ok) throw new Error((j && (j.message || j.hint)) || t || ('HTTP '+r.status));
+  return j;
+}
+const b64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+async function decrypt(pw){
+  const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(pw), 'PBKDF2', false, ['deriveKey']);
+  const key = await crypto.subtle.deriveKey({ name:'PBKDF2', salt:b64(PAYLOAD.s), iterations:PAYLOAD.i, hash:'SHA-256' }, base, { name:'AES-GCM', length:256 }, false, ['decrypt']);
+  const pt = await crypto.subtle.decrypt({ name:'AES-GCM', iv:b64(PAYLOAD.v) }, key, b64(PAYLOAD.c));
+  return JSON.parse(new TextDecoder().decode(pt));
+}
+function shuffle(a){ a = a.slice(); for (let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]] } return a }
+const wib = ms => new Date(ms).toLocaleTimeString('id-ID',{ timeZone:'Asia/Jakarta', hour:'2-digit', minute:'2-digit', second:'2-digit' });
+const dur = ms => { const s = Math.round(ms/1000); return Math.floor(s/60)+'m '+(s%60)+'d' };
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+// ---------- unlock ----------
+async function unlock(){
+  $('eLock').textContent = '';
+  try { Q = await decrypt($('pw').value.trim()); }
+  catch(e){ $('eLock').textContent = 'Passcode salah.'; return; }
+  try { sessionStorage.setItem(LS+':pw', $('pw').value.trim()) } catch(e){}
+  route();
+}
+$('bUnlock').onclick = unlock;
+$('pw').addEventListener('keydown', e => { if (e.key === 'Enter') unlock() });
+
+function route(){
+  S = store.get();
+  if (S && S.done){ showResult(); return; }
+  if (S && S.started && !S.done){ resume(); return; }
+  if (now() > CLOSE + 60000){ show('vClosed'); return; }
+  show('vName'); gate();
+}
+
+// ---------- name + start ----------
+function gate(){
+  clearInterval(tick);
+  const upd = () => {
+    const t = now();
+    if (t < OPEN){
+      const s = Math.ceil((OPEN-t)/1000);
+      $('eTime').textContent = 'Tes dibuka pukul 20.00 WIB · ' + Math.floor(s/60) + ':' + String(s%60).padStart(2,'0') + ' lagi';
+      $('bStart').disabled = true;
+    } else if (t > CLOSE){
+      $('eTime').textContent = 'Tes sudah ditutup (21.00 WIB).'; $('bStart').disabled = true;
+    } else { $('eTime').textContent = 'Tes sedang dibuka sampai 21.00 WIB.'; $('bStart').disabled = false; }
+  };
+  upd(); tick = setInterval(upd, 1000);
+}
+$('bStart').onclick = () => {
+  const name = $('nm').value.trim().replace(/\s+/g,' ');
+  $('eName').textContent = '';
+  if (name.length < 2){ $('eName').textContent = 'Isi nama dulu ya.'; return; }
+  if (name.toLowerCase() === 'tatsyafira'){ admin(); return; }
+  if (now() < OPEN || now() > CLOSE) return;
+  clearInterval(tick);
+  const order = shuffle(Q.map((_,i)=>i)).map(i => ({ i, o: shuffle([0,1,2,3]) }));
+  S = { name, started: now(), order, ans: Array(order.length).fill(null), cur: 0, qStart: now(), done: false };
+  store.set(S); ask();
+};
+$('nm').addEventListener('keydown', e => { if (e.key === 'Enter') $('bStart').click() });
+
+// ---------- quiz ----------
+function resume(){
+  // halaman ter-refresh: soal yang sedang tampil dianggap kosong
+  if (S.qStart && now() - S.qStart > 1500){ S.cur++; }
+  store.set(S);
+  if (S.cur >= S.order.length || now() > CLOSE) finish(); else ask();
+}
+function ask(){
+  if (S.cur >= S.order.length || now() > CLOSE){ finish(); return; }
+  show('vQuiz');
+  const it = S.order[S.cur], q = Q[it.i];
+  $('qNo').textContent = 'Soal ' + (S.cur+1) + '/' + S.order.length;
+  $('qText').textContent = q[0];
+  $('qOpts').innerHTML = '';
+  it.o.forEach((oi, k) => {
+    const b = document.createElement('button');
+    b.className = 'opt'; b.innerHTML = '<b>' + 'ABCD'[k] + '</b>' + esc(q[1][oi]);
+    b.onclick = () => pick(oi);
+    $('qOpts').appendChild(b);
+  });
+  S.qStart = now(); store.set(S);
+  clearInterval(tick);
+  const draw = () => {
+    const left = Math.max(0, SEC*1000 - (now() - S.qStart));
+    $('qT').textContent = Math.ceil(left/1000) + ' dtk';
+    $('qT').classList.toggle('low', left < 6000);
+    $('qBar').style.width = (left/(SEC*10)) + '%';
+    if (left <= 0 || now() > CLOSE) pick(null);
+  };
+  draw(); tick = setInterval(draw, 100);
+}
+function pick(oi){
+  clearInterval(tick);
+  S.ans[S.cur] = oi; S.cur++; S.qStart = null; store.set(S);
+  if (S.cur >= S.order.length || now() > CLOSE) finish(); else ask();
+}
+function finish(){
+  clearInterval(tick);
+  let score = 0;
+  S.order.forEach((it, k) => { if (S.ans[k] === Q[it.i][2]) score++; });
+  S.score = score; S.ms = now() - S.started; S.done = true; S.qStart = null;
+  store.set(S);
+  submit();
+  showResult();
+}
+async function submit(){
+  $('rSave').textContent = 'Menyimpan skor…'; $('bRetry').classList.add('hide');
+  try {
+    const answers = S.order.map((it,k) => [it.i, S.ans[k]]);
+    const r = await rpc('class_test_submit', { p_test:TEST_ID, p_name:S.name, p_score:S.score, p_total:S.order.length, p_ms:Math.round(S.ms), p_answers:answers });
+    S.id = r.id; store.set(S);
+    $('rSave').style.color = 'var(--ok)'; $('rSave').textContent = 'Skor tersimpan.';
+  } catch(e){
+    const m = String(e.message||e);
+    $('rSave').style.color = 'var(--bad)';
+    if (m.includes('duplicate')) $('rSave').textContent = 'Nama ini sudah dipakai untuk mengirim skor. Hubungi Kak Fira.';
+    else if (m.includes('closed')) $('rSave').textContent = 'Waktu pengiriman sudah ditutup.';
+    else { $('rSave').textContent = 'Skor belum terkirim (koneksi?). Coba kirim ulang.'; $('bRetry').classList.remove('hide'); }
+  }
+}
+$('bRetry').onclick = submit;
+
+// ---------- result ----------
+function showResult(){
+  show('vRes','vReview');
+  $('rName').textContent = S.name;
+  $('rScore').textContent = S.score;
+  $('rPct').textContent = Math.round(S.score/S.order.length*100) + '% benar · waktu ' + dur(S.ms);
+  if (S.id){ $('rSave').style.color='var(--ok)'; $('rSave').textContent='Skor tersimpan.'; }
+  else if (!$('rSave').textContent) submit();
+  review(); checkRank();
+  clearInterval(tick);
+  tick = setInterval(() => { if (now() >= CLOSE && !S.ranked){ checkRank(); review(); } }, 15000);
+}
+async function checkRank(){
+  if (!S.id){ return; }
+  if (now() < CLOSE){
+    $('rRank').innerHTML = '<b>Ranking kelas</b><p style="margin:4px 0 0">Ranking dibuka pukul 21.00 WIB (' + Math.ceil((CLOSE-now())/60000) + ' menit lagi). Halaman ini akan cek otomatis.</p>';
+    return;
+  }
+  try {
+    const r = await rpc('class_test_rank', { p_id:S.id });
+    if (!r.ready){ $('rRank').innerHTML = '<b>Ranking kelas</b><p style="margin:4px 0 0">Belum dibuka. Coba lagi sebentar.</p>'; return; }
+    if (!r.found){ $('rRank').innerHTML = '<b>Ranking kelas</b><p>Data tidak ditemukan.</p>'; return; }
+    S.ranked = true; store.set(S);
+    $('rRank').innerHTML = '<b>Ranking kelas</b><div class="big">#' + r.rank + '</div><p style="margin:0">dari ' + r.total + ' peserta. Skor sama diurutkan dari yang lebih cepat selesai.</p>';
+  } catch(e){ $('rRank').innerHTML = '<b>Ranking kelas</b><p style="margin:4px 0 0">Gagal memuat. Coba tekan "Cek ranking".</p>'; }
+}
+$('bRank').onclick = checkRank;
+function review(){
+  if (now() < CLOSE){ $('rvNote').textContent = 'Kunci jawaban dibuka pukul 21.00 WIB.'; $('rvList').innerHTML=''; return; }
+  $('rvNote').textContent = 'Cek lagi soal yang salah: kejadiannya sedang berlangsung, sudah selesai, atau terjadi lebih dulu?';
+  $('rvList').innerHTML = S.order.map((it,k) => {
+    const q = Q[it.i], a = S.ans[k], ok = a === q[2];
+    return '<div class="rv">' + (k+1) + '. ' + esc(q[0]) + '<br>' +
+      (ok ? '<span class="ok">✓ ' + esc(q[1][a]) + '</span>'
+          : '<span class="no">✗ ' + (a === null ? '(kosong)' : esc(q[1][a])) + '</span> · jawaban: <b>' + esc(q[1][q[2]]) + '</b>') + '</div>';
+  }).join('');
+}
+
+// ---------- admin ----------
+async function admin(){
+  clearInterval(tick); show('vAdmin');
+  $('aBody').innerHTML = '<tr><td colspan="5">Memuat…</td></tr>';
+  try {
+    const rows = await rpc('class_test_all', { p_test:TEST_ID, p_key:'tatsyafira' });
+    $('aCount').textContent = rows.length + ' peserta';
+    $('aBody').innerHTML = rows.length ? rows.map(r => '<tr><td>' + r.rank + '</td><td>' + esc(r.name) + '</td><td><b>' + r.score + '</b>/' + r.total + '</td><td>' + dur(r.ms) + '</td><td>' + wib(Date.parse(r.at)) + '</td></tr>').join('') : '<tr><td colspan="5">Belum ada yang mengirim.</td></tr>';
+  } catch(e){ $('aBody').innerHTML = '<tr><td colspan="5">Gagal memuat: ' + esc(e.message) + '</td></tr>'; }
+}
+$('bAdmin').onclick = admin;
+</script>
+</body>
+</html>
