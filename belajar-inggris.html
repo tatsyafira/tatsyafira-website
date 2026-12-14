@@ -1,0 +1,1099 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#fffdf8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Belajar Bahasa Inggris — Tatsyafira</title>
+    <meta name="description" content="Belajar bahasa Inggris bersama Tatsyafira — tes level gratis, materi grammar, vocabulary, speaking, latihan interaktif, dan full mock test TOEFL iBT & IELTS.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        :root {
+            --bj-ivory: #fffdfa; --bj-white: #fff; --bj-ink: #171717; --bj-muted: #77736d; --bj-line: #e5e1db;
+            --bj-blue: #73a9ea; --bj-blue-dark: #4d8fe0; --bj-blue-pale: #eef6ff; --bj-blue-soft: #dcecff;
+            --bj-yellow: #f7e8ad; --bj-pink: #f4dce6; --bj-green: #e2eee5;
+            --bj-red: #c9566e; --bj-red-pale: #fdf0f3;
+        }
+        .site-header { z-index: 100; }
+        .bj { position: relative; overflow: hidden; background: var(--bj-ivory); color: var(--bj-ink); font-family: "DM Sans", sans-serif; }
+        .bj *, .bj *::before, .bj *::after { box-sizing: border-box; }
+        .bj a { color: inherit; }
+        .bj-container { width: 100%; max-width: 1180px; margin: 0 auto; }
+        .bj-section { padding: 110px 7vw; }
+        .bj-eyebrow { display: inline-flex; align-items: center; gap: 10px; margin: 0 0 20px; color: var(--bj-muted); font-size: 11px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; }
+        .bj-eyebrow::before { content: ""; width: 34px; height: 1px; background: var(--bj-blue-dark); }
+        .bj-h2 { margin: 0; font-family: "Playfair Display", Georgia, serif; font-size: clamp(40px, 5.2vw, 68px); font-weight: 500; line-height: 1; letter-spacing: -2px; }
+        .bj-h2 em { font-weight: 400; }
+        .bj-sub { max-width: 600px; margin: 20px 0 0; color: #66625d; font-size: 16px; line-height: 1.75; }
+        .bj-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 30px; margin-bottom: 50px; }
+        .bj-btn { display: inline-flex; align-items: center; justify-content: center; gap: 12px; padding: 16px 24px; border: 1px solid var(--bj-ink); border-radius: 999px; background: var(--bj-ink); color: #fff !important; font: 700 14px "DM Sans", sans-serif; text-decoration: none; transition: transform .3s ease, background .3s ease, gap .3s ease, border-color .3s ease; }
+        .bj-btn:hover { transform: translateY(-3px); gap: 17px; background: var(--bj-blue-dark); border-color: var(--bj-blue-dark); }
+        .bj-btn--ghost { background: rgba(255,255,255,.85); color: var(--bj-ink) !important; border-color: var(--bj-line); }
+        .bj-btn--ghost:hover { background: var(--bj-blue-pale); border-color: var(--bj-blue); }
+        .bj-tag { display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; border-radius: 999px; font-size: 10px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; white-space: nowrap; }
+        .bj-tag--free { background: var(--bj-green); color: #2f7350; }
+        .bj-tag--pro { background: var(--bj-ink); color: #fff; }
+
+        /* ===== Batch Januari 2027 (kartu kelas di atas) ===== */
+        .bj-jan { padding: 10px 0 50px; }
+        .bj-jan-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px 24px; margin-bottom: 26px; }
+        .bj-jan-head h2 { margin: 0; font-family: "Playfair Display", Georgia, serif; font-size: clamp(28px, 3.6vw, 40px); font-weight: 500; line-height: 1.1; letter-spacing: -1px; }
+        .bj-jan-head h2 em { font-weight: 400; color: var(--bj-blue-dark); }
+        .bj-jan-urgent { display: inline-flex; align-items: center; gap: 8px; padding: 7px 14px; border-radius: 999px; border: 2px solid var(--bj-ink); background: #ffe1e6; font-size: 13.5px; font-weight: 700; box-shadow: 3px 3px 0 var(--bj-ink); transform: rotate(-1deg); }
+        .bj-jan-urgent i { width: 9px; height: 9px; border-radius: 50%; background: #d6345a; animation: bjPulse 1.3s ease-in-out infinite; }
+        @keyframes bjPulse { 50% { opacity: .25; transform: scale(.7); } }
+        .bj-jan-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+        .bj-jan-card { position: relative; display: flex; gap: 18px; align-items: flex-start; padding: 24px; border-radius: 26px; border: 2.5px solid var(--bj-ink); background: #fff; box-shadow: 6px 6px 0 var(--bj-ink); color: var(--bj-ink); text-decoration: none; transition: transform .2s ease, box-shadow .2s ease; }
+        .bj-jan-card:hover { transform: translate(-3px, -3px); box-shadow: 9px 9px 0 var(--bj-ink); }
+        .bj-jan-card.g { background: var(--bj-blue-pale); }
+        .bj-jan-card.s { background: #fdf0f4; }
+        .bj-jan-date { flex: 0 0 74px; overflow: hidden; border-radius: 14px; border: 2.5px solid var(--bj-ink); background: #fff; text-align: center; box-shadow: 3px 3px 0 var(--bj-ink); transform: rotate(-3deg); }
+        .bj-jan-date small { display: block; padding: 4px 0; background: #d6345a; color: #fff; font-size: 11px; font-weight: 700; letter-spacing: 1.5px; }
+        .bj-jan-date b { display: block; padding: 4px 0 0; font-family: "Playfair Display", Georgia, serif; font-size: 34px; font-weight: 500; line-height: 1; }
+        .bj-jan-date span { display: block; padding: 2px 0 7px; color: var(--bj-muted); font-size: 11px; font-weight: 700; }
+        .bj-jan-card h3 { margin: 0; font-family: "Playfair Display", Georgia, serif; font-size: 25px; font-weight: 500; line-height: 1.15; }
+        .bj-jan-card p { margin: 6px 0 0; color: #4b4844; font-size: 14.5px; line-height: 1.55; }
+        .bj-jan-meta { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0 0; padding: 0; list-style: none; }
+        .bj-jan-meta li { padding: 5px 10px; border-radius: 999px; border: 1.5px solid var(--bj-ink); background: #fff; font-size: 12.5px; font-weight: 600; }
+        .bj-jan-seat { display: inline-flex; align-items: center; gap: 7px; margin-top: 12px; color: #b3274a; font-size: 13px; font-weight: 700; }
+        .bj-jan-seat i { width: 8px; height: 8px; border-radius: 50%; background: #d6345a; animation: bjPulse 1.3s ease-in-out infinite; }
+        .bj-jan-card > div { flex: 1; min-width: 0; }
+        @media (min-width: 641px) { .bj-jan-seat { max-width: calc(100% - 150px); } }  /* jangan tertutup foto LIVE */
+        .bj-jan-foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px; margin-top: 14px; }
+        .bj-jan-foot .bj-jan-go { margin-top: 0; }
+        .bj-live { display: flex; flex-direction: column; align-items: center; gap: 6px; margin: -40px 0 0 auto; pointer-events: none; }
+        .bj-jan { --bj-face: url("data:image/jpeg;base64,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"); }
+        .bj-live-face { position: relative; width: 78px; height: 78px; border-radius: 50%; border: 2.5px solid var(--bj-ink); background: #fff center/cover no-repeat; box-shadow: 3px 3px 0 var(--bj-ink); }
+        .bj-live-face::after { content: ""; position: absolute; inset: -7px; border-radius: 50%; border: 2.5px solid #d6345a; animation: bjRing 1.8s ease-out infinite; }
+        @keyframes bjRing { 0% { opacity: .9; transform: scale(.94); } 100% { opacity: 0; transform: scale(1.18); } }
+        .bj-live-tag { display: inline-flex; align-items: center; gap: 5px; padding: 3px 9px; border-radius: 999px; border: 2px solid var(--bj-ink); background: #fff; font-size: 11px; font-weight: 700; white-space: nowrap; transform: rotate(-3deg); }
+        .bj-live-tag b { padding: 0 5px; border-radius: 4px; background: #d6345a; color: #fff; font-size: 10px; letter-spacing: 1px; }
+        .bj-jan-go { display: inline-block; margin-top: 14px; padding: 10px 16px; border-radius: 999px; background: var(--bj-ink); color: #fff; font-size: 13.5px; font-weight: 700; }
+        @media (max-width: 860px) { .bj-jan-grid { grid-template-columns: 1fr; } }
+        @media (max-width: 640px) {
+            .bj-jan-card { padding: 20px 18px; gap: 14px; box-shadow: 5px 5px 0 var(--bj-ink); }
+            .bj-jan-date { flex-basis: 62px; } .bj-jan-date b { font-size: 28px; }
+            .bj-jan-card h3 { font-size: 22px; }
+        }
+        @media (max-width: 640px) { .bj-live { margin-top: 0; } .bj-live-face { width: 62px; height: 62px; } .bj-live-tag { font-size: 10px; } }
+        @media (prefers-reduced-motion: reduce) { .bj-jan-urgent i, .bj-jan-seat i, .bj-live-face::after { animation: none; } }
+        .bj-reveal { opacity: 0; transform: translateY(26px); transition: opacity .8s ease, transform .8s ease; }
+        .bj-reveal.visible { opacity: 1; transform: none; }
+
+        /* ================= HERO ================= */
+        .bj-hero { position: relative; padding: 140px 7vw 70px;
+            background:
+                radial-gradient(ellipse at 30% 35%, rgba(220,236,255,.95), transparent 38%),
+                radial-gradient(ellipse at 12% 80%, rgba(244,220,230,.55), transparent 28%),
+                radial-gradient(ellipse at 88% 25%, rgba(247,232,173,.4), transparent 26%),
+                var(--bj-ivory); }
+        .bj-hero::before { content: ""; position: absolute; width: 760px; height: 760px; right: -220px; top: -140px; border: 1px dashed rgba(115,169,234,.2); border-radius: 50%; pointer-events: none; }
+        .bj-hero-inner { position: relative; z-index: 2; display: grid; grid-template-columns: minmax(0,1.15fr) minmax(300px,.85fr); gap: 60px; align-items: center; }
+        .bj-promo { display: inline-flex; align-items: center; gap: 12px; margin-bottom: 28px; padding: 8px 16px 8px 8px; border: 1px solid var(--bj-line); border-radius: 999px; background: rgba(255,255,255,.85); text-decoration: none; font-size: 13px; transition: .3s ease; }
+        .bj-promo:hover { border-color: var(--bj-blue); transform: translateY(-2px); }
+        .bj-promo b { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 50%; background: var(--bj-yellow); font-size: 16px; }
+        .bj-promo span { color: var(--bj-muted); }
+        .bj-promo strong { color: var(--bj-ink); }
+        .bj-h1 { margin: 0; font-family: "Playfair Display", Georgia, serif; font-size: clamp(50px, 7vw, 96px); font-weight: 500; line-height: .95; letter-spacing: -3px; }
+        .bj-h1 em { font-weight: 400; color: var(--bj-blue-dark); }
+        .bj-lead { max-width: 560px; margin: 26px 0 0; color: #5f5b56; font-size: 18px; line-height: 1.7; }
+        .bj-hero-ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 34px; }
+        .bj-hero-ctas small { font-weight: 500; opacity: .7; }
+        .bj-jump { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 38px; }
+        .bj-jump > span { margin-right: 4px; color: var(--bj-muted); font-size: 12px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; }
+        .bj-jump a { padding: 8px 14px; border: 1px solid var(--bj-line); border-radius: 999px; background: rgba(255,255,255,.75); font-size: 13px; font-weight: 600; text-decoration: none; transition: .25s ease; }
+        .bj-jump a:hover { border-color: var(--bj-blue); background: var(--bj-blue-pale); }
+        .bj-jump a.pro { border-color: var(--bj-ink); background: var(--bj-ink); color: #fff; }
+
+        /* level card in hero */
+        .bj-levelcard { position: relative; padding: 32px; border: 1px solid rgba(0,0,0,.06); border-radius: 30px; background: rgba(255,255,255,.92); box-shadow: 0 30px 80px rgba(40,70,110,.14); }
+        .bj-levelcard-label { display: flex; justify-content: space-between; align-items: center; margin-bottom: 22px; color: var(--bj-muted); font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; }
+        .bj-levelcard-top { display: flex; align-items: center; gap: 20px; }
+        .bj-orb { display: flex; flex-direction: column; align-items: center; justify-content: center; flex: 0 0 112px; height: 112px; border-radius: 50%; background: radial-gradient(circle at 30% 25%, #fff, var(--bj-blue-soft)); box-shadow: inset 0 0 0 1px rgba(77,143,224,.25); }
+        .bj-orb strong { font-family: "Playfair Display", Georgia, serif; font-size: 44px; font-weight: 500; line-height: 1; }
+        .bj-orb span { margin-top: 4px; color: var(--bj-blue-dark); font-size: 9px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; }
+        .bj-levelcard h3 { margin: 0; font-family: "Playfair Display", Georgia, serif; font-size: 24px; font-weight: 500; line-height: 1.2; }
+        .bj-levelcard p { margin: 8px 0 0; color: var(--bj-muted); font-size: 13px; line-height: 1.6; }
+        .bj-mini { margin-top: 22px; display: grid; gap: 10px; }
+        .bj-mini div { display: grid; grid-template-columns: 110px 1fr; gap: 12px; align-items: center; font-size: 12px; font-weight: 600; }
+        .bj-mini i { display: block; height: 8px; border-radius: 99px; background: #f0ede8; overflow: hidden; }
+        .bj-mini i::after { content: ""; display: block; height: 100%; width: var(--w); border-radius: inherit; background: var(--c, var(--bj-blue-dark)); }
+        .bj-levelcard-reco { margin-top: 22px; padding: 14px 16px; border-radius: 16px; background: var(--bj-blue-pale); font-size: 13px; line-height: 1.55; }
+        .bj-levelcard-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+        .bj-levelcard-actions .bj-btn { padding: 12px 18px; font-size: 13px; }
+
+        /* ================= GOALS ================= */
+        .bj-goals { padding: 30px 7vw 90px; }
+        .bj-goals-title { margin: 0 0 22px; font-family: "Playfair Display", Georgia, serif; font-size: 28px; font-weight: 500; }
+        .bj-goal-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+        .bj-goal { position: relative; display: flex; flex-direction: column; min-height: 210px; padding: 26px; border: 1px solid var(--bj-line); border-radius: 26px; background: #fff; text-decoration: none; transition: transform .35s ease, box-shadow .35s ease, border-color .35s ease; }
+        .bj-goal:hover { transform: translateY(-6px); border-color: var(--bj-blue); box-shadow: 0 24px 50px rgba(45,75,110,.12); }
+        .bj-goal-icon { display: inline-flex; align-items: center; justify-content: center; width: 46px; height: 46px; margin-bottom: 20px; border-radius: 15px; font-size: 22px; }
+        .bj-goal strong { font-family: "Playfair Display", Georgia, serif; font-size: 22px; font-weight: 500; line-height: 1.15; }
+        .bj-goal span { margin-top: 8px; color: var(--bj-muted); font-size: 13px; line-height: 1.6; }
+        .bj-goal em { margin-top: auto; padding-top: 18px; color: var(--bj-blue-dark); font-size: 13px; font-style: normal; font-weight: 700; }
+        .bj-goal .bj-tag { position: absolute; top: 22px; right: 22px; }
+        .bj .bj-goal--dark { background: var(--bj-ink); border-color: var(--bj-ink); color: #fff; }
+        .bj-goal--dark span { color: rgba(255,255,255,.7); }
+        .bj-goal--dark em { color: #bcd8fb; }
+        .bj-goal--dark .bj-tag--pro { background: #fff; color: var(--bj-ink); }
+
+        /* ================= DIAGNOSTIC ================= */
+        .bj-diag { padding-top: 40px; }
+        .bj-diag-card { display: grid; grid-template-columns: 1.05fr .95fr; overflow: hidden; border-radius: 36px; background: linear-gradient(135deg, var(--bj-blue-pale), #fff 55%, var(--bj-red-pale)); border: 1px solid rgba(77,143,224,.18); }
+        .bj-diag-copy { padding: 60px; }
+        .bj-diag-steps { display: grid; gap: 14px; margin: 30px 0 34px; padding: 0; list-style: none; counter-reset: s; }
+        .bj-diag-steps li { display: flex; gap: 14px; align-items: flex-start; font-size: 15px; line-height: 1.6; counter-increment: s; }
+        .bj-diag-steps li::before { content: counter(s); display: inline-flex; align-items: center; justify-content: center; flex: 0 0 28px; height: 28px; border-radius: 50%; background: var(--bj-ink); color: #fff; font-size: 12px; font-weight: 700; }
+        .bj-diag-visual { display: flex; flex-direction: column; justify-content: center; gap: 12px; padding: 50px; background: rgba(255,255,255,.55); border-left: 1px solid rgba(77,143,224,.14); }
+        .bj-lvl-row { display: grid; grid-template-columns: 54px 1fr; gap: 14px; align-items: center; padding: 14px 16px; border-radius: 16px; background: #fff; border: 1px solid var(--bj-line); }
+        .bj-lvl-row b { display: inline-flex; align-items: center; justify-content: center; height: 40px; border-radius: 12px; background: var(--bj-blue-pale); color: var(--bj-blue-dark); font-family: "Playfair Display", Georgia, serif; font-size: 20px; font-weight: 500; }
+        .bj-lvl-row strong { display: block; font-size: 14px; }
+        .bj-lvl-row span { display: block; color: var(--bj-muted); font-size: 12px; }
+        .bj-lvl-row.hl { border-color: var(--bj-blue-dark); box-shadow: 0 10px 30px rgba(77,143,224,.15); }
+        .bj-lvl-row.hl b { background: var(--bj-blue-dark); color: #fff; }
+
+        /* ================= FULL ACCESS (hero product) ================= */
+        .bj-pro-wrap { padding: 40px 7vw 110px; }
+        .bj-pro { position: relative; overflow: hidden; padding: 70px; border-radius: 40px; background: var(--bj-ink); color: #fff; }
+        .bj-pro::before { content: ""; position: absolute; width: 620px; height: 620px; right: -180px; top: -260px; border-radius: 50%; background: radial-gradient(circle, rgba(115,169,234,.5), transparent 62%); pointer-events: none; }
+        .bj-pro::after { content: ""; position: absolute; width: 520px; height: 520px; left: -200px; bottom: -300px; border-radius: 50%; background: radial-gradient(circle, rgba(244,220,230,.35), transparent 62%); pointer-events: none; }
+        .bj-pro > * { position: relative; z-index: 1; }
+        .bj-pro .bj-eyebrow { color: rgba(255,255,255,.65); }
+        .bj-pro .bj-eyebrow::before { background: var(--bj-blue); }
+        .bj-pro-grid { display: grid; grid-template-columns: 1.2fr .8fr; gap: 60px; align-items: start; }
+        .bj-pro h2 em { color: #bcd8fb; }
+        .bj-pro .bj-sub { color: rgba(255,255,255,.75); }
+        .bj-pro-list { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 36px 0 0; padding: 0; list-style: none; }
+        .bj-pro-list li { padding: 20px; border: 1px solid rgba(255,255,255,.12); border-radius: 20px; background: rgba(255,255,255,.04); }
+        .bj-pro-list strong { display: block; font-size: 15px; }
+        .bj-pro-list span { display: block; margin-top: 6px; color: rgba(255,255,255,.62); font-size: 13px; line-height: 1.55; }
+        .bj-pro-list b { display: block; margin-bottom: 12px; font-size: 22px; }
+        .bj-price { position: sticky; top: 110px; padding: 34px; border-radius: 28px; background: #fff; color: var(--bj-ink); box-shadow: 0 30px 80px rgba(0,0,0,.35); }
+        .bj-price-badge { display: inline-block; margin-bottom: 18px; padding: 6px 12px; border-radius: 999px; background: var(--bj-yellow); font-size: 11px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; }
+        .bj-price-name { margin: 0; font-family: "Playfair Display", Georgia, serif; font-size: 30px; font-weight: 500; }
+        .bj-price-amount { display: flex; align-items: baseline; gap: 8px; margin: 14px 0 4px; }
+        .bj-price-amount strong { font-family: "Playfair Display", Georgia, serif; font-size: 56px; font-weight: 500; letter-spacing: -2px; line-height: 1; }
+        .bj-price-amount span { color: var(--bj-muted); font-size: 14px; }
+        .bj-price-note { margin: 0 0 22px; color: var(--bj-muted); font-size: 13px; }
+        .bj-price ul { display: grid; gap: 10px; margin: 0 0 26px; padding: 22px 0 0; border-top: 1px solid var(--bj-line); list-style: none; }
+        .bj-price li { display: flex; gap: 10px; font-size: 14px; line-height: 1.5; }
+        .bj-price li::before { content: "✓"; flex: 0 0 auto; color: var(--bj-blue-dark); font-weight: 700; }
+        .bj-price .bj-btn { width: 100%; padding: 18px; font-size: 15px; background: var(--bj-blue-dark); border-color: var(--bj-blue-dark); }
+        .bj-price .bj-btn:hover { background: var(--bj-ink); border-color: var(--bj-ink); }
+        .bj-price-foot { margin: 14px 0 0; color: var(--bj-muted); font-size: 12px; text-align: center; line-height: 1.6; }
+        .bj-price-foot a { color: var(--bj-blue-dark); font-weight: 700; text-decoration: none; }
+        .bj-compare { width: 100%; margin-top: 46px; border-collapse: collapse; font-size: 14px; }
+        .bj-compare th, .bj-compare td { padding: 14px 12px; border-bottom: 1px solid rgba(255,255,255,.12); text-align: center; }
+        .bj-compare th:first-child, .bj-compare td:first-child { text-align: left; color: rgba(255,255,255,.85); }
+        .bj-compare th { color: rgba(255,255,255,.55); font-size: 11px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; }
+        .bj-compare th.pro { color: #bcd8fb; }
+        .bj-compare td { color: rgba(255,255,255,.5); }
+        .bj-compare td.y { color: #9fd3b4; font-weight: 700; }
+        .bj-compare td.pro { color: #fff; font-weight: 700; }
+
+        /* ================= FOUNDATIONS ================= */
+        .bj-found { background: linear-gradient(180deg, var(--bj-ivory), #f8fbff); }
+        .bj-found-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; align-items: start; }
+        .bj-found-grid > :first-child { grid-row: span 3; }
+        .bj-fcard { display: flex; flex-direction: column; padding: 34px; border: 1px solid var(--bj-line); border-radius: 30px; background: #fff; transition: box-shadow .35s ease, transform .35s ease; }
+        .bj-fcard:hover { transform: translateY(-5px); box-shadow: 0 24px 60px rgba(45,75,110,.1); }
+        .bj-fcard-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; }
+        .bj-fcard-icon { display: inline-flex; align-items: center; justify-content: center; width: 52px; height: 52px; border-radius: 17px; font-size: 24px; }
+        .bj-fcard h3 { margin: 0; font-family: "Playfair Display", Georgia, serif; font-size: 32px; font-weight: 500; }
+        .bj-fcard > p { margin: 10px 0 24px; color: var(--bj-muted); font-size: 14px; line-height: 1.7; }
+        .bj-links { display: grid; gap: 8px; margin: 0 0 22px; padding: 0; list-style: none; }
+        .bj-links a { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 13px 16px; border: 1px solid var(--bj-line); border-radius: 14px; font-size: 14px; font-weight: 600; text-decoration: none; transition: .25s ease; }
+        .bj-links a:hover { border-color: var(--bj-blue); background: var(--bj-blue-pale); }
+        .bj-links .cefr-chip{margin-left:auto;margin-right:-4px;padding:2px 7px;border-radius:999px;font-size:10px;font-weight:700;color:#fff;background:#6b7a8f;white-space:nowrap}
+        .bj-links .cefr-chip[data-cefr^="A1"]{background:#3f9a68}.bj-links .cefr-chip[data-cefr^="A2"]{background:#2f8f9d}.bj-links .cefr-chip[data-cefr^="B1"]{background:#c98a1e}.bj-links .cefr-chip[data-cefr^="B2"]{background:#d0662f}
+        .bj-cefr-note{margin:-12px 0 20px;font-size:12px;line-height:1.55;color:var(--bj-muted)}
+        .bj-links small { color: var(--bj-muted); font-size: 11px; font-weight: 600; white-space: nowrap; }
+        .bj-fcard-class { margin-top: auto; padding-top: 18px; border-top: 1px dashed var(--bj-line); color: var(--bj-muted); font-size: 13px; line-height: 1.6; }
+        .bj-fcard-class a { color: var(--bj-blue-dark); font-weight: 700; text-decoration: none; }
+
+        /* ================= TEST PREP ================= */
+        .bj-prep-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+        .bj-exam { position: relative; overflow: hidden; display: flex; flex-direction: column; padding: 40px; border-radius: 32px; border: 1px solid; }
+        .bj-exam--toefl { background: linear-gradient(160deg, var(--bj-blue-pale), #fff 70%); border-color: rgba(77,143,224,.25); }
+        .bj-exam--ielts { background: linear-gradient(160deg, var(--bj-red-pale), #fff 70%); border-color: rgba(201,86,110,.22); }
+        .bj-exam-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 26px; }
+        .bj-exam-badge { padding: 8px 14px; border-radius: 12px; color: #fff; font-size: 13px; font-weight: 700; letter-spacing: .5px; }
+        .bj-exam--toefl .bj-exam-badge { background: var(--bj-blue-dark); }
+        .bj-exam--ielts .bj-exam-badge { background: var(--bj-red); }
+        .bj-exam h3 { margin: 0; font-family: "Playfair Display", Georgia, serif; font-size: 36px; font-weight: 500; line-height: 1.05; }
+        .bj-exam > p { margin: 14px 0 22px; color: #66625d; font-size: 14px; line-height: 1.7; }
+        .bj-exam-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 26px; }
+        .bj-exam-stats div { padding: 14px 10px; border-radius: 16px; background: rgba(255,255,255,.8); text-align: center; }
+        .bj-exam-stats strong { display: block; font-family: "Playfair Display", Georgia, serif; font-size: 26px; font-weight: 500; }
+        .bj-exam-stats span { color: var(--bj-muted); font-size: 11px; }
+        .bj-exam-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: auto; }
+        .bj-exam--ielts .bj-btn:not(.bj-btn--ghost):hover { background: var(--bj-red); border-color: var(--bj-red); }
+        .bj-prep-note { margin: 22px 0 0; color: var(--bj-muted); font-size: 13px; line-height: 1.7; text-align: center; }
+        .bj-prep-note a { color: var(--bj-blue-dark); font-weight: 700; text-decoration: none; }
+
+        /* ================= CLASSES ================= */
+        .bj-classes { background: linear-gradient(180deg, #fff, var(--bj-ivory)); }
+        .bj-class-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+        .bj-class { display: flex; flex-direction: column; padding: 42px; border: 1px solid var(--bj-line); border-radius: 32px; background: #fff; }
+        .bj-class-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
+        .bj-class small { color: var(--bj-muted); font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; }
+        .bj-class h3 { margin: 10px 0 0; font-family: "Playfair Display", Georgia, serif; font-size: 38px; font-weight: 500; line-height: 1.05; }
+        .bj-class-emoji { display: inline-flex; align-items: center; justify-content: center; flex: 0 0 60px; height: 60px; border-radius: 20px; font-size: 28px; }
+        .bj-class > p { margin: 18px 0 20px; color: #66625d; font-size: 15px; line-height: 1.75; }
+        .bj-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 22px; padding: 0; list-style: none; }
+        .bj-chips li { padding: 8px 13px; border-radius: 999px; background: var(--bj-blue-pale); font-size: 12px; font-weight: 600; }
+        .bj-class-for { margin: 0 0 28px; padding: 16px 18px; border-radius: 16px; background: #f8f6f2; font-size: 13px; line-height: 1.6; }
+        .bj-class-for strong { display: block; margin-bottom: 4px; }
+        .bj-class .bj-btn { margin-top: auto; align-self: flex-start; }
+        .bj-class-act { margin-top: auto; display: flex; flex-wrap: wrap; gap: 10px; }
+        .bj-class-act .bj-btn { margin-top: 0; }
+        .bj-class-meta { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 26px; margin-top: 28px; color: var(--bj-muted); font-size: 13px; }
+        .bj-class-meta a { color: var(--bj-blue-dark); font-weight: 700; text-decoration: none; }
+
+        /* ================= LOOP + FINAL ================= */
+        .bj-loop { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin: 0; padding: 0; list-style: none; counter-reset: l; }
+        .bj-loop li { position: relative; padding: 28px 24px; border-radius: 24px; background: #fff; border: 1px solid var(--bj-line); counter-increment: l; }
+        .bj-loop li::before { content: "0" counter(l); display: block; margin-bottom: 16px; color: var(--bj-blue-dark); font-size: 12px; font-weight: 700; letter-spacing: 2px; }
+        .bj-loop strong { display: block; font-family: "Playfair Display", Georgia, serif; font-size: 22px; font-weight: 500; }
+        .bj-loop span { display: block; margin-top: 8px; color: var(--bj-muted); font-size: 13px; line-height: 1.6; }
+        .bj-final { padding: 30px 7vw 120px; text-align: center; }
+        .bj-final-card { max-width: 900px; margin: 0 auto; padding: 70px 40px; border-radius: 40px; background: radial-gradient(ellipse at 50% 0%, var(--bj-blue-soft), transparent 60%), #fff; border: 1px solid var(--bj-line); }
+        .bj-final .bj-sub { margin: 20px auto 0; }
+        .bj-final .bj-hero-ctas { justify-content: center; }
+
+        /* ================= FLOATING CTA + MODAL ================= */
+        .bj-float { position: fixed; z-index: 90; right: 22px; bottom: 22px; display: inline-flex; align-items: center; gap: 10px; padding: 14px 20px; border: 0; border-radius: 999px; background: var(--bj-ink); color: #fff; font: 700 14px "DM Sans", sans-serif; box-shadow: 0 16px 40px rgba(0,0,0,.25); cursor: pointer; opacity: 0; transform: translateY(20px); pointer-events: none; transition: .4s ease; }
+        .bj-float.show { opacity: 1; transform: none; pointer-events: auto; }
+        .bj-float:hover { background: var(--bj-blue-dark); }
+        .bj-float i { width: 8px; height: 8px; border-radius: 50%; background: #9fd3b4; box-shadow: 0 0 0 4px rgba(159,211,180,.25); }
+        .bj-modal { position: fixed; z-index: 200; inset: 0; display: flex; align-items: center; justify-content: center; padding: 20px; background: rgba(23,23,23,.5); backdrop-filter: blur(4px); opacity: 0; pointer-events: none; transition: opacity .3s ease; }
+        .bj-modal.open { opacity: 1; pointer-events: auto; }
+        .bj-modal-box { position: relative; width: 100%; max-width: 520px; max-height: calc(100vh - 40px); overflow-y: auto; padding: 38px; border-radius: 30px; background: #fff; color: var(--bj-ink); font-family: "DM Sans", sans-serif; transform: translateY(16px); transition: transform .3s ease; }
+        .bj-modal.open .bj-modal-box { transform: none; }
+        .bj-modal-close { position: absolute; top: 16px; right: 16px; width: 38px; height: 38px; border: 1px solid var(--bj-line); border-radius: 50%; background: #fff; font-size: 18px; cursor: pointer; }
+        .bj-modal h3 { margin: 0 0 8px; font-family: "Playfair Display", Georgia, serif; font-size: 32px; font-weight: 500; }
+        .bj-modal > .bj-modal-box > p { margin: 0 0 22px; color: var(--bj-muted); font-size: 14px; line-height: 1.6; }
+        .bj-modal-opts { display: grid; gap: 10px; }
+        .bj-modal-opts a { display: grid; grid-template-columns: 44px 1fr auto; gap: 14px; align-items: center; padding: 16px; border: 1px solid var(--bj-line); border-radius: 18px; text-decoration: none; transition: .25s ease; }
+        .bj-modal-opts a:hover { border-color: var(--bj-blue); background: var(--bj-blue-pale); }
+        .bj-modal-opts a.pro { background: var(--bj-ink); border-color: var(--bj-ink); color: #fff; }
+        .bj-modal-opts a.pro span { color: rgba(255,255,255,.7); }
+        .bj-modal-opts b { display: inline-flex; align-items: center; justify-content: center; height: 44px; border-radius: 14px; background: var(--bj-blue-pale); font-size: 20px; }
+        .bj-modal-opts a.pro b { background: rgba(255,255,255,.12); }
+        .bj-modal-opts strong { display: block; font-size: 15px; }
+        .bj-modal-opts span { display: block; color: var(--bj-muted); font-size: 12px; }
+
+        /* ================= RESPONSIVE ================= */
+        @media (max-width: 1050px) {
+            .bj-hero-inner, .bj-pro-grid, .bj-diag-card { grid-template-columns: 1fr; }
+            .bj-diag-visual { border-left: 0; border-top: 1px solid rgba(77,143,224,.14); }
+            .bj-goal-grid, .bj-loop { grid-template-columns: 1fr 1fr; }
+            .bj-found-grid { grid-template-columns: 1fr; }
+            .bj-found-grid > :first-child { grid-row: auto; }
+            .bj-price { position: static; }
+        }
+        @media (max-width: 760px) {
+            .bj-section { padding: 80px 20px; }
+            .bj-hero { padding: 115px 20px 50px; }
+            .bj-h1 { letter-spacing: -2px; }
+            .bj-lead { font-size: 16px; }
+            .bj-hero-ctas .bj-btn { width: 100%; }
+            .bj-head { flex-direction: column; align-items: flex-start; }
+            .bj-levelcard { padding: 24px; }
+            .bj-orb { flex-basis: 90px; height: 90px; }
+            .bj-orb strong { font-size: 36px; }
+            .bj-mini div { grid-template-columns: 92px 1fr; }
+            .bj-goals { padding: 20px 20px 60px; }
+            .bj-goal-grid, .bj-prep-grid, .bj-class-grid, .bj-pro-list, .bj-loop { grid-template-columns: 1fr; }
+            .bj-goal { min-height: 0; }
+            .bj-diag-copy, .bj-diag-visual { padding: 30px 22px; }
+            .bj-pro-wrap { padding: 20px 12px 80px; }
+            .bj-pro { padding: 40px 22px; border-radius: 30px; }
+            .bj-price { padding: 26px 22px; }
+            .bj-compare { font-size: 12px; }
+            .bj-compare th, .bj-compare td { padding: 12px 6px; }
+            .bj-fcard, .bj-exam, .bj-class { padding: 28px 22px; }
+            .bj-exam h3, .bj-class h3 { font-size: 30px; }
+            .bj-exam-actions .bj-btn, .bj-class .bj-btn { width: 100%; }
+            .bj-class-act { flex-direction: column; }
+            .bj-final { padding: 20px 12px 90px; }
+            .bj-final-card { padding: 50px 22px; border-radius: 30px; }
+            .bj-float { right: 14px; bottom: 14px; left: 14px; justify-content: center; }
+            .bj-modal-box { padding: 30px 20px; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .bj-reveal { opacity: 1; transform: none; transition: none; }
+        }
+        /* safety cap: logo never larger than this, even if style.css fails to load */
+        .site-logo img { max-width: 180px; height: auto; }
+        .site-footer .footer-brand img { max-width: 180px; height: auto; }
+        .bj-story { position: relative; overflow: hidden; display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 50px; align-items: center; margin-bottom: 18px; padding: 50px; border-radius: 32px; background: var(--bj-ink); color: #fff; }
+        .bj-story::before { content: ""; position: absolute; width: 420px; height: 420px; right: -120px; top: -200px; border-radius: 50%; background: radial-gradient(circle, rgba(115,169,234,.45), transparent 65%); }
+        .bj-story > * { position: relative; }
+        .bj-story-kicker { margin: 0 0 14px; font-family: "Caveat", cursive; font-size: 26px; color: var(--bj-yellow); }
+        .bj-story h3 { margin: 0; font-family: "Playfair Display", Georgia, serif; font-size: clamp(28px, 3vw, 40px); font-weight: 500; line-height: 1.15; letter-spacing: -.5px; }
+        .bj-story h3 em { color: #bcd8fb; font-weight: 400; }
+        .bj-story-text > p:last-child { margin: 18px 0 0; color: rgba(255,255,255,.72); font-size: 16px; line-height: 1.8; }
+        .bj-story-text strong { color: #fff; }
+        .bj-score { display: flex; flex-direction: column; padding: 30px; border-radius: 24px; background: var(--bj-ivory); color: var(--bj-ink); transform: rotate(2deg); box-shadow: 0 24px 50px rgba(0,0,0,.3); }
+        .bj-score-label { color: var(--bj-muted); font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; }
+        .bj-score strong { margin: 10px 0 4px; font-family: "Playfair Display", Georgia, serif; font-size: 84px; font-weight: 500; line-height: 1; letter-spacing: -3px; color: var(--bj-blue-dark); }
+        .bj-score strong small { margin-left: 4px; font-size: 28px; letter-spacing: 0; color: var(--bj-muted); }
+        .bj-score-eq { font-size: 15px; color: #5f5b56; }
+        .bj-score-eq b { color: var(--bj-ink); }
+        .bj-score-bar { height: 8px; margin: 20px 0 10px; border-radius: 99px; background: var(--bj-blue-soft); overflow: hidden; }
+        .bj-score-bar i { display: block; width: 91.6%; height: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--bj-blue), var(--bj-blue-dark)); }
+        .bj-score-cefr { color: var(--bj-muted); font-size: 12px; font-weight: 600; }
+        .bj-exam-who { color: var(--bj-muted); font-size: 12px; font-weight: 600; }
+        .bj-exam h3 em { font-weight: 400; }
+        .bj-exam--toefl h3 em { color: var(--bj-blue-dark); }
+        .bj-exam--ielts h3 em { color: var(--bj-red); }
+        .bj-exam-facts { margin: 0 0 24px; padding: 0; list-style: none; }
+        .bj-exam-facts li { display: grid; grid-template-columns: 110px 1fr; gap: 12px; padding: 12px 0; border-top: 1px solid rgba(0,0,0,.07); font-size: 14px; line-height: 1.5; }
+        .bj-exam-facts b { color: var(--bj-muted); font-size: 12px; font-weight: 700; letter-spacing: .5px; text-transform: uppercase; padding-top: 2px; }
+        .bj-exam-mock { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-top: auto; padding: 14px 16px; border-radius: 16px; background: rgba(255,255,255,.85); font-size: 13px; }
+        .bj-path { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin: 18px 0 0; padding: 0; list-style: none; }
+        .bj-path li { display: flex; flex-direction: column; gap: 10px; padding: 26px; border: 1px solid var(--bj-line); border-radius: 24px; background: #fff; }
+        .bj-path li > span { font-family: "Playfair Display", Georgia, serif; font-size: 30px; font-style: italic; color: var(--bj-blue-dark); line-height: 1; }
+        .bj-path li div { color: var(--bj-muted); font-size: 14px; line-height: 1.6; }
+        .bj-path li b { display: block; margin-bottom: 4px; color: var(--bj-ink); font-size: 16px; }
+        .bj-path li a { margin-top: auto; color: var(--bj-ink); font-size: 14px; font-weight: 700; text-decoration: none; }
+        .bj-path li a:hover { color: var(--bj-blue-dark); }
+        @media (max-width: 1050px) { .bj-story { grid-template-columns: 1fr; gap: 34px; } .bj-score { max-width: 340px; } }
+        @media (max-width: 760px) {
+            .bj-story { padding: 32px 22px; border-radius: 26px; }
+            .bj-score { transform: rotate(1.5deg); }
+            .bj-score strong { font-size: 68px; }
+            .bj-exam-facts li { grid-template-columns: 1fr; gap: 2px; }
+            .bj-path { grid-template-columns: 1fr; }
+        }
+        .ts-social { display: flex; gap: 10px; margin-top: 16px; }
+        .ts-social a { display: inline-flex; align-items: center; justify-content: center; width: 38px; height: 38px; border: 1px solid #e5e1db; border-radius: 50%; color: #171717 !important; background: #fff; text-decoration: none; transition: background .2s ease, border-color .2s ease, color .2s ease, transform .2s ease; }
+        .ts-social a:hover { background: #eef6ff; border-color: #73a9ea; color: #4d8fe0 !important; transform: translateY(-2px); }
+        .ts-social svg { width: 17px; height: 17px; }
+        .bj-story { grid-template-columns: minmax(0, 1fr) 360px !important; }
+        .bj-story-visual { position: relative; padding: 0 0 64px 60px; }
+        .bj-story-photo { position: relative; margin: 0; padding: 12px 12px 44px; background: #fff; border-radius: 6px; transform: rotate(-3deg); box-shadow: 0 24px 50px rgba(0,0,0,.35); }
+        .bj-story-photo::before { content: ""; position: absolute; z-index: 1; top: -12px; left: 50%; width: 96px; height: 26px; margin-left: -48px; background: rgba(247,232,173,.85); transform: rotate(2deg); }
+        .bj-story-photo img { display: block; width: 100%; aspect-ratio: 1 / 1.1; object-fit: cover; object-position: center 30%; border-radius: 2px; }
+        .bj-story-photo figcaption { position: absolute; left: 0; right: 18px; bottom: 8px; text-align: right; font-family: "Caveat", cursive; font-size: 24px; color: var(--bj-ink); }
+        .bj-story-visual .bj-score { position: absolute; left: 0; bottom: 0; width: 240px; padding: 20px 22px; transform: rotate(3deg); }
+        .bj-story-visual .bj-score strong { font-size: 60px; margin: 6px 0 2px; }
+        .bj-story-visual .bj-score strong small { font-size: 22px; }
+        .bj-story-visual .bj-score-bar { margin: 14px 0 8px; }
+        .bj-prep-cta { margin-top: 34px; text-align: center; }
+        .bj-prep-cta .bj-btn { padding: 18px 30px; font-size: 15px; }
+        @media (max-width: 1050px) { .bj-story { grid-template-columns: 1fr !important; } .bj-story-visual { max-width: 380px; } }
+        @media (max-width: 760px) {
+            .bj-story-visual { padding: 0 0 80px 40px; margin: 0 auto; width: 100%; max-width: 320px; }
+            .bj-story-visual .bj-score { left: -6px; width: 200px; padding: 16px 18px; }
+            .bj-story-visual .bj-score strong { font-size: 46px; }
+            .bj-prep-cta .bj-btn, #test-prep .bj-head .bj-btn { width: 100%; }
+        }
+        /* ---- Weekly challenges teaser ---- */
+        .tct { position: relative; overflow: hidden; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 40px; align-items: center; margin: 60px 0 0; padding: 44px 48px; border-radius: 30px; background: #171717; color: #fff; font-family: "DM Sans", sans-serif; text-align: left; }
+        .tct::before { content: ""; position: absolute; width: 440px; height: 440px; right: -140px; top: -230px; border-radius: 50%; background: radial-gradient(circle, rgba(247,232,173,.28), transparent 65%); pointer-events: none; }
+        .tct > * { position: relative; }
+        .tct p.tct-kick { display: inline-flex; align-items: center; gap: 8px; margin: 0 0 14px; color: #f7e8ad; font-size: 11px; font-weight: 700; letter-spacing: 2.5px; text-transform: uppercase; }
+        .tct-kick i { display: none; width: 8px; height: 8px; border-radius: 50%; background: #e0566f; animation: tctPulse 1.4s ease-in-out infinite; }
+        .tct.live .tct-kick i { display: inline-block; }
+        @keyframes tctPulse { 0%,100% { box-shadow: 0 0 0 0 rgba(224,86,111,.7); } 50% { box-shadow: 0 0 0 7px rgba(224,86,111,0); } }
+        .tct h3 { margin: 0; font-family: "Playfair Display", Georgia, serif; font-size: clamp(28px, 3.2vw, 40px); font-weight: 500; line-height: 1.12; letter-spacing: -.6px; color: #fff; }
+        .tct h3 em { color: #bcd8fb; font-weight: 400; }
+        .tct p { max-width: 520px; margin: 12px 0 0; color: rgba(255,255,255,.7); font-size: 15px; line-height: 1.7; }
+        .tct-side { display: flex; flex-direction: column; align-items: flex-end; gap: 18px; }
+        .tct-clock { display: flex; gap: 8px; }
+        .tct-clock div { min-width: 66px; padding: 12px 6px 10px; border-radius: 16px; background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.1); text-align: center; }
+        .tct-clock strong { display: block; font-family: "Playfair Display", Georgia, serif; font-size: 32px; font-weight: 500; line-height: 1; font-variant-numeric: tabular-nums; color: #fff; }
+        .tct-clock span { display: block; margin-top: 6px; color: rgba(255,255,255,.5); font-size: 9px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; }
+        .tct-livebox { display: none; padding: 14px 20px; border-radius: 16px; background: rgba(224,86,111,.16); color: #ffb3c0; font-weight: 700; font-size: 15px; }
+        .tct.live .tct-livebox { display: block; }
+        .tct.live .tct-clock { display: none; }
+        a.tct-btn { display: inline-flex; align-items: center; gap: 10px; padding: 15px 24px; border-radius: 999px; background: #f7e8ad; color: #171717 !important; font: 700 14px "DM Sans", sans-serif; text-decoration: none !important; transition: transform .25s ease; }
+        a.tct-btn:hover { transform: translateY(-2px); }
+        @media (max-width: 860px) {
+            .tct { grid-template-columns: 1fr; gap: 26px; padding: 32px 22px; border-radius: 24px; }
+            .tct-side { align-items: stretch; }
+            .tct-clock div { flex: 1; min-width: 0; }
+            a.tct-btn { justify-content: center; }
+        }
+        /* ---- teaser: playful version ---- */
+        .tct { background: radial-gradient(rgba(255,255,255,.18) 1.4px, transparent 1.6px) 0 0 / 18px 18px, linear-gradient(135deg, #5b97e6 0%, #3d72d6 100%); border: 2.5px solid #171717; box-shadow: 8px 8px 0 #171717; overflow: visible; }
+        .tct::before { background: radial-gradient(circle, rgba(247,232,173,.35), transparent 65%); }
+        .tct h3 em { color: #f7e8ad; }
+        .tct p { color: rgba(255,255,255,.9); }
+        .tct p.tct-kick { padding: 6px 12px; border-radius: 999px; background: #fff; color: #171717; border: 2px solid #171717; letter-spacing: 2px; }
+        .tct.live p.tct-kick { color: #e0566f; }
+        .tct-clock div { background: #fff; border: 2.5px solid #171717; box-shadow: 3px 3px 0 #171717; transform: rotate(-2deg); }
+        .tct-clock div:nth-child(2) { background: #f7e8ad; transform: rotate(2deg); }
+        .tct-clock div:nth-child(3) { background: #f4dce6; transform: rotate(-1deg); }
+        .tct-clock div:nth-child(4) { background: #dff3e6; transform: rotate(2.5deg); }
+        .tct-clock strong { color: #171717; }
+        .tct-clock span { color: rgba(23,23,23,.6); }
+        .tct-livebox { background: #fff; color: #e0566f; border: 2.5px solid #171717; box-shadow: 3px 3px 0 #171717; }
+        a.tct-btn { border: 2.5px solid #171717; box-shadow: 4px 4px 0 #171717; }
+        a.tct-btn:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 #171717; }
+        .tct-week { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+        .tct-week span { padding: 6px 11px; border-radius: 999px; background: #fff; color: #171717; border: 2px solid #171717; font: 700 12px "DM Sans", sans-serif; }
+        .tct-week span.next { background: #f7e8ad; box-shadow: 2px 2px 0 #171717; }
+        .tct-week span.cls { background: #bfe3c9; }
+        .tct-doodle { position: absolute; z-index: 2; pointer-events: none; }
+        .tct-doodle svg { display: block; width: 100%; height: auto; }
+        .tct-doodle.d1 { width: 58px; right: -20px; top: -24px; animation: tctSpin 9s linear infinite; }
+        .tct-doodle.d2 { width: 84px; left: -24px; top: -36px; transform: rotate(-10deg); animation: tctFloat 4s ease-in-out infinite; }
+        .tct-doodle.d3 { width: 76px; right: 30%; bottom: -34px; animation: tctFloat 5s ease-in-out infinite reverse; }
+        @keyframes tctSpin { to { transform: rotate(360deg); } }
+        @keyframes tctFloat { 50% { translate: 0 -8px; } }
+        @media (max-width: 860px) {
+            .tct { box-shadow: 5px 5px 0 #171717; }
+            .tct-doodle.d1 { width: 44px; right: -8px; } .tct-doodle.d2 { width: 60px; left: -8px; top: -30px; } .tct-doodle.d3 { width: 56px; right: 12px; bottom: -26px; }
+        }
+        @media (prefers-reduced-motion: reduce) { .tct-doodle { animation: none !important; } }
+    </style>
+    <style id="mobile-nav-fix">
+        /* Menu atas tetap lengkap di HP (Tentang · Catatan · Belajar · Toko) */
+        @media (max-width: 760px) {
+            .site-header .header-inner { display: flex !important; align-items: center; justify-content: space-between; gap: 10px; padding-left: 16px; padding-right: 16px; }
+            .site-header .site-logo { flex: 0 1 auto; min-width: 0; }
+            .site-header .site-logo img { max-height: 30px; width: auto; }
+            .site-header .site-nav { display: flex !important; position: static !important; transform: none !important; visibility: visible !important; opacity: 1 !important; flex-direction: row !important; gap: clamp(9px, 3vw, 16px) !important; background: none !important; width: auto !important; height: auto !important; padding: 0 !important; margin: 0 !important; }
+            .site-header .site-nav a { display: inline-block !important; font-size: 13.5px !important; white-space: nowrap; padding: 6px 0 !important; margin: 0 !important; }
+        }
+        @media (max-width: 350px) {
+            .site-header .site-nav a { font-size: 12.5px !important; }
+            .site-header .site-logo img { max-height: 26px; }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="site-header site-header-overlay">
+    <div class="header-inner">
+        <a href="index.html" class="site-logo"><img src="images/tatsyafira-logo.png" alt="Tatsyafira"></a>
+        <nav class="site-nav" aria-label="Main navigation">
+            <a href="catatan.html">Catatan</a>
+            <a href="belajar.html" class="active">Belajar</a>
+            <a href="index.html#toko">Toko</a>
+        </nav>
+    </div>
+</header>
+
+<main class="bj">
+
+    <!-- =====================================================
+         1. HERO — satu tujuan utama: tes level (gratis),
+            tujuan kedua: Full Access (berbayar)
+    ===================================================== -->
+    <section class="bj-hero">
+        <div class="bj-container bj-hero-inner">
+            <div>
+                <a href="belajar-jerman.html" class="bj-promo">
+                    <b>🇩🇪</b>
+                    <span><strong>Mulai belajar Bahasa Jerman</strong> · in collab with Kak Hilman →</span>
+                </a>
+                <h1 class="bj-h1">Belajar bahasa Inggris, <em>bareng Tatsyafira.</em></h1>
+                <p class="bj-lead">
+                    Mulai dari tahu level-mu dulu. Setelah itu kamu tinggal ikuti jalurnya:
+                    perkuat grammar, tambah vocabulary, latihan speaking, sampai siap TOEFL &amp; IELTS.
+                </p>
+                <div class="bj-hero-ctas">
+                    <a href="tes-level.html" class="bj-btn">Tes level bahasa Inggrismu <small>· gratis, ±10 menit</small> →</a>
+                    <a href="#full-access" class="bj-btn bj-btn--ghost">Lihat Full Access</a>
+                </div>
+                <nav class="bj-jump" aria-label="Lompat ke bagian">
+                    <span>Lompat ke</span>
+                    <a href="#tes-level">Tes level</a>
+                    <a href="#materi">Materi &amp; latihan</a>
+                    <a href="#test-prep">TOEFL &amp; IELTS</a>
+                    <a href="#kelas-januari">Kelas Januari 🔥</a>
+                    <a href="#full-access" class="pro">Full Access ✦</a>
+                </nav>
+            </div>
+
+            <!-- kartu level: diisi otomatis kalau pengunjung sudah pernah tes -->
+            <aside class="bj-levelcard" id="bjLevelCard" aria-live="polite">
+                <div class="bj-levelcard-label"><span id="bjLcLabel">Contoh hasil tes level</span><span class="bj-tag bj-tag--free">Gratis</span></div>
+                <div class="bj-levelcard-top">
+                    <div class="bj-orb"><strong id="bjLcLevel">B1</strong><span id="bjLcName">Intermediate</span></div>
+                    <div>
+                        <h3 id="bjLcTitle">“Udah cukup oke!”</h3>
+                        <p id="bjLcDesc">Kamu dapat level CEFR, penjelasan singkat, dan bagian grammar mana yang masih perlu dibenahi.</p>
+                    </div>
+                </div>
+                <div class="bj-mini" id="bjLcMini">
+                    <div>Tenses<i style="--w:83%"></i></div>
+                    <div>Subject–Verb<i style="--w:75%"></i></div>
+                    <div>Prepositions<i style="--w:67%;--c:#d39a2c"></i></div>
+                    <div>Conditionals<i style="--w:33%;--c:#c9566e"></i></div>
+                    <div>Passive<i style="--w:50%;--c:#d39a2c"></i></div>
+                </div>
+                <div class="bj-levelcard-reco" id="bjLcReco">💡 Rekomendasi: <strong>Grammar Intensive</strong> untuk benerin conditionals &amp; passive voice dulu.</div>
+                <div class="bj-levelcard-actions" id="bjLcActions">
+                    <a href="tes-level.html" class="bj-btn">Cek level-ku →</a>
+                </div>
+            </aside>
+        </div>
+    </section>
+
+    <!-- =====================================================
+         KELAS BATCH JANUARI 2027
+    ===================================================== -->
+    <section class="bj-jan" id="kelas-januari">
+        <div class="bj-container">
+            <div class="bj-jan-head">
+                <div>
+                    <p class="bj-eyebrow">Kelas bareng Tatsyafira</p>
+                    <h2>Batch Januari 2027 <em>sudah dibuka.</em></h2>
+                </div>
+                <span class="bj-jan-urgent"><i></i>Kursi terbatas, cepat penuh!</span>
+            </div>
+            <div class="bj-jan-grid">
+                <a class="bj-jan-card g" href="kelas-grammar-intensive.html">
+                    <span class="bj-jan-date"><small>JAN</small><b>9</b><span>2027</span></span>
+                    <div>
+                        <h3>Grammar Intensive Class 🧩</h3>
+                        <p>12 tenses, V1-V2-V3, subject-verb agreement, active &amp; passive voice, prepositions, conditionals. Paham, hafal, dan bisa dipakai.</p>
+                        <ul class="bj-jan-meta"><li>8× Sabtu &amp; Minggu</li><li>20.00–22.00 WIB</li><li>Rp350.000</li></ul>
+                        <span class="bj-jan-seat" data-kelas="grammar"><i></i>Maks. 30 orang · kursi terbatas</span>
+                        <div class="bj-jan-foot">
+                            <span class="bj-jan-go">Lihat kelas &amp; jadwal →</span>
+                            <span class="bj-live" aria-hidden="true"><span class="bj-live-face" style="background-image:var(--bj-face)"></span><span class="bj-live-tag"><b>LIVE</b>with Tatsyafira</span></span>
+                        </div>
+                    </div>
+                </a>
+                <a class="bj-jan-card s" href="kelas-improv-speaking.html">
+                    <span class="bj-jan-date"><small>JAN</small><b>9</b><span>2027</span></span>
+                    <div>
+                        <h3>Improv-Speaking Class 🎙️</h3>
+                        <p>Bicara spontan dan berpikir kritis, sampai bisa bicara 1 menit tentang topik acak tanpa persiapan.</p>
+                        <ul class="bj-jan-meta"><li>8× Sabtu &amp; Minggu</li><li>18.00–19.30 WIB</li><li>Rp350.000</li></ul>
+                        <span class="bj-jan-seat" data-kelas="speaking"><i></i>Jam 14.00 penuh · 18.00 hampir penuh!</span>
+                        <div class="bj-jan-foot">
+                            <span class="bj-jan-go">Lihat kelas &amp; jadwal →</span>
+                            <span class="bj-live" aria-hidden="true"><span class="bj-live-face" style="background-image:var(--bj-face)"></span><span class="bj-live-tag"><b>LIVE</b>with Tatsyafira</span></span>
+                        </div>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+    <script>
+    /* Sisa kursi batch Januari. Isi angka (misal grammar: 7) untuk menampilkan "Sisa 7 kursi lagi!", atau biarkan null. */
+    window.BJ_SISA_KURSI = { grammar: null, speaking: null };
+    (function () {
+        var s = window.BJ_SISA_KURSI || {};
+        [].forEach.call(document.querySelectorAll(".bj-jan-seat"), function (el) {
+            var n = parseInt(s[el.getAttribute("data-kelas")], 10);
+            if (n > 0) el.lastChild.textContent = "Sisa " + n + " kursi lagi!";
+        });
+    })();
+    </script>
+
+    <!-- =====================================================
+         2. GOALS — "Mau ngapain hari ini?"
+    ===================================================== -->
+    <section class="bj-goals">
+        <div class="bj-container">
+            <h2 class="bj-goals-title">Mau ngapain hari ini?</h2>
+            <div class="bj-goal-grid">
+                <a href="tes-level.html" class="bj-goal bj-reveal">
+                    <span class="bj-tag bj-tag--free">Gratis</span>
+                    <b class="bj-goal-icon" style="background:var(--bj-blue-pale)">🎯</b>
+                    <strong>Cek level-ku</strong>
+                    <span>32 soal + dikte listening, hasil CEFR + topik yang perlu dibenahi.</span>
+                    <em>Mulai tes →</em>
+                </a>
+                <a href="#materi" class="bj-goal bj-reveal">
+                    <span class="bj-tag bj-tag--free">Gratis</span>
+                    <b class="bj-goal-icon" style="background:var(--bj-yellow)">📚</b>
+                    <strong>Bangun dasar</strong>
+                    <span>Grammar, vocabulary, dan speaking dengan latihan interaktif.</span>
+                    <em>Lihat materi →</em>
+                </a>
+                <a href="#test-prep" class="bj-goal bj-goal--dark bj-reveal">
+                    <span class="bj-tag bj-tag--pro">Full Access</span>
+                    <b class="bj-goal-icon" style="background:rgba(255,255,255,.12)">🎓</b>
+                    <strong>Persiapan TOEFL &amp; IELTS</strong>
+                    <span>20 full mock exam lengkap dengan prediksi skor.</span>
+                    <em>Lihat mock exam →</em>
+                </a>
+                <a href="#kelas" class="bj-goal bj-reveal">
+                    <b class="bj-goal-icon" style="background:var(--bj-pink)">👩🏻‍🏫</b>
+                    <strong>Belajar langsung</strong>
+                    <span>Kelas Grammar Intensive &amp; Improv-Speaking, batch tiap bulan.</span>
+                    <em>Lihat kelas →</em>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================
+         3. DIAGNOSTIC — Tes level
+    ===================================================== -->
+    <section class="bj-section bj-diag" id="tes-level">
+        <div class="bj-container">
+            <div class="bj-diag-card bj-reveal">
+                <div class="bj-diag-copy">
+                    <p class="bj-eyebrow">01 / Tes level · Gratis</p>
+                    <h2 class="bj-h2">Tes level bahasa <em>Inggrismu.</em></h2>
+                    <p class="bj-sub">Bingung harus mulai dari mana? Kerjakan 32 soal grammar dan 5 kalimat dikte, dan kamu langsung tahu posisimu sekarang.</p>
+                    <ol class="bj-diag-steps">
+                        <li><span><strong>32 soal grammar + 5 kalimat dikte</strong> — 17 topik grammar (dari V1-V2-V3 sampai inversion) dan satu bagian listening: dengar kalimat, lalu ketik.</span></li>
+                        <li><span><strong>Dapat level CEFR (A1–C1)</strong> plus penjelasan santai: masih beginner, udah cukup oke, atau udah advanced.</span></li>
+                        <li><span><strong>Lihat topik yang masih lemah</strong> dan rekomendasi kelas atau materi yang paling cocok untukmu.</span></li>
+                    </ol>
+                    <a href="tes-level.html" class="bj-btn">Mulai tes sekarang →</a>
+                </div>
+                <div class="bj-diag-visual" aria-hidden="true">
+                    <div class="bj-lvl-row"><b>A1</b><div><strong>Beginner</strong><span>“Masih beginner banget — dan itu nggak apa-apa.”</span></div></div>
+                    <div class="bj-lvl-row"><b>A2</b><div><strong>Elementary</strong><span>“Dasarnya udah mulai ada.”</span></div></div>
+                    <div class="bj-lvl-row hl"><b>B1</b><div><strong>Intermediate</strong><span>“Udah cukup oke!”</span></div></div>
+                    <div class="bj-lvl-row"><b>B2</b><div><strong>Upper-Intermediate</strong><span>“Udah bagus banget.”</span></div></div>
+                    <div class="bj-lvl-row"><b>C1</b><div><strong>Advanced</strong><span>“Grammar kamu sudah sangat kuat.”</span></div></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================
+         4. FULL ACCESS — produk berbayar utama
+    ===================================================== -->
+    <section class="bj-pro-wrap" id="full-access">
+        <div class="bj-container bj-pro bj-reveal">
+            <div class="bj-pro-grid">
+                <div>
+                    <p class="bj-eyebrow">02 / Full Access ✦</p>
+                    <h2 class="bj-h2">Satu kali bayar. <em>Semua terbuka.</em></h2>
+                    <p class="bj-sub">
+                        Semua bagian persiapan TOEFL &amp; IELTS dalam satu akses:
+                        materi strategi, latihan per skill, sampai full mock exam TOEFL iBT dan IELTS dengan prediksi skor.
+                    </p>
+                    <ul class="bj-pro-list">
+                        <li><b>🎓</b><strong>10 TOEFL iBT Full Mock</strong><span>Reading, Listening, Writing, Speaking dengan prediksi skor di akhir.</span></li>
+                        <li><b>🌍</b><strong>10 IELTS Academic Full Mock</strong><span>Keempat section lengkap dengan perkiraan band score.</span></li>
+                        <li><b>🧭</b><strong>Materi Test Prep</strong><span>Strategi per section TOEFL &amp; IELTS dan cara memilih tes yang tepat.</span></li>
+                        <li><b>✍️</b><strong>8 latihan per skill</strong><span>Reading, Listening, Writing, Speaking untuk TOEFL dan IELTS, terpisah per section.</span></li>
+                    </ul>
+                    <table class="bj-compare">
+                        <thead><tr><th></th><th>Gratis</th><th class="pro">Full Access</th></tr></thead>
+                        <tbody>
+                            <tr><td>Tes level + rekomendasi</td><td class="y">✓</td><td class="pro">✓</td></tr>
+                            <tr><td>Materi grammar &amp; vocabulary</td><td class="y">✓</td><td class="pro">✓</td></tr>
+                            <tr><td>Latihan &amp; test interaktif</td><td class="y">✓</td><td class="pro">✓</td></tr>
+                            <tr><td>Test Prep + latihan per skill TOEFL &amp; IELTS</td><td>—</td><td class="pro">✓</td></tr>
+                            <tr><td>20 full mock exam + prediksi skor</td><td>—</td><td class="pro">✓</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <aside class="bj-price">
+                    <span class="bj-price-badge">Produk unggulan</span>
+                    <h3 class="bj-price-name">Full Access</h3>
+                    <div class="bj-price-amount"><strong>Rp35.000</strong><span>sekali bayar</span></div>
+                    <p class="bj-price-note">Akses seumur hidup · termasuk update materi berikutnya</p>
+                    <ul>
+                        <li>10 TOEFL iBT + 10 IELTS full mock exam</li>
+                        <li>Prediksi skor di akhir setiap mock</li>
+                        <li>Materi Test Prep + latihan per skill</li>
+                        <li>Belajar kapan saja, di HP atau laptop</li>
+                    </ul>
+                    <a class="bj-btn" data-link="fullAccess" href="https://lynk.id/tatsyafira/pq22gdgwq7yv/checkout" target="_blank" rel="noopener">Dapatkan Full Access →</a>
+                    <p class="bj-price-foot">Kurang dari harga satu kali makan di luar 🙂<br>Sudah punya akses? <a href="test-prep.html">Buka Test Prep →</a></p>
+                </aside>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================
+         5. FOUNDATIONS — materi & latihan gratis
+    ===================================================== -->
+    <section class="bj-section bj-found" id="materi">
+        <div class="bj-container">
+            <div class="bj-head bj-reveal">
+                <div>
+                    <p class="bj-eyebrow">03 / Bangun dasar · Gratis</p>
+                    <h2 class="bj-h2">Materi &amp; <em>latihan.</em></h2>
+                    <p class="bj-sub">Pelajari materinya, latihan, lalu tes dirimu. Semua dikelompokkan per skill supaya gampang dicari.</p>
+                </div>
+            </div>
+            <div class="bj-found-grid">
+                <article class="bj-fcard bj-reveal">
+                    <div class="bj-fcard-top"><b class="bj-fcard-icon" style="background:var(--bj-blue-pale)">🧩</b><span class="bj-tag bj-tag--free">Gratis</span></div>
+                    <h3>Grammar</h3>
+                    <p>Fondasi kalimat yang benar, dari V1-V2-V3 sampai inversion. Materi bertanda 🔒 butuh passcode Grammar Intensive.</p>
+                    <ul class="bj-links">
+                        <li><a href="learn-v1-v2-v3.html">V1, V2, V3 <span class="cefr-chip" data-cefr="A1–B1" title="Level CEFR">A1–B1</span><small>Gratis</small></a></li>
+                        <li><a href="learn-parts-of-speech.html">Parts of Speech <span class="cefr-chip" data-cefr="A1–B2" title="Level CEFR">A1–B2</span><small>Gratis</small></a></li>
+                        <li><a href="learn-articles.html">Articles (a, an, the) <span class="cefr-chip" data-cefr="A1–B1" title="Level CEFR">A1–B1</span><small>Gratis</small></a></li>
+                        <li><a href="learn-countable-quantifiers.html">Countable &amp; Quantifiers <span class="cefr-chip" data-cefr="A1–B2" title="Level CEFR">A1–B2</span><small>Gratis</small></a></li>
+                        <li><a href="learn-12-tenses.html">12 Tenses <span class="cefr-chip" data-cefr="A1–B2" title="Level CEFR">A1–B2</span><small>🔒 Passcode</small></a></li>
+                        <li><a href="learn-subject-verb.html">Subject–Verb Agreement <span class="cefr-chip" data-cefr="A1–B2" title="Level CEFR">A1–B2</span><small>🔒 Passcode</small></a></li>
+                        <li><a href="learn-active-passive.html">Active &amp; Passive Voice <span class="cefr-chip" data-cefr="B1–B2" title="Level CEFR">B1–B2</span><small>🔒 Passcode</small></a></li>
+                        <li><a href="learn-gerund-infinitive.html">Gerund &amp; Infinitive <span class="cefr-chip" data-cefr="A2–B2" title="Level CEFR">A2–B2</span><small>🔒 Passcode</small></a></li>
+                        <li><a href="learn-conjunctions-parallel.html">Conjunctions &amp; Parallel <span class="cefr-chip" data-cefr="A1–B2" title="Level CEFR">A1–B2</span><small>🔒 Passcode</small></a></li>
+                        <li><a href="learn-relative-clauses.html">Relative Clauses <span class="cefr-chip" data-cefr="A2–B2" title="Level CEFR">A2–B2</span><small>🔒 Passcode</small></a></li>
+                        <li><a href="learn-noun-clauses.html">Noun Clauses &amp; Reported Speech <span class="cefr-chip" data-cefr="B1–C1" title="Level CEFR">B1–C1</span><small>🔒 Passcode</small></a></li>
+                        <li><a href="learn-comparison.html">Comparison <span class="cefr-chip" data-cefr="A1–B2" title="Level CEFR">A1–B2</span><small>🔒 Passcode</small></a></li>
+                        <li><a href="learn-participles.html">Participles <span class="cefr-chip" data-cefr="B1–C1" title="Level CEFR">B1–C1</span><small>🔒 Passcode</small></a></li>
+                        <li><a href="learn-modals.html">Modal Verbs <span class="cefr-chip" data-cefr="A1–B2" title="Level CEFR">A1–B2</span><small>🔒 Passcode</small></a></li>
+                        <li><a href="learn-inversion.html">Inversion <span class="cefr-chip" data-cefr="A2–C1" title="Level CEFR">A2–C1</span><small>🔒 Passcode</small></a></li>
+                        <li><a href="learn-preposition.html">Prepositions <span class="cefr-chip" data-cefr="A1–B2" title="Level CEFR">A1–B2</span><small>Gratis</small></a></li>
+                        <li><a href="learn-conditional.html">Conditionals <span class="cefr-chip" data-cefr="A2–C1" title="Level CEFR">A2–C1</span><small>Gratis</small></a></li>
+                        <li><a href="grammar-practice.html">Grammar Practice <small>Latihan</small></a></li>
+                        <li><a href="grammar-test.html">Grammar Test <small>50 soal</small></a></li>
+                        <li><a href="tes-12-tenses.html">Tes Kelas: 12 Tenses <small>🔒 Passcode · 40 soal</small></a></li>
+                    </ul>
+                    <p class="bj-cefr-note">Label A1–C1 = level CEFR (A1 pemula → C1 mahir). Rentangnya dari bab termudah sampai tersulit di materi itu, mengacu ke British Council–EAQUALS Core Inventory dan English Grammar Profile.</p>
+                    <p class="bj-fcard-class">Mau dibimbing langsung? <a href="#kelas">Kelas Grammar Intensive →</a></p>
+                </article>
+                <article class="bj-fcard bj-reveal">
+                    <div class="bj-fcard-top"><b class="bj-fcard-icon" style="background:var(--bj-yellow)">📖</b><span class="bj-tag bj-tag--free">Gratis</span></div>
+                    <h3>Vocabulary</h3>
+                    <p>Tambah kosakata yang benar-benar terpakai, lalu cek seberapa banyak yang sudah nempel.</p>
+                    <ul class="bj-links">
+                        <li><a href="learn-vocab.html">Belajar Vocabulary <small>Materi</small></a></li>
+                        <li><a href="vocabulary-practice.html">Vocabulary Practice <small>Latihan</small></a></li>
+                        <li><a href="vocabulary-test.html">Vocabulary Test <small>50 soal</small></a></li>
+                    </ul>
+                    <p class="bj-fcard-class">Tip: kerjakan test-nya di awal dan di akhir bulan untuk lihat progresmu.</p>
+                </article>
+                <article class="bj-fcard bj-reveal">
+                    <div class="bj-fcard-top"><b class="bj-fcard-icon" style="background:var(--bj-pink)">🎙️</b><span class="bj-tag bj-tag--free">Gratis</span></div>
+                    <h3>Speaking</h3>
+                    <p>Latihan menjawab spontan tanpa menerjemahkan di kepala, dengan prompt dan timer.</p>
+                    <ul class="bj-links">
+                        <li><a href="improv-speaking.html">Improv-Speaking Practice <small>Latihan</small></a></li>
+                    </ul>
+                    <p class="bj-fcard-class">Mau latihan bareng dan dapat feedback? <a href="#kelas">Kelas Improv-Speaking →</a></p>
+                </article>
+                <article class="bj-fcard bj-reveal">
+                    <div class="bj-fcard-top"><b class="bj-fcard-icon" style="background:var(--bj-green)">🎧</b><span class="bj-tag bj-tag--free">Gratis</span></div>
+                    <h3>Listening</h3>
+                    <p>Latihan dikte untuk pemula: dengar kalimat, ketik, lalu lihat koreksinya kata per kata.</p>
+                    <ul class="bj-links">
+                        <li><a href="listening-dikte.html">Listening Dikte <small>4 level · 40 kalimat</small></a></li>
+                    </ul>
+                    <p class="bj-fcard-class">Sudah lancar? Lanjut ke latihan listening TOEFL &amp; IELTS di bagian Test Prep.</p>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================
+         6. TEST PREP — TOEFL & IELTS (Full Access)
+    ===================================================== -->
+    <section class="bj-section" id="test-prep">
+        <div class="bj-container">
+            <div class="bj-head bj-reveal">
+                <div>
+                    <p class="bj-eyebrow">04 / Persiapan TOEFL &amp; IELTS</p>
+                    <h2 class="bj-h2">Belajar <em>TOEFL &amp; IELTS.</em></h2>
+                    <p class="bj-sub">Sertifikat bahasa Inggris internasional adalah kunci pertama untuk program exchange, beasiswa, dan kuliah di luar negeri.</p>
+                </div>
+                <a href="test-prep.html" class="bj-btn">Kenali &amp; latihan TOEFL/IELTS →</a>
+            </div>
+
+            <div class="bj-story bj-reveal">
+                <div class="bj-story-text">
+                    <p class="bj-story-kicker">Cerita aku</p>
+                    <h3>Alasanku bisa diterima di banyak program &amp; beasiswa? <em>Aku ambil TOEFL iBT dulu.</em></h3>
+                    <p>Hampir semua program internasional yang aku ikuti (dari exchange sampai konferensi di Eropa) meminta bukti kemampuan bahasa Inggris. Skor TOEFL iBT-ku jadi tiket yang membuka pintu-pintu itu. Sertifikasi ini juga bisa membuka banyak peluang ke luar negeri <strong>buat kamu</strong>.</p>
+                </div>
+                <div class="bj-story-visual">
+                <figure class="bj-story-photo"><img src="images/syafira.jpg" alt="Tatsyafira di depan Big Ben, London" loading="lazy"><figcaption>London ✦</figcaption></figure>
+                <div class="bj-score" aria-label="Skor TOEFL iBT Tatsyafira: 110 dari 120, setara IELTS 8.0">
+                    <span class="bj-score-label">TOEFL iBT · Tatsyafira</span>
+                    <strong>110<small>/120</small></strong>
+                    <span class="bj-score-eq">≈ setara <b>IELTS 8.0</b></span>
+                    <span class="bj-score-bar"><i></i></span>
+                    <span class="bj-score-cefr">Level C1, Advanced</span>
+                </div>
+                </div>
+            </div>
+
+            <div class="bj-prep-grid">
+                <article class="bj-exam bj-exam--toefl bj-reveal">
+                    <div class="bj-exam-top"><span class="bj-exam-badge">TOEFL iBT</span><span class="bj-exam-who">🇺🇸 dibuat oleh ETS</span></div>
+                    <h3>Kenali <em>TOEFL iBT</em></h3>
+                    <p>Tes bahasa Inggris akademik berbasis komputer. Banyak dipakai untuk kampus di Amerika, beasiswa, dan program exchange.</p>
+                    <ul class="bj-exam-facts">
+                        <li><b>Section</b>Reading, Listening, Writing, Speaking</li>
+                        <li><b>Skor</b>band 1–6 (dulu skala 0–120)</li>
+                        <li><b>Cocok untuk</b>kuliah &amp; exchange ke AS, beasiswa global</li>
+                    </ul>
+                    <div class="bj-exam-mock"><span>✦ Latihan: <b>10 mock exam lengkap</b></span><span class="bj-tag bj-tag--pro">🔒 Full Access</span></div>
+                </article>
+                <article class="bj-exam bj-exam--ielts bj-reveal">
+                    <div class="bj-exam-top"><span class="bj-exam-badge">IELTS Academic</span><span class="bj-exam-who">🇬🇧 British Council · IDP</span></div>
+                    <h3>Kenali <em>IELTS Academic</em></h3>
+                    <p>Tes bahasa Inggris akademik dengan speaking tatap muka bersama examiner. Populer untuk Inggris, Eropa, dan Australia.</p>
+                    <ul class="bj-exam-facts">
+                        <li><b>Section</b>Listening, Reading, Writing, Speaking</li>
+                        <li><b>Skor</b>band 0–9</li>
+                        <li><b>Cocok untuk</b>Inggris, Eropa, Australia, beasiswa LPDP &amp; Chevening</li>
+                    </ul>
+                    <div class="bj-exam-mock"><span>✦ Latihan: <b>10 mock exam lengkap</b></span><span class="bj-tag bj-tag--pro">🔒 Full Access</span></div>
+                </article>
+            </div>
+
+            <ol class="bj-path bj-reveal" aria-label="Cara mulai persiapan">
+                <li><span>01</span><div><b>Cek levelmu dulu</b>Gratis, 32 soal + dikte. Tahu posisimu sebelum mulai.</div><a href="tes-level.html">Tes level →</a></li>
+                <li><span>02</span><div><b>Perkuat dasarnya</b>Grammar &amp; speaking adalah fondasi skor tinggi.</div><a href="#kelas">Lihat kelas →</a></li>
+                <li><span>03</span><div><b>Latihan mock exam</b>Format lengkap 4 section + perkiraan skor.</div><a href="test-prep.html">Mulai latihan →</a></li>
+            </ol>
+
+            <div class="bj-prep-cta bj-reveal"><a href="test-prep.html" class="bj-btn">Kenali &amp; latihan TOEFL/IELTS →</a></div>
+
+            <p class="bj-prep-note">Mock exam bisa dibuka dengan password yang kamu dapat setelah membeli <a href="#full-access">Full Access</a>.<br>
+                Ditulis sendiri oleh Tatsyafira dengan meniru format tes; tidak berafiliasi dengan ETS maupun IELTS.</p>
+        </div>
+    </section>
+
+    <section class="bj-section" id="tantangan" style="padding-top:0">
+        <div class="bj-container">
+            <div class="tct" data-tct>
+            <span class="tct-doodle d1" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M20 2c1.6 9.2 4 11.6 13.2 13.2C24 16.8 21.6 19.2 20 28.4 18.4 19.2 16 16.8 6.8 15.2 16 13.6 18.4 11.2 20 2z" fill="#f7e8ad" stroke="#171717" stroke-width="2.2" stroke-linejoin="round"/></svg></span>
+            <span class="tct-doodle d2" aria-hidden="true"><svg viewBox="0 0 76 60"><path d="M9 4h58a6 6 0 0 1 6 6v28a6 6 0 0 1-6 6H33l-15 12 2.5-12H9a6 6 0 0 1-6-6V10a6 6 0 0 1 6-6z" fill="#fff" stroke="#171717" stroke-width="2.4" stroke-linejoin="round"/><text x="38" y="31" text-anchor="middle" font-family="Caveat, Segoe Print, cursive" font-size="21" font-weight="700" fill="#4d8fe0">abc!</text></svg></span>
+            <span class="tct-doodle d3" aria-hidden="true"><svg viewBox="0 0 70 70"><g transform="rotate(-35 35 35)" stroke="#171717" stroke-width="2.4" stroke-linejoin="round"><rect x="6" y="27" width="42" height="16" rx="2" fill="#f7e8ad"/><rect x="6" y="27" width="9" height="16" rx="2" fill="#f4a7bd"/><path d="M48 27l16 8-16 8z" fill="#fff"/><path d="M58.5 32.3l5.5 2.7-5.5 2.7z" fill="#171717"/></g></svg></span>
+            <div>
+                <p class="tct-kick"><i></i><span data-tct-label>Weekly English Challenges</span></p>
+                <h3>Tiga challenge tiap minggu. <em>Berani ikut semua?</em></h3>
+                <p>Grammar kilat, vocab 7 detik, dan writing 3 menit. Semuanya tanpa AI, jam 18.00 WIB, dan ada leaderboard tiap minggu. Latihan berpikir cepat sekaligus mengasah bahasa Inggrismu.</p>
+                <div class="tct-week" aria-label="Jadwal mingguan"><span data-d="1">⚡ Sen · Grammar</span><span data-d="3">🔤 Rab · Vocab</span><span data-d="5">✍︎ Jum · Writing</span><span class="cls">💬 Sab–Min · Kelas</span></div>
+            </div>
+            <div class="tct-side">
+                <div class="tct-clock" data-tct-clock aria-label="Hitung mundur ke challenge berikutnya"></div>
+                <div class="tct-livebox">● Sedang berlangsung · tutup 20.00 WIB</div>
+                <a class="tct-btn" href="tantangan.html" data-tct-btn>Lihat jadwal →</a>
+            </div>
+        </div>
+        </div>
+    </section>
+
+
+    <!-- =====================================================
+         7. CLASSES
+    ===================================================== -->
+    <section class="bj-section bj-classes" id="kelas">
+        <div class="bj-container">
+            <div class="bj-head bj-reveal">
+                <div>
+                    <p class="bj-eyebrow">05 / Kelas bareng Tatsyafira</p>
+                    <h2 class="bj-h2">Belajar <em>langsung.</em></h2>
+                    <p class="bj-sub">Mau dibimbing, punya jadwal, dan belajar bareng teman satu batch? Pilih kelas yang sesuai kebutuhanmu.</p>
+                </div>
+            </div>
+            <div class="bj-class-grid">
+                <article class="bj-class bj-reveal">
+                    <div class="bj-class-head">
+                        <div><small>Kelas · 8 pertemuan</small><h3>Grammar Intensive</h3></div>
+                        <b class="bj-class-emoji" style="background:var(--bj-blue-pale)">🧩</b>
+                    </div>
+                    <p>Grammar inti dibahas runtut dengan active recall, supaya kamu paham, ingat, dan bisa memakainya dengan akurat di ujian maupun saat bicara.</p>
+                    <ul class="bj-chips"><li>12 Tenses</li><li>V1, V2, V3</li><li>Subject–Verb Agreement</li><li>Active &amp; Passive Voice</li><li>Prepositions</li><li>Conditionals</li></ul>
+                    <div class="bj-class-for"><strong>Cocok untukmu kalau…</strong>hasil tes level-mu A1–B1, atau kamu masih sering bingung pilih tense dan bentuk kata kerja.</div>
+                    <div class="bj-class-act"><a class="bj-btn" href="kelas-grammar-intensive.html">Lihat detail kelas →</a><a class="bj-btn bj-btn--ghost" data-link="grammarClass" href="https://forms.gle/kieMXUS1mC7cqm8B6" target="_blank" rel="noopener">Daftar</a></div>
+                </article>
+                <article class="bj-class bj-reveal">
+                    <div class="bj-class-head">
+                        <div><small>Kelas · 8 pertemuan</small><h3>Improv-Speaking</h3></div>
+                        <b class="bj-class-emoji" style="background:var(--bj-pink)">🎙️</b>
+                    </div>
+                    <p>Latihan bicara spontan dan berpikir kritis, sampai kamu bisa bicara 1 menit penuh tentang topik acak tanpa persiapan.</p>
+                    <ul class="bj-chips"><li>Bicara spontan</li><li>Critical thinking</li><li>Storytelling</li><li>Percaya diri</li></ul>
+                    <div class="bj-class-for"><strong>Cocok untukmu kalau…</strong>grammar-mu sudah lumayan (B1 ke atas) tapi masih kaku, nge-blank, atau malu saat harus bicara.</div>
+                    <div class="bj-class-act"><a class="bj-btn" href="kelas-improv-speaking.html">Lihat detail kelas →</a><a class="bj-btn bj-btn--ghost" data-link="speakingClass" href="https://forms.gle/gDQ6zHSFSPEvU6Z49" target="_blank" rel="noopener">Daftar</a></div>
+                </article>
+            </div>
+            <div class="bj-class-meta">
+                <span>📅 Mulai Sabtu, 9 Januari 2027</span>
+                <span>💳 Rp350.000 / 8 pertemuan</span>
+                <span>👥 Kuota terbatas</span>
+                <span>Bingung pilih? <a href="tes-level.html">Tes level dulu →</a></span>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================
+         8. LOOP + FINAL CTA
+    ===================================================== -->
+    <section class="bj-section" style="padding-bottom:60px">
+        <div class="bj-container">
+            <div class="bj-head bj-reveal">
+                <div>
+                    <p class="bj-eyebrow">Cara belajar di sini</p>
+                    <h2 class="bj-h2">Empat langkah, <em>diulang.</em></h2>
+                </div>
+            </div>
+            <ol class="bj-loop bj-reveal">
+                <li><strong>Cek level</strong><span>Tahu posisimu dan topik yang paling perlu dibenahi.</span></li>
+                <li><strong>Pelajari</strong><span>Baca materi yang sesuai dengan kelemahanmu.</span></li>
+                <li><strong>Latihan</strong><span>Kerjakan latihan dan test interaktif sampai nyaman.</span></li>
+                <li><strong>Uji diri</strong><span>Tes level lagi atau coba full mock exam TOEFL/IELTS.</span></li>
+            </ol>
+        </div>
+    </section>
+
+    <section class="bj-final">
+        <div class="bj-final-card bj-reveal">
+            <p class="bj-eyebrow" style="justify-content:center">Mulai dari sini</p>
+            <h2 class="bj-h2">Belum tahu levelmu? <em>Cek dulu.</em></h2>
+            <p class="bj-sub">Gratis, sekitar 10 menit, dan langsung dapat rekomendasi langkah berikutnya.</p>
+            <div class="bj-hero-ctas">
+                <a href="tes-level.html" class="bj-btn">Tes level sekarang →</a>
+                <a href="#full-access" class="bj-btn bj-btn--ghost">Lihat Full Access</a>
+            </div>
+        </div>
+    </section>
+
+</main>
+
+<!-- FLOATING CTA + MODAL -->
+<button type="button" class="bj-float" id="bjFloat" aria-haspopup="dialog" aria-controls="bjModal"><i></i> Mulai belajar</button>
+
+<div class="bj-modal" id="bjModal" role="dialog" aria-modal="true" aria-labelledby="bjModalTitle" aria-hidden="true">
+    <div class="bj-modal-box">
+        <button type="button" class="bj-modal-close" id="bjModalClose" aria-label="Tutup">×</button>
+        <h3 id="bjModalTitle">Mau mulai dari mana?</h3>
+        <p>Pilih satu. Kalau masih bingung, tes level dulu ya.</p>
+        <div class="bj-modal-opts">
+            <a href="tes-level.html"><b>🎯</b><div><strong>Tes level gratis</strong><span>32 soal + dikte · hasil + rekomendasi</span></div><span>→</span></a>
+            <a href="https://lynk.id/tatsyafira/pq22gdgwq7yv/checkout" data-link="fullAccess" target="_blank" rel="noopener" class="pro"><b>✦</b><div><strong>Full Access · Rp35.000</strong><span>20 mock TOEFL &amp; IELTS + Test Prep</span></div><span>→</span></a>
+            <a href="https://forms.gle/kieMXUS1mC7cqm8B6" data-link="grammarClass" target="_blank" rel="noopener"><b>🧩</b><div><strong>Kelas Grammar Intensive</strong><span>Mulai 9 Januari 2027</span></div><span>→</span></a>
+            <a href="https://forms.gle/gDQ6zHSFSPEvU6Z49" data-link="speakingClass" target="_blank" rel="noopener"><b>🎙️</b><div><strong>Kelas Improv-Speaking</strong><span>Mulai 9 Januari 2027</span></div><span>→</span></a>
+        </div>
+    </div>
+</div>
+
+<footer class="site-footer">
+    <div class="footer-inner">
+        <div class="footer-brand">
+            <img src="images/tatsyafira-logo.png" alt="Tatsyafira">
+            <p>Menulis. Mengajar. Bertumbuh.</p>
+            <div class="ts-social" aria-label="Media sosial Tatsyafira"><a href="https://www.instagram.com/tatsyafira" target="_blank" rel="noopener" aria-label="Instagram @tatsyafira"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.4" cy="6.6" r="1.2" fill="currentColor"/></svg></a><a href="https://www.tiktok.com/@tatsyafira" target="_blank" rel="noopener" aria-label="TikTok @tatsyafira"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.6 3c.4 2.3 1.8 3.8 4.1 4v3.1c-1.5.1-2.9-.4-4.1-1.2v6.3c0 3.6-2.6 5.8-5.7 5.8-3.4 0-5.6-2.6-5.6-5.6 0-3.4 3-6 6.5-5.5v3.2c-1.6-.4-3.4.6-3.4 2.3 0 1.4 1.1 2.5 2.5 2.5 1.5 0 2.6-1 2.6-2.9V3h3.1z"/></svg></a><a href="https://www.linkedin.com/in/tatjanasyafira/" target="_blank" rel="noopener" aria-label="LinkedIn Tatjana Syafira"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4.5 9h3.2v11H4.5zM6.1 3.6a1.9 1.9 0 1 1 0 3.8 1.9 1.9 0 0 1 0-3.8zM10 9h3.1v1.6c.5-.9 1.6-1.9 3.4-1.9 3.4 0 4 2.2 4 5.1V20h-3.2v-5.5c0-1.3 0-3-1.8-3s-2.2 1.4-2.2 2.9V20H10z"/></svg></a></div>
+        </div>
+        <div class="footer-links">
+            <a href="catatan.html">Catatan</a>
+            <a href="belajar.html">Belajar</a>
+            <a href="#kelas">Kelas</a>
+            <a href="tantangan.html">Weekly Challenges</a>
+            <a href="index.html#toko">Toko</a>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <span>© 2026 Tatsyafira</span>
+        <span>Made with curiosity.</span>
+    </div>
+</footer>
+
+<script src="links.js"></script>
+<script>
+(function () {
+    /* reveal on scroll */
+    var els = document.querySelectorAll(".bj-reveal");
+    if ("IntersectionObserver" in window) {
+        var io = new IntersectionObserver(function (entries) {
+            entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("visible"); io.unobserve(e.target); } });
+        }, { threshold: .12 });
+        els.forEach(function (el) { io.observe(el); });
+    } else els.forEach(function (el) { el.classList.add("visible"); });
+
+    /* show saved level result in the hero card */
+    var TITLES = { A1: "“Masih beginner banget.”", A2: "“Dasarnya udah mulai ada.”", B1: "“Udah cukup oke!”", B2: "“Udah bagus banget.”", C1: "“Grammar-mu sangat kuat.”" };
+    var saved = null;
+    try { saved = JSON.parse(localStorage.getItem("tatsyafira_level_v1")); } catch (e) {}
+    if (saved && saved.level && TITLES[saved.level]) {
+        var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
+        var weak = Array.isArray(saved.weak) ? saved.weak : [];
+        var grammar = ["A1", "A2", "B1"].indexOf(saved.level) !== -1 || weak.length >= 2;
+        document.getElementById("bjLcLabel").textContent = "Level terakhirmu";
+        document.getElementById("bjLcLevel").textContent = saved.level;
+        document.getElementById("bjLcName").textContent = saved.name || "";
+        document.getElementById("bjLcTitle").textContent = TITLES[saved.level];
+        document.getElementById("bjLcDesc").textContent = "Skor " + (saved.score || 0) + "/" + (saved.total || 32) +
+            (saved.date ? " · " + new Date(saved.date).toLocaleDateString("id-ID", { day: "numeric", month: "short", year: "numeric" }) : "");
+        var SHORT = { "Subject–Verb Agreement": "Subject–Verb", "Active & Passive Voice": "Passive", "Countable & Quantifiers": "Quantifiers", "Noun Clauses & Reported Speech": "Noun Clauses", "Conjunctions & Parallel": "Conjunctions", "Gerund & Infinitive": "Gerund & Inf." };
+        var LINK = { "Tenses": "learn-12-tenses.html", "Subject–Verb Agreement": "learn-subject-verb.html", "Prepositions": "learn-preposition.html", "Conditionals": "learn-conditional.html", "Active & Passive Voice": "learn-active-passive.html",
+            "V1-V2-V3": "learn-v1-v2-v3.html", "Articles": "learn-articles.html", "Countable & Quantifiers": "learn-countable-quantifiers.html", "Parts of Speech": "learn-parts-of-speech.html", "Comparison": "learn-comparison.html",
+            "Modal Verbs": "learn-modals.html", "Gerund & Infinitive": "learn-gerund-infinitive.html", "Conjunctions & Parallel": "learn-conjunctions-parallel.html", "Relative Clauses": "learn-relative-clauses.html",
+            "Noun Clauses & Reported Speech": "learn-noun-clauses.html", "Participles": "learn-participles.html", "Inversion": "learn-inversion.html", "Listening": "listening-dikte.html" };
+        if (saved.topics && typeof saved.topics === "object") {
+            // tampilkan 5 topik terlemah saja supaya kartunya tetap ringkas
+            document.getElementById("bjLcMini").innerHTML = Object.keys(saved.topics).sort(function (a, b) { return (+saved.topics[a] || 0) - (+saved.topics[b] || 0); }).slice(0, 5).map(function (k) {
+                var pc = Math.max(4, Math.min(100, +saved.topics[k] || 0));
+                var c = pc >= 75 ? "#3f9a68" : pc >= 50 ? "#d39a2c" : "#c9566e";
+                return "<div>" + esc(SHORT[k] || k) + '<i style="--w:' + pc + "%;--c:" + c + '"></i></div>';
+            }).join("");
+        } else {
+            document.getElementById("bjLcMini").innerHTML = "";
+        }
+        var recoHtml = grammar
+            ? "💡 Rekomendasi: <strong>Grammar Intensive</strong>" + (weak.length ? " untuk benerin " + esc(weak.slice(0, 2).join(" & ")) + " dulu." : ".")
+            : "💡 Rekomendasi: <strong>Improv-Speaking</strong> — saatnya latihan ngomong.";
+        if (weak.length && LINK[weak[0]]) recoHtml += ' Mulai dari materi <a href="' + LINK[weak[0]] + '">' + esc(weak[0]) + " →</a>";
+        document.getElementById("bjLcReco").innerHTML = recoHtml;
+        document.getElementById("bjLcActions").innerHTML = grammar
+            ? '<a class="bj-btn" data-link="grammarClass" href="https://forms.gle/kieMXUS1mC7cqm8B6" target="_blank" rel="noopener">Daftar Grammar Intensive →</a><a class="bj-btn bj-btn--ghost" href="tes-level.html">Tes ulang</a>'
+            : '<a class="bj-btn" data-link="speakingClass" href="https://forms.gle/gDQ6zHSFSPEvU6Z49" target="_blank" rel="noopener">Daftar Improv-Speaking →</a><a class="bj-btn bj-btn--ghost" href="tes-level.html">Tes ulang</a>';
+        if (window.tatsyafiraApplyLinks) window.tatsyafiraApplyLinks();
+    }
+
+    /* floating CTA + modal (no auto-popup on load) */
+    var fl = document.getElementById("bjFloat"), modal = document.getElementById("bjModal"), closeBtn = document.getElementById("bjModalClose"), lastFocus = null;
+    function onScroll() { fl.classList.toggle("show", window.scrollY > window.innerHeight * .8); }
+    window.addEventListener("scroll", onScroll, { passive: true }); onScroll();
+    function openM() { lastFocus = document.activeElement; modal.classList.add("open"); modal.setAttribute("aria-hidden", "false"); closeBtn.focus(); }
+    function closeM() { modal.classList.remove("open"); modal.setAttribute("aria-hidden", "true"); if (lastFocus) lastFocus.focus(); }
+    fl.addEventListener("click", openM);
+    closeBtn.addEventListener("click", closeM);
+    modal.addEventListener("click", function (e) { if (e.target === modal) closeM(); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && modal.classList.contains("open")) closeM(); });
+})();
+</script>
+
+<script>
+/* Weekly challenges teaser: Senin grammar, Rabu vocab, Jumat writing · 18.00–20.00 WIB (11.00–13.00 UTC) */
+(function () {
+    var box = document.querySelector("[data-tct]"); if (!box) return;
+    var clock = box.querySelector("[data-tct-clock]"), label = box.querySelector("[data-tct-label]"), btn = box.querySelector("[data-tct-btn]");
+    var K = { 1: ["grammar", "⚡ Grammar · Senin"], 3: ["vocab", "🔤 Vocab · Rabu"], 5: ["writing", "✍︎ Writing · Jumat"] };
+    function pad(n) { return String(n).padStart(2, "0"); }
+    function next(dow, n) {
+        var d = new Date(n), t = Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate(), 11);
+        t += ((dow - new Date(t).getUTCDay() + 7) % 7) * 864e5;
+        if (n > t + 72e5) t += 7 * 864e5;
+        return t;
+    }
+    function tick() {
+        var n = Date.now(), best = null;
+        [1, 3, 5].forEach(function (dow) { var t = next(dow, n); if (!best || t < best.t) best = { t: t, dow: dow }; });
+        var live = n >= best.t && n < best.t + 72e5, k = K[best.dow];
+        box.classList.toggle("live", live);
+        label.textContent = live ? "Live sekarang: " + k[1].split(" · ")[0] + " ✦" : "Berikutnya: " + k[1];
+        btn.textContent = live ? "Ikut sekarang →" : "Lihat jadwal →";
+        btn.setAttribute("href", "tantangan.html#" + k[0]);
+        box.querySelectorAll(".tct-week [data-d]").forEach(function (s) { s.classList.toggle("next", +s.dataset.d === best.dow); });
+        if (live) return;
+        var x = best.t - n;
+        clock.innerHTML = [[Math.floor(x / 864e5), "hari"], [Math.floor(x / 36e5) % 24, "jam"], [Math.floor(x / 6e4) % 60, "menit"], [Math.floor(x / 1e3) % 60, "detik"]]
+            .map(function (v) { return "<div><strong>" + pad(v[0]) + "</strong><span>" + v[1] + "</span></div>"; }).join("");
+    }
+    tick(); setInterval(tick, 1000);
+})();
+</script>
+
+<script src="hc-track.js" data-page="belajar-inggris"></script>
+</body>
+</html>

@@ -6,7 +6,7 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-<meta name="theme-color" content="#fffdf8">
+<meta name="theme-color" content="#15233b">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Tracker — Circle of Hope · Tatsyafira</title>
     <meta name="description" content="Semua progres belajarmu di satu tempat: skor mock, bab yang sudah selesai, topik terlemah, dan jam belajar minggu ini.">
@@ -108,9 +108,18 @@
             .tk-weak li { grid-template-columns: auto minmax(0, 1fr); }
             .tk-weak li .hc-btn { grid-column: 1 / -1; }
         }
+        /* tema gelap: teks di atas latar navy jadi terang, kotak kosong jadi putih */
+        .coh-dark .tk-sec > .tk-head .hc-h2, .coh-dark .tk-sec > .hc-h3 { color: var(--on-night); }
+        .coh-dark .tk-sec > .tk-head .hc-h2 em { color: var(--sky); }
+        .coh-dark .tk-sec > .tk-head > .hc-note, .coh-dark .tk-sec > .tk-head > p, .coh-dark .tk-sec > .hc-note, .coh-dark .tk-sec > .hc-h3 .hc-note { color: var(--on-night-2) !important; }
+        .coh-dark .tk-sec > .tk-head a:not(.hc-btn), .coh-dark .tk-sec > .hc-note a { color: var(--sky); }
+        .coh-dark .tk-empty { background: #fff; border-color: #cfc8bc; color: var(--muted); }
+        .coh-dark .tk-sec > .tk-empty { border: 2.5px dashed var(--ink); }
+        .coh-dark .tk-hist { padding: 6px 16px; border: 2.5px solid var(--ink); border-radius: 20px; background: #fff; box-shadow: var(--sh-sm); }
+        .coh-dark .tk-hist li:last-child { border-bottom: 0; }
     </style>
 </head>
-<body class="hc">
+<body class="hc coh-dark">
 
 <header class="site-header site-header-overlay">
     <div class="header-inner">

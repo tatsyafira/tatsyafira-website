@@ -6,7 +6,7 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-<meta name="theme-color" content="#fffdfa">
+<meta name="theme-color" content="#4a1420">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Belajar Bahasa Jerman · Tatsyafira</title>
 <meta name="description" content="Belajar Bahasa Jerman dari Pre-A1 sampai B2 sesuai standar Goethe-Zertifikat: materi bertahap, latihan ujian, dan tes diagnosis gratis.">
@@ -271,12 +271,43 @@ body.de-page{margin:0;background:var(--de-ivory);color:var(--de-ink);font-family
 .hb-opt i{font-style:normal;font-weight:700;color:var(--de-red)}
 @media(max-width:900px){.hb-diag{grid-template-columns:1fr;padding:30px 22px}.hb-loop{grid-template-columns:1fr}}
 @media(max-width:600px){.hb-opts{grid-template-columns:1fr}.hb-modal-card{padding:30px 20px}.hb-cta{bottom:84px;right:12px;padding:12px 16px;font-size:13px}.hb-sec{padding:50px 0}}
+.de-promo{display:inline-flex;align-items:center;gap:12px;margin-bottom:22px;padding:8px 16px 8px 8px;border:1px solid #e5e1db;border-radius:999px;background:rgba(255,255,255,.85);color:inherit;text-decoration:none;font-size:13px;transition:.3s ease}.de-promo:hover{border-color:#73a9ea;transform:translateY(-2px)}.de-promo b{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:50%;background:#dcecff;font-size:16px}.de-promo span{color:#77736d}.de-promo strong{color:#171717}
+
+/* ===== Tema gelap Jerman: latar maroon, kartu putih ===== */
+body.de-dark{--mar:#4a1420;--mar-2:#5c1a28;--on:#fbf1ea;--on2:#e6c9c4;--gold-soft:#ffe08a;background:var(--mar) radial-gradient(rgba(255,255,255,.06) 1px,transparent 1.2px);background-size:24px 24px}
+.de-dark .de-hero{background:transparent}
+.de-dark .de-hero::before{background:radial-gradient(560px 380px at 92% 12%,rgba(255,204,0,.14),transparent 70%),radial-gradient(520px 360px at 8% 85%,rgba(0,0,0,.22),transparent 70%)}
+.de-dark .de-hero .de-eyebrow,.de-dark .hb-credit{color:var(--on2)}
+.de-dark .de-hero h1,.de-dark .hb-credit b{color:var(--on)}
+.de-dark .de-hero h1 em{color:var(--gold-soft)}
+.de-dark .de-hero p.lead{color:var(--on2)}
+.de-dark .hb-credit .de-badge{border:1.5px solid var(--de-gold)}
+.de-dark .de-hero .de-btn:not(.ghost),.de-dark .hb-sec>.de-wrap>div>.de-btn{background:var(--de-gold);color:var(--de-ink)}
+.de-dark .de-hero .de-btn:hover{box-shadow:0 4px 0 #24070d}
+.de-dark .de-card{box-shadow:8px 8px 0 #24070d}
+.de-dark .hb-sec>.de-wrap>.de-label{color:var(--gold-soft)}
+.de-dark .hb-sec>.de-wrap>h2{color:var(--on)}
+.de-dark .hb-sec>.de-wrap>h2 em{color:var(--gold-soft)}
+.de-dark .hb-sec>.de-wrap>.hb-intro{color:var(--on2)}
+.de-dark .hb-level,.de-dark .hb-test{box-shadow:5px 5px 0 #24070d}
+.de-dark .hb-level:hover{box-shadow:7px 7px 0 var(--de-gold)}
+/* kotak diagnosis: kartu putih */
+.de-dark .hb-diag{background:#fff;color:var(--de-ink);border:1.5px solid var(--de-ink);box-shadow:8px 8px 0 #24070d}
+.de-dark .hb-diag h2{color:var(--de-ink)}.de-dark .hb-diag h2 em{color:var(--de-red)}
+.de-dark .hb-diag .hb-intro{color:var(--de-muted)}.de-dark .hb-diag .de-label{color:var(--de-red)}
+.de-dark .hb-diag .de-btn{background:var(--de-ink);color:#fff}
+.de-dark .hb-diag-steps div{background:var(--de-gold-pale);border-color:var(--de-line)}
+.de-dark .hb-diag-steps b{color:var(--de-red)}
+/* learning loop di atas maroon */
+.de-dark .hb-loop strong{color:var(--on)}.de-dark .hb-loop p{color:var(--on2)}
+.de-dark .hb-loop div:nth-child(1){border-color:#fff}
+.de-dark .site-footer{background:var(--de-ivory,#fffdfa)}
 </style>
 </head>
-<body class="de-page">
+<body class="de-page de-dark">
 <main>
 <section class="de-hero"><div class="de-wrap de-hero-grid">
-<div><div class="de-eyebrow">BELAJAR BAHASA JERMAN</div>
+<div><a href="belajar-inggris.html" class="de-promo"><b>🇬🇧</b><span><strong>Belajar bahasa Inggris</strong> · grammar, vocab, IELTS &amp; TOEFL →</span></a><div class="de-eyebrow">BELAJAR BAHASA JERMAN</div>
 <h1>Bahasa Jerman, <em>Schritt für Schritt.</em></h1>
 <p class="lead">Mulai dari nol, pahami fondasinya, lalu naik level sedikit demi sedikit sampai B2. Pilih materi sesuai kemampuanmu, berlatih setelah belajar, dan gunakan latihan ujian berformat Goethe-Zertifikat untuk melihat perkembanganmu.</p>
 <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:26px"><a class="de-btn" href="#materi">Mulai belajar →</a><a class="de-btn ghost" href="#diagnosis">Cek levelku dulu ↓</a></div>

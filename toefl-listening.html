@@ -60,6 +60,7 @@
         @keyframes tp-shake { 20%, 60% { transform: translateX(-8px); } 40%, 80% { transform: translateX(8px); } }
         .tp-loading { display: none; font-family: "DM Sans", sans-serif; color: #77736d; text-align: center; padding: 40vh 20px; }
     </style>
+<script src="reading-mode.js"></script>
 </head>
 
 <body>
@@ -145,6 +146,7 @@ const TP_LOCKED = {"v":2,"iter":600000,"salt":"8rG/b/R6XJ1G+Y3mrI0u7g==","iv":"M
         const hash = location.hash;
         // Trackerku: save this page's progress to the student's account
         if (html.indexOf("hc-track.js") < 0) html = html.replace(/<\/body>/i, '<script src="hc-track.js"><\/script></body>');
+        if (html.indexOf("reading-mode.js") < 0) html = html.replace(/<\/head>/i, '<script src="reading-mode.js"><\/script></head>');
         document.open();
         document.write(html);
         document.close();

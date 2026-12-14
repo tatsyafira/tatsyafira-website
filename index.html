@@ -266,7 +266,21 @@
            DREAM WALL
         ===================================================== */
         /* 03. Circle of Hope */
-        .hx-coh { background: #fff; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+        /* pita navy: senada dengan halaman Circle of Hope */
+        .hx-coh { background-color: #15233b; background-image: radial-gradient(rgba(255,255,255,.055) 1px, transparent 1.2px); background-size: 24px 24px; border-top: 2.5px solid var(--ink); border-bottom: 2.5px solid var(--ink); color: #f6f1e7; }
+        .hx-coh .hx-kicker { color: #b9c4d6; }
+        .hx-coh .hx-kicker::before { background: #9cc5f6; }
+        .hx-coh .hx-h2 { color: #f6f1e7; }
+        .hx-coh .hx-h2 em { color: #9cc5f6; }
+        .hx-coh .hx-coh-copy p { color: #c3cddc; }
+        .hx-coh .hx-coh-copy p strong { color: #fff; }
+        .hx-coh .hx-coh-dm { color: var(--ink); box-shadow: 4px 4px 0 #0a1424; }
+        .hx-coh .hx-coh-list li { color: var(--ink); box-shadow: 3px 3px 0 #0a1424; }
+        .hx-coh .hx-btn { background: #f7e8ad; border-color: #f7e8ad; color: var(--ink) !important; }
+        .hx-coh .hx-btn:hover { background: #fff; border-color: #fff; }
+        .hx-coh .hx-btn--ghost { background: transparent; border-color: rgba(255,255,255,.45); color: #f6f1e7 !important; }
+        .hx-coh .hx-btn--ghost:hover { background: rgba(255,255,255,.1); border-color: #fff; }
+        .hx-coh :focus-visible { outline-color: #f7e8ad; }
         .hx-coh-grid { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: 72px; align-items: center; }
         .hx-coh-photo { position: relative; justify-self: center; width: 100%; max-width: 360px; margin: 0 0 40px; }
         .hx-coh-photo img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: center 20%; border: 2.5px solid var(--ink); border-radius: 24px; box-shadow: 8px 8px 0 #4d8fe0; }
@@ -734,7 +748,7 @@
         </figure>
         <div class="hx-coh-copy hx-rv">
             <p class="hx-kicker">02 — Circle of Hope</p>
-            <img class="hx-coh-mark" src="images/coh-logo-wide.svg" alt="Circle of Hope" width="300" height="48" loading="lazy">
+            <img class="hx-coh-mark" src="images/coh-logo-wide-light.svg" alt="Circle of Hope" width="300" height="48" loading="lazy">
             <h2 class="hx-h2 hx-h2--sm">Semua mimpi bisa jadi <em>kenyataan,</em> kalau ada strateginya.</h2>
             <p>Banyak teman-teman yang punya mimpi besar, tapi nggak tahu harus mulai dari mana. Dari perjalananku sendiri, aku melihat bahwa mimpi yang dulu terasa mustahil pun bisa jadi kenyataan saat kita <strong>merancang strateginya</strong>, lalu mengerjakannya sedikit demi sedikit.</p>
             <p>Karena itu aku bikin <strong>Circle of Hope</strong>, komunitas gratis untuk kamu yang lagi ngejar beasiswa, exchange, atau skor IELTS/TOEFL. Di dalamnya ada aku, alumni kelasku, dan teman-teman yang mimpinya mirip.</p>
@@ -826,7 +840,7 @@
                 <h2 class="hx-h2">Bahasa Inggris, <em>sampai berani dipakai.</em></h2>
                 <p class="hx-lead">Bahasa Inggris yang membawaku ke banyak tempat. Sekarang giliranmu: mulai dari tahu level-mu dulu.</p>
             </div>
-            <a href="belajar.html" class="hx-btn hx-btn--ghost">Semua materi →</a>
+            <a href="belajar-inggris.html" class="hx-btn hx-btn--ghost">Semua materi →</a>
         </div>
 
         <div class="hx-learn-grid">
@@ -848,7 +862,7 @@
                 </div>
             </a>
 
-            <a href="belajar.html#full-access" class="hx-ticket hx-ticket--pro hx-rv">
+            <a href="belajar-inggris.html#full-access" class="hx-ticket hx-ticket--pro hx-rv">
                 <span class="hx-glow"></span><span class="hx-glow"></span>
                 <div class="hx-ticket-main">
                     <small class="lbl">✦ Full Access · First class</small>
@@ -885,7 +899,7 @@
                 <p>Latihan spontan supaya kamu berhenti menerjemahkan di kepala dan mulai benar-benar berbicara.</p>
                 <em class="go">Daftar Improv-Speaking →</em>
             </a>
-            <a href="belajar.html#materi" class="hx-class-all hx-rv">
+            <a href="belajar-inggris.html#materi" class="hx-class-all hx-rv">
                 <span class="hx-hand">Mau belajar sendiri dulu? Semua materi dasarnya gratis ✦</span>
                 <ul><li>12 Tenses</li><li>Prepositions</li><li>Conditionals</li><li>Vocabulary</li><li>Speaking practice</li></ul>
                 <strong>Buka halaman Belajar →</strong>
@@ -911,8 +925,8 @@
 
         <nav class="hx-route-strip hx-rv" aria-label="Alur belajar">
             <a href="tes-level.html" class="hx-stop"><small>01 · CEK</small><strong>Tes level</strong><span>Tahu posisimu sekarang dan topik yang perlu dibenahi.</span></a>
-            <a href="belajar.html#materi" class="hx-stop"><small>02 · BELAJAR</small><strong>Materi &amp; kelas</strong><span>Belajar mandiri gratis, atau ikut kelas batch bulanan.</span></a>
-            <a href="belajar.html#full-access" class="hx-stop"><small>03 · UJI DIRI</small><strong>Full mock exam</strong><span>Simulasi TOEFL &amp; IELTS lengkap dengan prediksi skor.</span></a>
+            <a href="belajar-inggris.html#materi" class="hx-stop"><small>02 · BELAJAR</small><strong>Materi &amp; kelas</strong><span>Belajar mandiri gratis, atau ikut kelas batch bulanan.</span></a>
+            <a href="belajar-inggris.html#full-access" class="hx-stop"><small>03 · UJI DIRI</small><strong>Full mock exam</strong><span>Simulasi TOEFL &amp; IELTS lengkap dengan prediksi skor.</span></a>
         </nav>
     </div>
 
@@ -1018,7 +1032,7 @@
         <div class="footer-links">
             <a href="catatan.html">Catatan</a>
             <a href="belajar.html">Belajar</a>
-            <a href="belajar.html#kelas">Kelas</a>
+            <a href="belajar-inggris.html#kelas">Kelas</a>
             <a href="tantangan.html">Weekly Challenges</a>
             <a href="#toko">Toko</a>
         </div>

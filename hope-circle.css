@@ -152,3 +152,32 @@ body.hc { background: var(--ivory); color: var(--ink); font-family: var(--sans);
 /* pita warna penuh untuk memisahkan bagian halaman */
 .hc-band { position: relative; isolation: isolate; padding: 44px 0; }
 .hc-band::before { content: ""; position: absolute; z-index: -1; inset: 0 calc(50% - 50vw); background: var(--band, var(--blue-pale)); border-top: 2.5px solid var(--ink); border-bottom: 2.5px solid var(--ink); }
+
+/* ================= Tema gelap Circle of Hope: latar navy, kartu putih =================
+   Dipakai dengan <body class="hc coh-dark"> (Circle of Hope, Tracker, Strategy). */
+body.hc.coh-dark { --night: #15233b; --night-2: #20355a; --on-night: #f6f1e7; --on-night-2: #b9c4d6; --sky: #9cc5f6;
+    --sh: 6px 6px 0 #0a1424; --sh-sm: 4px 4px 0 #0a1424;
+    background-color: var(--night); background-image: radial-gradient(rgba(255, 255, 255, .055) 1px, transparent 1.2px); background-size: 24px 24px; }
+.coh-dark :focus-visible { outline-color: var(--yellow); }
+.coh-dark .hc-hero { background: radial-gradient(circle at 92% 14%, #23406a 0 170px, transparent 171px), radial-gradient(circle at -2% 118%, rgba(247, 232, 173, .9) 0 92px, transparent 93px), var(--night); border-bottom: 1px solid rgba(255, 255, 255, .1); }
+.coh-dark .hc-hero .hc-h1, .coh-dark .hc-hero .hc-h2 { color: var(--on-night); }
+.coh-dark .hc-h1 em, .coh-dark .hc-hero .hc-h2 em { color: var(--sky); }
+.coh-dark .hc-hero .hc-lead { color: var(--on-night-2); }
+.coh-dark .hc-hero .hc-lead b, .coh-dark .hc-hero .hc-lead strong { color: var(--on-night); }
+.coh-dark .hc-hero .hc-hand { color: var(--yellow); }
+.coh-dark .hc-kicker { color: var(--on-night-2); }
+.coh-dark .hc-kicker::before { background: var(--sky); }
+.coh-dark .hc-card .hc-kicker, .coh-dark .hc-dlg .hc-kicker { color: var(--muted); }
+.coh-dark .hc-card .hc-kicker::before { background: var(--blue-dark); }
+.coh-dark .hc-hero a:not(.hc-btn) { color: var(--sky); }
+.coh-dark .hc-btn:hover { box-shadow: 6px 6px 0 #0a1424; }
+.coh-dark .hc-subnav { background: var(--night); border-bottom: 1px solid rgba(255, 255, 255, .1); }
+.coh-dark .hc-subnav a { color: var(--on-night) !important; }
+.coh-dark .hc-subnav a:hover { background: var(--night-2); }
+.coh-dark .hc-band::before { background: var(--night-2) !important; border-color: rgba(255, 255, 255, .1); }
+.coh-dark .site-footer { background: var(--ivory); }
+/* teks yang langsung di atas latar gelap: judul section, deskripsi, catatan */
+.coh-dark .hc-on-night, .coh-dark .hc-on-night .hc-h2, .coh-dark .hc-on-night .hc-h3 { color: var(--on-night); }
+.coh-dark .hc-on-night .hc-h2 em { color: var(--sky); }
+.coh-dark .hc-on-night p, .coh-dark .hc-on-night .hc-note { color: var(--on-night-2); }
+.coh-dark .hc-on-night a:not(.hc-btn) { color: var(--sky); }

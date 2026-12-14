@@ -58,6 +58,7 @@
         .tp-lock-card { overflow: hidden; }
         .tp-loading { display: none; font-family: "DM Sans", sans-serif; color: #77736d; text-align: center; padding: 40vh 20px; }
     </style>
+<script src="reading-mode.js"></script>
 </head>
 
 <body>
@@ -144,6 +145,7 @@ const TP_LOCKED = {"v":2,"iter":600000,"salt":"3K3UMODQU6qoUg8t0Tt5yQ==","iv":"j
         const hash = location.hash;
         // Trackerku: save this page's progress to the student's account
         if (html.indexOf("hc-track.js") < 0) html = html.replace(/<\/body>/i, '<script src="hc-track.js"><\/script></body>');
+        if (html.indexOf("reading-mode.js") < 0) html = html.replace(/<\/head>/i, '<script src="reading-mode.js"><\/script></head>');
         document.open();
         document.write(html);
         document.close();

@@ -722,7 +722,7 @@
     Object.keys(GROUP).some(function (g) { if (GROUP[g].test(PAGE)) { here = g; return true; } return false; });
 
     // remember the last learning page for "Lanjutkan" on Circle of Hope
-    if (here === "belajar" && !/^(belajar|belajar-jerman|test-prep)$/.test(PAGE)) {
+    if (here === "belajar" && !/^(belajar|belajar-inggris|belajar-jerman|test-prep)$/.test(PAGE)) {
         var title = (document.title || PAGE).split(/\s+[|—–]\s+|\s+-\s+/)[0].trim();
         var prev = lsJ(LAST) || {};
         if (prev.page !== PAGE || Date.now() - Date.parse(prev.at || 0) > 36e5) {

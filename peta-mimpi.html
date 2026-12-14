@@ -6,7 +6,7 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-<meta name="theme-color" content="#fffdf8">
+<meta name="theme-color" content="#15233b">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Strategy — Circle of Hope · Tatsyafira</title>
     <meta name="description" content="Punya mimpi besar tapi bingung mulai dari mana? Pilih mimpimu, dan Strategy memecahnya jadi rencana per tahun, bulan, dan minggu sesuai levelmu. Gratis.">
@@ -94,9 +94,16 @@
             .pm-first .hc-btn { width: 100%; }
             .pm-actions .hc-btn { flex: 1 1 auto; }
         }
+        /* tema gelap: pertanyaan di dalam kartu putih supaya fokus */
+        .coh-dark .pm-q { padding: 34px 34px 30px; border: var(--b); border-radius: 28px; background: #fff; box-shadow: 7px 7px 0 #0a1424; color: var(--ink); }
+        @media (max-width: 760px) { .coh-dark .pm-q { padding: 22px 18px; border-radius: 22px; box-shadow: 4px 4px 0 #0a1424; } }
+        .coh-dark .pm-section > .hc-h2, .coh-dark .pm-summary .hc-h2 { color: var(--on-night); }
+        .coh-dark .pm-section > .hc-h2 em, .coh-dark .pm-summary .hc-h2 em { color: var(--sky); }
+        .coh-dark .pm-summary p, .coh-dark .pm-section > p, .coh-dark .pm-disclaimer { color: var(--on-night-2); }
+        .coh-dark .pm-summary b { color: var(--on-night); }
     </style>
 </head>
-<body class="hc">
+<body class="hc coh-dark">
 
 <header class="site-header site-header-overlay">
     <div class="header-inner">
