@@ -21,7 +21,7 @@
         .rk-hero .hc-lead b { color: var(--ink); }
         .rk-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
         .rk-note { margin: 0; transform: rotate(-4deg); text-align: right; }
-        .rk-main { display: grid; gap: 44px; padding: 40px 0 90px; }
+        .rk-main { display: grid; gap: 44px; padding-top: 40px; padding-bottom: 90px; }
         .rk-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 10px 18px; margin-bottom: 16px; }
         .rk-head .hc-h2 { font-size: clamp(28px, 3.6vw, 40px); }
         .rk-head .hc-kicker { margin-bottom: 8px; }
@@ -289,35 +289,116 @@
         .co-founder .trail { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 0; padding: 0; list-style: none; }
         .co-founder .trail li { padding: 4px 12px; border: 2px solid var(--ink); border-radius: 999px; background: #fff; font-size: 13px; font-weight: 700; }
 
+        @media (max-width: 680px) {
+            .co-founder { grid-template-columns: 1fr; }
+            .co-founder figure { min-height: 0; aspect-ratio: 4 / 3; border-right: 0; border-bottom: var(--b); }
+            .co-founder .txt { padding: 22px 20px; }
+        }
         /* community: real people */
-        .co-people { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin: 0; padding: 0; list-style: none; }
-        .co-person { display: flex; flex-direction: column; border: var(--b); border-radius: 22px; background: #fff; box-shadow: var(--sh-sm); overflow: hidden; }
+        /* Community: geser kanan-kiri + pop-up detail */
+        .co-rail-wrap { position: relative; min-width: 0; }
+        .rk-main > section { min-width: 0; }
+        .co-people { display: flex; gap: 16px; margin: 0; padding: 6px 4px 18px; list-style: none; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+        .co-people::-webkit-scrollbar { display: none; }
+        .co-person { flex: 0 0 260px; scroll-snap-align: start; display: flex; flex-direction: column; border: var(--b); border-radius: 22px; background: #fff; box-shadow: var(--sh-sm); overflow: hidden; text-align: left; font: inherit; color: inherit; padding: 0; }
+        .co-people > li:not(.co-person) { flex: 0 0 260px; scroll-snap-align: start; display: flex; }
+        .co-people > li > button.co-person { flex: 1 1 auto; width: 100%; }
+        button.co-person { cursor: pointer; transition: transform .2s ease, box-shadow .2s ease; }
+        button.co-person:hover, button.co-person:focus-visible { transform: translate(-2px, -3px) rotate(-.6deg); box-shadow: 6px 7px 0 var(--ink); }
         .co-person .ph { position: relative; aspect-ratio: 1 / 1; border-bottom: var(--b); background: var(--tint, var(--blue-soft)); }
         .co-person .ph img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 15%; }
         .co-person .ph b { position: absolute; inset: 0; display: grid; place-items: center; font: 500 64px var(--serif); color: var(--ink); }
-        .co-person .bd { display: flex; flex-direction: column; gap: 4px; padding: 16px 18px 18px; }
+        .co-person .ph .route { position: absolute; left: 10px; bottom: 10px; padding: 4px 10px; border: 2px solid var(--ink); border-radius: 999px; background: #fff; font-size: 12px; font-weight: 700; }
+        .co-person .bd { display: flex; flex-direction: column; gap: 4px; padding: 16px 18px 18px; flex: 1; }
         .co-person .bd strong { font: 600 19px/1.2 var(--serif); }
         .co-person .bd small { color: var(--muted); font-size: 13px; font-weight: 700; letter-spacing: .5px; }
+        .co-person .bd .kls { align-self: flex-start; margin: 2px 0 4px; padding: 3px 10px; border: 2px solid var(--ink); border-radius: 999px; background: var(--yellow); font-size: 12px; font-weight: 700; white-space: nowrap; max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
         .co-person .bd q { margin-top: 6px; color: #3d3a35; font-size: 15px; line-height: 1.5; quotes: "“" "”"; }
+        .co-person .bd .more { margin-top: auto; padding-top: 10px; color: var(--blue-dark, #2f6fc0); font-size: 14px; font-weight: 700; }
         .co-person.join { justify-content: center; gap: 10px; padding: 24px 22px; border-style: dashed; box-shadow: none; background: rgba(255, 255, 255, .7); }
         .co-person.join strong { font: 600 21px/1.2 var(--serif); }
         .co-person.join p { margin: 0; color: #4c4842; font-size: 15px; line-height: 1.55; }
         .co-person.join a { font-weight: 700; }
-        .co-person.join.wide { grid-column: span 3; padding: 32px; }
-        .co-person.join.wide p { max-width: 520px; }
+        .co-person.join.wide { flex-basis: min(560px, 85%); padding: 32px; }
         .co-faces { display: flex; margin: 6px 0 4px; }
         .co-faces i { width: 52px; height: 52px; margin-right: -10px; border: 2px dashed var(--ink); border-radius: 50%; background: var(--tint); }
-        @media (max-width: 1060px) { .co-person.join.wide { grid-column: span 1; } }
-        @media (max-width: 1060px) { .co-people { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-        @media (max-width: 860px) {
-            .co-founder { grid-template-columns: 1fr; }
-            .co-founder figure { min-height: 0; height: 240px; border-right: 0; border-bottom: var(--b); }
-            .co-founder .txt { padding: 24px 20px; }
-        }
-        @media (max-width: 520px) { .co-people { grid-template-columns: 1fr 1fr; gap: 12px; } .co-person .bd { padding: 12px; } .co-person .bd q { display: none; } .co-person.join { grid-column: 1 / -1; } }
+        .co-nav { display: flex; gap: 10px; }
+        .co-nav button { width: 46px; height: 46px; border: var(--b); border-radius: 50%; background: #fff; box-shadow: var(--sh-sm); font: 700 20px var(--sans); cursor: pointer; }
+        .co-nav button:disabled { opacity: .35; cursor: default; }
+        .co-ig { display: inline-flex; align-items: center; gap: 8px; color: var(--ink); font-weight: 700; text-decoration: none; }
+        .co-ig svg { width: 22px; height: 22px; }
+        .co-modal { width: min(620px, calc(100% - 32px)); max-height: calc(100% - 40px); padding: 0; border: var(--b); border-radius: 26px; background: #fff; box-shadow: 8px 8px 0 var(--ink); color: var(--ink); overflow: auto; }
+        .co-modal::backdrop { background: rgba(23, 23, 23, .45); backdrop-filter: blur(2px); }
+        .co-modal[open] { animation: coPop .25s ease-out; }
+        @keyframes coPop { from { transform: scale(.92); opacity: 0; } to { transform: none; opacity: 1; } }
+        .co-md { display: block; }
+        .co-md .ph { position: relative; aspect-ratio: 4 / 3; border-bottom: var(--b); background: var(--tint, var(--blue-soft)); }
+        .co-md .ph img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 4%; }
+        .co-md .ph b { position: absolute; inset: 0; display: grid; place-items: center; font: 500 96px var(--serif); }
+        .co-md .bd { padding: 30px 30px 28px; }
+        .co-md h3 { margin: 0 0 4px; font: 600 32px/1.1 var(--serif); letter-spacing: -.5px; }
+        .co-md .tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 18px; }
+        .co-md .tags span { padding: 5px 12px; border: 2px solid var(--ink); border-radius: 999px; background: var(--tint, #fff); font-size: 13px; font-weight: 700; }
+        .co-md dl { margin: 0 0 18px; display: grid; gap: 12px; }
+        .co-md dt { color: var(--muted); font-size: 12px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; }
+        .co-md dd { margin: 2px 0 0; font-size: 16px; line-height: 1.5; font-weight: 500; }
+        .co-md .story { margin: 0 0 20px; padding: 16px 18px; border-radius: 16px; background: var(--paper, #fbf7ee); border: 2px dashed #d9d2c3; font-size: 16px; line-height: 1.65; white-space: pre-line; }
+        .co-steps { margin: 0 0 20px; padding: 0; list-style: none; counter-reset: st; display: grid; gap: 10px; }
+        .co-steps li { counter-increment: st; position: relative; padding-left: 40px; font-size: 15.5px; line-height: 1.5; font-weight: 500; }
+        .co-steps li::before { content: counter(st); position: absolute; left: 0; top: -1px; width: 28px; height: 28px; display: grid; place-items: center; border: 2px solid var(--ink); border-radius: 50%; background: var(--tint, #fff); font-size: 13px; font-weight: 700; }
+        .co-md .story-h { margin: 0 0 8px; font: 600 20px var(--serif); }
+        .co-x { position: absolute; top: 14px; right: 14px; width: 42px; height: 42px; border: var(--b); border-radius: 50%; background: #fff; font: 700 20px var(--sans); cursor: pointer; z-index: 2; }
+        @media (max-width: 680px) { .co-md .bd { padding: 22px 20px; } .co-md h3 { font-size: 27px; } }
+        @media (max-width: 520px) { .co-person, .co-people > li:not(.co-person) { flex-basis: 74%; } .co-person .bd { padding: 12px 14px 14px; } .co-nav { display: none; } }
+
+        /* ================= Dark mode COH: latar navy, kartu putih ================= */
+        body.hc.coh-dark { --night: #15233b; --night-2: #20355a; --on-night: #f6f1e7; --on-night-2: #b9c4d6; --sky: #9cc5f6;
+            --sh: 6px 6px 0 #0a1424; --sh-sm: 4px 4px 0 #0a1424;
+            background-color: var(--night); background-image: radial-gradient(rgba(255, 255, 255, .055) 1px, transparent 1.2px); background-size: 24px 24px; }
+        .coh-dark .co-join.in p, .coh-dark .rk-main > section > .rk-small { color: var(--on-night-2); }
+        .coh-dark :focus-visible { outline-color: var(--yellow); }
+        /* hero */
+        .coh-dark .rk-hero { background: radial-gradient(circle at 92% 14%, #23406a 0 170px, transparent 171px), radial-gradient(circle at -2% 118%, rgba(247, 232, 173, .9) 0 92px, transparent 93px), var(--night); border-bottom: 1px solid rgba(255, 255, 255, .1); }
+        .coh-dark .rk-hero .hc-h1, .coh-dark .co-hero h1 { color: var(--on-night); }
+        .coh-dark .rk-hero .hc-h1 em, .coh-dark .co-hero h1 em { color: var(--sky); }
+        .coh-dark .rk-hero .hc-lead { color: var(--on-night-2); }
+        .coh-dark .rk-hero .hc-lead b { color: var(--on-night); }
+        .coh-dark .rk-hero .hc-kicker, .coh-dark .rk-head .hc-kicker { color: var(--on-night-2); }
+        .coh-dark .hc-kicker::before { background: var(--sky); }
+        .coh-dark .rk-hero a:not(.hc-btn), .coh-dark .rk-head a, .coh-dark main > .rk-main > section > .rk-small a { color: var(--sky); }
+        .coh-dark .rk-hero .hc-btn:not(.hc-btn--light) { background: var(--yellow); color: var(--ink); }
+        .coh-dark .rk-hero .rk-small { color: var(--on-night-2); }
+        .coh-dark .hc-btn:hover { box-shadow: 6px 6px 0 #0a1424; }
+        .coh-dark .hc-subnav { background: var(--night); border-bottom: 1px solid rgba(255, 255, 255, .1); }
+        .coh-dark .hc-subnav a { color: var(--on-night) !important; }
+        .coh-dark .hc-subnav a:hover { background: var(--night-2); }
+        /* judul section di atas latar gelap */
+        .coh-dark .rk-head .hc-h2 { color: var(--on-night); }
+        .coh-dark .rk-head .hc-h2 em { color: var(--sky); }
+        .coh-dark .rk-head .desc { color: var(--on-night-2); }
+        .coh-dark .rk-head .hc-tag { background: var(--yellow); }
+        .coh-dark .co-arrow { color: var(--yellow); }
+        .coh-dark .co-how h3 { color: var(--on-night); }
+        .coh-dark .co-how p { color: var(--on-night-2); }
+        .coh-dark .co-how li:not(:last-child)::after { border-color: rgba(255, 255, 255, .35); }
+        /* kartu utama jadi putih */
+        .coh-dark .rk-dream.hc-card--blue { background: #fff; box-shadow: 7px 7px 0 var(--blue-dark); }
+        .coh-dark .rk-dream .hc-hand { color: var(--blue-ink); }
+        .coh-dark .rk-two .hc-card--blue { background: #fff; }
+        .coh-dark .rk-step.done { background: #fff; box-shadow: var(--sh-sm); }
+        .coh-dark .rk-step.done p { color: var(--muted); }
+        .coh-dark .co-lb-empty { background: #fff; color: var(--ink); }
+        .coh-dark .co-join.in { border-color: rgba(255, 255, 255, .4); color: var(--on-night); }
+        .coh-dark .co-join.in .linkbtn { color: var(--on-night); }
+        .coh-dark .co-person.join { background: #fff; }
+        .coh-dark .co-nav button { box-shadow: 3px 3px 0 #0a1424; }
+        /* leaderboard: pita sedikit lebih terang, bukan kuning */
+        .coh-dark .hc-band::before { background: var(--night-2); border-color: rgba(255, 255, 255, .1); }
+        /* footer tetap terang, dipisah garis */
+        .coh-dark .site-footer { background: var(--ivory); }
     </style>
 </head>
-<body class="hc">
+<body class="hc coh-dark">
 
 <header class="site-header site-header-overlay">
     <div class="header-inner">
@@ -497,13 +578,13 @@
                 '<div class="rk-cta"><a class="hc-btn" href="#mulai">Mulai susun strategi</a>' +
                 (p ? '<a class="hc-btn hc-btn--light" href="circleofhope.html">Ke dashboard →</a>' : '<a class="hc-btn hc-btn--light" href="#coProblem">Lihat dulu ↓</a>') + "</div>" +
                 (email() || p ? "" : '<p class="rk-small">Sudah gabung? <a href="#masuk" data-hc-login>Masuk</a></p>') +
-                '</div><img class="co-logo" src="images/coh-logo.svg" alt="Logo Circle of Hope by Tatsyafira" width="430" height="248"></div>';
+                '</div><img class="co-logo" src="images/coh-logo-light.svg" alt="Logo Circle of Hope by Tatsyafira" width="430" height="248"></div>';
         } else if (email()) {
-            h = '<div class="co-hero-mini"><img src="images/coh-monogram.svg" alt="" width="82" height="26"><p class="hc-kicker" style="margin:0">Circle of Hope</p></div>' +
+            h = '<div class="co-hero-mini"><img src="images/coh-monogram-light.svg" alt="" width="82" height="26"><p class="hc-kicker" style="margin:0">Circle of Hope</p></div>' +
                 '<h1 class="hc-h1" id="rkTitle" style="font-size:clamp(42px,6vw,76px)">Halo, <em>' + esc(n) + ".</em></h1>" +
                 '<p class="hc-lead">Strategi, target minggu ini, dan progresmu. <a href="circleofhope.html?tentang">Apa itu Circle of Hope?</a></p>';
         } else {
-            h = '<div class="co-hero-mini"><img src="images/coh-monogram.svg" alt="" width="82" height="26"><p class="hc-kicker" style="margin:0">Circle of Hope</p></div>' +
+            h = '<div class="co-hero-mini"><img src="images/coh-monogram-light.svg" alt="" width="82" height="26"><p class="hc-kicker" style="margin:0">Circle of Hope</p></div>' +
                 '<h1 class="hc-h1" id="rkTitle" style="font-size:clamp(42px,6vw,76px)">Strategimu <em>sudah jadi.</em></h1>' +
                 '<p class="hc-lead">Simpan ke akunmu supaya rute dan progresmu tidak hilang, bisa dibuka dari HP atau laptop mana pun, dan kamu bisa ikut leaderboard. Tanpa password.</p>' +
                 '<div class="rk-cta"><button type="button" class="hc-btn" data-hc-login>Simpan ke akunku</button></div>';
@@ -769,28 +850,106 @@
     });
 
 
-    /* ---------- Community: real people inside Circle of Hope ----------
-       Add alumni here. photo goes in /images, e.g. images/coh-nadia.jpg
-       { name: "Nadia", role: "Erasmus+ 2025 · Jerman", photo: "images/coh-nadia.jpg", quote: "Kalimat singkat dari mereka." } */
-    var PEOPLE = [];
+    /* ---------- Community: alumni & teman kelas (kartu geser + pop-up detail) ----------
+       Tambah orang di PEOPLE. Foto taruh di /images, mis. images/alumni-nadia.jpg
+       {
+         name: "Nadia", photo: "images/alumni-nadia.jpg", ig: "https://www.instagram.com/username",
+         from: "Yogyakarta", to: "Jerman",                 // asal → tujuan
+         kelas: "Kelas Improv Speaking", periode: "Jan–Mar 2025",
+         achievement: "Lolos Erasmus+ 2025 di Universität Bremen",
+         quote: "Satu kalimat pendek untuk kartu.",
+         story: "Cerita (Bahasa Indonesia): bagaimana bahasa Inggris mengubah hidupnya."
+       } */
+    var PEOPLE = [
+        {
+            name: "Linno", photo: "images/alumni-linno.jpg", ig: "https://www.instagram.com/linhe_fry",
+            from: "Yogyakarta", to: "Italia",
+            kelas: "Grammar Intensive", periode: "November 2025",
+            achievement: "Autumn School di Free University of Bozen-Bolzano, Italia",
+            quote: "Bahasa Inggris bukan cuma pelajaran sekolah, tapi jembatan ke dunia yang jauh lebih besar.",
+            steps: [
+                "SMA: aktif di English Club, ikut lomba debat, speech, dan storytelling",
+                "Kuliah Arsitektur di program internasional dan menang beberapa kompetisi desain arsitektur",
+                "Terpilih ikut Autumn School di Free University of Bozen-Bolzano, Italia",
+                "Ikut ASEAN mobility program di Asia Tenggara"
+            ],
+            story: "Perjalanan bahasa Inggrisku dimulai di SMA. Aku aktif di English Club dan ikut lomba debat, speech, dan storytelling.\n\nSekarang aku kuliah Arsitektur di program internasional dan terus menantang diri di lingkungan akademik internasional. Lewat Autumn School di Italia dan ASEAN mobility program, aku bisa menjelajahi beberapa negara Eropa dan Asia Tenggara, mengenal budaya baru, dan punya teman dari berbagai negara.\n\nJujur, bahasa Inggris mengubah hidupku dengan cara yang nggak pernah aku bayangkan. Aku jadi lebih percaya diri, menemukan peluang baru, dan mengalami hal-hal yang dulu terasa di luar jangkauanku.\n\nIkut kelas Kak Syafira bikin aku makin termotivasi untuk terus berkembang. Belajar bahasa Inggris bukan cuma soal menguasai bahasa, tapi soal membuka pintu ke kesempatan baru."
+        },
+        {
+            name: "Felicia", photo: "images/alumni-felicia.jpg", ig: "https://www.instagram.com/feliciarjg",
+            from: "Tapanuli, Sumut", to: "Inggris → New York",
+            kelas: "Grammar Intensive", periode: "November 2023",
+            achievement: "IISMA 2024 di Inggris, sekarang bekerja di Carnegie Hall, New York",
+            quote: "Sekarang bahasa Inggris jadi pintu ke mana saja buatku.",
+            steps: [
+                "Sejak kecil: dengar lagu pop barat, Broadway, dan Disney, nonton Disney Channel, Cartoon Network, dan Discovery dengan subtitle Inggris",
+                "SMP–SMA: punya mimpi kuliah di luar negeri, jadi sengaja dekat dengan bahasa Inggris lewat buku, film, sampai latihan ngomong ala presenter",
+                "Ikut banyak kursus untuk menambah percaya diri, salah satunya Grammar Intensive bareng Kak Syafira (Nov 2023)",
+                "Lolos IISMA 2024 fully funded ke Inggris dan mengambil sertifikasi bahasa",
+                "Aktif di komunitas internasional: rutin presentasi dan ngobrol dalam bahasa Inggris",
+                "Sekarang bekerja di Carnegie Hall, New York"
+            ],
+            story: "Bahasa Inggris sudah dekat denganku sejak kecil. Aku tumbuh dengan lagu pop barat, lagu Broadway, dan lagu Disney, juga tontonan seperti Disney Channel, Cartoon Network, dan Discovery dengan subtitle Inggris. Terima kasih untuk mamaku yang menyediakan semua itu sejak aku kecil.\n\nSejak SMP dan SMA aku sudah bermimpi kuliah di luar negeri, jadi aku selalu berusaha dekat dengan bahasa Inggris: dari buku yang aku baca, film yang aku tonton, sampai ngobrol sendiri sok jadi presenter. Kedengarannya lucu, tapi percaya deh, itu berhasil.\n\nUntuk menambah percaya diri, aku ikut banyak kursus bahasa Inggris, dan favoritku kelasnya Kak Syafira. Semua itu makin terasa waktu aku lolos IISMA fully funded ke Inggris. Aku harus mengambil sertifikasi bahasa, bergabung di berbagai komunitas internasional, dan terbiasa presentasi serta ngobrol dalam bahasa Inggris.\n\nSekarang bahasa Inggris sudah menyatu dengan keseharianku. Pesanku: kalau mau belajar dengan santai dan menyenangkan, dekatkan keseharianmu dengan bahasa itu. Sekarang bahasa Inggris jadi pintu ke mana saja buatku."
+        }
+    ];
     var TINTS = ["var(--blue-soft)", "var(--yellow)", "var(--pink)", "var(--green)", "var(--lilac)", "var(--peach)"];
+    var IG_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.3" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.4" cy="6.6" r="1.3" fill="currentColor"/></svg>';
+    function igHandle(u) { var m = String(u || "").match(/instagram\.com\/([^/?#]+)/i); return m ? "@" + m[1] : String(u || ""); }
+    function photo(p, size) { return p.photo ? '<img src="' + esc(p.photo) + '" alt="' + esc(p.name) + '" loading="lazy">' : "<b aria-hidden=\"true\">" + esc(String(p.name).charAt(0)) + "</b>"; }
+    function route(p) { return p.from && p.to ? esc(p.from) + " → " + esc(p.to) : esc(p.from || p.to || ""); }
+    function openPerson(i) {
+        var p = PEOPLE[i], tint = TINTS[i % TINTS.length], dlg = $("coModal");
+        if (!p || !dlg) return;
+        var rows = [["Kelas", [p.kelas, p.periode].filter(Boolean).join(" · ")], ["Pencapaian", p.achievement], ["Perjalanan", route(p) && route(p)]]
+            .filter(function (r) { return r[1]; })
+            .map(function (r) { return "<div><dt>" + r[0] + "</dt><dd>" + (r[0] === "Perjalanan" ? r[1] : esc(r[1])) + "</dd></div>"; }).join("");
+        dlg.innerHTML = '<button class="co-x" type="button" aria-label="Tutup" data-co-close>✕</button><div class="co-md" style="--tint:' + tint + '">' +
+            '<div class="ph">' + photo(p) + "</div><div class=\"bd\"><h3 id=\"coModalTitle\">" + esc(p.name) + "</h3>" +
+            (p.ig ? '<a class="co-ig" href="' + esc(p.ig) + '" target="_blank" rel="noopener">' + IG_SVG + esc(igHandle(p.ig)) + "</a>" : "") +
+            '<div class="tags">' + [route(p), p.kelas].filter(Boolean).map(function (t) { return "<span>" + (t === p.kelas ? esc(t) : t) + "</span>"; }).join("") + "</div>" +
+            "<dl>" + rows + "</dl>" +
+            (p.steps && p.steps.length ? '<p class="story-h">Langkah-langkahnya</p><ol class="co-steps">' + p.steps.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ol>" : "") +
+            (p.story ? '<p class="story-h">Bagaimana bahasa Inggris mengubah hidupku</p><p class="story">' + esc(p.story) + "</p>" : "") +
+            "</div></div>";
+        dlg.setAttribute("aria-labelledby", "coModalTitle");
+        if (dlg.showModal) dlg.showModal(); else dlg.setAttribute("open", "");
+    }
     function people() {
-        var el = $("coPeople"), list = PEOPLE.slice(0, 7);
+        var el = $("coPeople"), list = PEOPLE;
         var cards = list.map(function (p, i) {
-            return '<li class="co-person"><div class="ph" style="--tint:' + TINTS[i % TINTS.length] + '">' +
-                (p.photo ? '<img src="' + esc(p.photo) + '" alt="' + esc(p.name) + '" loading="lazy">' : "<b aria-hidden=\"true\">" + esc(String(p.name).charAt(0)) + "</b>") +
-                '</div><div class="bd"><strong>' + esc(p.name) + "</strong><small>" + esc(p.role || "") + "</small>" + (p.quote ? "<q>" + esc(p.quote) + "</q>" : "") + "</div></li>";
+            return '<li><button type="button" class="co-person" data-co-person="' + i + '"><div class="ph" style="--tint:' + TINTS[i % TINTS.length] + '">' + photo(p) +
+                (route(p) ? '<span class="route">' + route(p) + "</span>" : "") +
+                '</div><div class="bd"><strong>' + esc(p.name) + "</strong>" +
+                (p.kelas ? '<span class="kls">🎓 ' + esc([p.kelas, String(p.periode || "").replace(/(Januari|Februari|Maret|April|Mei|Juni|Juli|Agustus|September|Oktober|November|Desember)/, function (m) { return m.slice(0, 3); })].filter(Boolean).join(" · ")) + "</span>" : "") +
+                "<small>" + esc(p.achievement || "") + "</small>" + (p.quote ? "<q>" + esc(p.quote) + "</q>" : "") +
+                '<span class="more">Baca ceritanya →</span></div></button></li>';
         }).join("");
         var join = '<li class="co-person join' + (list.length ? "" : " wide") + '">' + (list.length ? "" : '<div class="co-faces" aria-hidden="true">' + TINTS.slice(0, 5).map(function (t) { return '<i style="--tint:' + t + '"></i>'; }).join("") + "</div>") + '<strong>' + (list.length ? "Kamu juga bisa ada di sini." : "Foto teman-teman alumni segera di sini.") + "</strong>" +
             "<p>Alumni kelas Kak Syafira dan teman-teman yang sudah lolos program akan berbagi cerita dan ikut bantu jawab pertanyaan.</p>" +
             '<p>Pernah ikut kelasku? <a href="https://www.instagram.com/tatsyafira" target="_blank" rel="noopener">DM aku di Instagram</a>.</p></li>';
         el.innerHTML = '<div class="rk-head"><div><p class="hc-kicker">Orang-orang di dalamnya</p><h2 class="hc-h2" id="coPeopleTitle">Community</h2>' +
-            '<p class="desc">Circle of Hope bukan cuma website. Ada Kak Syafira, alumni kelasnya, dan teman-teman yang lagi ngejar hal yang sama.</p></div></div>' +
-            '<ul class="co-people">' +
+            '<p class="desc">Circle of Hope bukan cuma website. Ada Kak Syafira, alumni kelasnya, dan teman-teman yang lagi ngejar hal yang sama. Geser dan klik kartunya untuk baca cerita mereka.</p></div>' +
+            '<div class="co-nav"><button type="button" data-co-scroll="-1" aria-label="Geser ke kiri">←</button><button type="button" data-co-scroll="1" aria-label="Geser ke kanan">→</button></div></div>' +
+            '<div class="co-rail-wrap"><ul class="co-people" id="coRail">' +
             '<li class="co-person"><div class="ph" style="--tint:var(--blue-soft)"><img src="images/syafira-oxford.jpg" alt="Syafira" loading="lazy"></div>' +
-            '<div class="bd"><strong>Syafira</strong><small>Founder · Erasmus+, ISFiT, SEF Oxford</small><q>Mimpi yang dulu terasa mustahil bisa jadi kenyataan, kalau kita rancang strateginya.</q></div></li>' +
-            cards + join + "</ul>";
+            '<div class="bd"><strong>Syafira</strong><small>Founder · Erasmus+, ISFiT, SEF Oxford</small><q>Mimpi yang dulu terasa mustahil bisa jadi kenyataan, kalau kita rancang strateginya.</q>' +
+            '<a class="co-ig more" href="https://www.instagram.com/tatsyafira" target="_blank" rel="noopener">' + IG_SVG + '@tatsyafira</a></div></li>' +
+            cards + join + "</ul></div>" + '<dialog class="co-modal" id="coModal"></dialog>';
+        navState();
     }
+    function navState() {
+        var r = $("coRail"); if (!r) return;
+        var b = document.querySelectorAll("[data-co-scroll]");
+        if (b.length) { b[0].disabled = r.scrollLeft < 8; b[1].disabled = r.scrollLeft + r.clientWidth > r.scrollWidth - 8; }
+    }
+    document.addEventListener("click", function (e) {
+        var t = e.target.closest && e.target.closest("[data-co-person],[data-co-scroll],[data-co-close]");
+        if (!t) { var d = $("coModal"); if (d && e.target === d) d.close(); return; }
+        if (t.hasAttribute("data-co-person")) openPerson(+t.getAttribute("data-co-person"));
+        else if (t.hasAttribute("data-co-close")) $("coModal").close();
+        else { var r = $("coRail"); r.scrollBy({ left: (+t.getAttribute("data-co-scroll")) * Math.max(280, r.clientWidth * .8), behavior: "smooth" }); }
+    });
+    document.addEventListener("scroll", function (e) { if (e.target && e.target.id === "coRail") navState(); }, true);
     function render() { hero(); layout(); start(); people(); if (!landing()) { dream(); steps(); now(); missions(); challenge(); } drawBoard(); loadBoard(); }
     render();
     T.onChange(render);
