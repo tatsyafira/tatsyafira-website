@@ -1,0 +1,1707 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+  <title>The Opportunity Cost of Ambition — Tatsyafira</title>
+
+  <meta name="description" content="Tentang harga dari sebuah ambisi: kenapa kita tidak bisa memiliki semuanya di waktu yang sama, dan kenapa opportunity cost setiap orang tidak sama.">
+  <meta property="og:title" content="The Opportunity Cost of Ambition — Tatsyafira">
+  <meta property="og:description" content="Tentang harga dari sebuah ambisi.">
+  <meta property="og:image" content="images/opportunity-cost-cover.jpg">
+
+
+  <!-- =====================================================
+       FONTS
+  ====================================================== -->
+
+  <link
+    rel="preconnect"
+    href="https://fonts.googleapis.com"
+  >
+
+  <link
+    rel="preconnect"
+    href="https://fonts.gstatic.com"
+    crossorigin
+  >
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  >
+
+
+  <style>
+
+    /* =====================================================
+       RESET
+    ====================================================== */
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: #ffffff;
+      color: #222222;
+      font-family: "DM Sans", sans-serif;
+      line-height: 1.7;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+
+    /* =====================================================
+       HEADER
+       SAME AS PREVIOUS ARTICLE
+    ====================================================== */
+
+    .site-header {
+      width: 100%;
+      height: 72px;
+      background: #ffffff;
+      border-bottom: 1px solid #eeeeee;
+      position: relative;
+      z-index: 100;
+    }
+
+    .nav {
+      width: min(1200px, calc(100% - 64px));
+      height: 72px;
+      margin: 0 auto;
+
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+
+      width: 135px;
+      height: 42px;
+
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+
+    .logo img {
+      display: block;
+
+      width: 135px !important;
+      height: auto !important;
+
+      max-width: 135px !important;
+      max-height: 42px !important;
+
+      object-fit: contain;
+      object-position: left center;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 38px;
+    }
+
+    .nav-links a {
+      font-size: 15px;
+      font-weight: 500;
+      color: #333333;
+
+      transition: opacity 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      opacity: 0.55;
+    }
+
+    .nav-links a.active {
+      font-weight: 600;
+    }
+
+
+    /* =====================================================
+       ARTICLE
+    ====================================================== */
+
+    .article {
+      width: min(900px, calc(100% - 48px));
+      margin: 0 auto;
+
+      padding-top: 105px;
+      padding-bottom: 40px;
+    }
+
+
+    /* =====================================================
+       CATEGORY
+    ====================================================== */
+
+    .article-category {
+      font-size: 13px;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+
+      color: #999999;
+      margin-bottom: 22px;
+    }
+
+
+    /* =====================================================
+       TITLE
+    ====================================================== */
+
+    .article-title {
+      font-family:
+        "Playfair Display",
+        Georgia,
+        serif;
+
+      font-size: clamp(42px, 6vw, 68px);
+
+      font-weight: 500;
+      line-height: 1.08;
+      letter-spacing: -1.5px;
+
+      color: #1f1f1f;
+
+      max-width: 850px;
+      margin-bottom: 48px;
+    }
+
+
+    /* =====================================================
+       COVER IMAGE
+    ====================================================== */
+
+    .cover-figure {
+      margin-bottom: 22px;
+    }
+
+    .cover-image {
+      width: 100%;
+
+      border-radius: 14px;
+      overflow: hidden;
+
+      background: #f5f3f1;
+    }
+
+    .cover-image img {
+      width: 100%;
+      height: auto;
+
+      object-fit: contain;
+    }
+
+
+    /* =====================================================
+       SPOTIFY
+    ====================================================== */
+
+    .spotify-section {
+      width: 100%;
+      margin-bottom: 70px;
+    }
+
+    .spotify-player {
+      width: 100%;
+      overflow: hidden;
+      border-radius: 12px;
+    }
+
+    .spotify-player iframe {
+      width: 100%;
+      height: 152px;
+
+      border: 0;
+      display: block;
+    }
+
+    .spotify-caption {
+      text-align: center;
+
+      margin-top: 14px;
+
+      font-size: 13px;
+      color: #999999;
+
+      font-family: "DM Sans", sans-serif;
+    }
+
+
+    /* =====================================================
+       ARTICLE CONTENT
+    ====================================================== */
+
+    .article-content {
+      width: min(760px, 100%);
+      margin: 0 auto;
+
+      font-family:
+        Georgia,
+        "Times New Roman",
+        serif;
+
+      font-size: 20px;
+      line-height: 1.8;
+
+      color: #292929;
+    }
+
+    .article-content p {
+      margin-bottom: 32px;
+    }
+
+    .article-content p:last-child {
+      margin-bottom: 0;
+    }
+
+    .article-content strong {
+      font-weight: 700;
+    }
+
+    .article-content em {
+      font-style: italic;
+    }
+
+
+    /* =====================================================
+       OPENING
+    ====================================================== */
+
+    .article-opening {
+      font-style: italic;
+    }
+
+
+    /* =====================================================
+       ARTICLE HEADINGS
+    ====================================================== */
+
+    .article-content h3 {
+      font-family:
+        "Playfair Display",
+        Georgia,
+        serif;
+
+      font-size: 30px;
+      line-height: 1.25;
+
+      font-weight: 500;
+
+      color: #222222;
+
+      margin-top: 65px;
+      margin-bottom: 32px;
+    }
+
+
+    /* =====================================================
+       ARTICLE IMAGES
+    ====================================================== */
+
+    .article-figure {
+      width: 100%;
+      margin: 55px 0 14px;
+    }
+
+    .article-image {
+      width: 100%;
+
+      background: transparent;
+
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .article-image img {
+      width: 100%;
+      height: auto;
+
+      display: block;
+      object-fit: contain;
+      border-radius: 10px;
+    }
+
+    .image-caption {
+      margin-top: 12px;
+
+      font-family: "DM Sans", sans-serif;
+
+      font-size: 13px;
+      line-height: 1.6;
+
+      text-align: center;
+
+      color: #999999;
+    }
+
+
+    /* =====================================================
+       QUOTE STYLE
+    ====================================================== */
+
+    .article-quote {
+      margin: 42px 0;
+      padding: 10px 0;
+    }
+
+    .article-quote p {
+      font-weight: 700;
+      margin-bottom: 0;
+    }
+
+
+    /* =====================================================
+       COMMENTS SECTION
+       SAME AS PREVIOUS ARTICLE
+    ====================================================== */
+
+    .comments-section {
+      width: min(1000px, calc(100% - 48px));
+
+      margin: 90px auto 120px;
+
+      padding-top: 70px;
+
+      border-top: 1px solid #eeeeee;
+    }
+
+    .comments-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+
+      gap: 20px;
+
+      margin-bottom: 38px;
+    }
+
+    .comments-title {
+      font-family:
+        "Playfair Display",
+        Georgia,
+        serif;
+
+      font-size: 34px;
+
+      font-weight: 500;
+
+      color: #222222;
+    }
+
+    .comments-count {
+      font-size: 13px;
+      color: #999999;
+
+      white-space: nowrap;
+    }
+
+
+    /* =====================================================
+       COMMENT FORM
+    ====================================================== */
+
+    .comment-form {
+      background: #ffffff;
+
+      border: 1px solid #dedede;
+
+      border-radius: 8px;
+
+      padding: 34px;
+
+      margin-bottom: 55px;
+    }
+
+    .form-row {
+      display: flex;
+
+      align-items: flex-end;
+
+      gap: 18px;
+
+      margin-bottom: 22px;
+    }
+
+    .form-group {
+      flex: 1;
+    }
+
+    .form-label {
+      display: block;
+
+      font-size: 13px;
+      font-weight: 600;
+
+      color: #555555;
+
+      margin-bottom: 9px;
+    }
+
+    input,
+    textarea {
+      width: 100%;
+
+      border: 1px solid #dddddd;
+
+      border-radius: 6px;
+
+      background: #ffffff;
+
+      padding: 13px 14px;
+
+      font-family:
+        "DM Sans",
+        sans-serif;
+
+      font-size: 14px;
+
+      color: #222222;
+
+      outline: none;
+
+      transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+    }
+
+    input {
+      height: 48px;
+    }
+
+    textarea {
+      min-height: 145px;
+      resize: vertical;
+    }
+
+    input:focus,
+    textarea:focus {
+      border-color: #999999;
+
+      box-shadow:
+        0 0 0 2px
+        rgba(0, 0, 0, 0.03);
+    }
+
+    input::placeholder,
+    textarea::placeholder {
+      color: #aaaaaa;
+    }
+
+
+    /* =====================================================
+       ANONYMOUS
+    ====================================================== */
+
+    .anonymous-option {
+      display: flex;
+
+      align-items: center;
+
+      gap: 9px;
+
+      height: 48px;
+
+      white-space: nowrap;
+
+      font-size: 13px;
+
+      color: #666666;
+    }
+
+    .anonymous-option input {
+      width: 17px;
+      height: 17px;
+
+      padding: 0;
+
+      accent-color: #222222;
+    }
+
+
+    /* =====================================================
+       MESSAGE
+    ====================================================== */
+
+    .message-group {
+      margin-bottom: 22px;
+    }
+
+
+    /* =====================================================
+       BUTTON
+    ====================================================== */
+
+    .submit-button {
+      border: none;
+
+      border-radius: 6px;
+
+      background: #222222;
+
+      color: #ffffff;
+
+      padding: 12px 22px;
+
+      font-family:
+        "DM Sans",
+        sans-serif;
+
+      font-size: 13px;
+
+      font-weight: 600;
+
+      cursor: pointer;
+
+      transition:
+        background 0.2s ease,
+        transform 0.2s ease;
+    }
+
+    .submit-button:hover {
+      background: #444444;
+    }
+
+    .submit-button:active {
+      transform: translateY(1px);
+    }
+
+    .submit-button:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .form-status {
+      margin-top: 14px;
+
+      font-size: 13px;
+
+      color: #888888;
+    }
+
+
+    /* =====================================================
+       COMMENT CARDS
+    ====================================================== */
+
+    .comments-list {
+      display: grid;
+
+      grid-template-columns:
+        repeat(
+          2,
+          minmax(0, 1fr)
+        );
+
+      gap: 18px;
+    }
+
+    .comment-box {
+      background: #ffffff;
+
+      border: 1px solid #dedede;
+
+      border-radius: 10px;
+
+      min-height: 190px;
+
+      padding: 25px 26px;
+
+      display: flex;
+
+      flex-direction: column;
+
+      justify-content: space-between;
+
+      transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+    }
+
+    .comment-box:hover {
+      border-color: #cccccc;
+
+      box-shadow:
+        0 3px 12px
+        rgba(0, 0, 0, 0.04);
+    }
+
+    .comment-message {
+      font-family:
+        "Playfair Display",
+        Georgia,
+        serif;
+
+      font-size: 17px;
+
+      line-height: 1.7;
+
+      color: #333333;
+
+      margin-bottom: 28px;
+
+      white-space: pre-wrap;
+
+      overflow-wrap: anywhere;
+    }
+
+    .comment-footer {
+      display: flex;
+
+      align-items: center;
+
+      justify-content: space-between;
+
+      gap: 15px;
+
+      padding-top: 15px;
+
+      border-top: 1px solid #eeeeee;
+    }
+
+    .comment-author {
+      font-family:
+        "DM Sans",
+        sans-serif;
+
+      font-size: 12px;
+
+      font-weight: 600;
+
+      color: #555555;
+    }
+
+    .comment-date {
+      font-family:
+        "DM Sans",
+        sans-serif;
+
+      font-size: 11px;
+
+      color: #aaaaaa;
+    }
+
+    .comments-empty,
+    .comments-loading {
+      font-size: 14px;
+
+      color: #999999;
+
+      padding: 12px 0;
+    }
+
+
+    /* =====================================================
+       FOOTER
+    ====================================================== */
+
+    .site-footer {
+      border-top: 1px solid #eeeeee;
+
+      padding: 35px 24px;
+
+      text-align: center;
+
+      font-size: 13px;
+
+      color: #999999;
+    }
+
+
+    /* =====================================================
+       MOBILE
+    ====================================================== */
+
+    @media (max-width: 700px) {
+
+      .site-header {
+        height: 64px;
+      }
+
+      .nav {
+        width: calc(100% - 32px);
+
+        height: 64px;
+      }
+
+      .logo {
+        width: 110px;
+        height: 36px;
+      }
+
+      .logo img {
+        width: 110px !important;
+
+        max-width: 110px !important;
+        max-height: 36px !important;
+      }
+
+      .nav-links {
+        gap: 16px;
+      }
+
+      .nav-links a {
+        font-size: 12px;
+      }
+
+      .nav-links a:nth-child(4),
+      .nav-links a:nth-child(5) {
+        display: none;
+      }
+
+
+      /* ARTICLE */
+
+      .article {
+        width: calc(100% - 36px);
+
+        padding-top: 65px;
+        padding-bottom: 40px;
+      }
+
+      .article-title {
+        font-size: 42px;
+
+        letter-spacing: -1px;
+
+        margin-bottom: 40px;
+      }
+
+      .article-content {
+        font-size: 17px;
+
+        line-height: 1.9;
+      }
+
+      .article-content p {
+        margin-bottom: 30px;
+      }
+
+      .article-content h3 {
+        font-size: 27px;
+
+        margin-top: 55px;
+        margin-bottom: 28px;
+      }
+
+
+      /* SPOTIFY */
+
+      .spotify-section {
+        margin-bottom: 55px;
+      }
+
+      .spotify-player iframe {
+        height: 152px;
+      }
+
+
+      /* COMMENTS */
+
+      .comments-section {
+        width: calc(100% - 36px);
+
+        margin-top: 60px;
+        margin-bottom: 70px;
+
+        padding-top: 50px;
+      }
+
+      .comments-header {
+        margin-bottom: 28px;
+      }
+
+      .comments-title {
+        font-size: 28px;
+      }
+
+      .comment-form {
+        padding: 24px;
+
+        margin-bottom: 40px;
+      }
+
+      .form-row {
+        display: block;
+      }
+
+      .form-group {
+        margin-bottom: 20px;
+      }
+
+      .anonymous-option {
+        height: auto;
+      }
+
+      .comments-list {
+        grid-template-columns: 1fr;
+      }
+
+      .comment-box {
+        min-height: 170px;
+
+        padding: 22px;
+      }
+
+      .comment-message {
+        font-size: 16px;
+      }
+
+    }
+
+
+    @media (max-width: 390px) {
+
+      .article {
+        width: calc(100% - 36px);
+      }
+
+      .article-title {
+        font-size: 39px;
+      }
+
+      .article-content {
+        font-size: 17px;
+      }
+
+    }
+
+
+
+    /* =====================================================
+       SUBTITLE
+    ====================================================== */
+
+    .article-subtitle { font-family: Georgia, serif; font-style: italic; font-size: 21px; color: #777777; margin: -28px 0 44px; }
+    @media (max-width: 700px) { .article-subtitle { font-size: 18px; margin: -22px 0 36px; } }
+
+
+    /* =====================================================
+       GRAPHICS (opportunity cost)
+    ====================================================== */
+
+    .oc-fig { margin: 8px 0 52px; font-family: "DM Sans", sans-serif; color: #292929; }
+    .oc-fig figcaption { margin-top: 14px; font-weight: 400; font-size: 13px; color: #999999; text-align: center; line-height: 1.5; }
+    .oc-fig svg { display: block; width: 100%; height: auto; overflow: visible; }
+    .oc-fig p { margin: 0 !important; }
+
+    /* triangle */
+    .oc-tri svg { max-width: 520px; margin: 0 auto; }
+    .oc-edge { stroke: #e4e1dc; stroke-width: 3; stroke-dasharray: 2 9; stroke-linecap: round; transition: stroke .35s, stroke-width .35s; }
+    .oc-edge.on { stroke: #4d8fe0; stroke-width: 5; stroke-dasharray: none; }
+    .oc-node circle { fill: #ffffff; stroke: #4d8fe0; stroke-width: 3; transition: all .35s; }
+    .oc-node .oc-ico { font-size: 22px; font-weight: 600; fill: #4d8fe0; font-family: "DM Sans", sans-serif; transition: fill .35s; }
+    .oc-node .oc-lab { font-size: 16px; font-weight: 600; fill: #222222; transition: fill .35s; }
+    .oc-node.off circle { fill: #f5f3f1; stroke: #d9d5cf; stroke-dasharray: 4 5; }
+    .oc-node.off .oc-ico, .oc-node.off .oc-lab { fill: #b5b0a8; }
+    .oc-lost { font-size: 15px; font-style: italic; font-family: Georgia, serif; fill: #999999; }
+    .oc-picks { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 18px; }
+    .oc-picks button { font: 600 13px "DM Sans", sans-serif; color: #555555; background: #ffffff; border: 1px solid #dddddd; border-radius: 999px; padding: 9px 16px; cursor: pointer; transition: all .2s; }
+    .oc-picks button[aria-pressed="true"] { background: #222222; border-color: #222222; color: #ffffff; }
+
+    .article-content .oc-pair { border-left: 3px solid #4d8fe0; padding-left: 20px; }
+    .article-content .oc-pair strong { font-weight: 700; }
+    .article-content .oc-last { font-style: italic; }
+
+    @media (max-width: 700px) {
+      .oc-node .oc-lab { font-size: 19px; }
+      .oc-lost { font-size: 18px; }
+    }
+  </style>
+
+</head>
+
+
+<body>
+
+
+  <!-- =====================================================
+       HEADER
+  ====================================================== -->
+
+  <header class="site-header">
+
+    <nav class="nav">
+
+      <a
+        href="index.html"
+        class="logo"
+      >
+
+        <img
+          src="images/tatsyafira-logo.png"
+          alt="tatsyafira"
+        >
+
+      </a>
+
+
+      <div class="nav-links">
+
+        <a href="index.html#about">
+          Tentang
+        </a>
+
+        <a
+          href="catatan.html"
+          class="active"
+        >
+          Catatan
+        </a>
+
+        <a href="belajar.html">
+          Belajar
+        </a>
+
+        <a href="index.html#toko">
+          Toko
+        </a>
+
+      </div>
+
+    </nav>
+
+  </header>
+
+
+  <!-- =====================================================
+       ARTICLE
+  ====================================================== -->
+
+  <main>
+
+    <article class="article">
+
+
+      <div class="article-category">
+        Refleksi
+      </div>
+
+
+      <h1 class="article-title">
+        The Opportunity Cost of Ambition
+      </h1>
+
+      <p class="article-subtitle">
+        Tentang harga dari sebuah ambisi
+      </p>
+
+
+      <!-- =================================================
+           COVER IMAGE
+      ================================================== -->
+
+      <figure class="cover-figure">
+
+        <div class="cover-image">
+
+          <img
+            src="images/opportunity-cost-cover.jpg"
+            alt="The Opportunity Cost of Ambition"
+            onerror="var t=['images/opportunity-cost-cover.JPG','images/opportunity-cost-cover.jpeg','images/opportunity-cost-cover.JPEG','images/opportunity-cost-cover.png','images/opportunity-cost-cover.PNG','images/opportunity-cost-cover.jpg.jpg'],i=+(this.dataset.i||0);if(i<t.length){this.dataset.i=i+1;this.src=t[i]}else{this.closest('figure').remove()}"
+          >
+
+        </div>
+
+      </figure>
+
+
+      <!-- =================================================
+           SPOTIFY
+      ================================================== -->
+
+      <section class="spotify-section">
+        <div class="spotify-player">
+          <iframe
+            data-testid="embed-iframe"
+            style="border-radius:12px"
+            src="https://open.spotify.com/embed/track/4csSjpkgRI06CpVeYfIjwM?utm_source=generator&si=3d5f2da34a9043ef"
+            width="100%"
+            height="152"
+            frameBorder="0"
+            allowfullscreen=""
+            allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+            loading="lazy"
+          ></iframe>
+        </div>
+      </section>
+
+<!-- =================================================
+           ARTICLE CONTENT
+      ================================================== -->
+
+      <div class="article-content">
+
+        <p class="article-opening">
+          Malam itu salju mulai perlahan turun. Aku baru selesai mengerjakan tugasku, belajar untuk ujian final business finance dan operations research, dari markov chain sampai linear programming model, tapi tak henti-hentinya perhatianku teralihkan oleh notif Instagram teman-temanku. Ada yang sedang makan malam ramai-ramai, ada yang baru pulang dari konser, ada yang masih nongkrong padahal sudah lewat tengah malam. Semuanya tertawa.
+        </p>
+
+        <p>
+          Aku menatap layar ponselku cukup lama, lalu kembali ke catatan kuliahku. Di antara semua rumus dan istilah yang sedang kupelajari malam itu, ada satu yang tiba-tiba terasa berbeda. Istilah yang sudah kuhafal sejak semester pertama.
+        </p>
+
+        <div class="article-quote">
+          <p>Opportunity cost.</p>
+        </div>
+
+        <p>
+          Nilai dari pilihan terbaik yang kita lepaskan ketika kita memilih sesuatu. Selama ini, aku mengenalnya sebagai definisi yang harus kutulis dengan benar di lembar ujian. Tapi malam itu, untuk pertama kalinya, istilah itu terasa seperti sedang membicarakan hidupku sendiri.
+        </p>
+
+        <p>
+          Hari-hariku berjalan dengan pola yang hampir selalu sama. Berangkat ke kampus, mengikuti kelas, pulang, lalu mengerjakan tugas, belajar untuk ujian, menyiapkan materi untuk murid-muridku, dan mengurus aplikasi program berikutnya. Besoknya aku mengulangi rutinitas yang sama. Dan aku bahagia dengan hidup ini. Aku bersyukur dengan semua yang sudah kucapai. Tapi malam itu, sambil melihat teman-temanku tertawa di layar ponsel, ada satu pertanyaan yang tidak bisa kuusir dari kepalaku.
+        </p>
+
+        <div class="article-quote">
+          <p>Apakah kita memang tidak bisa memiliki semuanya?</p>
+        </div>
+
+        <p>
+          Semakin kupikirkan, semakin aku merasa ada tiga hal besar yang sedang dikejar oleh anak muda seusiaku: uang, akademik dan karier, serta kehidupan sosial. Dan entah kenapa, aku merasa kita hanya bisa memegang dua di antaranya.
+        </p>
+
+        <p>
+          Kalau kamu bekerja keras mencari uang sambil mengejar akademik, biasanya kehidupan sosialmu yang dikorbankan. Kalau kamu punya uang dan kehidupan sosial yang ramai, sering kali akademikmu yang tertinggal. Dan kalau akademik dan pertemananmu sama-sama berjalan baik, kemungkinan besar kamu belum bisa menghasilkan uang sebanyak yang kamu mau.
+        </p>
+
+        <figure class="oc-fig oc-tri" data-pick="0">
+          <svg viewBox="0 0 520 380" role="img" aria-label="Segitiga dengan tiga sudut: uang, akademik dan karier, kehidupan sosial. Dua sudut terhubung, sudut ketiga meredup.">
+            <line class="oc-edge" data-e="ua" x1="90" y1="300" x2="430" y2="300"/>
+            <line class="oc-edge" data-e="us" x1="90" y1="300" x2="260" y2="62"/>
+            <line class="oc-edge" data-e="as" x1="430" y1="300" x2="260" y2="62"/>
+            <g class="oc-node" data-n="s"><circle cx="260" cy="62" r="34"/><text x="260" y="70" text-anchor="middle" class="oc-ico">♡</text><text x="260" y="16" text-anchor="middle" class="oc-lab">Kehidupan sosial</text></g>
+            <g class="oc-node" data-n="u"><circle cx="90" cy="300" r="34"/><text x="90" y="308" text-anchor="middle" class="oc-ico">Rp</text><text x="90" y="362" text-anchor="middle" class="oc-lab">Uang</text></g>
+            <g class="oc-node" data-n="a"><circle cx="430" cy="300" r="34"/><text x="430" y="308" text-anchor="middle" class="oc-ico">A+</text><text x="430" y="362" text-anchor="middle" class="oc-lab">Akademik &amp; karier</text></g>
+            <text x="260" y="215" text-anchor="middle" class="oc-lost" id="ocLost">yang dilepas: kehidupan sosial</text>
+          </svg>
+          <div class="oc-picks" role="group" aria-label="Pilih dua">
+            <button type="button" data-pick="0" aria-pressed="true">Uang + Akademik</button>
+            <button type="button" data-pick="1" aria-pressed="false">Uang + Sosial</button>
+            <button type="button" data-pick="2" aria-pressed="false">Akademik + Sosial</button>
+          </div>
+        </figure>
+
+        <p>
+          Aku melihat hidupku sendiri, dan teori itu terasa begitu cocok. Aku memiliki kapasitas finansial yang cukup baik sekarang. Beberapa pekerjaan magangku dan penghasilan yang kudapatkan dari hasil ilmu dan kemampuan yang kubangun bertahun-tahun di perkuliahan menghidupiku dengan baik. Nilai-nilaiku maksimal di perkuliahan, dan gelar top 1% mahasiswa di kampus sudah berada di saku. Satu per satu program yang dulu hanya bisa kubayangkan berhasil kujalani: Erasmus di Jerman, program di Oxford Business School, dan Februari nanti aku akan berangkat ke Harvard untuk sebuah konferensi. Tapi kalau ditanya siapa teman-temanku, jawabannya pendek sekali. Satu, atau dua orang. Itu saja.
+        </p>
+
+        <div class="article-quote">
+          <p>Opportunity cost.</p>
+        </div>
+
+        <p>
+          Satu jam yang kuhabiskan untuk mengerjakan soal linear programming model adalah satu jam yang tidak kuhabiskan di meja makan bersama teman-temanku. Satu malam yang kupakai untuk menyiapkan kelas adalah satu malam yang tidak kupakai untuk datang ke konser. Setiap "iya" yang kuucapkan pada ambisiku selalu datang bersama "tidak" untuk hal lain. Dan "tidak" itu tidak pernah muncul di feed siapa pun.
+        </p>
+
+
+        <p>
+          Teman-temanku pun sebenarnya membayar opportunity cost mereka sendiri. Malam-malam yang mereka habiskan untuk tertawa bersama juga punya harga. Hanya saja, sama sepertiku, mereka hanya mengunggah hasilnya, bukan ongkosnya. Jadi setiap kali aku membandingkan hidupku dengan story mereka, sebenarnya aku sedang membandingkan ongkos hidupku dengan momen terbaik hidup mereka.
+        </p>
+
+
+        <p>
+          Tapi ada satu hal yang butuh waktu lebih lama untuk kusadari, dan menurutku inilah bagian yang paling jarang dibicarakan.
+        </p>
+
+        <div class="article-quote">
+          <p>Opportunity cost setiap orang tidak sama.</p>
+        </div>
+
+        <p>
+          Bagi sebagian temanku, melewatkan satu malam belajar untuk nongkrong mungkin hanya berarti satu nilai kuis yang kurang bagus. Kalau IPK-nya tidak sempurna, mereka masih bisa pulang ke rumah orang tuanya setelah lulus, beristirahat dulu, mencari pekerjaan pelan-pelan, dan hidup mereka tetap baik-baik saja.
+        </p>
+
+        <p>
+          Bagiku, hitungannya berbeda.
+        </p>
+
+        <p>
+          Aku tidak punya safety net. Sejak ibu pergi waktu aku berumur 13 tahun, menjadi dewasa bukan lagi sesuatu yang bisa kutunda. Bagiku, IPK yang baik dan portofolio yang kuat adalah peluang untuk bekerja dan peluang untuk mendapatkan beasiswa. Tanpa keduanya, kesempatanku untuk bekerja menjadi kecil, kesempatanku mendapatkan beasiswa menjadi lebih kecil lagi, dan aku tidak tahu harus ke mana setelah lulus. Tidak ada rumah yang bisa kudatangi untuk sekadar beristirahat dan tidak melakukan apa-apa.
+        </p>
+
+        <p>
+          Jadi malam yang sama, dengan pilihan yang sama, bisa memiliki harga yang sangat berbeda. Mereka melepaskan satu nilai kuis. Aku mungkin melepaskan satu beasiswa. Mereka mempertaruhkan satu semester. Aku mempertaruhkan ke mana aku akan pergi setelah lulus.
+        </p>
+
+
+        <p>
+          Dan jujur, aku takut. Aku takut suatu hari bangun dan tidak punya penghasilan sama sekali.
+        </p>
+
+        <p>
+          Mungkin itu sebabnya selama ini kita salah memahami banyak hal.
+        </p>
+
+        <p class="oc-pair">
+          Kita mengira mereka lebih santai.<br>
+          <strong>Padahal mungkin opportunity cost mereka saja yang lebih murah.</strong>
+        </p>
+
+        <p class="oc-pair">
+          Kita mengira diri kita terlalu kaku, terlalu ambisius, terlalu serius menjalani hidup.<br>
+          <strong>Padahal mungkin kita hanya sedang membayar harga yang lebih mahal untuk pilihan yang sama.</strong>
+        </p>
+
+        <p>
+          Aku tidak sedang menghakimi teman-temanku. Mereka tidak salah. Kalau aku berada di posisi mereka, mungkin aku juga akan menghabiskan lebih banyak waktu untuk lingkar pertemanan yang besar, konser, acara, dan pesta. Siapa yang tidak mau? Tapi itu bukan ceritaku, dan pelan-pelan aku sudah berdamai dengan itu.
+        </p>
+
+        <div class="article-quote">
+          <p>Opportunity cost.</p>
+        </div>
+
+        <p>
+          Kalau ada yang kulepaskan, tentu ada juga yang kupilih. Dan di antara hal-hal yang kupilih, ada dua orang sahabat yang aku nyaman menceritakan apa saja kepada mereka, termasuk hal-hal yang tidak akan pernah kutulis di sini. Dan sejujurnya, sering kali itu sudah lebih dari cukup.
+        </p>
+
+        <p>
+          Mungkin kita terlalu sering mengukur kehidupan sosial dari berapa banyak orang yang ada di dalam satu foto. Padahal ukuran yang lebih jujur adalah berapa banyak orang yang bisa kita hubungi ketika hidup sedang berantakan. Ada orang yang punya puluhan teman untuk diajak nongkrong, tetapi tidak punya satu pun yang bisa ditelepon pukul dua pagi. Ada juga yang hanya punya dua, tetapi keduanya pasti mengangkat telepon.
+        </p>
+
+
+        <p>
+          Tapi aku juga tidak ingin berbohong. Ada malam-malam, seperti malam ini, ketika aku melihat story teman-temanku dan rasa sepi itu ikut menyelinap. Aku puas dengan pilihanku, dan aku juga kadang kesepian. Ternyata dua hal itu bisa sama-sama benar.
+        </p>
+
+        <p>
+          Dan ada satu hal yang mulai kutakutkan. Di kelas business finance, kami belajar bahwa uang punya nilai waktu. Mungkin hidup juga begitu. Kalau aku terus berkata, "nanti kalau sudah lulus", "nanti kalau sudah dapat beasiswa", "nanti kalau karierku sudah stabil", harga yang kubayar bukan lagi satu malam. Harga itu bisa bertambah diam-diam, sampai suatu hari aku sadar bahwa yang kulepaskan ternyata adalah bertahun-tahun masa muda. Padahal ambisi sangat pandai melahirkan ambisi baru. Selesai satu ujian, selalu ada ujian lain.
+        </p>
+
+
+        <p>
+          Malam itu, aku menutup Instagram dan kembali ke soal-soal markov chain-ku. Teman-temanku mungkin masih tertawa di suatu tempat. Dan aku masih di sini, di depan catatan kuliahku, dengan satu istilah yang kini terasa jauh lebih berat daripada sekadar definisi.
+        </p>
+
+        <div class="article-quote">
+          <p>Opportunity cost.</p>
+        </div>
+
+        <p>
+          Dulu aku menghafalnya untuk ujian. Sekarang aku memahaminya untuk hidup. Mungkin kita memang tidak bisa memiliki semuanya di waktu yang sama. Tapi kita selalu bisa memilih dengan sadar apa yang kita bayar, dan untuk apa.
+        </p>
+
+        <p>
+          Untukmu yang juga sedang membaca ini setelah selesai mengerjakan tugas, sambil melihat teman-temanmu tertawa di layar ponsel: kamu tidak aneh. Hidupmu hanya dihitung dengan harga yang berbeda.
+        </p>
+
+        <p class="oc-last">
+          Dan untuk hari ini, aku memilih untuk membayarnya.
+        </p>
+
+      </div>
+
+
+    </article>
+
+  </main>
+
+
+  <!-- =====================================================
+       COMMENTS
+  ====================================================== -->
+
+  <section class="comments-section">
+
+    <div class="comments-header">
+
+      <h2 class="comments-title">
+        Pesan dari pembaca
+      </h2>
+
+      <span
+        class="comments-count"
+        id="messageCount"
+      >
+        0 pesan
+      </span>
+
+    </div>
+
+
+    <!-- FORM -->
+
+    <form
+      class="comment-form"
+      id="commentForm"
+    >
+
+      <div class="form-row">
+
+        <div class="form-group">
+
+          <label
+            class="form-label"
+            for="senderName"
+          >
+            From
+          </label>
+
+          <input
+            type="text"
+            id="senderName"
+            maxlength="80"
+            placeholder="Namamu (opsional)"
+          >
+
+        </div>
+
+
+        <label class="anonymous-option">
+
+          <input
+            type="checkbox"
+            id="anonymousCheck"
+          >
+
+          <span>
+            Kirim sebagai anonim
+          </span>
+
+        </label>
+
+      </div>
+
+
+      <div class="message-group">
+
+        <label
+          class="form-label"
+          for="messageText"
+        >
+          Pesan
+        </label>
+
+        <textarea
+          id="messageText"
+          maxlength="2000"
+          placeholder="Tulis sesuatu yang ingin kamu sampaikan..."
+          required
+        ></textarea>
+
+      </div>
+
+
+      <button
+        type="submit"
+        class="submit-button"
+        id="sendMessage"
+      >
+        Kirim pesan
+      </button>
+
+
+      <div
+        class="form-status"
+        id="formStatus"
+      ></div>
+
+    </form>
+
+
+    <!-- COMMENTS -->
+
+    <div
+      class="comments-list"
+      id="messagesContainer"
+    >
+
+      <div class="comments-loading">
+        Memuat komentar...
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- =====================================================
+       FOOTER
+  ====================================================== -->
+
+  <footer class="site-footer">
+    © tatsyafira
+  </footer>
+
+
+  <!-- =====================================================
+       SUPABASE
+  ====================================================== -->
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2"></script>
+
+
+  <script>
+
+    /* =======================================================
+       SUPABASE CONNECTION
+    ======================================================= */
+
+    const SUPABASE_URL =
+      "https://gtaljywggqalmfqizjhj.supabase.co";
+
+    const SUPABASE_KEY =
+      "sb_publishable_Lvgk-7rPMaxhO7TAOdGp6Q_MWACHYtR";
+
+    const supabaseClient =
+      window.supabase.createClient(
+        SUPABASE_URL,
+        SUPABASE_KEY
+      );
+
+
+    /* =======================================================
+       ARTICLE IDENTIFIER
+    ======================================================= */
+
+    const ARTICLE_SLUG =
+      "opportunity-cost-of-ambition";
+
+
+    /* =======================================================
+       ELEMENTS
+    ======================================================= */
+
+    const commentForm =
+      document.getElementById("commentForm");
+
+    const senderName =
+      document.getElementById("senderName");
+
+    const messageText =
+      document.getElementById("messageText");
+
+    const anonymousCheck =
+      document.getElementById("anonymousCheck");
+
+    const sendMessage =
+      document.getElementById("sendMessage");
+
+    const formStatus =
+      document.getElementById("formStatus");
+
+    const messagesContainer =
+      document.getElementById("messagesContainer");
+
+    const messageCount =
+      document.getElementById("messageCount");
+
+
+    /* =======================================================
+       ESCAPE HTML
+    ======================================================= */
+
+    function escapeHTML(text) {
+
+      const div =
+        document.createElement("div");
+
+      div.textContent =
+        text ?? "";
+
+      return div.innerHTML;
+    }
+
+
+    /* =======================================================
+       FORMAT DATE
+    ======================================================= */
+
+    function formatDate(dateString) {
+
+      if (!dateString) {
+        return "";
+      }
+
+      const date =
+        new Date(dateString);
+
+      return date.toLocaleDateString(
+        "id-ID",
+        {
+          day: "numeric",
+          month: "short",
+          year: "numeric"
+        }
+      );
+    }
+
+
+    /* =======================================================
+       LOAD COMMENTS
+    ======================================================= */
+
+    async function loadComments() {
+
+      messagesContainer.innerHTML = `
+        <div class="comments-loading">
+          Memuat komentar...
+        </div>
+      `;
+
+      const {
+        data,
+        error
+      } = await supabaseClient
+        .from("comments")
+        .select("*")
+        .eq("article", ARTICLE_SLUG)
+        .order(
+          "created_at",
+          {
+            ascending: false
+          }
+        );
+
+
+      if (error) {
+
+        console.error(
+          "Error loading comments:",
+          error
+        );
+
+        messagesContainer.innerHTML = `
+          <div class="comments-empty">
+            Komentar belum dapat dimuat.
+          </div>
+        `;
+
+        messageCount.textContent =
+          "0 pesan";
+
+        return;
+      }
+
+
+      const comments =
+        data || [];
+
+
+      messageCount.textContent =
+        `${comments.length} ${
+          comments.length === 1
+            ? "pesan"
+            : "pesan"
+        }`;
+
+
+      if (!comments.length) {
+
+        messagesContainer.innerHTML = `
+          <div class="comments-empty">
+            Belum ada pesan. Jadilah yang pertama menulis :)
+          </div>
+        `;
+
+        return;
+      }
+
+
+      messagesContainer.innerHTML =
+        comments
+          .map(comment => {
+
+            const isAnonymous =
+              comment.is_anonymous;
+
+            const author =
+              isAnonymous
+                ? "Anonim"
+                : (
+                    comment.name ||
+                    "Pembaca"
+                  );
+
+            const message =
+              escapeHTML(
+                comment.message || ""
+              );
+
+            const date =
+              formatDate(
+                comment.created_at
+              );
+
+
+            return `
+
+              <article class="comment-box">
+
+                <div class="comment-message">
+                  ${message}
+                </div>
+
+                <div class="comment-footer">
+
+                  <span class="comment-author">
+                    ${escapeHTML(author)}
+                  </span>
+
+                  <span class="comment-date">
+                    ${date}
+                  </span>
+
+                </div>
+
+              </article>
+
+            `;
+
+          })
+          .join("");
+
+    }
+
+
+    /* =======================================================
+       SUBMIT COMMENT
+    ======================================================= */
+
+    commentForm.addEventListener(
+      "submit",
+      async function(event) {
+
+        event.preventDefault();
+
+
+        const message =
+          messageText.value.trim();
+
+        const name =
+          senderName.value.trim();
+
+        const isAnonymous =
+          anonymousCheck.checked;
+
+
+        if (!message) {
+
+          formStatus.textContent =
+            "Tulis pesan terlebih dahulu.";
+
+          return;
+        }
+
+
+        sendMessage.disabled = true;
+
+        formStatus.textContent =
+          "Mengirim pesan...";
+
+
+        const {
+          error
+        } = await supabaseClient
+          .from("comments")
+          .insert([
+            {
+              article: ARTICLE_SLUG,
+              name:
+                isAnonymous
+                  ? null
+                  : (
+                      name ||
+                      "Pembaca"
+                    ),
+              message: message,
+              is_anonymous:
+                isAnonymous
+            }
+          ]);
+
+
+        if (error) {
+
+          console.error(
+            "Error submitting comment:",
+            error
+          );
+
+          formStatus.textContent =
+            "Pesan belum berhasil dikirim. Coba lagi.";
+
+          sendMessage.disabled = false;
+
+          return;
+        }
+
+
+        messageText.value = "";
+        senderName.value = "";
+        anonymousCheck.checked = false;
+
+        formStatus.textContent =
+          "Pesan berhasil dikirim. Terima kasih :)";
+
+
+        sendMessage.disabled = false;
+
+
+        await loadComments();
+
+      }
+    );
+
+
+    /* =======================================================
+       INITIAL LOAD
+    ======================================================= */
+
+    loadComments();
+
+  </script>
+
+
+<script>
+  (function () {
+    /* pilih dua dari tiga */
+    var tri = document.querySelector(".oc-tri");
+    if (tri) {
+      var combos = [
+        { on: ["u", "a"], edge: "ua", lost: "kehidupan sosial" },
+        { on: ["u", "s"], edge: "us", lost: "akademik & karier" },
+        { on: ["a", "s"], edge: "as", lost: "uang" }
+      ];
+      var lostEl = document.getElementById("ocLost");
+      function pick(n) {
+        var c = combos[n];
+        tri.querySelectorAll(".oc-node").forEach(function (g) { g.classList.toggle("off", c.on.indexOf(g.dataset.n) < 0); });
+        tri.querySelectorAll(".oc-edge").forEach(function (l) { l.classList.toggle("on", l.dataset.e === c.edge); });
+        tri.querySelectorAll(".oc-picks button").forEach(function (b) { b.setAttribute("aria-pressed", String(+b.dataset.pick === n)); });
+        lostEl.textContent = "yang dilepas: " + c.lost;
+      }
+      tri.querySelectorAll(".oc-picks button").forEach(function (b) { b.addEventListener("click", function () { pick(+b.dataset.pick); }); });
+      pick(0);
+    }
+
+  })();
+</script>
+</body>
+
+</html>
