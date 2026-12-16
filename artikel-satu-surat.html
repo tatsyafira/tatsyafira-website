@@ -1,0 +1,1537 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+  <title>Satu Surat yang Mengubah Hidupku — Tatsyafira</title>
+
+  <meta name="description" content="Tentang tumbuh dengan merasa inferior, satu surat rekomendasi dari seorang guru di Colorado, dan ruangan yang akhirnya bisa melihat kita.">
+  <meta property="og:title" content="Satu Surat yang Mengubah Hidupku — Tatsyafira">
+  <meta property="og:description" content="Tentang tumbuh dengan merasa inferior, satu surat rekomendasi dari seorang guru di Colorado, dan ruangan yang akhirnya bisa melihat kita.">
+  <meta property="og:image" content="images/satu-surat-cover.jpg">
+
+
+  <!-- =====================================================
+       FONTS
+  ====================================================== -->
+
+  <link
+    rel="preconnect"
+    href="https://fonts.googleapis.com"
+  >
+
+  <link
+    rel="preconnect"
+    href="https://fonts.gstatic.com"
+    crossorigin
+  >
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  >
+
+
+  <style>
+
+    /* =====================================================
+       RESET
+    ====================================================== */
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: #ffffff;
+      color: #222222;
+      font-family: "DM Sans", sans-serif;
+      line-height: 1.7;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+
+    /* =====================================================
+       HEADER
+       SAME AS PREVIOUS ARTICLE
+    ====================================================== */
+
+    .site-header {
+      width: 100%;
+      height: 72px;
+      background: #ffffff;
+      border-bottom: 1px solid #eeeeee;
+      position: relative;
+      z-index: 100;
+    }
+
+    .nav {
+      width: min(1200px, calc(100% - 64px));
+      height: 72px;
+      margin: 0 auto;
+
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+
+      width: 135px;
+      height: 42px;
+
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+
+    .logo img {
+      display: block;
+
+      width: 135px !important;
+      height: auto !important;
+
+      max-width: 135px !important;
+      max-height: 42px !important;
+
+      object-fit: contain;
+      object-position: left center;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 38px;
+    }
+
+    .nav-links a {
+      font-size: 15px;
+      font-weight: 500;
+      color: #333333;
+
+      transition: opacity 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      opacity: 0.55;
+    }
+
+    .nav-links a.active {
+      font-weight: 600;
+    }
+
+
+    /* =====================================================
+       ARTICLE
+    ====================================================== */
+
+    .article {
+      width: min(900px, calc(100% - 48px));
+      margin: 0 auto;
+
+      padding-top: 105px;
+      padding-bottom: 40px;
+    }
+
+
+    /* =====================================================
+       CATEGORY
+    ====================================================== */
+
+    .article-category {
+      font-size: 13px;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+
+      color: #999999;
+      margin-bottom: 22px;
+    }
+
+
+    /* =====================================================
+       TITLE
+    ====================================================== */
+
+    .article-title {
+      font-family:
+        "Playfair Display",
+        Georgia,
+        serif;
+
+      font-size: clamp(42px, 6vw, 68px);
+
+      font-weight: 500;
+      line-height: 1.08;
+      letter-spacing: -1.5px;
+
+      color: #1f1f1f;
+
+      max-width: 850px;
+      margin-bottom: 48px;
+    }
+
+
+    /* =====================================================
+       COVER IMAGE
+    ====================================================== */
+
+    .cover-figure {
+      margin-bottom: 22px;
+    }
+
+    .cover-image {
+      width: 100%;
+
+      border-radius: 14px;
+      overflow: hidden;
+
+      background: #f5f3f1;
+    }
+
+    .cover-image img {
+      width: 100%;
+      height: auto;
+
+      object-fit: contain;
+    }
+
+
+    /* =====================================================
+       SPOTIFY
+    ====================================================== */
+
+    .spotify-section {
+      width: 100%;
+      margin-bottom: 70px;
+    }
+
+    .spotify-player {
+      width: 100%;
+      overflow: hidden;
+      border-radius: 12px;
+    }
+
+    .spotify-player iframe {
+      width: 100%;
+      height: 152px;
+
+      border: 0;
+      display: block;
+    }
+
+    .spotify-caption {
+      text-align: center;
+
+      margin-top: 14px;
+
+      font-size: 13px;
+      color: #999999;
+
+      font-family: "DM Sans", sans-serif;
+    }
+
+
+    /* =====================================================
+       ARTICLE CONTENT
+    ====================================================== */
+
+    .article-content {
+      width: min(760px, 100%);
+      margin: 0 auto;
+
+      font-family:
+        Georgia,
+        "Times New Roman",
+        serif;
+
+      font-size: 20px;
+      line-height: 1.8;
+
+      color: #292929;
+    }
+
+    .article-content p {
+      margin-bottom: 32px;
+    }
+
+    .article-content p:last-child {
+      margin-bottom: 0;
+    }
+
+    .article-content strong {
+      font-weight: 700;
+    }
+
+    .article-content em {
+      font-style: italic;
+    }
+
+
+    /* =====================================================
+       OPENING
+    ====================================================== */
+
+    .article-opening {
+      font-style: italic;
+    }
+
+
+    /* =====================================================
+       ARTICLE HEADINGS
+    ====================================================== */
+
+    .article-content h3 {
+      font-family:
+        "Playfair Display",
+        Georgia,
+        serif;
+
+      font-size: 30px;
+      line-height: 1.25;
+
+      font-weight: 500;
+
+      color: #222222;
+
+      margin-top: 65px;
+      margin-bottom: 32px;
+    }
+
+
+    /* =====================================================
+       ARTICLE IMAGES
+    ====================================================== */
+
+    .article-figure {
+      width: 100%;
+      margin: 55px 0 14px;
+    }
+
+    .article-image {
+      width: 100%;
+
+      background: transparent;
+
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .article-image img {
+      width: 100%;
+      height: auto;
+
+      display: block;
+      object-fit: contain;
+      border-radius: 10px;
+    }
+
+    .image-caption {
+      margin-top: 12px;
+
+      font-family: "DM Sans", sans-serif;
+
+      font-size: 13px;
+      line-height: 1.6;
+
+      text-align: center;
+
+      color: #999999;
+    }
+
+
+    /* =====================================================
+       QUOTE STYLE
+    ====================================================== */
+
+    .article-quote {
+      margin: 42px 0;
+      padding: 10px 0;
+    }
+
+    .article-quote p {
+      font-weight: 700;
+      margin-bottom: 0;
+    }
+
+
+    /* =====================================================
+       COMMENTS SECTION
+       SAME AS PREVIOUS ARTICLE
+    ====================================================== */
+
+    .comments-section {
+      width: min(1000px, calc(100% - 48px));
+
+      margin: 90px auto 120px;
+
+      padding-top: 70px;
+
+      border-top: 1px solid #eeeeee;
+    }
+
+    .comments-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+
+      gap: 20px;
+
+      margin-bottom: 38px;
+    }
+
+    .comments-title {
+      font-family:
+        "Playfair Display",
+        Georgia,
+        serif;
+
+      font-size: 34px;
+
+      font-weight: 500;
+
+      color: #222222;
+    }
+
+    .comments-count {
+      font-size: 13px;
+      color: #999999;
+
+      white-space: nowrap;
+    }
+
+
+    /* =====================================================
+       COMMENT FORM
+    ====================================================== */
+
+    .comment-form {
+      background: #ffffff;
+
+      border: 1px solid #dedede;
+
+      border-radius: 8px;
+
+      padding: 34px;
+
+      margin-bottom: 55px;
+    }
+
+    .form-row {
+      display: flex;
+
+      align-items: flex-end;
+
+      gap: 18px;
+
+      margin-bottom: 22px;
+    }
+
+    .form-group {
+      flex: 1;
+    }
+
+    .form-label {
+      display: block;
+
+      font-size: 13px;
+      font-weight: 600;
+
+      color: #555555;
+
+      margin-bottom: 9px;
+    }
+
+    input,
+    textarea {
+      width: 100%;
+
+      border: 1px solid #dddddd;
+
+      border-radius: 6px;
+
+      background: #ffffff;
+
+      padding: 13px 14px;
+
+      font-family:
+        "DM Sans",
+        sans-serif;
+
+      font-size: 14px;
+
+      color: #222222;
+
+      outline: none;
+
+      transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+    }
+
+    input {
+      height: 48px;
+    }
+
+    textarea {
+      min-height: 145px;
+      resize: vertical;
+    }
+
+    input:focus,
+    textarea:focus {
+      border-color: #999999;
+
+      box-shadow:
+        0 0 0 2px
+        rgba(0, 0, 0, 0.03);
+    }
+
+    input::placeholder,
+    textarea::placeholder {
+      color: #aaaaaa;
+    }
+
+
+    /* =====================================================
+       ANONYMOUS
+    ====================================================== */
+
+    .anonymous-option {
+      display: flex;
+
+      align-items: center;
+
+      gap: 9px;
+
+      height: 48px;
+
+      white-space: nowrap;
+
+      font-size: 13px;
+
+      color: #666666;
+    }
+
+    .anonymous-option input {
+      width: 17px;
+      height: 17px;
+
+      padding: 0;
+
+      accent-color: #222222;
+    }
+
+
+    /* =====================================================
+       MESSAGE
+    ====================================================== */
+
+    .message-group {
+      margin-bottom: 22px;
+    }
+
+
+    /* =====================================================
+       BUTTON
+    ====================================================== */
+
+    .submit-button {
+      border: none;
+
+      border-radius: 6px;
+
+      background: #222222;
+
+      color: #ffffff;
+
+      padding: 12px 22px;
+
+      font-family:
+        "DM Sans",
+        sans-serif;
+
+      font-size: 13px;
+
+      font-weight: 600;
+
+      cursor: pointer;
+
+      transition:
+        background 0.2s ease,
+        transform 0.2s ease;
+    }
+
+    .submit-button:hover {
+      background: #444444;
+    }
+
+    .submit-button:active {
+      transform: translateY(1px);
+    }
+
+    .submit-button:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .form-status {
+      margin-top: 14px;
+
+      font-size: 13px;
+
+      color: #888888;
+    }
+
+
+    /* =====================================================
+       COMMENT CARDS
+    ====================================================== */
+
+    .comments-list {
+      display: grid;
+
+      grid-template-columns:
+        repeat(
+          2,
+          minmax(0, 1fr)
+        );
+
+      gap: 18px;
+    }
+
+    .comment-box {
+      background: #ffffff;
+
+      border: 1px solid #dedede;
+
+      border-radius: 10px;
+
+      min-height: 190px;
+
+      padding: 25px 26px;
+
+      display: flex;
+
+      flex-direction: column;
+
+      justify-content: space-between;
+
+      transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+    }
+
+    .comment-box:hover {
+      border-color: #cccccc;
+
+      box-shadow:
+        0 3px 12px
+        rgba(0, 0, 0, 0.04);
+    }
+
+    .comment-message {
+      font-family:
+        "Playfair Display",
+        Georgia,
+        serif;
+
+      font-size: 17px;
+
+      line-height: 1.7;
+
+      color: #333333;
+
+      margin-bottom: 28px;
+
+      white-space: pre-wrap;
+
+      overflow-wrap: anywhere;
+    }
+
+    .comment-footer {
+      display: flex;
+
+      align-items: center;
+
+      justify-content: space-between;
+
+      gap: 15px;
+
+      padding-top: 15px;
+
+      border-top: 1px solid #eeeeee;
+    }
+
+    .comment-author {
+      font-family:
+        "DM Sans",
+        sans-serif;
+
+      font-size: 12px;
+
+      font-weight: 600;
+
+      color: #555555;
+    }
+
+    .comment-date {
+      font-family:
+        "DM Sans",
+        sans-serif;
+
+      font-size: 11px;
+
+      color: #aaaaaa;
+    }
+
+    .comments-empty,
+    .comments-loading {
+      font-size: 14px;
+
+      color: #999999;
+
+      padding: 12px 0;
+    }
+
+
+    /* =====================================================
+       FOOTER
+    ====================================================== */
+
+    .site-footer {
+      border-top: 1px solid #eeeeee;
+
+      padding: 35px 24px;
+
+      text-align: center;
+
+      font-size: 13px;
+
+      color: #999999;
+    }
+
+
+    /* =====================================================
+       MOBILE
+    ====================================================== */
+
+    @media (max-width: 700px) {
+
+      .site-header {
+        height: 64px;
+      }
+
+      .nav {
+        width: calc(100% - 32px);
+
+        height: 64px;
+      }
+
+      .logo {
+        width: 110px;
+        height: 36px;
+      }
+
+      .logo img {
+        width: 110px !important;
+
+        max-width: 110px !important;
+        max-height: 36px !important;
+      }
+
+      .nav-links {
+        gap: 16px;
+      }
+
+      .nav-links a {
+        font-size: 12px;
+      }
+
+      .nav-links a:nth-child(4),
+      .nav-links a:nth-child(5) {
+        display: none;
+      }
+
+
+      /* ARTICLE */
+
+      .article {
+        width: calc(100% - 36px);
+
+        padding-top: 65px;
+        padding-bottom: 40px;
+      }
+
+      .article-title {
+        font-size: 42px;
+
+        letter-spacing: -1px;
+
+        margin-bottom: 40px;
+      }
+
+      .article-content {
+        font-size: 17px;
+
+        line-height: 1.9;
+      }
+
+      .article-content p {
+        margin-bottom: 30px;
+      }
+
+      .article-content h3 {
+        font-size: 27px;
+
+        margin-top: 55px;
+        margin-bottom: 28px;
+      }
+
+
+      /* SPOTIFY */
+
+      .spotify-section {
+        margin-bottom: 55px;
+      }
+
+      .spotify-player iframe {
+        height: 152px;
+      }
+
+
+      /* COMMENTS */
+
+      .comments-section {
+        width: calc(100% - 36px);
+
+        margin-top: 60px;
+        margin-bottom: 70px;
+
+        padding-top: 50px;
+      }
+
+      .comments-header {
+        margin-bottom: 28px;
+      }
+
+      .comments-title {
+        font-size: 28px;
+      }
+
+      .comment-form {
+        padding: 24px;
+
+        margin-bottom: 40px;
+      }
+
+      .form-row {
+        display: block;
+      }
+
+      .form-group {
+        margin-bottom: 20px;
+      }
+
+      .anonymous-option {
+        height: auto;
+      }
+
+      .comments-list {
+        grid-template-columns: 1fr;
+      }
+
+      .comment-box {
+        min-height: 170px;
+
+        padding: 22px;
+      }
+
+      .comment-message {
+        font-size: 16px;
+      }
+
+    }
+
+
+    @media (max-width: 390px) {
+
+      .article {
+        width: calc(100% - 36px);
+      }
+
+      .article-title {
+        font-size: 39px;
+      }
+
+      .article-content {
+        font-size: 17px;
+      }
+
+    }
+
+
+
+    /* =====================================================
+       PHOTOS + LETTER
+    ====================================================== */
+
+    .sr-row { display: flex; gap: 12px; margin: 48px 0 52px; }
+    .sr-row figure { flex: var(--ar) 1 0; min-width: 0; }
+    .sr-row .article-image img { width: 100%; height: auto; }
+    @media (max-width: 560px) { .sr-row { flex-direction: column; } }
+
+    .sr-letter { margin: 48px 0 56px; padding: 40px 42px; background: #fbfaf7; border: 1px solid #ece8e1; border-radius: 14px; font-style: italic; }
+    .sr-letter p { margin-bottom: 0; }
+    .article-content .sr-letter .sr-en { font-size: 19px; line-height: 1.75; color: #292929; }
+    .article-content .sr-letter .sr-id { font-size: 16px; line-height: 1.7; color: #8a857e; margin: 10px 0 30px; }
+    .article-content .sr-letter .sr-sign { font-size: 19px; color: #292929; margin-top: 6px; }
+    @media (max-width: 700px) {
+      .sr-letter { padding: 26px 20px; }
+      .article-content .sr-letter .sr-en { font-size: 17px; }
+      .article-content .sr-letter .sr-id { font-size: 15px; }
+    }
+
+    .article-content .sr-pair { border-left: 3px solid #4d8fe0; padding-left: 20px; }
+    .article-content .sr-pair strong { font-weight: 700; }
+  </style>
+
+</head>
+
+
+<body>
+
+
+  <!-- =====================================================
+       HEADER
+  ====================================================== -->
+
+  <header class="site-header">
+
+    <nav class="nav">
+
+      <a
+        href="index.html"
+        class="logo"
+      >
+
+        <img
+          src="images/tatsyafira-logo.png"
+          alt="tatsyafira"
+        >
+
+      </a>
+
+
+      <div class="nav-links">
+
+        <a href="index.html#about">
+          Tentang
+        </a>
+
+        <a
+          href="catatan.html"
+          class="active"
+        >
+          Catatan
+        </a>
+
+        <a href="belajar.html">
+          Belajar
+        </a>
+
+        <a href="index.html#toko">
+          Toko
+        </a>
+
+      </div>
+
+    </nav>
+
+  </header>
+
+
+  <!-- =====================================================
+       ARTICLE
+  ====================================================== -->
+
+  <main>
+
+    <article class="article">
+
+
+      <div class="article-category">
+        Refleksi
+      </div>
+
+
+      <h1 class="article-title">
+        Satu Surat yang Mengubah Hidupku
+      </h1>
+
+
+      <!-- =================================================
+           COVER IMAGE
+      ================================================== -->
+
+      <figure class="cover-figure">
+
+        <div class="cover-image">
+
+          <img
+            src="images/satu-surat-cover.jpg"
+            alt="Satu Surat yang Mengubah Hidupku"
+            onerror="var t=['images/satu-surat-cover.JPG','images/satu-surat-cover.jpeg','images/satu-surat-cover.JPEG','images/satu-surat-cover.png','images/satu-surat-cover.PNG','images/satu-surat-cover.jpg.jpg'],i=+(this.dataset.i||0);if(i<t.length){this.dataset.i=i+1;this.src=t[i]}else{this.closest('figure').remove()}"
+          >
+
+        </div>
+
+      </figure>
+
+
+
+
+<!-- =================================================
+           ARTICLE CONTENT
+      ================================================== -->
+
+      <div class="article-content">
+        <p class="article-opening">Aku tumbuh sebagai seseorang yang sering merasa inferior ketika berada di antara orang lain. Aku selalu lebih mudah melihat kelebihan orang lain daripada menemukan sesuatu yang bisa kubanggakan dari diriku sendiri.</p>
+        <p>Aku tahu rasanya berbicara tetapi tidak didengarkan, diremehkan, diabaikan, bahkan ketika seseorang berpura-pura tidak mengenalku saat berpapasan di jalan. Aku juga pernah berada di situasi ketika orang lain merasa malu untuk terlihat berjalan bersamaku.</p>
+        <p>Mungkin karena terlalu sering mengalami hal-hal seperti itu, aku tumbuh dengan keyakinan bahwa aku memang bukan seseorang yang istimewa. Aku selalu merasa ada begitu banyak hal yang kurang dalam diriku.</p>
+        <p>Aku berusaha sangat keras selama SMA untuk mengubah hidupku dengan bahasa Inggris, hingga akhirnya semua usaha itu membawaku pada kesempatan untuk pergi ke Amerika Serikat melalui sebuah program beasiswa dan bersekolah di American High School di Colorado. Di sana, aku bertemu banyak orang yang mengubah cara pandangku terhadap dunia. Salah satunya adalah guru Sejarah Amerikaku, Mr. Chad Bowers.</p>
+        <div class="sr-row"><figure style="--ar:1.333"><div class="article-image"><img src="images/satu-surat-1.jpg" alt="" loading="lazy" onerror="this.closest('figure').remove()"></div></figure><figure style="--ar:1.194"><div class="article-image"><img src="images/satu-surat-2.jpg" alt="" loading="lazy" onerror="this.closest('figure').remove()"></div></figure></div>
+        <p>Suatu hari, ketika membutuhkan surat rekomendasi, aku meminta beliau untuk menuliskannya.</p>
+        <p>Sebagai salah satu dokumen yang diperlukan untuk melanjutkan pendidikan, aku tidak pernah menyangka bahwa surat tersebut justru akan menjadi salah satu tulisan paling berarti dalam hidupku. Sebuah tulisan yang mengubah cara pandangku terhadap diriku sendiri.</p>
+        <div class="sr-letter">
+          <p class="sr-en">It is with great pleasure that I write this letter on behalf of Syafira Annisa, an outstanding student and individual, whom I will refer to as Fira throughout this letter.</p>
+          <p class="sr-id">Dengan senang hati saya menulis surat ini untuk Syafira Annisa, seorang siswa sekaligus pribadi yang luar biasa, yang selanjutnya akan saya sebut sebagai Fira dalam surat ini.</p>
+          <p class="sr-en">As a high school history teacher at Colorado Early Colleges Colorado Springs, I have seen many foreign exchange students come and go through my classroom, as the subject I teach is required for all visiting students. However, I have never seen a student like Fira come through my classroom. From day one, I could tell that her English proficiency was far above that of the other exchange students, and even most of her American peers. She has excellent writing and speaking skills, and is able to comprehend the material I teach on the fly.</p>
+          <p class="sr-id">Sebagai guru Sejarah di Colorado Early Colleges Colorado Springs, saya telah melihat banyak siswa pertukaran pelajar dari berbagai negara datang dan belajar di kelas saya, karena mata pelajaran yang saya ajarkan merupakan mata pelajaran wajib bagi seluruh siswa yang berkunjung. Namun, saya belum pernah menemukan siswa seperti Fira di kelas saya. Sejak hari pertama, saya sudah dapat melihat bahwa kemampuan bahasa Inggrisnya jauh melampaui siswa pertukaran pelajar lainnya, bahkan sebagian besar teman sebayanya yang merupakan warga Amerika. Ia memiliki kemampuan menulis dan berbicara yang sangat baik, serta mampu memahami materi yang saya ajarkan dengan sangat cepat.</p>
+          <p class="sr-en">As the school year progressed, I came to know Fira more through class discussions, student council activities that she was heavily involved in, and personal conversations about her background, beliefs, and desire to come to the United States to further her education. When she asked me to write this letter of recommendation, I also learned about her career aspirations of becoming a diplomat and a positive change-maker in international relations in an increasingly globalized world.</p>
+          <p class="sr-id">Seiring berjalannya tahun ajaran, saya semakin mengenal Fira melalui diskusi di kelas, kegiatan OSIS yang banyak melibatkan dirinya, serta percakapan pribadi mengenai latar belakang, keyakinan, dan keinginannya untuk datang ke Amerika Serikat demi melanjutkan pendidikan. Ketika ia meminta saya menulis surat rekomendasi ini, saya juga mengetahui cita-cita kariernya untuk menjadi seorang diplomat dan sosok yang membawa perubahan positif dalam hubungan internasional di dunia yang semakin mengglobal.</p>
+          <p class="sr-en">I believe that this is a noble aspiration for anyone to have, and while it may be a difficult goal for some, I believe that Syafira is not only capable of achieving this, but excelling in it. Her worldview is expansive, her charisma is immediately apparent, and her capacity to show dedication and determination towards a cause she believes in is unmatched.</p>
+          <p class="sr-id">Menurut saya, ini merupakan cita-cita yang mulia bagi siapa pun. Meskipun mungkin menjadi tujuan yang sulit dicapai bagi sebagian orang, saya percaya bahwa Syafira bukan hanya mampu mewujudkannya, tetapi juga dapat meraih prestasi luar biasa di bidang tersebut. Wawasan globalnya sangat luas, karismanya langsung terlihat ketika seseorang bertemu dengannya, dan kapasitasnya dalam menunjukkan dedikasi serta tekad terhadap suatu tujuan yang ia perjuangkan tidak tertandingi.</p>
+          <p class="sr-en">As a student, Fira has been one of the best in her class so far. She always turns in her assignments on time, does them correctly, and when asked to develop her own thoughts on a topic in the form of an American History essay, her observations are always astute, grammatically correct, and well-organized.</p>
+          <p class="sr-id">Sebagai seorang siswa, Fira sejauh ini merupakan salah satu siswa terbaik di kelasnya. Ia selalu mengumpulkan tugas tepat waktu, mengerjakannya dengan benar, dan ketika diminta mengembangkan pemikirannya sendiri mengenai suatu topik dalam bentuk esai Sejarah Amerika, pengamatannya selalu tajam, benar secara tata bahasa, dan tersusun dengan sangat baik.</p>
+          <p class="sr-en">However, being a good student is not just about academics, in my opinion. This is where I see Fira truly stand out from the rest. She is what I would consider a truly well-rounded student, with successes that are not only limited to the classroom, but also include community service, social skills, and most importantly, leadership.</p>
+          <p class="sr-id">Namun, menurut saya, menjadi siswa yang baik bukan hanya tentang prestasi akademik. Di sinilah saya melihat Fira benar-benar memiliki keunggulan yang membedakannya dari siswa lain. Ia merupakan sosok siswa yang memiliki kemampuan dan kualitas menyeluruh, dengan keberhasilan yang tidak hanya terbatas di dalam ruang kelas, tetapi juga mencakup pengabdian kepada masyarakat, kemampuan bersosialisasi, dan yang paling penting, kepemimpinan.</p>
+          <p class="sr-en">I believe this is best exemplified by her initiative to start her own charity organization to help Indonesian women with cancer. She took it upon herself to organize bake sales, promote them, and even make and bake the goods herself! (And they were delicious.)</p>
+          <p class="sr-id">Menurut saya, hal ini paling jelas tercermin dari inisiatifnya untuk mendirikan organisasi amal sendiri guna membantu perempuan Indonesia yang mengidap kanker. Ia mengambil tanggung jawab untuk mengorganisasi kegiatan penjualan kue, mempromosikannya, bahkan membuat dan memanggang kue-kue tersebut sendiri! (Dan rasanya sangat lezat.)</p>
+          <p class="sr-en">I know this is a cause that is very near and dear to her heart, and I am sure that she will continue to pursue this as well as apply her skills to many other areas of interest and passion.</p>
+          <p class="sr-id">Saya tahu bahwa ini merupakan salah satu isu yang sangat dekat dengan hatinya dan sangat ia pedulikan. Saya yakin ia akan terus memperjuangkan hal ini sekaligus menerapkan kemampuannya pada berbagai bidang lain yang menjadi minat dan passion-nya.</p>
+          <p class="sr-en">The world needs people like Syafira. The future of humanity will depend on people who have vision, determination, and a desire to identify problems and find creative solutions to them.</p>
+          <p class="sr-id">Dunia membutuhkan orang-orang seperti Syafira. Masa depan umat manusia akan bergantung pada orang-orang yang memiliki visi, tekad, serta keinginan untuk mengenali berbagai permasalahan dan menemukan solusi kreatif untuk mengatasinya.</p>
+          <p class="sr-en">If you have the final say in whether or not Syafira is accepted into your institution of higher learning, I hope that you will take this letter of recommendation to heart. I believe that Fira will make a positive change in the world, and that someday you will be proud to call her one of your distinguished alumni.</p>
+          <p class="sr-id">Jika Anda memiliki keputusan akhir mengenai apakah Syafira akan diterima di institusi pendidikan tinggi Anda, saya berharap Anda dapat mempertimbangkan surat rekomendasi ini dengan sungguh-sungguh. Saya percaya bahwa Fira akan membawa perubahan positif bagi dunia, dan suatu hari nanti Anda akan bangga dapat menyebutnya sebagai salah satu alumni terkemuka institusi Anda.</p>
+          <p class="sr-sign">Sincerely,<br>Chad Bowers</p>
+        </div>
+        <p>Surat itu ditulis untuk orang-orang yang tidak pernah kukenal. Panitia penerimaan, pewawancara, siapa pun yang kelak membaca berkasku dan harus memutuskan apakah aku layak diterima. Tetapi semakin lama aku memikirkannya, semakin aku sadar bahwa pihak yang paling berkepentingan untuk membaca surat itu sebenarnya bukan mereka.</p>
+        <div class="article-quote"><p>Pihak yang paling berkepentingan adalah aku.</p></div>
+        <p>Mungkin bagi sebagian orang, menerima surat rekomendasi seperti ini bukan sesuatu yang terasa istimewa. Terutama bagi mereka yang tumbuh dengan terbiasa dirayakan, diapresiasi, didengarkan, dan diyakinkan bahwa mereka memiliki sesuatu yang berharga. Namun bagiku, rasanya berbeda. Aku bukan seseorang yang tumbuh dengan banyak pengakuan. Aku tidak terbiasa dipuji, dianggap istimewa, atau menjadi seseorang yang kehadirannya disambut. Aku justru menghabiskan begitu banyak waktu mempertanyakan apakah diriku cukup baik untuk berada di antara orang lain.</p>
+        <p>Dan ada satu hal yang baru kusadari setelah membaca surat itu. Selama ini, aku menyimpan setiap penolakan sebagai bukti. Setiap kali diabaikan, aku mencatatnya sebagai bukti bahwa aku memang tidak cukup. Setiap kali diremehkan, aku menambahkannya ke daftar yang sama. Tetapi setiap kali ada yang memujiku, aku menganggapnya kebetulan. Mungkin mereka hanya sopan. Mungkin mereka belum benar-benar mengenalku.</p>
+        <p class="sr-pair">Kita mengira kita sedang menilai diri kita dengan jujur.<br><strong>Padahal mungkin kita hanya sedang mengumpulkan bukti untuk satu sisi saja.</strong></p>
+        <p>Lalu ada pertanyaan lain yang lama sekali mengganggu pikiranku. Bagaimana mungkin seseorang yang mengenalku hanya melalui satu tahun di ruang kelas bisa melihat begitu banyak hal baik dalam diriku, sementara orang-orang yang lebih lama mengenalku justru berpura-pura tidak mengenalku di jalan?</p>
+        <p>Aku masih orang yang sama. Fira yang duduk di kelas Sejarah Amerika di Colorado adalah Fira yang sama dengan yang dulu membuat orang lain malu untuk terlihat berjalan bersamanya. Kepala yang sama, hati yang sama, mimpi yang sama.</p>
+        <div class="article-quote"><p>Yang berbeda bukan aku. Yang berbeda adalah ruangannya.</p></div>
+        <div class="sr-row"><figure style="--ar:1.493"><div class="article-image"><img src="images/satu-surat-3.jpg" alt="" loading="lazy" onerror="this.closest('figure').remove()"></div></figure><figure style="--ar:0.75"><div class="article-image"><img src="images/satu-surat-4.jpg" alt="" loading="lazy" onerror="this.closest('figure').remove()"></div></figure></div>
+        <p>Dan mungkin di situlah realisasi terbesarku. Cara orang lain memperlakukan kita sering kali lebih banyak bercerita tentang ruangan tempat kita berada daripada tentang siapa kita sebenarnya. Ada ruangan yang tidak memberi kita kesempatan untuk berbicara, lalu menyimpulkan bahwa kita tidak punya apa-apa untuk dikatakan. Ada ruangan yang hanya melihat penampilan, latar belakang, atau seberapa populer kita, lalu berhenti melihat lebih jauh.</p>
+        <p class="sr-pair">Kita mengira kita yang kurang.<br><strong>Padahal mungkin kita hanya sedang berada di ruangan yang belum bisa melihat kita.</strong></p>
+        <p>Surat itu juga tidak membuatku menjadi seseorang yang hebat. Kemampuan, karakter, dan potensi itu tidak tiba-tiba muncul setelah Mr. Bowers menuliskannya. Mungkin semuanya memang sudah ada dalam diriku sejak awal. Surat itu hanya menyebutkannya dengan jelas, dengan kata-kata yang tidak pernah berani kuucapkan tentang diriku sendiri. Selama ini, aku hanya terlalu sibuk melihat kekuranganku.</p>
+        <p>Sejak saat itu, aku mulai belajar untuk tidak buru-buru meragukan diriku sendiri. Aku mulai berani mengambil kesempatan yang sebelumnya terasa terlalu besar. Aku melanjutkan perjalanan akademikku, belajar di Jerman, mendapatkan kesempatan mengikuti program di Oxford, dan bertemu orang-orang serta lingkungan yang semakin memperluas cara pandangku.</p>
+        <p>Bukan berarti semua rasa insecure itu hilang. Sampai sekarang pun, terkadang aku masih merasa inferior ketika berada di antara orang-orang yang menurutku jauh lebih hebat. Bedanya, kini aku tahu bahwa perasaan itu bukan fakta. Ia hanya sisa dari ruangan-ruangan lama yang pernah membuatku merasa kecil.</p>
+        <p>Mungkin kita semua pernah berada di lingkungan yang tidak bisa melihat potensi kita. Mungkin kita pernah diremehkan, diabaikan, atau dibuat merasa tidak cukup baik. Dan mungkin, seperti aku dulu, kita mulai ikut percaya bahwa memang tidak ada sesuatu yang berharga dalam diri kita.</p>
+        <p>Tetapi jangan sampai cara orang lain memperlakukanmu menjadi satu-satunya ukuran untuk menilai dirimu sendiri. Kadang kamu tidak perlu menjadi orang yang berbeda. Kamu hanya perlu berani mencari ruangan yang berbeda, dan bertemu satu orang yang mau benar-benar melihatmu.</p>
+        <p>Aku beruntung pernah bertemu seseorang yang melihat sesuatu dalam diriku yang bahkan belum bisa kulihat sendiri. Dan mungkin, suatu hari, kita juga bisa menjadi orang itu bagi seseorang yang lain. Seseorang yang jarang didengarkan, yang sering diremehkan, yang diam-diam sedang mengumpulkan bukti bahwa dirinya tidak cukup.</p>
+        <p>Untukmu yang sedang membaca ini dan masih merasa bukan siapa-siapa: mungkin suratmu belum datang. Mungkin orang yang bisa melihatmu belum kamu temui. Tetapi itu bukan berarti tidak ada yang bisa dituliskan tentangmu.</p>
+        <p>Jangan terlalu cepat menyimpulkan bahwa kamu bukan siapa-siapa hanya karena selama ini belum banyak orang yang membuatmu merasa berarti.</p>
+        <p>Dan untuk Mr. Bowers, di mana pun beliau berada, aku harap beliau tahu bahwa surat yang beliau tulis telah mengubah cara pandangku dan hidupku. Dan untuk itu, <em>I cannot thank you enough for seeing something in me that I couldn't see my whole life.</em></p>
+
+      </div>
+
+    </article>
+
+  </main>
+
+
+  <!-- =====================================================
+       COMMENTS
+  ====================================================== -->
+
+  <section class="comments-section">
+
+    <div class="comments-header">
+
+      <h2 class="comments-title">
+        Pesan dari pembaca
+      </h2>
+
+      <span
+        class="comments-count"
+        id="messageCount"
+      >
+        0 pesan
+      </span>
+
+    </div>
+
+
+    <!-- FORM -->
+
+    <form
+      class="comment-form"
+      id="commentForm"
+    >
+
+      <div class="form-row">
+
+        <div class="form-group">
+
+          <label
+            class="form-label"
+            for="senderName"
+          >
+            From
+          </label>
+
+          <input
+            type="text"
+            id="senderName"
+            maxlength="80"
+            placeholder="Namamu (opsional)"
+          >
+
+        </div>
+
+
+        <label class="anonymous-option">
+
+          <input
+            type="checkbox"
+            id="anonymousCheck"
+          >
+
+          <span>
+            Kirim sebagai anonim
+          </span>
+
+        </label>
+
+      </div>
+
+
+      <div class="message-group">
+
+        <label
+          class="form-label"
+          for="messageText"
+        >
+          Pesan
+        </label>
+
+        <textarea
+          id="messageText"
+          maxlength="2000"
+          placeholder="Tulis sesuatu yang ingin kamu sampaikan..."
+          required
+        ></textarea>
+
+      </div>
+
+
+      <button
+        type="submit"
+        class="submit-button"
+        id="sendMessage"
+      >
+        Kirim pesan
+      </button>
+
+
+      <div
+        class="form-status"
+        id="formStatus"
+      ></div>
+
+    </form>
+
+
+    <!-- COMMENTS -->
+
+    <div
+      class="comments-list"
+      id="messagesContainer"
+    >
+
+      <div class="comments-loading">
+        Memuat komentar...
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- =====================================================
+       FOOTER
+  ====================================================== -->
+
+  <footer class="site-footer">
+    © tatsyafira
+  </footer>
+
+
+  <!-- =====================================================
+       SUPABASE
+  ====================================================== -->
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2"></script>
+
+
+  <script>
+
+    /* =======================================================
+       SUPABASE CONNECTION
+    ======================================================= */
+
+    const SUPABASE_URL =
+      "https://gtaljywggqalmfqizjhj.supabase.co";
+
+    const SUPABASE_KEY =
+      "sb_publishable_Lvgk-7rPMaxhO7TAOdGp6Q_MWACHYtR";
+
+    const supabaseClient =
+      window.supabase.createClient(
+        SUPABASE_URL,
+        SUPABASE_KEY
+      );
+
+
+    /* =======================================================
+       ARTICLE IDENTIFIER
+    ======================================================= */
+
+    const ARTICLE_SLUG =
+      "satu-surat";
+
+
+    /* =======================================================
+       ELEMENTS
+    ======================================================= */
+
+    const commentForm =
+      document.getElementById("commentForm");
+
+    const senderName =
+      document.getElementById("senderName");
+
+    const messageText =
+      document.getElementById("messageText");
+
+    const anonymousCheck =
+      document.getElementById("anonymousCheck");
+
+    const sendMessage =
+      document.getElementById("sendMessage");
+
+    const formStatus =
+      document.getElementById("formStatus");
+
+    const messagesContainer =
+      document.getElementById("messagesContainer");
+
+    const messageCount =
+      document.getElementById("messageCount");
+
+
+    /* =======================================================
+       ESCAPE HTML
+    ======================================================= */
+
+    function escapeHTML(text) {
+
+      const div =
+        document.createElement("div");
+
+      div.textContent =
+        text ?? "";
+
+      return div.innerHTML;
+    }
+
+
+    /* =======================================================
+       FORMAT DATE
+    ======================================================= */
+
+    function formatDate(dateString) {
+
+      if (!dateString) {
+        return "";
+      }
+
+      const date =
+        new Date(dateString);
+
+      return date.toLocaleDateString(
+        "id-ID",
+        {
+          day: "numeric",
+          month: "short",
+          year: "numeric"
+        }
+      );
+    }
+
+
+    /* =======================================================
+       LOAD COMMENTS
+    ======================================================= */
+
+    async function loadComments() {
+
+      messagesContainer.innerHTML = `
+        <div class="comments-loading">
+          Memuat komentar...
+        </div>
+      `;
+
+      const {
+        data,
+        error
+      } = await supabaseClient
+        .from("comments")
+        .select("*")
+        .eq("article", ARTICLE_SLUG)
+        .order(
+          "created_at",
+          {
+            ascending: false
+          }
+        );
+
+
+      if (error) {
+
+        console.error(
+          "Error loading comments:",
+          error
+        );
+
+        messagesContainer.innerHTML = `
+          <div class="comments-empty">
+            Komentar belum dapat dimuat.
+          </div>
+        `;
+
+        messageCount.textContent =
+          "0 pesan";
+
+        return;
+      }
+
+
+      const comments =
+        data || [];
+
+
+      messageCount.textContent =
+        `${comments.length} ${
+          comments.length === 1
+            ? "pesan"
+            : "pesan"
+        }`;
+
+
+      if (!comments.length) {
+
+        messagesContainer.innerHTML = `
+          <div class="comments-empty">
+            Belum ada pesan. Jadilah yang pertama menulis :)
+          </div>
+        `;
+
+        return;
+      }
+
+
+      messagesContainer.innerHTML =
+        comments
+          .map(comment => {
+
+            const isAnonymous =
+              comment.is_anonymous;
+
+            const author =
+              isAnonymous
+                ? "Anonim"
+                : (
+                    comment.name ||
+                    "Pembaca"
+                  );
+
+            const message =
+              escapeHTML(
+                comment.message || ""
+              );
+
+            const date =
+              formatDate(
+                comment.created_at
+              );
+
+
+            return `
+
+              <article class="comment-box">
+
+                <div class="comment-message">
+                  ${message}
+                </div>
+
+                <div class="comment-footer">
+
+                  <span class="comment-author">
+                    ${escapeHTML(author)}
+                  </span>
+
+                  <span class="comment-date">
+                    ${date}
+                  </span>
+
+                </div>
+
+              </article>
+
+            `;
+
+          })
+          .join("");
+
+    }
+
+
+    /* =======================================================
+       SUBMIT COMMENT
+    ======================================================= */
+
+    commentForm.addEventListener(
+      "submit",
+      async function(event) {
+
+        event.preventDefault();
+
+
+        const message =
+          messageText.value.trim();
+
+        const name =
+          senderName.value.trim();
+
+        const isAnonymous =
+          anonymousCheck.checked;
+
+
+        if (!message) {
+
+          formStatus.textContent =
+            "Tulis pesan terlebih dahulu.";
+
+          return;
+        }
+
+
+        sendMessage.disabled = true;
+
+        formStatus.textContent =
+          "Mengirim pesan...";
+
+
+        const {
+          error
+        } = await supabaseClient
+          .from("comments")
+          .insert([
+            {
+              article: ARTICLE_SLUG,
+              name:
+                isAnonymous
+                  ? null
+                  : (
+                      name ||
+                      "Pembaca"
+                    ),
+              message: message,
+              is_anonymous:
+                isAnonymous
+            }
+          ]);
+
+
+        if (error) {
+
+          console.error(
+            "Error submitting comment:",
+            error
+          );
+
+          formStatus.textContent =
+            "Pesan belum berhasil dikirim. Coba lagi.";
+
+          sendMessage.disabled = false;
+
+          return;
+        }
+
+
+        messageText.value = "";
+        senderName.value = "";
+        anonymousCheck.checked = false;
+
+        formStatus.textContent =
+          "Pesan berhasil dikirim. Terima kasih :)";
+
+
+        sendMessage.disabled = false;
+
+
+        await loadComments();
+
+      }
+    );
+
+
+    /* =======================================================
+       INITIAL LOAD
+    ======================================================= */
+
+    loadComments();
+
+  </script>
+
+
+</body>
+
+</html>
