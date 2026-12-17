@@ -1,0 +1,1556 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+  <title>Sebuah Negeri yang Membenci Orang Pintar — Tatsyafira</title>
+
+  <meta name="description" content="Sebuah dongeng tentang Balai Ilmu yang lampunya pelan-pelan meredup, dan negeri yang baru sadar apa yang hilang ketika ia membutuhkan orang-orang yang tahu caranya.">
+  <meta property="og:title" content="Sebuah Negeri yang Membenci Orang Pintar — Tatsyafira">
+  <meta property="og:description" content="Sebuah dongeng tentang Balai Ilmu yang lampunya pelan-pelan meredup, dan negeri yang baru sadar apa yang hilang ketika ia membutuhkan orang-orang yang tahu caranya.">
+  <meta property="og:image" content="images/negeri-cover.jpg">
+
+
+  <!-- =====================================================
+       FONTS
+  ====================================================== -->
+
+  <link
+    rel="preconnect"
+    href="https://fonts.googleapis.com"
+  >
+
+  <link
+    rel="preconnect"
+    href="https://fonts.gstatic.com"
+    crossorigin
+  >
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  >
+
+
+  <style>
+
+    /* =====================================================
+       RESET
+    ====================================================== */
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: #ffffff;
+      color: #222222;
+      font-family: "DM Sans", sans-serif;
+      line-height: 1.7;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+
+    /* =====================================================
+       HEADER
+       SAME AS PREVIOUS ARTICLE
+    ====================================================== */
+
+    .site-header {
+      width: 100%;
+      height: 72px;
+      background: #ffffff;
+      border-bottom: 1px solid #eeeeee;
+      position: relative;
+      z-index: 100;
+    }
+
+    .nav {
+      width: min(1200px, calc(100% - 64px));
+      height: 72px;
+      margin: 0 auto;
+
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+
+      width: 135px;
+      height: 42px;
+
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+
+    .logo img {
+      display: block;
+
+      width: 135px !important;
+      height: auto !important;
+
+      max-width: 135px !important;
+      max-height: 42px !important;
+
+      object-fit: contain;
+      object-position: left center;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 38px;
+    }
+
+    .nav-links a {
+      font-size: 15px;
+      font-weight: 500;
+      color: #333333;
+
+      transition: opacity 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      opacity: 0.55;
+    }
+
+    .nav-links a.active {
+      font-weight: 600;
+    }
+
+
+    /* =====================================================
+       ARTICLE
+    ====================================================== */
+
+    .article {
+      width: min(900px, calc(100% - 48px));
+      margin: 0 auto;
+
+      padding-top: 105px;
+      padding-bottom: 40px;
+    }
+
+
+    /* =====================================================
+       CATEGORY
+    ====================================================== */
+
+    .article-category {
+      font-size: 13px;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+
+      color: #999999;
+      margin-bottom: 22px;
+    }
+
+
+    /* =====================================================
+       TITLE
+    ====================================================== */
+
+    .article-title {
+      font-family:
+        "Playfair Display",
+        Georgia,
+        serif;
+
+      font-size: clamp(42px, 6vw, 68px);
+
+      font-weight: 500;
+      line-height: 1.08;
+      letter-spacing: -1.5px;
+
+      color: #1f1f1f;
+
+      max-width: 850px;
+      margin-bottom: 48px;
+    }
+
+
+    /* =====================================================
+       COVER IMAGE
+    ====================================================== */
+
+    .cover-figure {
+      margin-bottom: 22px;
+    }
+
+    .cover-image {
+      width: 100%;
+
+      border-radius: 14px;
+      overflow: hidden;
+
+      background: #f5f3f1;
+    }
+
+    .cover-image img {
+      width: 100%;
+      height: auto;
+
+      object-fit: contain;
+    }
+
+
+    /* =====================================================
+       SPOTIFY
+    ====================================================== */
+
+    .spotify-section {
+      width: 100%;
+      margin-bottom: 70px;
+    }
+
+    .spotify-player {
+      width: 100%;
+      overflow: hidden;
+      border-radius: 12px;
+    }
+
+    .spotify-player iframe {
+      width: 100%;
+      height: 152px;
+
+      border: 0;
+      display: block;
+    }
+
+    .spotify-caption {
+      text-align: center;
+
+      margin-top: 14px;
+
+      font-size: 13px;
+      color: #999999;
+
+      font-family: "DM Sans", sans-serif;
+    }
+
+
+    /* =====================================================
+       ARTICLE CONTENT
+    ====================================================== */
+
+    .article-content {
+      width: min(760px, 100%);
+      margin: 0 auto;
+
+      font-family:
+        Georgia,
+        "Times New Roman",
+        serif;
+
+      font-size: 20px;
+      line-height: 1.8;
+
+      color: #292929;
+    }
+
+    .article-content p {
+      margin-bottom: 32px;
+    }
+
+    .article-content p:last-child {
+      margin-bottom: 0;
+    }
+
+    .article-content strong {
+      font-weight: 700;
+    }
+
+    .article-content em {
+      font-style: italic;
+    }
+
+
+    /* =====================================================
+       OPENING
+    ====================================================== */
+
+    .article-opening {
+      font-style: italic;
+    }
+
+
+    /* =====================================================
+       ARTICLE HEADINGS
+    ====================================================== */
+
+    .article-content h3 {
+      font-family:
+        "Playfair Display",
+        Georgia,
+        serif;
+
+      font-size: 30px;
+      line-height: 1.25;
+
+      font-weight: 500;
+
+      color: #222222;
+
+      margin-top: 65px;
+      margin-bottom: 32px;
+    }
+
+
+    /* =====================================================
+       ARTICLE IMAGES
+    ====================================================== */
+
+    .article-figure {
+      width: 100%;
+      margin: 55px 0 14px;
+    }
+
+    .article-image {
+      width: 100%;
+
+      background: transparent;
+
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .article-image img {
+      width: 100%;
+      height: auto;
+
+      display: block;
+      object-fit: contain;
+      border-radius: 10px;
+    }
+
+    .image-caption {
+      margin-top: 12px;
+
+      font-family: "DM Sans", sans-serif;
+
+      font-size: 13px;
+      line-height: 1.6;
+
+      text-align: center;
+
+      color: #999999;
+    }
+
+
+    /* =====================================================
+       QUOTE STYLE
+    ====================================================== */
+
+    .article-quote {
+      margin: 42px 0;
+      padding: 10px 0;
+    }
+
+    .article-quote p {
+      font-weight: 700;
+      margin-bottom: 0;
+    }
+
+
+    /* =====================================================
+       COMMENTS SECTION
+       SAME AS PREVIOUS ARTICLE
+    ====================================================== */
+
+    .comments-section {
+      width: min(1000px, calc(100% - 48px));
+
+      margin: 90px auto 120px;
+
+      padding-top: 70px;
+
+      border-top: 1px solid #eeeeee;
+    }
+
+    .comments-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+
+      gap: 20px;
+
+      margin-bottom: 38px;
+    }
+
+    .comments-title {
+      font-family:
+        "Playfair Display",
+        Georgia,
+        serif;
+
+      font-size: 34px;
+
+      font-weight: 500;
+
+      color: #222222;
+    }
+
+    .comments-count {
+      font-size: 13px;
+      color: #999999;
+
+      white-space: nowrap;
+    }
+
+
+    /* =====================================================
+       COMMENT FORM
+    ====================================================== */
+
+    .comment-form {
+      background: #ffffff;
+
+      border: 1px solid #dedede;
+
+      border-radius: 8px;
+
+      padding: 34px;
+
+      margin-bottom: 55px;
+    }
+
+    .form-row {
+      display: flex;
+
+      align-items: flex-end;
+
+      gap: 18px;
+
+      margin-bottom: 22px;
+    }
+
+    .form-group {
+      flex: 1;
+    }
+
+    .form-label {
+      display: block;
+
+      font-size: 13px;
+      font-weight: 600;
+
+      color: #555555;
+
+      margin-bottom: 9px;
+    }
+
+    input,
+    textarea {
+      width: 100%;
+
+      border: 1px solid #dddddd;
+
+      border-radius: 6px;
+
+      background: #ffffff;
+
+      padding: 13px 14px;
+
+      font-family:
+        "DM Sans",
+        sans-serif;
+
+      font-size: 14px;
+
+      color: #222222;
+
+      outline: none;
+
+      transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+    }
+
+    input {
+      height: 48px;
+    }
+
+    textarea {
+      min-height: 145px;
+      resize: vertical;
+    }
+
+    input:focus,
+    textarea:focus {
+      border-color: #999999;
+
+      box-shadow:
+        0 0 0 2px
+        rgba(0, 0, 0, 0.03);
+    }
+
+    input::placeholder,
+    textarea::placeholder {
+      color: #aaaaaa;
+    }
+
+
+    /* =====================================================
+       ANONYMOUS
+    ====================================================== */
+
+    .anonymous-option {
+      display: flex;
+
+      align-items: center;
+
+      gap: 9px;
+
+      height: 48px;
+
+      white-space: nowrap;
+
+      font-size: 13px;
+
+      color: #666666;
+    }
+
+    .anonymous-option input {
+      width: 17px;
+      height: 17px;
+
+      padding: 0;
+
+      accent-color: #222222;
+    }
+
+
+    /* =====================================================
+       MESSAGE
+    ====================================================== */
+
+    .message-group {
+      margin-bottom: 22px;
+    }
+
+
+    /* =====================================================
+       BUTTON
+    ====================================================== */
+
+    .submit-button {
+      border: none;
+
+      border-radius: 6px;
+
+      background: #222222;
+
+      color: #ffffff;
+
+      padding: 12px 22px;
+
+      font-family:
+        "DM Sans",
+        sans-serif;
+
+      font-size: 13px;
+
+      font-weight: 600;
+
+      cursor: pointer;
+
+      transition:
+        background 0.2s ease,
+        transform 0.2s ease;
+    }
+
+    .submit-button:hover {
+      background: #444444;
+    }
+
+    .submit-button:active {
+      transform: translateY(1px);
+    }
+
+    .submit-button:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .form-status {
+      margin-top: 14px;
+
+      font-size: 13px;
+
+      color: #888888;
+    }
+
+
+    /* =====================================================
+       COMMENT CARDS
+    ====================================================== */
+
+    .comments-list {
+      display: grid;
+
+      grid-template-columns:
+        repeat(
+          2,
+          minmax(0, 1fr)
+        );
+
+      gap: 18px;
+    }
+
+    .comment-box {
+      background: #ffffff;
+
+      border: 1px solid #dedede;
+
+      border-radius: 10px;
+
+      min-height: 190px;
+
+      padding: 25px 26px;
+
+      display: flex;
+
+      flex-direction: column;
+
+      justify-content: space-between;
+
+      transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+    }
+
+    .comment-box:hover {
+      border-color: #cccccc;
+
+      box-shadow:
+        0 3px 12px
+        rgba(0, 0, 0, 0.04);
+    }
+
+    .comment-message {
+      font-family:
+        "Playfair Display",
+        Georgia,
+        serif;
+
+      font-size: 17px;
+
+      line-height: 1.7;
+
+      color: #333333;
+
+      margin-bottom: 28px;
+
+      white-space: pre-wrap;
+
+      overflow-wrap: anywhere;
+    }
+
+    .comment-footer {
+      display: flex;
+
+      align-items: center;
+
+      justify-content: space-between;
+
+      gap: 15px;
+
+      padding-top: 15px;
+
+      border-top: 1px solid #eeeeee;
+    }
+
+    .comment-author {
+      font-family:
+        "DM Sans",
+        sans-serif;
+
+      font-size: 12px;
+
+      font-weight: 600;
+
+      color: #555555;
+    }
+
+    .comment-date {
+      font-family:
+        "DM Sans",
+        sans-serif;
+
+      font-size: 11px;
+
+      color: #aaaaaa;
+    }
+
+    .comments-empty,
+    .comments-loading {
+      font-size: 14px;
+
+      color: #999999;
+
+      padding: 12px 0;
+    }
+
+
+    /* =====================================================
+       FOOTER
+    ====================================================== */
+
+    .site-footer {
+      border-top: 1px solid #eeeeee;
+
+      padding: 35px 24px;
+
+      text-align: center;
+
+      font-size: 13px;
+
+      color: #999999;
+    }
+
+
+    /* =====================================================
+       MOBILE
+    ====================================================== */
+
+    @media (max-width: 700px) {
+
+      .site-header {
+        height: 64px;
+      }
+
+      .nav {
+        width: calc(100% - 32px);
+
+        height: 64px;
+      }
+
+      .logo {
+        width: 110px;
+        height: 36px;
+      }
+
+      .logo img {
+        width: 110px !important;
+
+        max-width: 110px !important;
+        max-height: 36px !important;
+      }
+
+      .nav-links {
+        gap: 16px;
+      }
+
+      .nav-links a {
+        font-size: 12px;
+      }
+
+      .nav-links a:nth-child(4),
+      .nav-links a:nth-child(5) {
+        display: none;
+      }
+
+
+      /* ARTICLE */
+
+      .article {
+        width: calc(100% - 36px);
+
+        padding-top: 65px;
+        padding-bottom: 40px;
+      }
+
+      .article-title {
+        font-size: 42px;
+
+        letter-spacing: -1px;
+
+        margin-bottom: 40px;
+      }
+
+      .article-content {
+        font-size: 17px;
+
+        line-height: 1.9;
+      }
+
+      .article-content p {
+        margin-bottom: 30px;
+      }
+
+      .article-content h3 {
+        font-size: 27px;
+
+        margin-top: 55px;
+        margin-bottom: 28px;
+      }
+
+
+      /* SPOTIFY */
+
+      .spotify-section {
+        margin-bottom: 55px;
+      }
+
+      .spotify-player iframe {
+        height: 152px;
+      }
+
+
+      /* COMMENTS */
+
+      .comments-section {
+        width: calc(100% - 36px);
+
+        margin-top: 60px;
+        margin-bottom: 70px;
+
+        padding-top: 50px;
+      }
+
+      .comments-header {
+        margin-bottom: 28px;
+      }
+
+      .comments-title {
+        font-size: 28px;
+      }
+
+      .comment-form {
+        padding: 24px;
+
+        margin-bottom: 40px;
+      }
+
+      .form-row {
+        display: block;
+      }
+
+      .form-group {
+        margin-bottom: 20px;
+      }
+
+      .anonymous-option {
+        height: auto;
+      }
+
+      .comments-list {
+        grid-template-columns: 1fr;
+      }
+
+      .comment-box {
+        min-height: 170px;
+
+        padding: 22px;
+      }
+
+      .comment-message {
+        font-size: 16px;
+      }
+
+    }
+
+
+    @media (max-width: 390px) {
+
+      .article {
+        width: calc(100% - 36px);
+      }
+
+      .article-title {
+        font-size: 39px;
+      }
+
+      .article-content {
+        font-size: 17px;
+      }
+
+    }
+
+
+
+    /* =====================================================
+       PHOTOS + LETTER
+    ====================================================== */
+
+    
+    .article-content .ng-sep { text-align: center; letter-spacing: 10px; color: #9a9a9a; margin: 56px 0; }
+
+    .article-content .sr-pair { border-left: 3px solid #4d8fe0; padding-left: 20px; }
+    .article-content .sr-pair strong { font-weight: 700; }
+  </style>
+
+</head>
+
+
+<body>
+
+
+  <!-- =====================================================
+       HEADER
+  ====================================================== -->
+
+  <header class="site-header">
+
+    <nav class="nav">
+
+      <a
+        href="index.html"
+        class="logo"
+      >
+
+        <img
+          src="images/tatsyafira-logo.png"
+          alt="tatsyafira"
+        >
+
+      </a>
+
+
+      <div class="nav-links">
+
+        <a href="index.html#about">
+          Tentang
+        </a>
+
+        <a
+          href="catatan.html"
+          class="active"
+        >
+          Catatan
+        </a>
+
+        <a href="belajar.html">
+          Belajar
+        </a>
+
+        <a href="index.html#toko">
+          Toko
+        </a>
+
+      </div>
+
+    </nav>
+
+  </header>
+
+
+  <!-- =====================================================
+       ARTICLE
+  ====================================================== -->
+
+  <main>
+
+    <article class="article">
+
+
+      <div class="article-category">
+        Ide &amp; Pemikiran
+      </div>
+
+
+      <h1 class="article-title">
+        Sebuah Negeri yang Membenci Orang Pintar
+      </h1>
+
+
+      <!-- =================================================
+           COVER IMAGE
+      ================================================== -->
+
+      <figure class="cover-figure">
+
+        <div class="cover-image">
+
+          <img
+            src="images/negeri-cover.jpg"
+            alt="Sebuah Negeri yang Membenci Orang Pintar"
+            onerror="var t=['images/negeri-cover.JPG','images/negeri-cover.jpeg','images/negeri-cover.JPEG','images/negeri-cover.png','images/negeri-cover.PNG','images/negeri-cover.jpg.jpg'],i=+(this.dataset.i||0);if(i<t.length){this.dataset.i=i+1;this.src=t[i]}else{this.closest('figure').remove()}"
+          >
+
+        </div>
+
+      </figure>
+
+
+
+
+<!-- =================================================
+           ARTICLE CONTENT
+      ================================================== -->
+
+      <div class="article-content">
+        <p class="article-opening">Catatan ini bukan tentang negeri mana pun. Atau mungkin, tentang negeri yang terlalu kita kenal.</p>
+        <p>Di sebuah negeri antah berantah, ada sebuah bangunan tua di tengah kota yang disebut Balai Ilmu. Bangunannya tidak megah. Catnya mulai mengelupas, atapnya bocor di beberapa sudut, dan bangku-bangkunya sudah dipakai oleh tiga generasi. Tetapi setiap malam, lampu-lampunya selalu menyala. Dari kejauhan, orang-orang bisa melihat cahayanya, dan entah kenapa, cahaya itu membuat mereka merasa tenang.</p>
+        <p>Di Balai Ilmu itu, ada orang-orang yang pekerjaannya sederhana: mengetahui sesuatu.</p>
+        <p>Ada Pak Guru, yang mengajari anak-anak membaca, menulis, dan berhitung. Ada Bu Ahli Air, yang menghabiskan hidupnya mempelajari sungai, kapan ia akan meluap, kapan ia akan surut, dan bagaimana airnya bisa sampai ke sawah-sawah terjauh. Ada Penghitung Lumbung, yang setiap musim mencatat berapa banyak padi yang masuk dan berapa banyak yang keluar. Ada Tabib, yang tahu tanaman mana yang bisa menyembuhkan dan mana yang bisa membunuh.</p>
+        <p>Mereka bukan orang kaya. Mereka juga bukan orang yang terkenal. Kebanyakan warga bahkan jarang memikirkan mereka. Dan sebenarnya, itu wajar. Karena orang-orang seperti mereka memang paling jarang dipikirkan ketika semuanya baik-baik saja.</p>
+        <p>Negeri itu tidak sempurna. Masih ada rumah yang bocor dan perut yang lapar. Masih ada anak-anak yang harus berhenti sekolah untuk membantu orang tuanya di sawah. Karena itu, ketika seorang pemimpin baru datang dan berjanji, rakyat menyambutnya dengan sepenuh hati.</p>
+        <p>Janjinya sederhana, dan terdengar sangat indah:</p>
+        <div class="article-quote"><p>“Mulai hari ini, tidak boleh ada lagi rakyat yang lapar. Yang penting rakyat kenyang.”</p></div>
+        <p>Aku ingin jujur sejak awal. Janji itu bukan janji yang jahat. Bahkan mungkin, itu adalah salah satu janji paling tulus yang pernah diucapkan seorang pemimpin. Siapa yang bisa menolak gagasan bahwa tidak boleh ada anak yang tidur dengan perut kosong?</p>
+        <p>Aku juga percaya pemimpin itu sungguh-sungguh. Ia pernah melihat sendiri bagaimana rasanya negeri yang lapar. Ia tidak ingin melihatnya lagi.</p>
+        <p>Tetapi dongeng ini bukan tentang niat. Dongeng ini tentang apa yang terjadi ketika niat baik mulai percaya bahwa ia tidak lagi membutuhkan orang-orang yang tahu caranya.</p>
+        <h3>Lampu yang pelan-pelan meredup</h3>
+        <p>Membuat seluruh negeri kenyang ternyata membutuhkan biaya yang sangat besar. Dan uang sebesar itu harus diambil dari suatu tempat.</p>
+        <p>Maka pemimpin itu memanggil para pengurus negeri dan meminta mereka berhemat. Semua balai harus mengurangi pengeluarannya. Balai Ilmu juga.</p>
+        <p>Di atas kertas, tidak ada yang salah. Berhemat itu baik. Tetapi coba bayangkan kamu menjadi orang yang harus memutuskan bagian mana yang dipotong. Kamu tidak akan memotong sesuatu yang hasilnya bisa dilihat rakyat besok pagi. Kamu akan memotong sesuatu yang hasilnya baru terlihat sepuluh tahun lagi.</p>
+        <p>Dan ilmu selalu berada di urutan itu. Hasilnya lambat. Hasilnya tidak bisa difoto. Tidak ada yang bisa memamerkan penelitian tentang sungai yang belum meluap, atau anak yang lima belas tahun lagi akan menjadi tabib.</p>
+        <p>Maka minyak lampu Balai Ilmu dikurangi.</p>
+        <p>Perlahan-lahan, lampu-lampu itu meredup. Awalnya hanya satu atau dua ruangan yang gelap. Lalu satu lantai. Lalu orang-orang mulai terbiasa melihat Balai Ilmu yang dulu terang kini hanya menyala di beberapa jendela.</p>
+        <p>Ketika ada yang bertanya kenapa, jawabannya selalu sama:</p>
+        <div class="article-quote"><p>“Yang penting rakyat kenyang.”</p></div>
+        <p>Dan siapa yang berani membantah kalimat itu? Membantahnya seolah-olah berarti kamu lebih peduli pada lampu daripada pada perut anak-anak yang lapar.</p>
+        <p>Di saat yang sama, Pak Guru mulai jarang terlihat di Balai Ilmu pada sore hari. Sudah bertahun-tahun upah tambahan yang dijanjikan kepadanya tidak pernah datang. Ketika ia dan teman-temannya datang ke balai negeri untuk menagih, mereka diberi tahu bahwa catatan lama sudah ditutup. Utang itu bukan tanggung jawab pengurus yang sekarang.</p>
+        <p>Jadi Pak Guru mengajar di pagi hari, lalu berjualan di pasar pada sore harinya. Bukan karena ia tidak mencintai murid-muridnya. Tetapi karena cinta tidak bisa membayar beras.</p>
+        <p class="sr-pair">Kita mengira negeri yang ingin rakyatnya pintar akan menghargai orang yang mengajarkannya.<br><strong>Padahal mungkin, di negeri itu, mengajar sudah terlalu lama dianggap pengabdian. Dan pengabdian, entah kenapa, dianggap tidak perlu dibayar.</strong></p>
+        <p>Pelan-pelan, anak-anak di negeri itu mulai menangkap pesannya. Bukan dari pidato, tapi dari apa yang mereka lihat setiap hari. Guru mereka yang paling pintar ternyata hidup paling susah. Balai Ilmu yang dulu terang kini gelap. Dan ketika seorang anak bilang ia ingin belajar lebih tinggi, orang dewasa di sekitarnya mulai bertanya, setengah bercanda, setengah serius:</p>
+        <div class="article-quote"><p>“Untuk apa sekolah tinggi-tinggi? Yang penting kan kenyang.”</p></div>
+        <p>Tidak ada yang melarang anak itu bermimpi. Tidak ada yang menutup pintu Balai Ilmu. Mereka hanya membuat mimpi itu terasa tidak masuk akal.</p>
+        <p class="ng-sep" aria-hidden="true">· · ·</p>
+        <p>Suatu hari, Bu Ahli Air datang ke balai negeri dengan wajah cemas. Ia sudah mengukur sungai selama tiga musim, dan ia melihat sesuatu yang tidak beres. Bendungan di hulu mulai retak. Kalau tidak diperbaiki sebelum musim hujan berikutnya, sawah-sawah di hilir bisa terendam, dan panen tahun depan bisa gagal.</p>
+        <p>Ia tidak datang untuk menyalahkan siapa pun. Ia hanya datang membawa angka.</p>
+        <p>Tetapi pemimpin itu sedang sibuk memastikan setiap dapur di negeri itu terisi. Dan kabar tentang bendungan yang retak terdengar seperti gangguan. Seperti seseorang yang datang ke pesta pernikahan untuk mengingatkan bahwa atap rumah akan bocor tahun depan.</p>
+        <p>Maka jawabannya keluar dengan nada yang tidak pernah Bu Ahli Air duga:</p>
+        <div class="article-quote"><p>“Kamu ini hanya ingin menakut-nakuti rakyat. Orang yang cinta negeri tidak bicara seperti itu.”</p></div>
+        <p>Di sinilah aku ingin berhenti sebentar, karena menurutku inilah bagian yang paling penting dari seluruh dongeng ini.</p>
+        <p>Orang pintar hampir tidak pernah dibutuhkan ketika semuanya baik-baik saja. Mereka dibutuhkan untuk melihat masalah sebelum masalah itu terlihat oleh semua orang. Itulah pekerjaan mereka. Bu Ahli Air bisa melihat banjir yang belum datang. Penghitung Lumbung bisa melihat kelaparan yang belum terjadi. Tabib bisa melihat penyakit yang belum terasa.</p>
+        <p>Masalahnya, kabar tentang sesuatu yang belum terjadi selalu terdengar seperti pesimisme. Selalu terdengar seperti orang yang tidak ingin melihat negerinya berhasil.</p>
+        <p class="sr-pair">Kita mengira orang pintar dibenci karena mereka sombong.<br><strong>Padahal mungkin mereka dibenci karena mereka satu-satunya yang bisa melihat bahwa janji itu tidak akan cukup.</strong></p>
+        <p>Tidak lama setelah itu, giliran Penghitung Lumbung. Ia menulis sebuah catatan panjang tentang isi lumbung negeri. Angkanya tidak sesuai dengan yang diumumkan di alun-alun. Padinya masih ada, tapi tidak sebanyak yang dijanjikan, dan dengan cara negeri itu membaginya sekarang, lumbung itu akan kosong lebih cepat dari perkiraan siapa pun.</p>
+        <p>Catatan itu dibaca banyak orang. Dan beberapa minggu kemudian, Penghitung Lumbung tidak lagi menjadi kepala balai hitung. Ia diganti. Pihak balai menyebutnya pergantian biasa. Tidak ada yang bisa membuktikan sebaliknya.</p>
+        <p>Tapi semua orang di negeri itu belajar sesuatu dari kejadian itu. Bukan dari hukuman, karena memang tidak ada hukuman. Mereka belajar dari keheningan setelahnya.</p>
+        <div class="article-quote"><p>Menghitung dengan benar masih boleh. Hanya saja, sebaiknya kamu menghitungnya dengan suara pelan.</p></div>
+        <p>Lalu negeri itu mulai mengisi kursi-kursi penting dengan orang-orang yang menyenangkan untuk diajak bicara. Orang-orang yang selalu setuju. Orang-orang yang membawa kabar baik. Di balai pengairan, kursi Bu Ahli Air kini diduduki seseorang yang belum pernah mengukur sungai seumur hidupnya, tetapi selalu bilang bahwa bendungan itu baik-baik saja.</p>
+        <p>Dan pemimpin itu merasa jauh lebih tenang. Rapat-rapat berjalan lebih cepat. Tidak ada lagi yang membawa angka yang membuat pusing. Semua orang di ruangan itu sepakat.</p>
+        <p>Itulah yang membuat semuanya terasa berhasil. Ruangan yang penuh dengan orang yang setuju selalu terasa seperti ruangan yang benar.</p>
+        <div class="article-quote"><p>Sampai kenyataan datang, dan kenyataan tidak pernah ikut rapat.</p></div>
+        <p>Ada satu kejadian lagi yang diingat oleh warga negeri itu. Seorang mantan pengurus negeri yang terkenal cerdas, yang pernah berdiri di sisi lawan pemimpin itu, dijatuhi hukuman karena sebuah keputusan lama. Hakim sendiri mengakui ia tidak mengambil sepeser pun untuk dirinya. Beberapa minggu kemudian, pemimpin itu mengampuninya, dan banyak orang memuji kemurahan hatinya.</p>
+        <p>Tapi orang-orang pintar di negeri itu membaca pesan yang berbeda. Pesannya bukan “kamu bersalah” atau “kamu tidak bersalah”. Pesannya adalah: kebebasanmu ada di tangan siapa.</p>
+        <p>Anak-anak muda di negeri itu tidak bodoh. Mereka melihat semuanya. Mereka melihat guru yang berjualan di pasar, Balai Ilmu yang gelap, ahli yang dituduh tidak cinta negeri, dan penghitung yang diganti setelah menulis angka yang jujur.</p>
+        <p>Mereka tidak perlu diberi tahu apa artinya. Mereka sudah bisa menghitungnya sendiri.</p>
+        <p>Maka mereka mulai saling berbisik di pelabuhan: pergi saja dulu. Ada pulau-pulau lain di seberang laut, tempat orang yang bisa mengukur sungai dibayar dengan layak, tempat penghitung yang jujur justru dipercaya.</p>
+        <p>Ketika bisik-bisik itu sampai ke telinga para pengurus negeri, salah satu dari mereka menjawab tanpa berpikir panjang:</p>
+        <div class="article-quote"><p>“Kalau mau pergi, pergi saja. Kalau perlu, jangan kembali.”</p></div>
+        <p>Yang lain meragukan cinta mereka pada negerinya.</p>
+        <p>Dan di situlah ironi terbesar negeri itu. Negeri itu tidak pernah mengusir orang-orang pintarnya. Ia hanya membuat mereka merasa tidak ada alasan untuk tinggal. Lalu ketika mereka pergi, negeri itu menyalahkan mereka karena tidak setia.</p>
+        <p>Kapal-kapal pun berangkat. Satu per satu. Tidak ada yang mencatat berapa banyak, karena Penghitung Lumbung sudah tidak lagi menghitung.</p>
+        <p class="ng-sep" aria-hidden="true">· · ·</p>
+        <p>Lalu musim hujan datang.</p>
+        <p>Hujan turun lebih deras dari biasanya, dan bendungan di hulu, yang dulu sudah diperingatkan Bu Ahli Air, akhirnya jebol. Air menerjang sawah-sawah di hilir. Padi yang hampir panen terendam dalam semalam.</p>
+        <p>Pemimpin itu memanggil para pengurusnya ke ruang rapat. “Bagaimana cara memperbaikinya?” tanyanya.</p>
+        <p>Orang-orang di ruangan itu saling berpandangan. Mereka semua pandai menyetujui. Tidak ada satu pun yang pandai memperbaiki bendungan.</p>
+        <p>“Panggil Bu Ahli Air,” katanya.</p>
+        <p>Tapi Bu Ahli Air sudah lama naik kapal ke pulau seberang.</p>
+        <p>“Panggil Penghitung Lumbung. Aku ingin tahu berapa lama persediaan kita cukup.”</p>
+        <p>Tapi Penghitung Lumbung sudah lama belajar untuk diam. Dan orang yang menggantikannya hanya tahu satu jawaban: semuanya baik-baik saja.</p>
+        <p>Anak-anak mulai jatuh sakit setelah banjir. “Panggil Tabib.”</p>
+        <p>Tabib yang lama sudah menua, dan tidak ada murid yang meneruskannya, karena bertahun-tahun yang lalu anak-anak di negeri itu sudah diajari untuk bertanya: untuk apa belajar tinggi-tinggi?</p>
+        <p>Malam itu, untuk pertama kalinya, pemimpin itu melihat ke arah Balai Ilmu. Gelap. Sepenuhnya gelap.</p>
+        <p>Dan lumbung yang dulu dijanjikan akan selalu penuh, pelan-pelan, mulai kosong.</p>
+        <p>Pemimpin yang paling ingin rakyatnya kenyang itu kini memimpin rakyat yang lapar. Bukan karena ia berhenti peduli. Tetapi karena ia lupa bahwa perut yang kenyang tidak datang dari janji. Perut yang kenyang datang dari bendungan yang dijaga, sungai yang diukur, padi yang dihitung, dan tubuh yang dirawat. Dan semua itu membutuhkan orang-orang yang tahu caranya.</p>
+        <p class="ng-sep" aria-hidden="true">· · ·</p>
+        <p>Tentu saja, ini hanya dongeng. Negeri antah berantah tidak ada di peta mana pun.</p>
+        <p>Tetapi negeri antah berantah juga tidak runtuh dalam satu malam. Ia runtuh dalam ratusan keputusan kecil yang masing-masing terdengar masuk akal.</p>
+        <p>Aku tahu bahwa satu guru yang dibayar dengan layak, satu lampu yang tetap menyala, bisa mengubah seluruh arah hidup seseorang.</p>
+        <p>Dan aku juga ingin adil. Keinginan agar tidak ada anak yang lapar adalah keinginan yang baik. Anak yang lapar memang tidak bisa belajar dengan baik. Tidak ada yang salah dengan ingin membuat rakyat kenyang.</p>
+        <div class="article-quote"><p>Yang salah adalah mengira bahwa kita harus memilih.</p></div>
+        <p>Karena pertanyaannya tidak pernah “makan atau ilmu”. Pertanyaannya adalah: siapa yang akan memastikan makanan itu tetap ada besok, tahun depan, dan sepuluh tahun lagi?</p>
+        <p>Jawabannya selalu sama. Orang-orang yang tahu caranya. Orang-orang yang hari ini kita suruh diam.</p>
+        <p class="sr-pair">Kita mengira negeri yang membenci orang pintar akan membakar buku dan menutup sekolah.<br><strong>Padahal mungkin ia tidak perlu melakukan apa-apa sedramatis itu. Cukup membuat menjadi pintar terasa tidak berguna, tidak dibayar, tidak didengar, dan tidak aman. Maka orang-orang pintar akan diam, tunduk, atau pergi dengan sendirinya.</strong></p>
+        <p>Dan negeri itu tidak akan menyadari apa yang hilang, sampai suatu malam ia membutuhkan mereka, dan tidak ada lagi yang datang.</p>
+        <p>Untukmu yang sedang belajar, yang sedang mengajar, yang sedang meneliti, atau yang sedang bertanya-tanya apakah semua ini masih ada gunanya: negeri mungkin bisa membuat kepintaranmu terasa mahal. Tetapi negeri tidak bisa mengambilnya darimu. Jagalah lampumu tetap menyala, sekecil apa pun cahayanya.</p>
+        <p>Karena suatu hari, negeri ini akan membutuhkannya lagi.</p>
+        <div class="article-quote"><p>Tidak akan ada rakyat yang kenyang di negeri yang membenci orang-orang yang tahu cara memberi mereka makan.</p></div>
+
+      </div>
+
+    </article>
+
+  </main>
+
+
+  <!-- =====================================================
+       COMMENTS
+  ====================================================== -->
+
+  <section class="comments-section">
+
+    <div class="comments-header">
+
+      <h2 class="comments-title">
+        Pesan dari pembaca
+      </h2>
+
+      <span
+        class="comments-count"
+        id="messageCount"
+      >
+        0 pesan
+      </span>
+
+    </div>
+
+
+    <!-- FORM -->
+
+    <form
+      class="comment-form"
+      id="commentForm"
+    >
+
+      <div class="form-row">
+
+        <div class="form-group">
+
+          <label
+            class="form-label"
+            for="senderName"
+          >
+            From
+          </label>
+
+          <input
+            type="text"
+            id="senderName"
+            maxlength="80"
+            placeholder="Namamu (opsional)"
+          >
+
+        </div>
+
+
+        <label class="anonymous-option">
+
+          <input
+            type="checkbox"
+            id="anonymousCheck"
+          >
+
+          <span>
+            Kirim sebagai anonim
+          </span>
+
+        </label>
+
+      </div>
+
+
+      <div class="message-group">
+
+        <label
+          class="form-label"
+          for="messageText"
+        >
+          Pesan
+        </label>
+
+        <textarea
+          id="messageText"
+          maxlength="2000"
+          placeholder="Tulis sesuatu yang ingin kamu sampaikan..."
+          required
+        ></textarea>
+
+      </div>
+
+
+      <button
+        type="submit"
+        class="submit-button"
+        id="sendMessage"
+      >
+        Kirim pesan
+      </button>
+
+
+      <div
+        class="form-status"
+        id="formStatus"
+      ></div>
+
+    </form>
+
+
+    <!-- COMMENTS -->
+
+    <div
+      class="comments-list"
+      id="messagesContainer"
+    >
+
+      <div class="comments-loading">
+        Memuat komentar...
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- =====================================================
+       FOOTER
+  ====================================================== -->
+
+  <footer class="site-footer">
+    © tatsyafira
+  </footer>
+
+
+  <!-- =====================================================
+       SUPABASE
+  ====================================================== -->
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2"></script>
+
+
+  <script>
+
+    /* =======================================================
+       SUPABASE CONNECTION
+    ======================================================= */
+
+    const SUPABASE_URL =
+      "https://gtaljywggqalmfqizjhj.supabase.co";
+
+    const SUPABASE_KEY =
+      "sb_publishable_Lvgk-7rPMaxhO7TAOdGp6Q_MWACHYtR";
+
+    const supabaseClient =
+      window.supabase.createClient(
+        SUPABASE_URL,
+        SUPABASE_KEY
+      );
+
+
+    /* =======================================================
+       ARTICLE IDENTIFIER
+    ======================================================= */
+
+    const ARTICLE_SLUG =
+      "negeri-yang-membenci-orang-pintar";
+
+
+    /* =======================================================
+       ELEMENTS
+    ======================================================= */
+
+    const commentForm =
+      document.getElementById("commentForm");
+
+    const senderName =
+      document.getElementById("senderName");
+
+    const messageText =
+      document.getElementById("messageText");
+
+    const anonymousCheck =
+      document.getElementById("anonymousCheck");
+
+    const sendMessage =
+      document.getElementById("sendMessage");
+
+    const formStatus =
+      document.getElementById("formStatus");
+
+    const messagesContainer =
+      document.getElementById("messagesContainer");
+
+    const messageCount =
+      document.getElementById("messageCount");
+
+
+    /* =======================================================
+       ESCAPE HTML
+    ======================================================= */
+
+    function escapeHTML(text) {
+
+      const div =
+        document.createElement("div");
+
+      div.textContent =
+        text ?? "";
+
+      return div.innerHTML;
+    }
+
+
+    /* =======================================================
+       FORMAT DATE
+    ======================================================= */
+
+    function formatDate(dateString) {
+
+      if (!dateString) {
+        return "";
+      }
+
+      const date =
+        new Date(dateString);
+
+      return date.toLocaleDateString(
+        "id-ID",
+        {
+          day: "numeric",
+          month: "short",
+          year: "numeric"
+        }
+      );
+    }
+
+
+    /* =======================================================
+       LOAD COMMENTS
+    ======================================================= */
+
+    async function loadComments() {
+
+      messagesContainer.innerHTML = `
+        <div class="comments-loading">
+          Memuat komentar...
+        </div>
+      `;
+
+      const {
+        data,
+        error
+      } = await supabaseClient
+        .from("comments")
+        .select("*")
+        .eq("article", ARTICLE_SLUG)
+        .order(
+          "created_at",
+          {
+            ascending: false
+          }
+        );
+
+
+      if (error) {
+
+        console.error(
+          "Error loading comments:",
+          error
+        );
+
+        messagesContainer.innerHTML = `
+          <div class="comments-empty">
+            Komentar belum dapat dimuat.
+          </div>
+        `;
+
+        messageCount.textContent =
+          "0 pesan";
+
+        return;
+      }
+
+
+      const comments =
+        data || [];
+
+
+      messageCount.textContent =
+        `${comments.length} ${
+          comments.length === 1
+            ? "pesan"
+            : "pesan"
+        }`;
+
+
+      if (!comments.length) {
+
+        messagesContainer.innerHTML = `
+          <div class="comments-empty">
+            Belum ada pesan. Jadilah yang pertama menulis :)
+          </div>
+        `;
+
+        return;
+      }
+
+
+      messagesContainer.innerHTML =
+        comments
+          .map(comment => {
+
+            const isAnonymous =
+              comment.is_anonymous;
+
+            const author =
+              isAnonymous
+                ? "Anonim"
+                : (
+                    comment.name ||
+                    "Pembaca"
+                  );
+
+            const message =
+              escapeHTML(
+                comment.message || ""
+              );
+
+            const date =
+              formatDate(
+                comment.created_at
+              );
+
+
+            return `
+
+              <article class="comment-box">
+
+                <div class="comment-message">
+                  ${message}
+                </div>
+
+                <div class="comment-footer">
+
+                  <span class="comment-author">
+                    ${escapeHTML(author)}
+                  </span>
+
+                  <span class="comment-date">
+                    ${date}
+                  </span>
+
+                </div>
+
+              </article>
+
+            `;
+
+          })
+          .join("");
+
+    }
+
+
+    /* =======================================================
+       SUBMIT COMMENT
+    ======================================================= */
+
+    commentForm.addEventListener(
+      "submit",
+      async function(event) {
+
+        event.preventDefault();
+
+
+        const message =
+          messageText.value.trim();
+
+        const name =
+          senderName.value.trim();
+
+        const isAnonymous =
+          anonymousCheck.checked;
+
+
+        if (!message) {
+
+          formStatus.textContent =
+            "Tulis pesan terlebih dahulu.";
+
+          return;
+        }
+
+
+        sendMessage.disabled = true;
+
+        formStatus.textContent =
+          "Mengirim pesan...";
+
+
+        const {
+          error
+        } = await supabaseClient
+          .from("comments")
+          .insert([
+            {
+              article: ARTICLE_SLUG,
+              name:
+                isAnonymous
+                  ? null
+                  : (
+                      name ||
+                      "Pembaca"
+                    ),
+              message: message,
+              is_anonymous:
+                isAnonymous
+            }
+          ]);
+
+
+        if (error) {
+
+          console.error(
+            "Error submitting comment:",
+            error
+          );
+
+          formStatus.textContent =
+            "Pesan belum berhasil dikirim. Coba lagi.";
+
+          sendMessage.disabled = false;
+
+          return;
+        }
+
+
+        messageText.value = "";
+        senderName.value = "";
+        anonymousCheck.checked = false;
+
+        formStatus.textContent =
+          "Pesan berhasil dikirim. Terima kasih :)";
+
+
+        sendMessage.disabled = false;
+
+
+        await loadComments();
+
+      }
+    );
+
+
+    /* =======================================================
+       INITIAL LOAD
+    ======================================================= */
+
+    loadComments();
+
+  </script>
+
+
+</body>
+
+</html>
