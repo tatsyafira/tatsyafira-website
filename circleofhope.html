@@ -12,7 +12,7 @@
     <meta name="description" content="Circle of Hope by Tatsyafira: strategy, tracker, dan leaderboard untuk kamu yang lagi ngejar beasiswa, exchange, atau skor IELTS/TOEFL.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="hope-circle.css">
     <style>
@@ -22,6 +22,15 @@
         .rk-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
         .rk-note { margin: 0; transform: rotate(-4deg); text-align: right; }
         .rk-main { display: grid; gap: 44px; padding-top: 40px; padding-bottom: 90px; }
+        .lb-title { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; }
+        .lb-live { display: inline-flex; align-items: center; gap: 9px; padding: 8px 15px 8px 12px; border-radius: 999px; background: #fff; color: #171717; border: 2px solid #171717; font-size: 14px; font-weight: 600; line-height: 1.2; box-shadow: 3px 3px 0 #0a1424; }
+        .lb-live[hidden] { display: none; }
+        .lb-live b { font-weight: 800; }
+        .lb-live i { position: relative; width: 9px; height: 9px; border-radius: 50%; background: #2fbf71; flex: 0 0 auto; }
+        .lb-live i::after { content: ""; position: absolute; inset: -4px; border-radius: 50%; background: #2fbf71; opacity: .35; animation: lbPulse 1.8s ease-out infinite; }
+        @keyframes lbPulse { from { transform: scale(.6); opacity: .5; } to { transform: scale(1.6); opacity: 0; } }
+        @media (prefers-reduced-motion: reduce) { .lb-live i::after { animation: none; } }
+        @media (max-width: 520px) { .lb-live { font-size: 13px; } }
         .rk-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 10px 18px; margin-bottom: 16px; }
         .rk-head .hc-h2 { font-size: clamp(28px, 3.6vw, 40px); }
         .rk-head .hc-kicker { margin-bottom: 8px; }
@@ -230,6 +239,15 @@
         .co-hero h1 em { color: var(--blue-dark); }
         .co-tagline { display: inline-block; margin: 18px 0 0; padding: 6px 14px; border: 2px solid var(--ink); border-radius: 999px; background: #fff; font: 700 14px var(--sans); }
         .co-logo { justify-self: center; width: min(400px, 80vw); height: auto; }
+        .co-side { justify-self: center; display: flex; flex-direction: column; align-items: center; text-align: center; }
+        .co-num { margin: 0; display: flex; flex-direction: column; align-items: center; }
+        .co-num b { display: block; font: 700 clamp(92px, 11vw, 150px)/1 var(--serif); letter-spacing: -3px; color: var(--on-night, #f6f1e7); text-shadow: 5px 5px 0 #0a1424; font-variant-numeric: lining-nums; }
+        .co-num b i { font-style: normal; color: var(--sky, #9cc5f6); }
+        .co-num span { display: inline-block; margin-top: 16px; padding: 7px 16px; border: 2px solid #0a1424; border-radius: 999px; background: #fff; color: #0a1424; font: 700 15px var(--sans); box-shadow: 3px 3px 0 #0a1424; }
+        .co-side--mini .co-num { align-items: flex-end; }
+        .co-side--mini .co-num b { font-size: clamp(64px, 7vw, 96px); letter-spacing: -2px; text-shadow: 4px 4px 0 #0a1424; }
+        .co-side--mini .co-num span { margin-top: 10px; font-size: 14px; }
+        .co-side.has-num .co-logo { display: none; }
                         .co-hero-mini { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
         .co-hero-mini img { width: auto; height: 26px; }
 
@@ -264,6 +282,13 @@
         @media (max-width: 860px) {
             .co-hero { grid-template-columns: 1fr; gap: 10px; }
             .co-logo { grid-row: 1; justify-self: start; width: min(230px, 60vw); margin-bottom: 18px; }
+            .co-side { grid-row: 1; justify-self: start; align-items: flex-start; text-align: left; margin-bottom: 18px; }
+            .co-side .co-logo { margin-bottom: 0; }
+            .co-num, .co-side--mini .co-num { align-items: flex-start; padding: 6px 0 4px 4px; }
+            .co-side--mini { margin: 4px 0 0; }
+            .co-side--mini .co-num b { font-size: 64px; }
+            .co-num b { font-size: 80px; letter-spacing: -2px; text-shadow: 4px 4px 0 #0a1424; }
+            .co-num span { margin-top: 10px; font-size: 14px; padding: 6px 14px; }
             .co-probs, .co-how { grid-template-columns: 1fr; gap: 22px; }
             .co-probs li { transform: none !important; }
             .co-how li { padding: 0 0 0 70px; }
@@ -416,7 +441,7 @@
     <section class="hc-hero rk-hero" aria-labelledby="rkTitle">
         <div class="hc-wrap rk-hero-grid">
             <div id="rkHero"></div>
-            
+            <div id="rkSide"></div>
         </div>
     </section>
 
@@ -489,7 +514,7 @@
         <section id="rkNow" aria-labelledby="rkNowTitle"></section>
         <section id="rkMissions" aria-labelledby="rkMisTitle"></section>
         <section id="teman" class="hc-band" style="--band:#fff6d8" aria-labelledby="coLbTitle">
-            <div class="rk-head"><div><p class="hc-kicker">Minggu ini · reset tiap Senin</p><h2 class="hc-h2" id="coLbTitle">Leaderboard</h2><p class="desc">Ranking progres kamu dan teman-teman lain, dihitung dari menit belajar minggu ini.</p></div><span class="hc-note" id="coLbNote"></span></div>
+            <div class="rk-head"><div><p class="hc-kicker">Minggu ini · reset tiap Senin</p><div class="lb-title"><h2 class="hc-h2" id="coLbTitle">Leaderboard</h2><span class="lb-live" id="coLbLive" hidden><i></i><span id="coLbLiveTxt"></span></span></div><p class="desc">Ranking progres kamu dan teman-teman lain, dihitung dari menit belajar minggu ini.</p></div><span class="hc-note" id="coLbNote"></span></div>
             <div id="coBoard"></div>
         </section>
         <section id="rkChallenge" aria-labelledby="rkChTitle"></section>
@@ -578,7 +603,7 @@
                 '<div class="rk-cta"><a class="hc-btn" href="#mulai">Mulai susun strategi</a>' +
                 (p ? '<a class="hc-btn hc-btn--light" href="circleofhope.html">Ke dashboard →</a>' : '<a class="hc-btn hc-btn--light" href="#coProblem">Lihat dulu ↓</a>') + "</div>" +
                 (email() || p ? "" : '<p class="rk-small">Sudah gabung? <a href="#masuk" data-hc-login>Masuk</a></p>') +
-                '</div><img class="co-logo" src="images/coh-logo-light.svg" alt="Logo Circle of Hope by Tatsyafira" width="430" height="248"></div>';
+                '</div><div class="co-side" data-cohside><p class="co-num" data-cohnum hidden><b></b><span>pelajar sudah bergabung</span></p><img class="co-logo" src="images/coh-logo-light.svg" alt="Logo Circle of Hope by Tatsyafira" width="430" height="248"></div></div>';
         } else if (email()) {
             h = '<div class="co-hero-mini"><img src="images/coh-monogram-light.svg" alt="" width="82" height="26"><p class="hc-kicker" style="margin:0">Circle of Hope</p></div>' +
                 '<h1 class="hc-h1" id="rkTitle" style="font-size:clamp(42px,6vw,76px)">Halo, <em>' + esc(n) + ".</em></h1>" +
@@ -590,6 +615,8 @@
                 '<div class="rk-cta"><button type="button" class="hc-btn" data-hc-login>Simpan ke akunku</button></div>';
         }
         $("rkHero").innerHTML = h;
+        $("rkSide").innerHTML = landing() ? "" : '<div class="co-side co-side--mini" data-cohside><p class="co-num" data-cohnum hidden><b></b><span>pelajar sudah bergabung</span></p></div>';
+        if (window.cohNum) window.cohNum();
     }
 
     // two page layouts: the landing (introduce first, then start) and the member dashboard
@@ -955,6 +982,33 @@
     T.onChange(render);
     if (T.hasSession()) T.sync().then(render);
     window.addEventListener("pageshow", function (e) { if (e.persisted) render(); });
+})();
+</script>
+<script>
+/* Jumlah pelajar di samping judul Leaderboard (hanya angka, tanpa data pribadi). */
+(function () {
+    var URL = "https://gtaljywggqalmfqizjhj.supabase.co/rest/v1/rpc/site_stats", KEY = "sb_publishable_Lvgk-7rPMaxhO7TAOdGp6Q_MWACHYtR";
+    if (!window.fetch) return;
+    fetch(URL, { method: "POST", headers: { apikey: KEY, Authorization: "Bearer " + KEY, "Content-Type": "application/json" }, body: "{}" })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (d) {
+            if (!d || !d.accounts) return;
+            var f = function (n) { return Number(n).toLocaleString("id-ID"); };
+            var total = d.accounts >= 100 ? f(Math.floor(d.accounts / 100) * 100) + "+" : f(d.accounts);
+            var t = "<b>" + total + "</b> pelajar";
+            if (d.active_7d) t += " · <b>" + f(d.active_7d) + "</b> aktif minggu ini";
+            window.cohNum = function () {
+                [].forEach.call(document.querySelectorAll("[data-cohside]"), function (side) {
+                    var p = side.querySelector("[data-cohnum]");
+                    p.querySelector("b").innerHTML = total.replace("+", "<i>+</i>");
+                    p.hidden = false;
+                    side.classList.add("has-num");
+                });
+            };
+            window.cohNum();
+            document.getElementById("coLbLiveTxt").innerHTML = t;
+            document.getElementById("coLbLive").hidden = false;
+        }).catch(function () {});
 })();
 </script>
 </body>
