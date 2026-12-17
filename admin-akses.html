@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#fffdf8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Admin Akses Pembeli · Tatsyafira</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="hope-circle.css">
+    <style>
+        .ak-main { padding: 36px 0 90px; }
+        .ak-sec { margin: 0 0 34px; }
+        .ak-sec > h2 { margin: 0 0 6px; font: 600 26px/1.2 var(--serif); }
+        .ak-sec > .ak-sub { margin: 0 0 16px; color: var(--muted); }
+        .ak-card { padding: 22px; }
+        .ak-tabs { margin-bottom: 18px; }
+        .ak-chipn { margin-left: 6px; font-weight: 700; opacity: .7; }
+        .ak-ta { width: 100%; min-height: 130px; padding: 12px 14px; border: 2px solid var(--ink); border-radius: 14px; font: 15px/1.5 ui-monospace, monospace; background: #fff; resize: vertical; box-sizing: border-box; }
+        .ak-in, .ak-sel { padding: 10px 14px; border: 2px solid var(--ink); border-radius: 999px; font: 500 15px/1.2 inherit; background: #fff; min-width: 0; }
+        .ak-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 12px; }
+        .ak-row .ak-in { flex: 1 1 220px; }
+        .ak-ok { margin: 10px 0 0; font-weight: 700; }
+        .ak-err { margin: 10px 0 0; font-weight: 700; color: #b3261e; }
+        .ak-list { margin: 14px 0 0; padding: 0; list-style: none; border-top: 2px solid var(--ink); }
+        .ak-list li { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; padding: 11px 2px; border-bottom: 1px solid rgba(0,0,0,.12); }
+        .ak-mail { flex: 1 1 220px; font-weight: 600; overflow-wrap: anywhere; }
+        .ak-date { color: var(--muted); font-size: 14px; }
+        .ak-tag { padding: 3px 10px; border: 2px solid var(--ink); border-radius: 999px; font-size: 13px; font-weight: 700; background: #fff; white-space: nowrap; }
+        .ak-tag.on { background: var(--green); }
+        .ak-tag.warn { background: var(--yellow); }
+        .ak-tag.bad { background: var(--pink); }
+        .ak-x { padding: 4px 12px; border: 2px solid var(--ink); border-radius: 999px; background: #fff; font-weight: 700; font-size: 13px; cursor: pointer; }
+        .ak-x:hover { background: var(--pink); }
+        .ak-give { display: flex; flex-wrap: wrap; gap: 6px; flex-basis: 100%; }
+        .ak-give .ak-x:hover { background: var(--green); }
+        .ak-title { flex-basis: 100%; color: var(--muted); font-size: 14px; overflow-wrap: anywhere; }
+        .ak-msg { padding: 24px; border: 2px dashed var(--ink); border-radius: 20px; background: #fff; text-align: center; }
+        .ak-more { margin-top: 12px; }
+        .ak-hidden { display: none !important; }
+    </style>
+<script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body class="hc">
+
+<main id="main">
+    <section class="hc-hero">
+        <div class="hc-wrap">
+            <p class="hc-kicker">Circle of Hope · Admin</p>
+            <h1 class="hc-h1">Akses Pembeli</h1>
+            <p class="hc-lead">Email yang terdaftar di sini bisa membuka materi berbayar setelah masuk dengan email itu. Pembelian lewat Lynk masuk otomatis; yang lain bisa kamu tambahkan sendiri.</p>
+        </div>
+    </section>
+
+    <section class="ak-main">
+        <div class="hc-wrap">
+            <div id="akGate"><p class="ak-msg">Memuat…</p></div>
+
+            <div id="akApp" class="ak-hidden">
+                <div class="ak-sec">
+                    <h2>Daftar pembeli</h2>
+                    <p class="ak-sub">Pilih produk, lalu tambah atau cari email.</p>
+                    <div class="hc-chips ak-tabs" id="akTabs"></div>
+
+                    <div class="hc-card ak-card">
+                        <label for="akPaste"><strong>Tambah email</strong> <span class="ak-date">(tempel banyak sekaligus: satu per baris, atau pisahkan dengan koma)</span></label>
+                        <textarea id="akPaste" class="ak-ta" placeholder="nama1@gmail.com&#10;nama2@gmail.com"></textarea>
+                        <div class="ak-row">
+                            <button type="button" class="hc-btn" id="akAdd">Tambahkan ke <span id="akAddName">Test Prep</span></button>
+                        </div>
+                        <p id="akAddMsg" class="ak-ok" hidden></p>
+                    </div>
+
+                    <div class="hc-card ak-card" style="margin-top:18px">
+                        <div class="ak-row" style="margin-top:0">
+                            <input id="akSearch" class="ak-in" type="search" placeholder="Cari email…" autocomplete="off">
+                            <span class="ak-date" id="akCount"></span>
+                        </div>
+                        <ul class="ak-list" id="akList"></ul>
+                        <button type="button" class="hc-btn hc-btn--light ak-more ak-hidden" id="akMore">Tampilkan lebih banyak</button>
+                    </div>
+                </div>
+
+                <div class="ak-sec">
+                    <h2>Order dari Lynk</h2>
+                    <p class="ak-sub">Masuk otomatis lewat webhook. Kalau nama produknya tidak dikenali, beri akses dengan satu klik di bawahnya.</p>
+                    <div class="hc-card ak-card">
+                        <ul class="ak-list" id="akOrders" style="margin-top:0;border-top:0"></ul>
+                    </div>
+                </div>
+
+                <div class="ak-sec">
+                    <h2>Kata kunci produk Lynk</h2>
+                    <p class="ak-sub">Kalau nama produk di Lynk mengandung kata ini, pembelinya otomatis dapat akses produk tersebut.</p>
+                    <div class="hc-card ak-card">
+                        <ul class="ak-list" id="akMap" style="margin-top:0;border-top:0"></ul>
+                        <div class="ak-row">
+                            <input id="akKw" class="ak-in" type="text" placeholder="contoh: akses full materi" autocomplete="off">
+                            <select id="akKwP" class="ak-sel"></select>
+                            <button type="button" class="hc-btn hc-btn--sm" id="akKwAdd">Simpan</button>
+                        </div>
+                        <p id="akKwMsg" class="ak-err" hidden></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.min.js"></script>
+<script>
+(function () {
+    "use strict";
+    var sb = window.__HC_FAKE_SB || window.supabase.createClient("https://gtaljywggqalmfqizjhj.supabase.co", "sb_publishable_Lvgk-7rPMaxhO7TAOdGp6Q_MWACHYtR");
+    var P = [["testprep", "Test Prep IELTS/TOEFL"], ["grammar", "Grammar Intensive"], ["german", "Bahasa Jerman"]];
+    var NAME = {}; P.forEach(function (p) { NAME[p[0]] = p[1]; });
+    var STATUS = {
+        granted: ["Akses diberikan", "on"], assigned: ["Akses diberikan manual", "on"], unmatched: ["Produk tidak dikenali", "warn"],
+        ignored: ["Diabaikan (bukan pembayaran sukses)", ""], duplicate: ["Duplikat", ""],
+        bad_signature: ["Tanda tangan tidak valid", "bad"], no_key: ["Merchant key belum diisi", "bad"]
+    };
+    var $ = function (id) { return document.getElementById(id); };
+    var cur = "testprep", rows = [], counts = {}, shown = 50;
+
+    function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+    function day(t) { try { return new Date(t).toLocaleString("id-ID", { day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" }); } catch (e) { return ""; } }
+    function gate(h) { $("akGate").innerHTML = '<p class="ak-msg">' + h + "</p>"; $("akGate").classList.remove("ak-hidden"); $("akApp").classList.add("ak-hidden"); }
+    function sqlHint(err) { return esc(err && err.message || err) + ". Sudah menjalankan file SQL-nya?"; }
+
+    /* ---------- daftar pembeli ---------- */
+    function drawTabs() {
+        $("akTabs").innerHTML = P.map(function (p) {
+            return '<button type="button" class="hc-chip" data-v="' + p[0] + '" aria-pressed="' + (cur === p[0]) + '">' + p[1] +
+                (counts[p[0]] != null ? '<span class="ak-chipn">' + counts[p[0]] + "</span>" : "") + "</button>";
+        }).join("");
+        $("akAddName").textContent = NAME[cur];
+    }
+    $("akTabs").onclick = function (e) {
+        var b = e.target.closest(".hc-chip"); if (!b || b.dataset.v === cur) return;
+        cur = b.dataset.v; shown = 50; $("akSearch").value = ""; $("akAddMsg").hidden = true; drawTabs(); loadList();
+    };
+
+    function drawList() {
+        var q = $("akSearch").value.trim().toLowerCase();
+        var f = q ? rows.filter(function (r) { return r.email.indexOf(q) !== -1; }) : rows;
+        $("akCount").textContent = q ? f.length + " dari " + rows.length + " email" : rows.length + " email";
+        if (!f.length) { $("akList").innerHTML = '<li class="ak-date">' + (q ? "Tidak ketemu." : "Belum ada email untuk produk ini.") + "</li>"; $("akMore").classList.add("ak-hidden"); return; }
+        $("akList").innerHTML = f.slice(0, shown).map(function (r) {
+            return '<li data-email="' + esc(r.email) + '"><span class="ak-mail">' + esc(r.email) + "</span>" +
+                '<span class="ak-tag ' + (r.has_account ? "on" : "") + '">' + (r.has_account ? "Sudah punya akun" : "Belum pernah masuk") + "</span>" +
+                '<span class="ak-date">' + day(r.added_at) + "</span>" +
+                '<button type="button" class="ak-x" data-rm>Hapus</button></li>';
+        }).join("");
+        $("akMore").classList.toggle("ak-hidden", f.length <= shown);
+    }
+    $("akSearch").oninput = function () { shown = 50; drawList(); };
+    $("akMore").onclick = function () { shown += 200; drawList(); };
+
+    function loadList() {
+        $("akList").innerHTML = '<li class="ak-date">Memuat…</li>'; $("akCount").textContent = "";
+        var p = cur;
+        return sb.rpc("admin_access_list", { p_product: p }).then(function (r) {
+            if (p !== cur) return;
+            if (r.error) { $("akList").innerHTML = '<li class="ak-err">Gagal memuat: ' + sqlHint(r.error) + "</li>"; return; }
+            rows = r.data || []; counts[p] = rows.length; drawTabs(); drawList();
+        });
+    }
+    function loadCounts() {
+        P.forEach(function (p) {
+            if (p[0] === cur) return;
+            sb.rpc("admin_access_list", { p_product: p[0] }).then(function (r) { if (!r.error) { counts[p[0]] = (r.data || []).length; drawTabs(); } });
+        });
+    }
+
+    $("akList").onclick = function (e) {
+        var b = e.target.closest("[data-rm]"); if (!b) return;
+        var li = b.closest("li"), email = li.dataset.email;
+        if (!confirm("Hapus akses " + email + " untuk " + NAME[cur] + "?")) return;
+        b.disabled = true;
+        sb.rpc("admin_access_remove", { p_product: cur, p_email: email }).then(function (r) {
+            if (r.error) { b.disabled = false; alert("Gagal: " + r.error.message); return; }
+            rows = rows.filter(function (x) { return x.email !== email; }); counts[cur] = rows.length; drawTabs(); drawList();
+        });
+    };
+
+    $("akAdd").onclick = function () {
+        var text = $("akPaste").value, n = (text.match(/[^\s,;<>"']+@[^\s,;<>"']+\.[^\s,;<>"']+/g) || []).length, m = $("akAddMsg");
+        m.hidden = false;
+        if (!n) { m.className = "ak-err"; m.textContent = "Belum ada email yang terbaca."; return; }
+        var btn = this; btn.disabled = true;
+        sb.rpc("admin_access_add", { p_product: cur, p_emails: text }).then(function (r) {
+            btn.disabled = false;
+            if (r.error) { m.className = "ak-err"; m.textContent = "Gagal: " + r.error.message; return; }
+            m.className = "ak-ok";
+            m.textContent = r.data + " email baru ditambahkan ke " + NAME[cur] + (n - r.data > 0 ? " (" + (n - r.data) + " lainnya sudah terdaftar atau tidak valid)." : ".");
+            $("akPaste").value = ""; loadList();
+        });
+    };
+
+    /* ---------- order Lynk ---------- */
+    function loadOrders() {
+        $("akOrders").innerHTML = '<li class="ak-date">Memuat…</li>';
+        sb.rpc("admin_lynk_orders", { p_limit: 100 }).then(function (r) {
+            if (r.error) { $("akOrders").innerHTML = '<li class="ak-err">Gagal memuat: ' + sqlHint(r.error) + " (2-lynk-otomatis.sql)</li>"; return; }
+            var d = r.data || [];
+            if (!d.length) { $("akOrders").innerHTML = '<li class="ak-date">Belum ada kabar dari Lynk. Setelah webhook tersambung, setiap pembelian muncul di sini.</li>'; return; }
+            $("akOrders").innerHTML = d.map(function (o) {
+                var s = STATUS[o.status] || [o.status, ""], prods = (o.products || []).map(function (p) { return NAME[p] || p; }).join(", ");
+                var give = o.email
+                    ? '<span class="ak-give">' + P.filter(function (p) { return (o.products || []).indexOf(p[0]) === -1; }).map(function (p) {
+                        return '<button type="button" class="ak-x" data-give="' + p[0] + '">+ ' + p[1] + "</button>"; }).join("") + "</span>" : "";
+                return '<li data-id="' + o.id + '"><span class="ak-mail">' + esc(o.email || "(tanpa email)") + "</span>" +
+                    '<span class="ak-tag ' + s[1] + '">' + esc(s[0]) + (prods ? ": " + esc(prods) : "") + "</span>" +
+                    '<span class="ak-date">' + day(o.received_at) + "</span>" +
+                    (o.titles ? '<span class="ak-title">' + esc(o.titles) + (o.amount ? " · Rp" + esc(o.amount) : "") + "</span>" : "") +
+                    (o.status === "unmatched" ? give : "") + "</li>";
+            }).join("");
+        });
+    }
+    $("akOrders").onclick = function (e) {
+        var b = e.target.closest("[data-give]"); if (!b) return;
+        var li = b.closest("li"); b.disabled = true;
+        sb.rpc("admin_lynk_assign", { p_id: +li.dataset.id, p_product: b.dataset.give }).then(function (r) {
+            if (r.error) { b.disabled = false; alert("Gagal: " + r.error.message); return; }
+            loadOrders(); counts = {}; loadList(); loadCounts();
+        });
+    };
+
+    /* ---------- kata kunci ---------- */
+    $("akKwP").innerHTML = P.map(function (p) { return '<option value="' + p[0] + '">' + p[1] + "</option>"; }).join("");
+    function loadMap() {
+        sb.rpc("admin_lynk_map").then(function (r) {
+            if (r.error) { $("akMap").innerHTML = '<li class="ak-err">Gagal memuat: ' + sqlHint(r.error) + "</li>"; return; }
+            var d = r.data || [];
+            $("akMap").innerHTML = d.length ? d.map(function (m) {
+                return '<li data-kw="' + esc(m.keyword) + '"><span class="ak-mail">“' + esc(m.keyword) + '”</span><span class="ak-tag">' + esc(NAME[m.product] || m.product) + '</span><button type="button" class="ak-x" data-kwrm>Hapus</button></li>';
+            }).join("") : '<li class="ak-date">Belum ada kata kunci.</li>';
+        });
+    }
+    $("akMap").onclick = function (e) {
+        var b = e.target.closest("[data-kwrm]"); if (!b) return;
+        var kw = b.closest("li").dataset.kw;
+        if (!confirm("Hapus kata kunci “" + kw + "”?")) return;
+        sb.rpc("admin_lynk_map_set", { p_keyword: kw, p_product: "" }).then(function (r) { if (r.error) alert("Gagal: " + r.error.message); loadMap(); });
+    };
+    $("akKwAdd").onclick = function () {
+        var kw = $("akKw").value.trim().toLowerCase(), m = $("akKwMsg");
+        if (kw.length < 3) { m.hidden = false; m.textContent = "Minimal 3 huruf."; return; }
+        m.hidden = true;
+        sb.rpc("admin_lynk_map_set", { p_keyword: kw, p_product: $("akKwP").value }).then(function (r) {
+            if (r.error) { m.hidden = false; m.textContent = "Gagal: " + r.error.message; return; }
+            $("akKw").value = ""; loadMap();
+        });
+    };
+
+    /* ---------- mulai ---------- */
+    sb.auth.getSession().then(function (r) {
+        if (!r.data || !r.data.session) return gate('Kamu belum masuk. <a href="trackerku.html#masuk">Masuk dulu di Tracker</a> dengan email admin, lalu buka halaman ini lagi.');
+        return sb.rpc("hc_is_admin").then(function (a) {
+            if (a.error) return gate("Gagal cek akses: " + sqlHint(a.error) + " (1-akses-per-akun.sql)");
+            if (!a.data) return gate("Akun ini belum terdaftar sebagai admin. Jalankan langkah 6 di 1-akses-per-akun.sql dengan email akun ini.");
+            $("akGate").classList.add("ak-hidden"); $("akApp").classList.remove("ak-hidden");
+            drawTabs(); loadList().then(loadCounts); loadOrders(); loadMap();
+        });
+    });
+})();
+</script>
+</body>
+</html>
