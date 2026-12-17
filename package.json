@@ -1,0 +1,12 @@
+{
+  "name": "tatsyafira-website",
+  "version": "1.0.0",
+  "description": "Tatsyafira personal website with learning resources",
+  "private": true,
+  "scripts": {
+    "postinstall": "echo 'Dependencies installed successfully'"
+  },
+  "dependencies": {
+    "@vercel/analytics": "^1.4.1"
+  }
+}
