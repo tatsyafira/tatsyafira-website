@@ -909,7 +909,17 @@
       .oc-lost { font-size: 18px; }
     }
   
-  </style>
+  
+    .website-field {
+      position: absolute !important;
+      left: -10000px !important;
+      top: auto !important;
+      width: 1px !important;
+      height: 1px !important;
+      overflow: hidden !important;
+    }
+
+</style>
 </head>
 <body>
 
@@ -1006,6 +1016,12 @@
     </div>
 
     <form class="comment-form" id="commentForm">
+      <div class="website-field" aria-hidden="true">
+        <label for="websiteField">Leave this field empty</label>
+        <input type="text" id="websiteField" name="websiteField"
+               tabindex="-1" autocomplete="off">
+      </div>
+
       <div class="form-row">
         <div class="form-group">
           <label class="form-label" for="senderName">From</label>
@@ -1042,7 +1058,7 @@
   const SUPABASE_URL = 'https://gtaljywggqalmfqizjhj.supabase.co';
   // Public publishable/anon key only. Never put a service_role key in browser code.
   const SUPABASE_KEY = 'sb_publishable_Lvgk-7rPMaxhO7TAOdGp6Q_MWACHYtR';
-  const ARTICLE_SLUG = 'menemukan-belahan-jiwa-is-also-allahs-rizq';
+  const ARTICLE_SLUG = 'belahan-jiwa';
   const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
   const form = document.getElementById('commentForm');
   const nameInput = document.getElementById('senderName');
@@ -1078,7 +1094,7 @@
     const message = messageInput.value.trim();
     const anonymous = anonymousInput.checked;
     const name = nameInput.value.trim();
-    if (honeypot.value) return; // silently discard bot-filled submissions
+    if (honeypot && honeypot.value) return; // silently discard bot-filled submissions
     if (message.length < 2 || message.length > 2000) { status.textContent = 'Pesan harus terdiri dari 2–2.000 karakter.'; return; }
     if (name.length > 80) { status.textContent = 'Nama maksimal 80 karakter.'; return; }
     button.disabled = true; status.textContent = 'Mengirim pesan...';
