@@ -11,8 +11,9 @@ window.TATSYAFIRA_LINKS = {
     // Grammar Intensive — batch Januari 2027
     grammarClass: "https://forms.gle/kieMXUS1mC7cqm8B6",
 
-    // Improv-Speaking — batch Januari 2027
-    speakingClass: "https://forms.gle/gDQ6zHSFSPEvU6Z49",
+    // Improv-Speaking — batch Januari 2027 PENUH, pendaftaran ditutup.
+    // Batch berikutnya: ganti dengan link Google Form yang baru.
+    speakingClass: "kelas-improv-speaking.html",
 
     // Checkout Full Access (Lynk)
     fullAccess: "https://lynk.id/tatsyafira/pq22gdgwq7yv/checkout"

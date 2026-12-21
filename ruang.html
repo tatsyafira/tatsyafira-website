@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#15233b">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ruang · Circle of Hope · Tatsyafira</title>
+    <meta name="description" content="Ruang di Circle of Hope: ngobrol, lapor progres, dan saling semangati bareng teman yang sedang mengejar target yang sama.">
+    <meta name="robots" content="noindex">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="hope-circle.css">
+    <style>
+        body.hc.coh-dark { --night: #15233b; --night-2: #20355a; --on-night: #f6f1e7; --on-night-2: #b9c4d6; --sky: #9cc5f6;
+            --sh: 6px 6px 0 #0a1424; --sh-sm: 4px 4px 0 #0a1424;
+            background-color: var(--night); background-image: radial-gradient(rgba(255, 255, 255, .055) 1px, transparent 1.2px); background-size: 24px 24px; }
+        .coh-dark :focus-visible { outline-color: var(--yellow); }
+        .coh-dark .hc-subnav { background: var(--night); border-bottom: 1px solid rgba(255, 255, 255, .1); }
+        .coh-dark .hc-subnav a { color: var(--on-night) !important; }
+        .coh-dark .hc-subnav a:hover, .coh-dark .hc-subnav a[aria-current] { background: var(--night-2); }
+        .coh-dark .site-footer { background: var(--ivory); }
+        .coh-dark .hc-kicker { color: var(--on-night-2); }
+        .coh-dark .hc-kicker::before { background: var(--sky); }
+        [hidden] { display: none !important; }
+
+        .rg-main { padding-bottom: 80px; }
+        .rg-top { padding: 34px 0 8px; }
+        .rg-top h1 { margin: 0; color: var(--on-night); font: 400 clamp(40px, 8vw, 68px)/.98 var(--serif); letter-spacing: -1.5px; }
+        .rg-top h1 em { color: var(--sky); }
+        .rg-top .lead { margin: 14px 0 0; color: var(--on-night-2); font-size: 16px; line-height: 1.6; max-width: 560px; }
+        .live { display: inline-flex; align-items: center; gap: 9px; margin-top: 16px; padding: 8px 14px 8px 12px; border-radius: 999px; background: #fff; color: #171717; border: 2px solid #171717; font-size: 13px; font-weight: 600; box-shadow: 3px 3px 0 #0a1424; }
+        .live i { position: relative; width: 9px; height: 9px; border-radius: 50%; background: #2fbf71; }
+        .live i::after { content: ""; position: absolute; inset: -4px; border-radius: 50%; background: #2fbf71; opacity: .35; animation: pl 1.8s ease-out infinite; }
+        @keyframes pl { from { transform: scale(.6); opacity: .5; } to { transform: scale(1.6); opacity: 0; } }
+        @media (prefers-reduced-motion: reduce) { .live i::after, .rx.pop, .new-in { animation: none !important; } }
+
+        .sec { margin: 30px 0 0; }
+        .sec-h { display: flex; justify-content: space-between; align-items: end; gap: 10px; margin-bottom: 12px; }
+        .sec-h h2 { margin: 0; color: var(--on-night); font: 500 26px/1.1 var(--serif); }
+        .sec-h h2 em { color: var(--sky); }
+        .sec-h small { color: var(--on-night-2); font-size: 13px; font-weight: 600; }
+
+        .card { padding: 16px; border: 2.5px solid #171717; border-radius: 22px; background: #fff; color: #171717; box-shadow: var(--sh-sm); }
+        .prompt { padding: 18px; border: 2.5px solid #171717; border-radius: 22px; background: #f7e8ad; color: #171717; box-shadow: var(--sh); cursor: pointer; display: block; text-decoration: none; }
+        .prompt .k { font-size: 11px; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; color: #6b665f; }
+        .prompt, .prompt h3, .room h3 a, .win b, .win span { color: #171717 !important; }
+        .prompt h3 { margin: 6px 0 6px; font: 600 21px/1.3 var(--serif); white-space: pre-wrap; }
+        .prompt p { margin: 0; font-size: 13.5px; font-weight: 700; color: #4c4842; }
+
+        .rooms { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; }
+        .room { position: relative; display: flex; flex-direction: column; gap: 6px; padding: 16px; border: 2.5px solid #171717; border-radius: 22px; background: #fff; color: #171717; box-shadow: var(--sh-sm); text-decoration: none; transition: transform .15s; }
+        .room:hover { transform: translate(-2px, -2px); }
+        .room .row { display: flex; gap: 12px; align-items: center; padding-right: 110px; }
+        .em { width: 46px; height: 46px; border: 2.5px solid #171717; border-radius: 14px; display: grid; place-items: center; font-size: 24px; background: var(--blue-pale, #eef6ff); flex: 0 0 auto; }
+        .room h3 { margin: 0; font: 600 19px/1.15 var(--serif); }
+        .room p { margin: 0; font-size: 13.5px; color: #5f5b56; line-height: 1.45; }
+        .meta { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; margin-top: 4px; font-size: 12px; font-weight: 700; color: #6b665f; }
+        .meta b { color: #171717; }
+        .badge { display: inline-flex; align-items: center; gap: 5px; padding: 3px 10px; border: 2px solid #171717; border-radius: 999px; font-size: 11.5px; font-weight: 800; background: #fff; color: #171717; white-space: nowrap; }
+        .badge.cd { background: #f4dce6; } .badge.hot { background: #fde4d2; } .badge.ok { background: #bfe3c9; }
+        .join { min-height: 36px; padding: 0 14px; font-size: 13px; box-shadow: 3px 3px 0 #0a1424; }
+        .room .join { position: absolute; right: 14px; top: 16px; z-index: 2; }
+        .room h3 a { color: inherit; text-decoration: none; }
+        .room h3 a::after { content: ""; position: absolute; inset: 0; border-radius: 20px; }
+        .room:focus-within { outline: 3px solid var(--yellow); outline-offset: 3px; }
+        .room.joined { background: #eef6ff; }
+        .joined-btn { background: #fff !important; color: #171717 !important; }
+
+        .wins { display: flex; gap: 12px; overflow-x: auto; padding: 2px 2px 10px; scrollbar-width: thin; }
+        .win { flex: 0 0 240px; padding: 14px; border: 2.5px solid #171717; border-radius: 20px; background: #fff; color: #171717; box-shadow: var(--sh-sm); text-decoration: none; }
+        .win b { display: block; font: 600 16px/1.35 var(--serif); margin-top: 2px; }
+        .win small { display: block; color: #6b665f; font-size: 12px; margin-top: 6px; font-weight: 700; }
+
+        .rules { margin-top: 30px; padding: 16px 18px; border: 2px dashed rgba(255, 255, 255, .35); border-radius: 20px; color: var(--on-night-2); font-size: 14px; line-height: 1.6; }
+        .rules b { color: var(--on-night); }
+        .rules ul { margin: 6px 0 0; padding-left: 18px; }
+
+        /* room */
+        .back { display: inline-flex; align-items: center; gap: 6px; color: var(--on-night); font: 700 14px var(--sans); margin: 22px 0 12px; background: none; border: 0; padding: 0; cursor: pointer; text-decoration: none; }
+        .rhead { padding: 18px; border: 2.5px solid #171717; border-radius: 24px; background: #fff; color: #171717; box-shadow: 7px 7px 0 var(--blue-dark, #2f6fc4); }
+        .rhead .row { display: flex; gap: 12px; align-items: center; }
+        .rhead .em { width: 54px; height: 54px; font-size: 28px; border-radius: 16px; }
+        .rhead h2 { margin: 0; font: 600 26px/1.1 var(--serif); }
+        .rhead .sub { margin: 4px 0 0; font-size: 13px; color: #6b665f; font-weight: 600; }
+        .rhead .desc { margin: 12px 0 0; font-size: 14px; color: #4c4842; line-height: 1.5; }
+        .rhead .jrow { display: flex; gap: 10px; align-items: center; margin-top: 14px; flex-wrap: wrap; }
+        .count { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 8px; margin-top: 14px; }
+        .count div { border: 2px solid #171717; border-radius: 14px; padding: 10px 8px; text-align: center; background: #f4dce6; }
+        .count div:nth-child(2) { background: #eef6ff; } .count div:nth-child(3) { background: #e2eee5; }
+        .count b { display: block; font: 600 28px/1 var(--serif); }
+        @media (max-width: 380px) { .count b { font-size: 23px; } .count small { font-size: 10.5px; } }
+        .count small { font-size: 11.5px; font-weight: 700; color: #4c4842; }
+        .goal { margin-top: 12px; padding: 10px 12px; border-radius: 12px; background: #f7f3ea; font-size: 13.5px; color: #4c4842; }
+        .goal b { color: #171717; }
+
+        .tabs { display: flex; gap: 6px; margin: 18px 0 12px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: none; }
+        .tabs button { flex: 0 0 auto; min-height: 38px; padding: 0 14px; border: 2px solid rgba(255, 255, 255, .35); border-radius: 999px; background: transparent; color: var(--on-night); font: 700 13px var(--sans); cursor: pointer; }
+        .tabs button[aria-pressed="true"] { background: #fff; color: #171717; border-color: #171717; }
+
+        .comp { margin-top: 16px; }
+        .comp label.l { display: block; font-weight: 800; font-size: 14px; margin-bottom: 6px; }
+        .comp textarea, .comp input[type=text] { width: 100%; border: 2px solid #171717; border-radius: 14px; padding: 10px 12px; font: 15px/1.5 var(--sans); color: #171717; background: #fff; box-sizing: border-box; }
+        .comp textarea { min-height: 84px; resize: vertical; }
+        .tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
+        .tags button { min-height: 32px; padding: 0 11px; border: 2px solid #171717; border-radius: 999px; background: #fff; color: #171717; font: 700 12.5px var(--sans); cursor: pointer; }
+        .tags button[aria-pressed="true"] { background: #171717; color: #fff; }
+        .crow { display: flex; align-items: center; gap: 10px; }
+        .cnt { font-size: 12px; color: #6b665f; font-weight: 700; }
+        .cnt.over { color: #b3261e; }
+        .crow .hc-btn { margin-left: auto; min-height: 42px; padding: 0 20px; font-size: 14px; }
+        .hc-btn[disabled] { opacity: .45; cursor: not-allowed; transform: none !important; }
+        .warn { margin: 8px 0 0; padding: 10px 12px; border: 2px solid #b3261e; border-radius: 12px; background: #fdecea; color: #8c1d18; font-size: 13px; font-weight: 700; }
+        .hint { margin: 8px 0 0; font-size: 12.5px; color: #6b665f; }
+
+        .feed { margin-top: 4px; }
+        .post { position: relative; padding: 14px 14px 10px; border: 2.5px solid #171717; border-radius: 20px; background: #fff; color: #171717; box-shadow: var(--sh-sm); margin-bottom: 12px; }
+        .post.pin { background: #f7e8ad; }
+        .who { display: flex; align-items: center; gap: 10px; }
+        .av { width: 36px; height: 36px; border: 2px solid #171717; border-radius: 50%; display: grid; place-items: center; font-weight: 800; font-size: 14px; flex: 0 0 auto; }
+        .nm { font-weight: 800; font-size: 14px; line-height: 1.25; min-width: 0; }
+        .nm small { display: block; font-weight: 600; color: #6b665f; font-size: 11.5px; }
+        .who .badge { margin-left: auto; }
+        .tx { margin: 10px 0 8px; font-size: 14.5px; line-height: 1.6; color: #262420; white-space: pre-wrap; overflow-wrap: anywhere; }
+        .tx a { color: var(--blue-ink, #1f4f8f); }
+        .act { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; padding-right: 30px; }
+        .rx { display: inline-flex; align-items: center; gap: 5px; min-height: 34px; padding: 0 10px; border: 2px solid #171717; border-radius: 999px; background: #fff; color: #171717; font: 700 13px var(--sans); cursor: pointer; }
+        .rx[aria-pressed="true"] { background: #fde4d2; }
+        .rx.pop { animation: pop .4s; }
+        @keyframes pop { 40% { transform: scale(1.25); } }
+        .rbtn { margin-left: auto; min-height: 34px; font: 700 13px var(--sans); color: var(--blue-ink, #1f4f8f); background: none; border: 0; cursor: pointer; padding: 0 4px; }
+        .dots { position: absolute; right: 8px; bottom: 8px; width: 34px; height: 34px; color: #8a847b; font-size: 18px; background: none; border: 0; cursor: pointer; border-radius: 10px; }
+        .dots:hover { background: #f2eee6; }
+        .menu { position: absolute; right: 8px; bottom: 44px; z-index: 20; min-width: 200px; padding: 6px; border: 2.5px solid #171717; border-radius: 14px; background: #fff; box-shadow: var(--sh-sm); }
+        .menu button { display: block; width: 100%; text-align: left; min-height: 40px; padding: 0 12px; border: 0; border-radius: 10px; background: none; font: 700 14px var(--sans); color: #171717; cursor: pointer; }
+        .menu button:hover { background: #f2eee6; }
+        .menu button.red { color: #b3261e; }
+        .thread { margin: 10px 0 4px; padding: 10px 0 0 14px; border-left: 3px solid #e6e0d4; }
+        .thread .post { box-shadow: none; border-width: 2px; padding: 10px 12px 8px; margin-bottom: 8px; }
+        .thread .av { width: 30px; height: 30px; font-size: 12px; }
+        .rbox { display: flex; gap: 8px; align-items: flex-end; }
+        .rbox textarea { flex: 1; min-height: 44px; border: 2px solid #171717; border-radius: 12px; padding: 8px 10px; font: 14px/1.45 var(--sans); resize: vertical; }
+        .rbox .hc-btn { min-height: 42px; padding: 0 14px; font-size: 13px; }
+        .loadmore { display: block; margin: 6px auto 0; }
+        .empty { padding: 22px 18px; text-align: center; border: 2px dashed rgba(255, 255, 255, .35); border-radius: 20px; color: var(--on-night-2); font-size: 14px; line-height: 1.6; }
+        .empty b { color: var(--on-night); }
+        .new-in { animation: slin .5s; }
+        @keyframes slin { from { opacity: 0; transform: translateY(-10px); } }
+        .err { padding: 14px 16px; border: 2px solid #b3261e; border-radius: 16px; background: #fdecea; color: #8c1d18; font-weight: 700; font-size: 14px; }
+        .loading { color: var(--on-night-2); font-size: 14px; padding: 20px 0; }
+
+        /* admin */
+        .adm { margin-top: 34px; border-color: #171717; background: #fffdf8; }
+        .adm h3 { margin: 0 0 6px; font: 600 20px var(--serif); }
+        .adm .ar { padding: 10px 0; border-top: 1px solid #e6e0d4; font-size: 13.5px; }
+        .adm .ar p { margin: 4px 0 8px; white-space: pre-wrap; }
+        .adm .ab { display: flex; flex-wrap: wrap; gap: 6px; }
+        .adm .ab button, .adm form button { min-height: 34px; padding: 0 12px; border: 2px solid #171717; border-radius: 999px; background: #fff; font: 700 12.5px var(--sans); cursor: pointer; }
+        .adm form { display: grid; gap: 8px; margin-top: 10px; }
+        .adm form label { font-size: 12.5px; font-weight: 700; display: grid; gap: 4px; }
+        .adm form input, .adm form select { min-height: 38px; border: 2px solid #171717; border-radius: 10px; padding: 0 10px; font: 14px var(--sans); }
+        details.adm summary { cursor: pointer; font-weight: 800; }
+
+        .toast { position: fixed; left: 50%; bottom: calc(96px + env(safe-area-inset-bottom, 0px)); z-index: 300; transform: translate(-50%, 140px); visibility: hidden; max-width: calc(100vw - 32px); padding: 12px 18px; border: 2.5px solid #171717; border-radius: 16px; background: #bfe3c9; color: #171717; font-weight: 800; font-size: 14px; box-shadow: 4px 4px 0 #0a1424; transition: transform .3s, visibility .3s; }
+        .toast.show { transform: translate(-50%, 0); visibility: visible; }
+        .toast.bad { background: #fdecea; }
+        @media (max-width: 520px) {
+            .rg-top { padding-top: 24px; }
+            .room .row { padding-right: 0; }
+            .room .join { position: relative; right: auto; top: auto; order: 9; align-self: flex-start; margin-top: 8px; }
+        }
+    </style>
+</head>
+<body class="hc coh-dark">
+
+<header class="site-header site-header-overlay">
+    <div class="header-inner">
+        <a href="index.html" class="site-logo"><img src="images/tatsyafira-logo.png" alt="Tatsyafira"></a>
+        <nav class="site-nav" aria-label="Main navigation">
+            <a href="index.html#about">Tentang</a>
+            <a href="catatan.html">Catatan</a>
+            <a href="belajar.html">Belajar</a>
+            <a href="index.html#toko">Toko</a>
+        </nav>
+    </div>
+</header>
+
+<main id="main">
+    <nav class="hc-subnav" aria-label="Circle of Hope">
+        <div class="hc-wrap"><ul>
+            <li><a href="circleofhope.html">Circle of Hope</a></li>
+            <li><a href="peta-mimpi.html">Strategy</a></li>
+            <li><a href="trackerku.html">Tracker</a></li>
+            <li><a href="ruang.html" aria-current="page">Ruang</a></li>
+            <li><a href="peluang.html">Opportunities</a></li>
+            <li><a href="tantangan.html">Weekly Challenge</a></li>
+        </ul></div>
+    </nav>
+
+    <div class="hc-wrap rg-main">
+        <div id="app"><p class="loading">Memuat Ruang…</p></div>
+    </div>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<footer class="site-footer">
+    <div class="footer-inner">
+        <div class="footer-brand">
+            <img src="images/tatsyafira-logo.png" alt="Tatsyafira">
+            <p>Menulis. Mengajar. Bertumbuh.</p>
+        </div>
+        <div class="footer-links">
+            <a href="circleofhope.html">Circle of Hope</a>
+            <a href="belajar.html">Belajar</a>
+            <a href="tantangan.html">Weekly Challenges</a>
+            <a href="catatan.html">Catatan</a>
+            <a href="index.html#toko">Toko</a>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <span>© 2026 Tatsyafira</span>
+        <span>Made with curiosity.</span>
+    </div>
+</footer>
+
+<script src="hc-track.js" data-page="ruang"></script>
+<script>
+(function () {
+    "use strict";
+    var T = window.HCT;
+    var app = document.getElementById("app");
+    var TAGS = { tanya: ["❓", "Tanya"], progres: ["📈", "Progres"], tips: ["💡", "Tips"], teman: ["🤝", "Cari teman"], kabar: ["🎉", "Kabar baik"], prompt: ["✦", "Obrolan minggu ini"] };
+    var RX = [["fire", "🔥", "Semangat"], ["idea", "💡", "Membantu"], ["pray", "🙏", "Aamiin / semoga"], ["hand", "🤝", "Aku juga"]];
+    var COLORS = ["#f4dce6", "#dcecff", "#e2eee5", "#fde4d2", "#f7e8ad", "#e8e0f7"];
+    var MAX = 1000;
+    var S = { hub: null, user: null, room: null, feed: [], more: false, tag: null, draftTag: "tanya", busy: false };
+
+    function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+    function linkify(s) { return esc(s).replace(/(https?:\/\/)?(www\.)?tatsyafira\.com(\/[^\s<]*)?/gi, function (m, a, b, p) { return '<a href="https://www.tatsyafira.com' + (p || "/") + '">' + m + "</a>"; }); }
+    function color(n) { var h = 0; for (var i = 0; i < n.length; i++) h = (h * 31 + n.charCodeAt(i)) | 0; return COLORS[Math.abs(h) % COLORS.length]; }
+    function ago(t) {
+        var s = (Date.now() - Date.parse(t)) / 1000;
+        if (s < 60) return "baru saja";
+        if (s < 3600) return Math.floor(s / 60) + " menit lalu";
+        if (s < 86400) return Math.floor(s / 3600) + " jam lalu";
+        if (s < 86400 * 7) return Math.floor(s / 86400) + " hari lalu";
+        return new Date(t).toLocaleDateString("id-ID", { day: "numeric", month: "short" });
+    }
+    function daysTo(d) { var x = new Date(d + "T00:00:00"), n = new Date(); n.setHours(0, 0, 0, 0); return Math.round((x - n) / 864e5); }
+    function num(n) { return Number(n || 0).toLocaleString("id-ID"); }
+    function toast(t, bad) { var e = document.getElementById("toast"); e.textContent = t; e.classList.toggle("bad", !!bad); e.classList.add("show"); clearTimeout(e._t); e._t = setTimeout(function () { e.classList.remove("show"); }, bad ? 4200 : 2200); }
+    function msg(e) { var m = String((e && (e.message || e.details)) || e || ""); if (/fetch|network|offline/i.test(m)) return "Koneksi terputus. Coba lagi sebentar lagi."; if (/JWT|jwt|permission denied/i.test(m)) return "Masuk dulu ya."; return m || "Ada kendala. Coba lagi."; }
+
+    // same rule as the database, so people see it before sending
+    function bad(t) {
+        var s = String(t || "").toLowerCase(), d = s.replace(/[\s.\-()]/g, "");
+        if (/(wa\.me|chat\.whatsapp|whatsapp|t\.me\/|telegram|line\.me|grup\s*wa|group\s*wa|gc\s*wa)/.test(s)) return "Link/ajakan ke grup WA, Telegram, atau Line nggak boleh ya. Ngobrolnya di sini aja.";
+        if (/(\+?62|0)8[0-9]{7,12}/.test(d)) return "Nomor HP nggak boleh ditulis di sini, demi keamanan kamu.";
+        if (/(https?:\/\/|www\.|[a-z0-9-]+\.(com|id|net|org|co|ly|link|me|io|xyz|site|app)(\/|\s|$))/.test(s.replace(/(https?:\/\/)?(www\.)?tatsyafira\.com\S*/g, ""))) return "Link luar belum boleh. Link tatsyafira.com boleh.";
+        return null;
+    }
+
+    function rpc(fn, args) {
+        return T.client().then(function (sb) { return sb.rpc(fn, args || {}); }).then(function (r) { if (r.error) throw r.error; return r.data; });
+    }
+    function login() { if (T.login) T.login(); else location.hash = "masuk"; }
+
+    /* ---------------- HUB ---------------- */
+    function loadHub() {
+        return rpc("ruang_hub").then(function (h) { S.hub = h; return h; });
+    }
+    function roomBySlug(s) { return (S.hub && S.hub.rooms || []).filter(function (r) { return r.slug === s; })[0]; }
+    function joinedCount() { return (S.hub.rooms || []).filter(function (r) { return r.joined; }).length; }
+
+    function cdBadge(r) {
+        if (!r.cd_date) return "";
+        var n = daysTo(r.cd_date);
+        if (n < 0) return "";
+        return '<span class="badge cd">⏳ ' + esc(r.cd_label || "Hari-H") + " · " + (n === 0 ? "hari ini" : n + " hari") + "</span>";
+    }
+    function joinBtn(r) {
+        return '<button type="button" class="hc-btn join' + (r.joined ? " joined-btn" : "") + '" data-join="' + esc(r.slug) + '" aria-pressed="' + r.joined + '">' + (r.joined ? "✓ Bergabung" : "Gabung") + "</button>";
+    }
+    function renderHub() {
+        var h = S.hub, rooms = h.rooms || [], top = rooms.slice().sort(function (a, b) { return b.posts_week - a.posts_week; })[0];
+        document.title = "Ruang · Circle of Hope · Tatsyafira";
+        var html = '<section class="rg-top"><p class="hc-kicker">Circle of Hope · Ruang</p>' +
+            "<h1>Belajar <em>bareng,</em><br>bukan sendirian.</h1>" +
+            '<p class="lead">Gabung ke ruang yang sesuai targetmu. Lapor progres, tanya, saling kasih semangat sampai hari-H.</p>' +
+            (h.week >= 5 ? '<span class="live"><i></i><b>' + num(h.week) + "</b> orang ngobrol minggu ini</span>" : "") + "</section>";
+        if (h.prompt) {
+            var pr = roomBySlug(h.prompt.room);
+            html += '<section class="sec"><a class="prompt" href="#' + esc(h.prompt.room) + '"><div class="k">✦ Obrolan minggu ini' + (pr ? " · " + esc(pr.title) : "") + "</div><h3>" + esc(h.prompt.body) + "</h3><p>" +
+                (h.prompt.replies ? num(h.prompt.replies) + " orang sudah menjawab · " : "") + "Jawab di sini →</p></a></section>";
+        }
+        html += '<section class="sec"><div class="sec-h"><h2>Semua <em>ruang</em></h2><small>pilih maks. 3</small></div><div class="rooms">' +
+            rooms.map(function (r) {
+                return '<div class="room' + (r.joined ? " joined" : "") + '">' + joinBtn(r) +
+                    '<div class="row"><div class="em" aria-hidden="true">' + esc(r.emoji) + '</div><h3><a href="#' + esc(r.slug) + '">' + esc(r.title) + "</a></h3></div>" +
+                    "<p>" + esc(r.descr) + '</p><div class="meta">' + cdBadge(r) +
+                    (top && top.slug === r.slug && r.posts_week >= 5 ? '<span class="badge hot">🔥 paling ramai</span>' : "") +
+                    "<span><b>" + num(r.members) + "</b> anggota</span>" + (r.posts_week ? "<span>· " + num(r.posts_week) + " tulisan minggu ini</span>" : "") + "</div></div>";
+            }).join("") + "</div></section>";
+        if ((h.wins || []).length) {
+            html += '<section class="sec"><div class="sec-h"><h2>Kabar <em>baik</em> terbaru</h2><small>' + (h.wins.length > 1 ? "geser →" : "") + '</small></div><div class="wins">' +
+                h.wins.map(function (w) {
+                    return '<a class="win" href="#' + esc(w.room) + '"><span aria-hidden="true">🎉</span><b>“' + esc(w.body) + '”</b><small>' + esc(w.name) + (w.cheers ? " · 👏 " + num(w.cheers) + " ucapan" : "") + "</small></a>";
+                }).join("") + "</div></section>";
+        }
+        html += '<div class="rules"><b>Aturan Ruang</b><ul>' +
+            "<li>Teks saja. Saling sopan, saling bantu.</li>" +
+            "<li>Nomor HP, link grup WA/Telegram, dan link luar otomatis ditolak. Ini demi keamanan kamu.</li>" +
+            "<li>Lihat tulisan yang nggak pantas? Tekan ⋯ lalu Laporkan.</li></ul></div>";
+        if (h.admin) html += adminPanel();
+        app.innerHTML = html;
+        if (h.admin) loadReports();
+    }
+
+    /* ---------------- ROOM ---------------- */
+    function openRoom(slug) {
+        var r = roomBySlug(slug);
+        if (!r) { location.hash = ""; return; }
+        S.room = r; S.feed = []; S.more = false; S.tag = null;
+        S.draftTag = "tanya";
+        document.title = r.title + " · Ruang · Tatsyafira";
+        renderRoom();
+        window.scrollTo(0, 0);
+        if (S.user) loadFeed(false);
+    }
+    function roomHead(r) {
+        var n = r.cd_date ? daysTo(r.cd_date) : -1;
+        var cells = [];
+        if (n >= 0) cells.push("<div><b>" + n + "</b><small>hari menuju " + esc(r.cd_label || "hari-H") + "</small></div>");
+        cells.push("<div><b>" + num(r.members) + "</b><small>anggota</small></div>");
+        cells.push("<div><b>" + num(r.posts_week) + "</b><small>tulisan minggu ini</small></div>");
+        return '<div class="rhead"><div class="row"><div class="em" aria-hidden="true">' + esc(r.emoji) + "</div><div><h2>" + esc(r.title) + "</h2>" +
+            '<p class="sub">Ruang di Circle of Hope</p></div></div><p class="desc">' + esc(r.descr) + '</p><div class="count">' + cells.join("") + "</div>" +
+            (r.goal ? '<div class="goal"><b>Target bareng:</b> ' + esc(r.goal) + "</div>" : "") +
+            (S.user ? '<div class="jrow">' + joinBtn(r) + (r.joined ? "" : '<small style="font-weight:700;color:#6b665f">Gabung supaya bisa ikut menulis.</small>') + "</div>" : "") + "</div>";
+    }
+    function composer() {
+        var r = S.room;
+        if (!S.user) return '<div class="card comp"><label class="l">Masuk dulu untuk membaca & ikut ngobrol</label><p class="hint" style="margin:0 0 12px">Pakai email kamu. Gratis, cukup masukkan kode 6 angka.</p><button type="button" class="hc-btn" data-act="login">Masuk / Daftar</button></div>';
+        if (S.hub.me && S.hub.me.banned) return '<div class="card comp"><p class="hint" style="margin:0">Akunmu sedang tidak bisa menulis di Ruang. Kalau menurutmu ini keliru, hubungi Tatsyafira lewat Instagram.</p></div>';
+        if (!S.hub.me) {
+            var p = T.read("hc_profile_v1", {}) || {};
+            return '<form class="card comp" data-form="name"><label class="l" for="rgName">Pilih nama panggilan dulu</label><p class="hint" style="margin:0 0 8px">Nama ini yang dilihat teman-teman di Ruang. Jangan pakai nama lengkap atau nomor HP.</p>' +
+                '<input type="text" id="rgName" maxlength="24" required value="' + esc(p.name || "") + '" placeholder="misalnya Rara"><div class="crow" style="margin-top:10px"><button class="hc-btn" type="submit">Simpan nama</button></div></form>';
+        }
+        if (!r.joined && !S.hub.admin) return "";
+        var tags = ["tanya", "progres", "tips", "teman", "kabar"];
+        if (S.hub.admin) tags = tags.concat(["prompt"]);
+        return '<form class="card comp" data-form="post"><label class="l" for="rgText">Tulis sesuatu untuk anggota ' + esc(r.title) + "</label>" +
+            '<textarea id="rgText" maxlength="' + (MAX + 200) + '" placeholder="' + "Tanya, lapor progres, bagi tips, atau cerita kabar baik…" + '"></textarea>' +
+            '<div class="tags" role="group" aria-label="Jenis tulisan">' + tags.map(function (t) { return '<button type="button" data-tag="' + t + '" aria-pressed="' + (S.draftTag === t) + '">' + TAGS[t][0] + " " + TAGS[t][1] + "</button>"; }).join("") + "</div>" +
+            '<div class="warn" id="rgWarn" hidden></div><div class="crow"><span class="cnt" id="rgCnt">0 / 1.000</span><button class="hc-btn" type="submit" id="rgSend" disabled>Kirim</button></div></form>';
+    }
+    function tabs() {
+        var list = [null, "tanya", "progres", "tips", "teman", "kabar"];
+        return '<div class="tabs" role="group" aria-label="Saring tulisan">' + list.map(function (t) {
+            return '<button type="button" data-filter="' + (t || "") + '" aria-pressed="' + (S.tag === t) + '">' + (t ? TAGS[t][0] + " " + TAGS[t][1] : "Semua") + "</button>";
+        }).join("") + "</div>";
+    }
+    function renderRoom() {
+        var r = S.room;
+        app.innerHTML = '<a class="back" href="#">← Semua ruang</a>' + roomHead(r) + '<div id="rgComp">' + composer() + "</div>" +
+            (S.user ? tabs() + '<div class="feed" id="rgFeed"><p class="loading">Memuat obrolan…</p></div>' : "");
+    }
+    function loadFeed(append) {
+        var before = append && S.feed.length ? S.feed[S.feed.length - 1].id : null;
+        return rpc("ruang_feed", { p_room: S.room.slug, p_before: before, p_tag: S.tag }).then(function (list) {
+            list = list || [];
+            S.feed = append ? S.feed.concat(list) : list;
+            S.more = list.filter(function (p) { return !p.pinned || append; }).length >= 20;
+            renderFeed();
+        }).catch(function (e) { var f = document.getElementById("rgFeed"); if (f) f.innerHTML = '<div class="err">' + esc(msg(e)) + "</div>"; });
+    }
+    function postHtml(p, isReply) {
+        var tag = !isReply && TAGS[p.tag] ? '<span class="badge">' + TAGS[p.tag][0] + " " + TAGS[p.tag][1] + "</span>" : "";
+        var my = p.my || [];
+        return '<article class="post' + (p.pinned && !isReply ? " pin" : "") + '" data-id="' + p.id + '"' + (isReply ? ' data-reply="1"' : "") + '>' +
+            '<div class="who"><div class="av" style="background:' + color(p.name) + '" aria-hidden="true">' + esc(p.name.charAt(0).toUpperCase()) + "</div>" +
+            '<div class="nm">' + esc(p.name) + (p.staff ? " ✦" : "") + "<small>" + (p.pinned && !isReply ? "📌 Disematkan · " : "") + (p.staff && !p.pinned ? "Pengelola Ruang · " : "") + ago(p.at) + "</small></div>" + tag + "</div>" +
+            '<div class="tx">' + linkify(p.body) + "</div>" +
+            '<div class="act">' + RX.map(function (x) {
+                var on = my.indexOf(x[0]) >= 0, n = p.rx[x[0]] || 0;
+                return '<button type="button" class="rx" data-rx="' + x[0] + '" aria-pressed="' + on + '" aria-label="' + x[2] + '" title="' + x[2] + '">' + x[1] + (n ? " " + n : "") + "</button>";
+            }).join("") +
+            (isReply ? "" : '<button type="button" class="rbtn" data-act="thread" aria-expanded="false">' + (p.replies ? "Balasan (" + p.replies + ")" : "Balas") + "</button>") + "</div>" +
+            '<button type="button" class="dots" data-act="menu" aria-label="Pilihan lain" aria-haspopup="true">⋯</button>' +
+            (isReply ? "" : '<div class="thread" hidden></div>') + "</article>";
+    }
+    function renderFeed() {
+        var f = document.getElementById("rgFeed"); if (!f) return;
+        if (!S.feed.length) {
+            f.innerHTML = '<div class="empty"><b>Belum ada tulisan' + (S.tag ? " dengan label ini" : "") + ".</b><br>" + (S.room.joined ? "Jadi yang pertama menyapa, yuk!" : "Gabung lalu jadi yang pertama menyapa, yuk!") + "</div>";
+            return;
+        }
+        f.innerHTML = S.feed.map(function (p) { return postHtml(p, false); }).join("") +
+            (S.more ? '<button type="button" class="hc-btn hc-btn--light loadmore" data-act="more">Muat tulisan sebelumnya</button>' : "");
+    }
+    function findPost(id) {
+        var hit = null;
+        S.feed.forEach(function (p) { if (p.id === id) hit = p; (p._replies || []).forEach(function (q) { if (q.id === id) hit = q; }); });
+        return hit;
+    }
+    function openThread(art, p) {
+        var th = art.querySelector(".thread"), btn = art.querySelector("[data-act=thread]");
+        if (!th.hidden) { th.hidden = true; btn.setAttribute("aria-expanded", "false"); return; }
+        th.hidden = false; btn.setAttribute("aria-expanded", "true");
+        th.innerHTML = '<p class="hint">Memuat balasan…</p>';
+        rpc("ruang_replies", { p_post: p.id }).then(function (list) {
+            p._replies = list || [];
+            var canWrite = S.hub.me && !S.hub.me.banned && (S.room.joined || S.hub.admin);
+            th.innerHTML = p._replies.map(function (q) { return postHtml(q, true); }).join("") +
+                (canWrite ? '<form class="rbox" data-form="reply"><textarea maxlength="1200" aria-label="Tulis balasan" placeholder="Tulis balasan…"></textarea><button class="hc-btn" type="submit">Kirim</button></form>'
+                          : '<p class="hint">' + (S.hub.me ? "Gabung ke ruang ini untuk membalas." : "Pilih nama panggilan dulu untuk membalas.") + "</p>");
+        }).catch(function (e) { th.innerHTML = '<div class="err">' + esc(msg(e)) + "</div>"; });
+    }
+    function menu(art, p) {
+        var old = document.querySelector(".menu"); if (old) { var same = old.parentNode === art; old.remove(); if (same) return; }
+        var items = [];
+        if (p.mine || S.hub.admin) items.push('<button type="button" class="red" data-m="delete">Hapus tulisan</button>');
+        if (!p.mine) items.push('<button type="button" data-m="report">Laporkan</button>');
+        if (S.hub.admin && !art.dataset.reply) items.push('<button type="button" data-m="pin">' + (p.pinned ? "Lepas sematan" : "Sematkan") + "</button>");
+        if (S.hub.admin) items.push('<button type="button" data-m="hide">Sembunyikan</button>', '<button type="button" class="red" data-m="ban">Blokir penulis</button>');
+        var m = document.createElement("div"); m.className = "menu"; m.innerHTML = items.join(""); art.appendChild(m);
+        var f = m.querySelector("button"); if (f) f.focus();
+    }
+
+    /* ---------------- admin ---------------- */
+    function adminPanel() {
+        var rooms = S.hub.rooms || [];
+        return '<details class="card adm" id="rgAdm"><summary>Panel admin Ruang</summary>' +
+            '<h3 style="margin-top:12px">Laporan</h3><div id="rgReports"><p class="hint">Memuat…</p></div>' +
+            '<h3 style="margin-top:18px">Pengaturan ruang</h3><p class="hint">Hitung mundur dan target bareng (boleh dikosongkan).</p>' +
+            '<form data-form="room"><label>Ruang<select name="room">' + rooms.map(function (r) { return '<option value="' + esc(r.slug) + '">' + esc(r.title) + "</option>"; }).join("") + "</select></label>" +
+            '<label>Nama hitung mundur<input name="label" maxlength="40" placeholder="misalnya Tahap 1"></label>' +
+            '<label>Tanggal<input name="date" type="date"></label>' +
+            '<label>Target bareng<input name="goal" maxlength="140" placeholder="misalnya 100 anggota upload draf esai"></label>' +
+            '<button type="submit">Simpan</button></form>' +
+            '<p class="hint" style="margin-top:14px">Untuk Obrolan minggu ini: masuk ke ruang, pilih label ✦ Obrolan minggu ini, lalu kirim. Otomatis disematkan.</p></details>';
+    }
+    function fillRoomForm() {
+        var f = document.querySelector("[data-form=room]"); if (!f) return;
+        var r = roomBySlug(f.room.value) || {};
+        f.label.value = r.cd_label || ""; f.date.value = r.cd_date || ""; f.goal.value = r.goal || "";
+    }
+    function loadReports() {
+        fillRoomForm();
+        rpc("ruang_admin", { p_action: "reports" }).then(function (list) {
+            var box = document.getElementById("rgReports"); if (!box) return;
+            box.innerHTML = (list || []).length ? list.map(function (x) {
+                return '<div class="ar" data-id="' + x.id + '"><b>' + esc(x.name || "?") + "</b> · " + esc(x.room) + " · " + x.reports + " laporan" + (x.hidden ? " · <b>tersembunyi</b>" : "") + (x.banned ? " · <b>diblokir</b>" : "") +
+                    "<p>" + esc(x.body) + "</p>" + ((x.reasons || []).filter(Boolean).length ? '<p class="hint">Alasan: ' + esc(x.reasons.filter(Boolean).join(" · ")) + "</p>" : "") +
+                    '<div class="ab"><button type="button" data-adm="show">Aman, tampilkan</button><button type="button" data-adm="hide">Sembunyikan</button><button type="button" data-adm="delete">Hapus</button>' +
+                    (x.banned ? '<button type="button" data-adm="unban">Buka blokir</button>' : '<button type="button" data-adm="ban">Blokir penulis</button>') + "</div></div>";
+            }).join("") : '<p class="hint">Belum ada laporan. 👍</p>';
+        }).catch(function (e) { var box = document.getElementById("rgReports"); if (box) box.innerHTML = '<div class="err">' + esc(msg(e)) + "</div>"; });
+    }
+
+    /* ---------------- actions ---------------- */
+    function doJoin(btn) {
+        if (!S.user) { login(); return; }
+        var r = roomBySlug(btn.dataset.join), on = !r.joined;
+        if (on && joinedCount() >= 3) { toast("Maksimal 3 ruang. Keluar dari salah satu dulu ya.", true); return; }
+        if (!on && !confirm("Keluar dari ruang " + r.title + "?")) return;
+        btn.disabled = true;
+        rpc("ruang_join", { p_room: r.slug, p_on: on }).then(function (v) {
+            r.joined = !!v; r.members = Math.max(0, r.members + (v ? 1 : -1));
+            toast(v ? "Kamu bergabung di " + r.title + " 🎉" : "Kamu keluar dari " + r.title);
+            if (S.room) { renderRoom(); if (S.feed.length) renderFeed(); else loadFeed(false); } else renderHub();
+        }).catch(function (e) { btn.disabled = false; toast(msg(e), true); });
+    }
+    function doReact(btn, art) {
+        if (!S.user) { login(); return; }
+        var p = findPost(+art.dataset.id); if (!p) return;
+        var k = btn.dataset.rx, my = p.my || (p.my = []), on = my.indexOf(k) < 0;
+        // update right away, undo if it fails
+        function apply(v) {
+            if (v) my.push(k); else my.splice(my.indexOf(k), 1);
+            p.rx[k] = Math.max(0, (p.rx[k] || 0) + (v ? 1 : -1));
+            var x = RX.filter(function (r) { return r[0] === k; })[0];
+            btn.setAttribute("aria-pressed", String(v)); btn.textContent = x[1] + (p.rx[k] ? " " + p.rx[k] : "");
+        }
+        apply(on); btn.classList.remove("pop"); void btn.offsetWidth; if (on) btn.classList.add("pop");
+        rpc("ruang_react", { p_post: p.id, p_kind: k, p_on: on }).catch(function (e) { apply(!on); toast(msg(e), true); });
+    }
+    function onInput() {
+        var ta = document.getElementById("rgText"); if (!ta) return;
+        var v = ta.value, n = v.trim().length, w = bad(v), warn = document.getElementById("rgWarn"), cnt = document.getElementById("rgCnt");
+        cnt.textContent = num(v.length) + " / 1.000"; cnt.classList.toggle("over", v.length > MAX);
+        warn.hidden = !w; warn.textContent = w ? "⚠️ " + w : "";
+        document.getElementById("rgSend").disabled = n < 2 || v.length > MAX || (!!w && !S.hub.admin) || S.busy;
+    }
+    function send(form) {
+        var ta = form.querySelector("textarea"), v = ta.value.trim(), btn = form.querySelector("[type=submit]");
+        var w = bad(v); if (w && !S.hub.admin) { toast(w, true); return; }
+        if (v.length < 2) return;
+        if (v.length > MAX) { toast("Maksimal 1.000 karakter ya.", true); return; }
+        var isReply = form.dataset.form === "reply", art = isReply ? form.closest("article") : null, parent = art ? findPost(+art.dataset.id) : null;
+        S.busy = true; btn.disabled = true;
+        rpc("ruang_post", { p_room: S.room.slug, p_body: v, p_tag: isReply ? "tanya" : S.draftTag, p_reply_to: parent ? parent.id : null }).then(function (id) {
+            var me = { id: id, name: S.hub.me.name, tag: isReply ? "tanya" : S.draftTag, body: v, at: new Date().toISOString(), pinned: !isReply && S.draftTag === "prompt", replies: 0,
+                rx: { fire: 0, idea: 0, pray: 0, hand: 0 }, my: [], mine: true, staff: !!S.hub.admin };
+            ta.value = "";
+            if (isReply) {
+                parent._replies = (parent._replies || []).concat([me]); parent.replies++;
+                var d = document.createElement("div"); d.innerHTML = postHtml(me, true); var el = d.firstChild; el.classList.add("new-in");
+                form.parentNode.insertBefore(el, form);
+                art.querySelector("[data-act=thread]").textContent = "Balasan (" + parent.replies + ")";
+                toast("Balasan terkirim ✦");
+            } else {
+                S.room.posts_week++;
+                if (me.pinned) S.feed.forEach(function (p) { if (p.tag === "prompt") p.pinned = false; });
+                S.feed.unshift(me);
+                S.feed.sort(function (a, b) { return (b.pinned - a.pinned) || (b.id - a.id); });
+                if (!S.tag || S.tag === me.tag) { renderFeed(); var n = document.querySelector('[data-id="' + id + '"]'); if (n) n.classList.add("new-in"); }
+                onInput();
+                toast(me.tag === "kabar" ? "Kabar baikmu terkirim 🎉" : "Terkirim ✦");
+            }
+        }).catch(function (e) { toast(msg(e), true); }).then(function () { S.busy = false; btn.disabled = false; onInput(); });
+    }
+
+    document.addEventListener("click", function (e) {
+        var t = e.target;
+        var j = t.closest("[data-join]"); if (j) { e.preventDefault(); e.stopPropagation(); doJoin(j); return; }
+        var a = t.closest("[data-act]"), art = t.closest("article.post");
+        if (a && a.dataset.act === "login") { login(); return; }
+        if (a && a.dataset.act === "more") { a.disabled = true; a.textContent = "Memuat…"; loadFeed(true); return; }
+        var rx = t.closest("[data-rx]"); if (rx && art) { doReact(rx, art); return; }
+        if (a && art && a.dataset.act === "thread") { var p0 = findPost(+art.dataset.id); if (p0) openThread(art, p0); return; }
+        if (a && art && a.dataset.act === "menu") { var p1 = findPost(+art.dataset.id); if (p1) menu(art, p1); return; }
+        var m = t.closest("[data-m]");
+        if (m && art) {
+            var p = findPost(+art.dataset.id), act = m.dataset.m; m.closest(".menu").remove();
+            var job;
+            if (act === "report") { var why = prompt("Kenapa tulisan ini dilaporkan? (boleh dikosongkan)", ""); if (why === null) return; job = rpc("ruang_report", { p_post: p.id, p_reason: why || null }).then(function () { toast("Terima kasih, laporanmu sudah masuk."); }); }
+            else if (act === "delete") { if (!confirm("Hapus tulisan ini?")) return; job = rpc("ruang_delete", { p_post: p.id }).then(function () { art.remove(); S.feed = S.feed.filter(function (x) { return x.id !== p.id; }); toast("Tulisan dihapus."); }); }
+            else { if (act === "ban" && !confirm("Blokir penulis ini? Semua tulisannya ikut disembunyikan.")) return;
+                job = rpc("ruang_admin", { p_action: act, p_post: p.id }).then(function () { toast("Beres."); loadFeed(false); }); }
+            job.catch(function (er) { toast(msg(er), true); });
+            return;
+        }
+        var tg = t.closest("[data-tag]"); if (tg) { S.draftTag = tg.dataset.tag; document.querySelectorAll("[data-tag]").forEach(function (b) { b.setAttribute("aria-pressed", String(b === tg)); }); return; }
+        var fl = t.closest("[data-filter]"); if (fl) { S.tag = fl.dataset.filter || null; document.querySelectorAll("[data-filter]").forEach(function (b) { b.setAttribute("aria-pressed", String(b === fl)); }); document.getElementById("rgFeed").innerHTML = '<p class="loading">Memuat…</p>'; loadFeed(false); return; }
+        var ad = t.closest("[data-adm]");
+        if (ad) {
+            var id = +ad.closest(".ar").dataset.id, k = ad.dataset.adm;
+            (k === "delete" ? rpc("ruang_delete", { p_post: id }) : rpc("ruang_admin", { p_action: k, p_post: id })).then(function () { toast("Beres."); loadReports(); }).catch(function (er) { toast(msg(er), true); });
+            return;
+        }
+        if (!t.closest(".menu")) { var mm = document.querySelector(".menu"); if (mm) mm.remove(); }
+    });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") { var mm = document.querySelector(".menu"); if (mm) mm.remove(); } });
+    document.addEventListener("input", function (e) { if (e.target.id === "rgText") onInput(); });
+    document.addEventListener("change", function (e) { if (e.target.name === "room" && e.target.closest("[data-form=room]")) fillRoomForm(); });
+    document.addEventListener("submit", function (e) {
+        var f = e.target, k = f.dataset.form; if (!k) return;
+        e.preventDefault();
+        if (k === "post" || k === "reply") { send(f); return; }
+        if (k === "name") {
+            var b = f.querySelector("button"); b.disabled = true;
+            rpc("ruang_set_name", { p_name: f.querySelector("input").value }).then(function (n) {
+                S.hub.me = { name: n, banned: false }; toast("Halo, " + n + "! 👋"); document.getElementById("rgComp").innerHTML = composer();
+                if (S.feed.length) renderFeed();
+            }).catch(function (er) { b.disabled = false; toast(msg(er), true); });
+            return;
+        }
+        if (k === "room") {
+            rpc("ruang_admin", { p_action: "room", p_room: f.room.value, p_cd_label: f.label.value, p_cd_date: f.date.value || null, p_goal: f.goal.value })
+                .then(function () { var keep = f.room.value; return loadHub().then(function () { renderHub(); var d = document.getElementById("rgAdm"); d.open = true; var g = d.querySelector("[data-form=room]"); g.room.value = keep; fillRoomForm(); g.scrollIntoView({ block: "center" }); }); }).then(function () { toast("Pengaturan ruang disimpan."); }).catch(function (er) { toast(msg(er), true); });
+        }
+    });
+
+    /* ---------------- start ---------------- */
+    function route() {
+        var h = decodeURIComponent(location.hash.replace(/^#/, ""));
+        if (h === "masuk") return;
+        if (h && roomBySlug(h)) openRoom(h); else { S.room = null; renderHub(); }
+    }
+    function boot() {
+        return T.auth.user().then(function (u) { S.user = u; return loadHub(); }).then(route).catch(function (e) {
+            app.innerHTML = '<div class="err" style="margin-top:30px">Ruang belum bisa dimuat. ' + esc(msg(e)) + ' <a href="ruang.html">Coba lagi</a></div>';
+        });
+    }
+    window.addEventListener("hashchange", route);
+    var was = null;
+    T.onChange(function () {
+        T.auth.user().then(function (u) {
+            var id = u ? u.id : null;
+            if (id === was) return;
+            was = id; if (S.hub) boot();
+        });
+    });
+    T.auth.user().then(function (u) { was = u ? u.id : null; });
+    boot();
+})();
+</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</body>
+</html>

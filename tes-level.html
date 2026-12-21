@@ -205,6 +205,7 @@
             .site-header .site-logo img { max-height: 26px; }
         }
     </style>
+<script defer src="/_vercel/insights/script.js"></script>
 </head>
 
 <body>
@@ -357,7 +358,7 @@
     /* Fallback links (dipakai kalau links.js belum di-upload) */
     var DEFAULT_LINKS = {
         grammarClass: "https://forms.gle/kieMXUS1mC7cqm8B6",
-        speakingClass: "https://forms.gle/gDQ6zHSFSPEvU6Z49",
+        speakingClass: "kelas-improv-speaking.html",
         fullAccess: "https://lynk.id/tatsyafira/pq22gdgwq7yv/checkout"
     };
     function link(key) { var l = window.TATSYAFIRA_LINKS || {}; return l[key] || DEFAULT_LINKS[key]; }
@@ -674,14 +675,14 @@
                 "<h3>Grammar-mu udah kuat. Saatnya <em>berani ngomong.</em></h3>" +
                 "<p>" + (weak.length ? "Tinggal sedikit dirapikan di <strong>" + esc(shortList) + "</strong>. " : "") +
                 "Langkah terbaik berikutnya adalah Improv-Speaking: latihan berbicara spontan supaya kamu berhenti menerjemahkan di kepala dan bisa ngobrol dengan lancar dan percaya diri.</p>" + matHtml +
-                '<div class="lv-reco-actions"><a class="lv-btn" data-link="speakingClass" href="' + link("speakingClass") + '" target="_blank" rel="noopener">Daftar Improv-Speaking →</a>' +
+                '<div class="lv-reco-actions"><a class="lv-btn" href="kelas-improv-speaking.html">Lihat Improv-Speaking →</a>' +
                 '<a class="lv-btn lv-btn--line" href="kelas-improv-speaking.html">Lihat detail kelas</a></div>' +
                 '<p class="lv-reco-small">Batch baru dibuka setiap bulan · kuota terbatas.</p>';
         }
         $("rReco").innerHTML = reco;
 
         var other = needGrammar
-            ? '<a data-link="speakingClass" href="' + link("speakingClass") + '" target="_blank" rel="noopener"><small>SETELAH GRAMMAR BERES</small><strong>Improv-Speaking</strong><span>Latihan speaking spontan tanpa overthinking.</span><em>Lihat kelas →</em></a>'
+            ? '<a href="kelas-improv-speaking.html"><small>SETELAH GRAMMAR BERES</small><strong>Improv-Speaking</strong><span>Latihan speaking spontan tanpa overthinking.</span><em>Lihat kelas →</em></a>'
             : '<a data-link="grammarClass" href="' + link("grammarClass") + '" target="_blank" rel="noopener"><small>MAU REVIEW DASAR?</small><strong>Grammar Intensive</strong><span>Semua grammar dasar, dibahas runtut.</span><em>Lihat kelas →</em></a>';
         $("rAlso").innerHTML = other +
             '<a data-link="fullAccess" href="' + link("fullAccess") + '" target="_blank" rel="noopener"><small>BELAJAR MANDIRI · RP35.000</small><strong>Full Access</strong><span>Test Prep, latihan per skill, dan 20 full mock exam TOEFL &amp; IELTS.</span><em>Dapatkan akses →</em></a>';

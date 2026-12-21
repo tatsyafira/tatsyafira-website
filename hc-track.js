@@ -643,6 +643,7 @@
         weekStart: weekStart,
         missionAuto: missionAuto,
         circle: circle,
+        client: client,
         _merge: merge
     };
 
@@ -713,7 +714,7 @@
 
     /* ---------- where this page belongs in the menu ---------- */
     var GROUP = {
-        circle: /^(circleofhope|ruangku|trackerku|peta-mimpi|peluang)$/,
+        circle: /^(circleofhope|ruangku|ruang|trackerku|peta-mimpi|peluang)$/,
         belajar: /^(belajar|learn-|grammar-|vocabulary-|tes-level|improv-|belajar-jerman|test-prep|ielts-|toefl-|diagnosis-|test-)/,
         tantangan: /^tantangan$/,
         catatan: /^(catatan|artikel)/
@@ -752,6 +753,7 @@
     var MORE = [
         { t: "Strategy", d: "Target tahunan sampai harian", href: "peta-mimpi.html" },
         { t: "Tracker", d: "Skor, checklist, dan topik yang masih lemah", href: "trackerku.html" },
+        { t: "Ruang", d: "Ngobrol & belajar bareng teman seperjuangan", href: "ruang.html" },
         { t: "Opportunities", d: "Beasiswa dan program yang lagi buka", href: "peluang.html" },
         { t: "Toko", d: "Full Access dan materi lainnya", href: "index.html#toko" },
         { t: "Tentang Tatsyafira", d: "Siapa di balik website ini", href: "index.html#about" }
@@ -861,10 +863,11 @@
         }).join("") + '<li><button type="button" class="hcs-more" data-hcs="more" aria-haspopup="true" aria-expanded="false">Lainnya ' + ico("down") + "</button></li>";
     }
     function rightSide() {
+        var tools = '<button type="button" class="hcs-s" data-hcs="cari" title="Cari (Ctrl K)" aria-label="Cari materi, catatan, dan lainnya">🔍</button><button type="button" class="hcs-ta" data-hcs="ukuran"><span class="hcs-ta-l">A+</span></button>';
         if (sessionEmail()) {
-            return '<button type="button" class="hcs-av" data-hcs="me" aria-haspopup="true" aria-expanded="false" aria-label="Akunmu: ' + esc(displayName()) + '"><b>' + esc(initial()) + "</b><span>" + esc(displayName()) + "</span>" + ico("down") + "</button>";
+            return tools + '<button type="button" class="hcs-av" data-hcs="me" aria-haspopup="true" aria-expanded="false" aria-label="Akunmu: ' + esc(displayName()) + '"><b>' + esc(initial()) + "</b><span>" + esc(displayName()) + "</span>" + ico("down") + "</button>";
         }
-        return '<button type="button" class="hcs-login" data-hc-login>Masuk</button>';
+        return tools + '<button type="button" class="hcs-login" data-hc-login>Masuk</button>';
     }
     function build() {
         var st = document.createElement("style"); st.id = "hcs-css"; st.textContent = CSS; document.head.appendChild(st);
@@ -922,6 +925,7 @@
     function refresh() {
         var r = top && top.querySelector(".hcs-right");
         if (r) r.innerHTML = rightSide();
+        applySize();
         if (pop && !pop.hidden && pop.dataset.kind === "me") openPop("me", popOpener);
     }
 
@@ -936,13 +940,14 @@
                 '<p class="hcs-sync" aria-live="polite">☁ Progres tersimpan di akunmu</p>' +
                 '<a href="circleofhope.html">Circle of Hope<small>Strategi, target minggu ini, leaderboard</small></a>' +
                 '<a href="trackerku.html">Tracker<small>Skor, checklist, topik yang masih lemah</small></a>' +
+                '<a href="ruang.html">Ruang<small>Ngobrol & belajar bareng</small></a>' +
                 '<a href="peta-mimpi.html">Strategy<small>Ubah tujuan dan targetmu</small></a><hr>' +
                 '<button type="button" class="it" data-hcs="name">Ubah nama panggilan</button>' +
                 '<button type="button" class="it" data-hcs="sync">Sinkronkan sekarang<small>Kalau baru belajar di HP lain</small></button>' +
                 '<button type="button" class="it" data-hcs="out">Keluar</button>';
         } else {
             pop.innerHTML = MORE.map(function (m) { return '<a href="' + m.href + '">' + esc(m.t) + "<small>" + esc(m.d) + "</small></a>"; }).join("") +
-                (sessionEmail() ? "" : '<hr><button type="button" class="it" data-hc-login>Masuk / Daftar<small>Simpan progresmu supaya aman</small></button>');
+                '<hr><button type="button" class="it" data-hcs="ukuran">Ukuran tulisan<small>Ketuk untuk memperbesar, sekali lagi untuk kembali</small></button>' + (sessionEmail() ? "" : '<button type="button" class="it" data-hc-login>Masuk / Daftar<small>Simpan progresmu supaya aman</small></button>');
         }
         pop.hidden = false;
         top.classList.remove("hide");
@@ -961,6 +966,8 @@
         var b = t.closest("[data-hcs]");
         if (b) {
             var k = b.getAttribute("data-hcs");
+            if (k === "cari") { e.preventDefault(); closePop(); csOpen(b); return; }
+            if (k === "ukuran") { e.preventDefault(); cycleSize(); return; }
             if (k === "more" || k === "me") { e.preventDefault(); if (!pop.hidden && pop.dataset.kind === k && popOpener === b) closePop(); else openPop(k, b); return; }
             if (k === "out") {
                 if (!confirm("Keluar dari akun? Progres di perangkat ini tetap ada.")) return;
@@ -1009,7 +1016,7 @@
                 '<p class="l">Kode sudah dikirim ke <b>' + esc(L.email) + "</b>. Berlaku 1 jam.</p></div>" +
                 '<form data-f="code" novalidate><label for="hcsCode">Kode 6 angka</label><input id="hcsCode" class="code" inputmode="numeric" autocomplete="one-time-code" maxlength="8" required placeholder="••••••">' +
                 '<button class="hcs-go" type="submit"' + (L.busy ? " disabled" : "") + ">" + (L.busy ? "Memeriksa…" : "Masuk") + "</button>" + msg() + "</form>" +
-                '<p class="hcs-foot">Tidak ada di inbox? Cek folder Spam atau Promosi.<br><button type="button" class="hcs-link" data-resend' + (L.cool > 0 ? " disabled" : "") + ">" + (L.cool > 0 ? "Kirim ulang (" + L.cool + " dtk)" : "Kirim ulang kode") + '</button> · <button type="button" class="hcs-link" data-change>Ganti email</button></p>';
+                '<p class="hcs-foot">Kode biasanya sampai dalam 1 menit. <b>Cek folder Spam atau Promosi dulu</b> sebelum kirim ulang.<br><button type="button" class="hcs-link" data-resend' + (L.cool > 0 ? " disabled" : "") + ">" + (L.cool > 0 ? "Kirim ulang (" + L.cool + " dtk)" : "Kirim ulang kode") + '</button> · <button type="button" class="hcs-link" data-change>Ganti email</button></p>';
         } else {
             var p = profile();
             h += '<p class="k">' + (p.name ? "nama panggilan" : "berhasil masuk ✓") + '</p><h2 id="hcsTitle">' + (p.name ? "Ubah <em>namamu</em>" : "Mau dipanggil <em>apa?</em>") + "</h2>" +
@@ -1029,7 +1036,12 @@
         if (kind === "email") {
             var v = dlg.querySelector("#hcsEmail").value.trim();
             if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) { L.msg = "Tulis alamat email yang lengkap, misalnya nama@gmail.com."; L.bad = true; draw(); focusField(); return; }
+            var fixed = fixTypo(v);
+            if (fixed !== v) { dlg.querySelector("#hcsEmail").value = fixed; L.email = fixed; L.msg = "Sepertinya ada salah ketik, kami betulkan jadi " + fixed + ". Kalau sudah benar, klik Kirim kode."; L.bad = false; draw(); focusField(); return; }
             L.email = v; lsSet("hc_login_email", v);
+            // kode untuk email ini baru saja dikirim: jangan kirim lagi, langsung ke kotak kode
+            var last = +lsGet("hc_code_sent_at") || 0;
+            if (lsGet("hc_code_sent_to") === v.toLowerCase() && Date.now() - last < 120000) { L.step = "code"; L.msg = "Kode yang tadi masih berlaku. Cek emailmu (juga folder Spam)."; L.bad = false; draw(); focusField(); return; }
             send();
         } else if (kind === "code") {
             var c = dlg.querySelector("#hcsCode").value.replace(/\D/g, "");
@@ -1054,10 +1066,13 @@
             T.toast("Halo, " + esc(p.name) + "! ✦", 3500);
         }
     }
+    var TYPO = { "gmail.con": "gmail.com", "gmail.co": "gmail.com", "gmail.cm": "gmail.com", "gmail.comm": "gmail.com", "gmail.om": "gmail.com", "gmial.com": "gmail.com", "gmai.com": "gmail.com", "gmaill.com": "gmail.com", "gmil.com": "gmail.com", "gamil.com": "gmail.com", "gnail.com": "gmail.com", "gmail.vom": "gmail.com", "gmail.xom": "gmail.com", "yahoo.con": "yahoo.com", "yaho.com": "yahoo.com", "hotmail.con": "hotmail.com", "outlok.com": "outlook.com", "icloud.con": "icloud.com" };
+    function fixTypo(v) { var i = v.lastIndexOf("@"), d = v.slice(i + 1).toLowerCase(); return TYPO[d] ? v.slice(0, i + 1) + TYPO[d] : v; }
     function send() {
         L.busy = true; L.msg = ""; draw();
         T.auth.sendCode(L.email).then(function () {
-            L.busy = false; L.step = "code"; L.bad = false; L.msg = ""; L.cool = 60;
+            lsSet("hc_code_sent_to", String(L.email).toLowerCase()); lsSet("hc_code_sent_at", String(Date.now()));
+            L.busy = false; L.step = "code"; L.bad = false; L.msg = ""; L.cool = 90;
             draw(); focusField();
             clearInterval(L.timer);
             L.timer = setInterval(function () {
@@ -1069,10 +1084,213 @@
         }).catch(function (err) { L.busy = false; L.msg = err.message; L.bad = true; draw(); focusField(); });
     }
 
+
+    /* =========================================================
+       PENCARIAN + UKURAN TULISAN (ada di setiap halaman)
+    ========================================================= */
+    var SZ_KEY = "hc_size_v1", SZ = [1, 1.15, 1.3], SZ_LABEL = ["A+", "A++", "A"], SZ_TXT = ["normal", "besar", "paling besar"];
+    function sizeLevel() { var n = +lsGet(SZ_KEY) || 0; return n >= 0 && n < SZ.length ? n : 0; }
+    function applySize() {
+        var n = sizeLevel();
+        try { document.documentElement.style.zoom = n ? String(SZ[n]) : ""; } catch (e) {}
+        var b = document.querySelectorAll("[data-hcs=ukuran]");
+        b.forEach(function (x) {
+            var l = x.querySelector(".hcs-ta-l"); if (l) l.textContent = SZ_LABEL[n];
+            x.setAttribute("aria-label", "Ukuran tulisan: " + SZ_TXT[n] + ". Tekan untuk " + (n < 2 ? "memperbesar" : "mengembalikan ke normal"));
+        });
+    }
+    function cycleSize() {
+        var n = (sizeLevel() + 1) % SZ.length;
+        lsSet(SZ_KEY, String(n)); applySize();
+        T.toast("Ukuran tulisan: " + SZ_TXT[n] + (n === 2 ? ". Tekan sekali lagi untuk kembali normal." : ""), 2500);
+    }
+
+    var IDX = [
+        // [judul, keterangan, tujuan, grup, kata kunci]
+        ["Tes level gratis", "Cek level bahasa Inggrismu, ±20 menit", "tes-level.html", "Mulai di sini", "level cek diagnosis awal mulai"],
+        ["Belajar bahasa Inggris", "Semua materi, latihan, dan kelas", "belajar-inggris.html", "Belajar", "inggris english materi grammar"],
+        ["Belajar bahasa Jerman", "Pre-A1 sampai B2", "belajar-jerman.html", "Belajar", "jerman german deutsch goethe"],
+        ["12 Tenses", "Present, past, future, semua bentuknya", "learn-12-tenses.html", "Belajar", "tenses tense waktu present past future perfect continuous"],
+        ["Conditionals", "If-clause: zero sampai mixed", "learn-conditional.html", "Belajar", "conditional kondisional if pengandaian"],
+        ["Active & Passive Voice", "Kalimat aktif dan pasif", "learn-active-passive.html", "Belajar", "passive pasif aktif voice"],
+        ["Articles: a, an, the", "Kapan pakai a, an, the", "learn-articles.html", "Belajar", "article artikel a an the"],
+        ["Comparison", "Perbandingan: lebih, paling, sama", "learn-comparison.html", "Belajar", "comparison perbandingan comparative superlative"],
+        ["Conjunctions & Parallel Structure", "Kata sambung dan struktur paralel", "learn-conjunctions-parallel.html", "Belajar", "conjunction kata sambung paralel parallel"],
+        ["Countable, Uncountable & Quantifiers", "Bisa dihitung atau tidak, much/many", "learn-countable-quantifiers.html", "Belajar", "countable uncountable quantifier much many few little"],
+        ["Gerund & Infinitive", "-ing atau to + verb", "learn-gerund-infinitive.html", "Belajar", "gerund infinitive ing to verb"],
+        ["Inversion", "Susunan kalimat terbalik", "learn-inversion.html", "Belajar", "inversion inversi"],
+        ["Modal Verbs", "Can, should, must, dan kawan-kawan", "learn-modals.html", "Belajar", "modal can could should must may might"],
+        ["Noun Clauses & Reported Speech", "Kalimat tak langsung", "learn-noun-clauses.html", "Belajar", "noun clause reported speech tidak langsung"],
+        ["Participles", "Participle sebagai kata sifat dan klausa", "learn-participles.html", "Belajar", "participle"],
+        ["Parts of Speech & Word Forms", "Jenis kata dan perubahan bentuk", "learn-parts-of-speech.html", "Belajar", "parts of speech noun verb adjective adverb word form jenis kata"],
+        ["Prepositions", "In, on, at, dan lainnya", "learn-preposition.html", "Belajar", "preposition in on at kata depan"],
+        ["Relative Clauses", "Who, which, that, whose", "learn-relative-clauses.html", "Belajar", "relative clause who which that whose"],
+        ["Subject–Verb Agreement", "Subjek dan kata kerja harus cocok", "learn-subject-verb.html", "Belajar", "subject verb agreement sva"],
+        ["V1, V2, V3", "Bentuk kata kerja tak beraturan", "learn-v1-v2-v3.html", "Belajar", "v1 v2 v3 irregular verb kata kerja"],
+        ["Learn Vocabulary", "Kosakata yang sering muncul di tes", "learn-vocab.html", "Belajar", "vocab vocabulary kosakata kata"],
+        ["Latihan listening dikte", "Gratis, untuk pemula", "listening-dikte.html", "Belajar", "listening dikte dictation mendengar"],
+        ["Bahasa Jerman Pre-A1", "Mulai dari nol", "learn-pre-a1.html", "Belajar", "jerman pre-a1 pemula"],
+        ["Bahasa Jerman A1", "Materi A1", "learn-a1.html", "Belajar", "jerman a1"],
+        ["Bahasa Jerman A2", "Materi A2", "learn-a2.html", "Belajar", "jerman a2"],
+        ["Bahasa Jerman B1", "Materi B1", "learn-b1.html", "Belajar", "jerman b1"],
+        ["Bahasa Jerman B2", "Materi B2", "learn-b2.html", "Belajar", "jerman b2"],
+        ["English Diagnostic Test", "Tes diagnosis grammar", "english-test.html", "Latihan & tes", "diagnostic diagnosis tes grammar"],
+        ["Grammar Practice", "Latihan grammar", "grammar-practice.html", "Latihan & tes", "grammar latihan practice"],
+        ["Vocabulary Practice", "Latihan kosakata", "vocabulary-practice.html", "Latihan & tes", "vocabulary vocab latihan kosakata"],
+        ["Speaking Practice", "Latihan bicara", "improv-speaking.html", "Latihan & tes", "speaking bicara improv"],
+        ["TOEFL & IELTS Preparation", "Semua materi persiapan tes", "test-prep.html", "Latihan & tes", "toefl ielts persiapan prep tes skor"],
+        ["IELTS Mock Test", "Mock test 1–10", "ielts-mock-test.html", "Latihan & tes", "ielts mock test simulasi"],
+        ["IELTS Reading", "Latihan reading", "ielts-reading.html", "Latihan & tes", "ielts reading membaca"],
+        ["IELTS Listening", "Latihan listening", "ielts-listening.html", "Latihan & tes", "ielts listening"],
+        ["IELTS Speaking", "Latihan speaking", "ielts-speaking.html", "Latihan & tes", "ielts speaking"],
+        ["IELTS Writing", "Latihan writing", "ielts-writing.html", "Latihan & tes", "ielts writing menulis essay"],
+        ["TOEFL iBT Mock Test", "Mock test 1–10", "toefl-mock-test.html", "Latihan & tes", "toefl mock test simulasi ibt"],
+        ["TOEFL Reading", "Latihan reading", "toefl-reading.html", "Latihan & tes", "toefl reading"],
+        ["TOEFL Listening", "Latihan listening", "toefl-listening.html", "Latihan & tes", "toefl listening"],
+        ["TOEFL Speaking", "Latihan speaking", "toefl-speaking.html", "Latihan & tes", "toefl speaking"],
+        ["TOEFL Writing", "Latihan writing", "toefl-writing.html", "Latihan & tes", "toefl writing menulis"],
+        ["Tes diagnosis bahasa Jerman", "Cek levelmu", "diagnosis-jerman.html", "Latihan & tes", "jerman diagnosis level tes"],
+        ["Latihan ujian Jerman A1", "Simulasi ujian", "test-a1.html", "Latihan & tes", "jerman ujian a1 goethe"],
+        ["Latihan ujian Jerman A2", "Simulasi ujian", "test-a2.html", "Latihan & tes", "jerman ujian a2 goethe"],
+        ["Latihan ujian Jerman B1", "Simulasi ujian", "test-b1.html", "Latihan & tes", "jerman ujian b1 goethe"],
+        ["Latihan ujian Jerman B2", "Simulasi ujian", "test-b2.html", "Latihan & tes", "jerman ujian b2 goethe"],
+        ["Weekly Challenge", "Senin grammar, Rabu vocab, Jumat writing, 18.00 WIB", "tantangan.html", "Challenge & kelas", "challenge tantangan weekly leaderboard"],
+        ["Kelas Grammar Intensive", "Kelas grammar bareng Tatsyafira", "kelas-grammar-intensive.html", "Challenge & kelas", "kelas grammar intensive daftar jadwal"],
+        ["Kelas Improv-Speaking", "Kelas speaking", "kelas-improv-speaking.html", "Challenge & kelas", "kelas speaking improv daftar"],
+        ["Circle of Hope", "Strategi, target minggu ini, leaderboard", "circleofhope.html", "Circle of Hope", "circle hope coh komunitas"],
+        ["Strategy (Peta Mimpi)", "Susun target tahunan sampai harian", "peta-mimpi.html", "Circle of Hope", "strategy strategi peta mimpi target rencana"],
+        ["Opportunities", "Beasiswa dan program yang lagi buka", "peluang.html", "Circle of Hope", "beasiswa scholarship peluang program erasmus exchange magang lpdp chevening"],
+        ["Tracker", "Skor, checklist, topik yang masih lemah", "trackerku.html", "Circle of Hope", "tracker progres skor"],
+        ["Ruang", "Ngobrol dan belajar bareng", "ruang.html", "Circle of Hope", "ruang forum komunitas tanya"],
+        ["Catatan", "Semua tulisan Tatsyafira", "catatan.html", "Catatan", "catatan tulisan artikel cerita"],
+        ["Toko", "Buku Lima Tanya dan Full Access", "index.html#toko", "Lainnya", "toko buku lima tanya full access beli"],
+        ["Tentang Tatsyafira", "Siapa di balik website ini", "index.html#about", "Lainnya", "tentang about syafira"]
+    ].map(function (r) { return { t: r[0], d: r[1], h: r[2], g: r[3], k: r[4], i: r[3] }; });
+    var GICON = { "Mulai di sini": "🎯", "Belajar": "📖", "Latihan & tes": "📝", "Challenge & kelas": "⚡", "Circle of Hope": "🧭", "Catatan": "✍️", "Lainnya": "•" };
+    var SUGGEST = ["tenses", "beasiswa", "IELTS writing", "kelas grammar", "bahasa Jerman"];
+    var cs = { dlg: null, sel: 0, rows: [], arts: null, loading: false, opener: null };
+
+    function norm(s) { return String(s || "").toLowerCase().replace(/&amp;/g, "&"); }
+    function mark(text, q) {
+        var t = esc(text); if (!q) return t;
+        q.split(/\s+/).filter(Boolean).forEach(function (w) {
+            var re = new RegExp("(" + w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + ")", "ig");
+            t = t.replace(re, function (m) { return "<mark>" + m + "</mark>"; });
+        });
+        return t;
+    }
+    function loadArticles() {
+        if (cs.arts || cs.loading) return;
+        cs.loading = true;
+        T.client().then(function (sb) { return sb.from("articles").select("*").order("date", { ascending: false }).limit(80); }).then(function (r) {
+            cs.arts = (r.data || []).filter(function (x) { return x && x.title; }).map(function (x) {
+                return { t: x.title, d: x.category || "Catatan", h: x.article_url || x.url || (x.slug ? "artikel-" + x.slug + ".html" : "catatan.html"), g: "Catatan", k: norm(x.excerpt || ""), img: x.image_url || x.image || "" };
+            });
+            if (cs.dlg && cs.dlg.open) csDraw();
+        }).catch(function () { cs.arts = []; });
+    }
+    function csFind(q) {
+        q = norm(q).trim();
+        var pool = IDX.concat(cs.arts || []);
+        if (!q) return IDX.filter(function (x) { return /^(Tes level gratis|Belajar bahasa Inggris|Belajar bahasa Jerman|Weekly Challenge|Opportunities|Strategy)/.test(x.t); });
+        var words = q.split(/\s+/).filter(Boolean);
+        return pool.map(function (x) {
+            var t = norm(x.t), k = norm(x.k + " " + x.d), s = 0, ok = true;
+            words.forEach(function (w) {
+                if (t.indexOf(w) === 0) s += 6; else if (t.indexOf(" " + w) >= 0) s += 5; else if (t.indexOf(w) >= 0) s += 4;
+                else if (k.indexOf(w) >= 0) s += 2; else ok = false;
+            });
+            return ok ? { x: x, s: s } : null;
+        }).filter(Boolean).sort(function (a, b) { return b.s - a.s; }).slice(0, 9).map(function (o) { return o.x; });
+    }
+    function csDraw() {
+        var q = cs.dlg.querySelector("input").value, rows = csFind(q), list = cs.dlg.querySelector(".hcs-cs-list"), h = "", lastG = "", n = 0;
+        cs.rows = rows; if (cs.sel >= rows.length) cs.sel = 0;
+        if (!q.trim()) h += '<p class="hcs-cs-g">Mulai dari sini</p>';
+        rows.forEach(function (x, i) {
+            if (q.trim() && x.g !== lastG) { h += '<p class="hcs-cs-g">' + esc(x.g === "Belajar" ? "Materi belajar" : x.g) + "</p>"; lastG = x.g; }
+            h += '<a class="hcs-cs-r' + (i === cs.sel ? " on" : "") + '" role="option" href="' + esc(x.h) + '" data-i="' + i + '"><span class="ic" aria-hidden="true">' + (GICON[x.g] || "•") + '</span><span class="tx"><b>' + mark(x.t, q) + "</b><small>" + esc(x.g) + " · " + mark(x.d, q) + "</small></span>" + (x.img ? '<img src="' + esc(x.img) + '" alt="" loading="lazy">' : "") + "</a>";
+            n++;
+        });
+        if (!n) h += '<p class="hcs-cs-none">Belum ketemu untuk “' + esc(q) + "”. Coba kata lain, atau lihat <a href=\"belajar.html\">semua materi</a> dan <a href=\"catatan.html\">catatan</a>.</p>";
+        h += '<p class="hcs-cs-g">Coba juga</p><div class="hcs-cs-chips">' + SUGGEST.map(function (s) { return '<button type="button" data-q="' + esc(s) + '">' + esc(s) + "</button>"; }).join("") + "</div>";
+        list.innerHTML = h;
+        var on = list.querySelector(".on"); if (on && on.scrollIntoView) on.scrollIntoView({ block: "nearest" });
+    }
+    function csOpen(opener) {
+        if (!cs.dlg) {
+            var d = cs.dlg = document.createElement("dialog");
+            d.className = "hcs-cs"; d.setAttribute("aria-label", "Cari di Tatsyafira");
+            d.innerHTML = '<div class="hcs-cs-top"><span aria-hidden="true">🔍</span><input type="search" autocomplete="off" spellcheck="false" placeholder="Cari materi, catatan, beasiswa…" aria-label="Kata yang dicari"><button type="button" class="hcs-cs-x">Esc</button></div><div class="hcs-cs-list" role="listbox"></div><p class="hcs-cs-foot"><span>↑↓ pilih</span><span>Enter buka</span><span>Esc tutup</span></p>';
+            document.body.appendChild(d);
+            var inp = d.querySelector("input");
+            inp.addEventListener("input", function () { cs.sel = 0; csDraw(); });
+            d.addEventListener("keydown", function (e) {
+                if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); if (cs.rows.length) { cs.sel = (cs.sel + (e.key === "ArrowDown" ? 1 : -1) + cs.rows.length) % cs.rows.length; csDraw(); } }
+                else if (e.key === "Escape") { e.preventDefault(); d.close(); }
+                else if (e.key === "Enter") { var r = cs.rows[cs.sel]; if (r && document.activeElement === inp) { e.preventDefault(); location.href = r.h; } }
+            });
+            d.addEventListener("click", function (e) {
+                if (e.target === d || e.target.closest(".hcs-cs-x")) { d.close(); return; }
+                var c = e.target.closest("[data-q]"); if (c) { inp.value = c.getAttribute("data-q"); cs.sel = 0; csDraw(); inp.focus(); }
+                var a = e.target.closest("a.hcs-cs-r"); if (a) d.close();
+            });
+            d.addEventListener("close", function () { if (cs.opener && cs.opener.focus) try { cs.opener.focus(); } catch (e) {} });
+        }
+        cs.opener = opener || document.activeElement; cs.sel = 0;
+        var inp2 = cs.dlg.querySelector("input"); inp2.value = "";
+        csDraw(); loadArticles();
+        if (!cs.dlg.open) { if (cs.dlg.showModal) cs.dlg.showModal(); else cs.dlg.setAttribute("open", ""); }
+        setTimeout(function () { inp2.focus(); }, 20);
+    }
+    T.cari = csOpen;
+    document.addEventListener("keydown", function (e) {
+        var tag = (e.target && e.target.tagName) || "";
+        if ((e.key === "k" || e.key === "K") && (e.ctrlKey || e.metaKey)) { e.preventDefault(); csOpen(); }
+        else if (e.key === "/" && !/^(INPUT|TEXTAREA|SELECT)$/.test(tag) && !(e.target && e.target.isContentEditable)) { e.preventDefault(); csOpen(); }
+    });
+    (function () {
+        var st = document.createElement("style");
+        st.textContent = [
+            ".hcs-s{display:inline-flex;align-items:center;justify-content:center;flex:none;width:42px;height:42px;padding:0;font-size:16px;border:2.5px solid var(--hcs-ink);border-radius:999px;background:#fff;color:#4c4842;font:500 14px 'DM Sans',system-ui,sans-serif;cursor:pointer}",
+            ".hcs-s:hover{background:var(--hcs-yellow)}",
+            ".hcs-s kbd{padding:1px 6px;border:1.5px solid #cfc9bf;border-radius:6px;font:600 11px 'DM Sans',sans-serif;color:#6b665f}",
+            ".hcs-ta{flex:none;display:inline-flex;align-items:center;justify-content:center;min-width:42px;height:42px;padding:0 8px;border:2.5px solid var(--hcs-ink);border-radius:999px;background:#fff;color:var(--hcs-ink);font:800 14px 'DM Sans',system-ui,sans-serif;cursor:pointer}",
+            ".hcs-ta:hover{background:var(--hcs-yellow)}",
+            ".hcs-right{gap:8px}",
+            "@media (max-width:1240px){.hcs-ta{display:none}}","@media (max-width:1100px){.hcs-nav .hcs-i{display:none}.hcs-nav{gap:4px}}",
+            "@media (max-width:860px){.hcs-ta{display:none}}",
+            ".hcs-cs{width:min(680px,calc(100% - 24px));max-height:min(78vh,640px);margin:8vh auto auto;padding:0;border:2.5px solid #171717;border-radius:22px;background:#fffdfa;color:#171717;box-shadow:7px 7px 0 #171717;overflow:hidden;font-family:'DM Sans',system-ui,sans-serif}",
+            ".hcs-cs[open]{display:flex;flex-direction:column}",
+            ".hcs-cs::backdrop{background:rgba(21,35,59,.55)}",
+            ".hcs-cs-top{display:flex;align-items:center;gap:12px;padding:14px 18px;border-bottom:2.5px solid #171717;font-size:20px}",
+            ".hcs-cs-top input{flex:1;min-width:0;border:0;outline:0;background:none;font:500 20px 'Playfair Display',Georgia,serif;color:#171717}",
+            ".hcs-cs-top input::-webkit-search-cancel-button{display:none}",
+            ".hcs-cs-x{padding:4px 10px;border:1.5px solid #cfc9bf;border-radius:8px;background:#fff;font:700 12px 'DM Sans',sans-serif;color:#6b665f;cursor:pointer}",
+            ".hcs-cs-list{overflow:auto;padding:4px 0 12px;-webkit-overflow-scrolling:touch}",
+            ".hcs-cs-g{margin:14px 20px 6px;font:800 11.5px 'DM Sans',sans-serif;letter-spacing:1.6px;text-transform:uppercase;color:#6b665f}",
+            ".hcs-cs-r{display:flex;align-items:center;gap:14px;padding:10px 20px;color:#171717;text-decoration:none}",
+            ".hcs-cs-r.on,.hcs-cs-r:hover{background:#f7e8ad}",
+            ".hcs-cs-r .ic{display:grid;place-items:center;flex:none;width:40px;height:40px;border:2px solid #171717;border-radius:11px;background:#fff;font-size:18px}",
+            ".hcs-cs-r .tx{display:flex;flex-direction:column;min-width:0;flex:1}",
+            ".hcs-cs-r b{font-size:16px;line-height:1.3}",
+            ".hcs-cs-r small{color:#6b665f;font-size:13.5px;line-height:1.4}",
+            ".hcs-cs-r img{flex:none;width:54px;height:40px;border:2px solid #171717;border-radius:7px;object-fit:cover}",
+            ".hcs-cs mark{background:#f7e8ad;color:inherit;padding:0 2px;border-radius:3px}.hcs-cs-r.on mark{background:#fff}",
+            ".hcs-cs-none{margin:16px 20px;color:#4c4842;line-height:1.6}.hcs-cs-none a{text-decoration:underline}",
+            ".hcs-cs-chips{display:flex;flex-wrap:wrap;gap:8px;padding:0 20px}",
+            ".hcs-cs-chips button{padding:8px 14px;border:2px solid #171717;border-radius:999px;background:#fff;font:700 14px 'DM Sans',sans-serif;cursor:pointer}.hcs-cs-chips button:hover{background:#f7e8ad}",
+            ".hcs-cs-foot{display:flex;gap:18px;margin:0;padding:10px 20px;border-top:1.5px dashed #d8d2c7;font-size:12.5px;color:#6b665f}",
+            "@media (max-width:640px){.hcs-cs{margin-top:10px;max-height:calc(100% - 20px)}.hcs-cs-foot{display:none}.hcs-cs-top input{font-size:18px}}"
+        ].join("\n");
+        document.head.appendChild(st);
+    })();
+
     // a page can ask for the login window with circleofhope.html#masuk
     if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
     function start() {
         build();
+        applySize();
         if (location.hash === "#masuk" && !sessionEmail()) openLogin();
     }
 })();
