@@ -77,6 +77,8 @@
         .cx-read { display: inline-flex; align-items: center; min-height: 48px; padding: 0 26px; background: var(--ink); color: #fff !important; font-size: 17px; white-space: nowrap; }
         .cx-feat:hover .cx-read { background: var(--sun); color: var(--ink) !important; }
         .cx-meta { color: var(--muted); font-size: 16px; line-height: 1.5; }
+        .cx-cm { display: inline-flex; align-items: baseline; font-variant-numeric: lining-nums; gap: 6px; white-space: nowrap; }
+        .cx-cm svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; position: relative; top: 3px; align-self: baseline; }
 
         /* list */
         .cx-item { display: grid; grid-template-columns: minmax(0, 1fr) 230px; gap: 48px; align-items: center; padding: 38px 0; border-bottom: 1px solid var(--line); }
@@ -160,6 +162,7 @@
             .site-header .site-logo img { max-height: 26px; }
         }
     </style>
+<script defer src="/_vercel/insights/script.js"></script>
 </head>
 
 <body>
@@ -269,7 +272,40 @@
 
     function photo(a) { return a.image_url || a.image || ""; }
     function film(a, inner) { return '<div class="cx-film"><img src="' + esc(photo(a)) + '" alt="" loading="lazy">' + (inner || "") + "</div>"; }
-    function meta(a) { return '<div class="cx-meta">' + [a.category || "Catatan", date(a), readTime(a)].filter(Boolean).map(esc).join(" · ") + "</div>"; }
+    // beberapa artikel menyimpan komentar dengan nama lain dari slug di daftar
+    var CMKEY = {
+        "edinburgh": "beberapa-orang-akan-mengagumimu",
+        "jatuh-suka": "jatuh-suka-di-usia-20-an",
+        "ketidakmungkinan": "london-dan-semua-ketidakmungkinan",
+        "perempuan-dan-rasa-suka": "perempuan-dan-rasa-suka-yang-ia-pendam"
+    };
+    var counts = null;      // { slug: jumlah komentar }, null kalau belum / gagal dimuat
+    var ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1.1-4.6A8 8 0 1 1 21 12z"/></svg>';
+    function cmKeys(a) {
+        var keys = [String(a.slug || "").trim()], f = String(url(a)).trim().split("/").pop().replace(/^artikel-/, "").replace(/\.html.*$/, "");
+        if (f) keys.push(f);
+        if (CMKEY[f]) keys.push(CMKEY[f]);
+        if (CMKEY[a.slug]) keys.push(CMKEY[a.slug]);
+        return keys.filter(function (k, i) { return k && keys.indexOf(k) === i; });
+    }
+    // hitung per artikel (Supabase membatasi 1000 baris sekali ambil, jadi tidak bisa ambil semua lalu hitung)
+    function countAll(list) {
+        var keys = [], c = {}, okAny = false;
+        list.forEach(function (a) { cmKeys(a).forEach(function (k) { if (keys.indexOf(k) === -1) keys.push(k); }); });
+        return Promise.all(keys.map(function (k) {
+            return client.from("comments").select("*", { count: "exact", head: true }).eq("article", k).then(function (r) {
+                if (!r.error && typeof r.count === "number") { c[k] = r.count; okAny = true; }
+            }, function () {});
+        })).then(function () { return okAny ? c : null; });
+    }
+    function cm(a) {
+        if (!counts) return "";
+        var keys = cmKeys(a);
+        var n = 0, seen = {};
+        keys.forEach(function (k) { if (k && !seen[k]) { seen[k] = 1; n += counts[k] || 0; } });
+        return ' · <span class="cx-cm" title="' + n + ' komentar">' + ICON + n + "</span>";
+    }
+    function meta(a) { return '<div class="cx-meta">' + [a.category || "Catatan", date(a), readTime(a)].filter(Boolean).map(esc).join(" · ") + cm(a) + "</div>"; }
 
     function filtered() {
         return all.filter(function (a) {
@@ -343,6 +379,8 @@
     client.from("articles").select("*").order("date", { ascending: false }).then(function (res) {
         if (res.error) throw res.error;
         all = res.data || [];
+        return countAll(all).then(function (c) { counts = c; return res; });
+    }).then(function (res) {
         buildTopics();
         // restore ?topik= and ?cari= from the link
         var p = new URLSearchParams(location.search), t = p.get("topik");
