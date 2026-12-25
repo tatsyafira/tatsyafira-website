@@ -180,8 +180,63 @@ const TP_LOCKED = {"v":2,"iter":100000,"salt":"HIYA6miF2MLMolZ9qlgCHg==","iv":"3
         return sbPromise;
     }
 
+    /* ---------- SEMENTARA sampai 8 Januari 2027: masuk dengan email + passcode dari dokumen pembelian ---------- */
+    const QUICK_UNTIL = Date.parse("2027-01-08T23:59:59+07:00");
+    function quickOn() { return Date.now() < QUICK_UNTIL; }
+    let PASSCODE = "";
+    async function quickLogin(email) {
+        const sb = await client(), pw = "hc2027-" + email;
+        const r = await sb.auth.signInWithPassword({ email: email, password: pw });
+        if (!r.error) return;
+        if (r.error.status === 429) throw new Error("Terlalu banyak percobaan. Tunggu sebentar, lalu coba lagi.");
+        const r2 = await sb.auth.signUp({ email: email, password: pw });
+        if (r2.error || !r2.data.session) throw new Error("Email ini belum bisa masuk dengan cara ini. Kirim DM ke @tatsyafira.");
+    }
+    function showQuick(prefill) {
+        error.textContent = "";
+        step.innerHTML =
+            '<form id="tpQuickForm" autocomplete="on">' +
+            '<input class="tp-lock-field" id="tpEmail" type="email" inputmode="email" autocomplete="email" placeholder="Email saat membeli" aria-label="Email" required value="' + esc(prefill || "") + '">' +
+            '<input class="tp-lock-field" id="tpPass" type="password" autocomplete="off" placeholder="Passcode dari dokumen pembelian" aria-label="Passcode" required>' +
+            '<button class="tp-lock-button" type="submit">Buka materi →</button>' +
+            '<p class="tp-lock-note">Passcode ada di dokumen yang kamu terima setelah membeli di Lynk.</p></form>';
+        const f = document.getElementById("tpQuickForm"), em = document.getElementById("tpEmail"), pa = document.getElementById("tpPass");
+        setTimeout(function () { (prefill ? pa : em).focus(); }, 50);
+        f.onsubmit = async function (e) {
+            e.preventDefault();
+            const b = f.querySelector("button"); b.disabled = true; b.textContent = "Mengecek…"; error.textContent = "";
+            try {
+                await quickLogin(em.value.trim().toLowerCase());
+                PASSCODE = pa.value.trim();
+                await unlock();
+            } catch (err) {
+                error.textContent = /offline|fetch|network/i.test(String(err && err.message)) ? "Tidak bisa tersambung. Cek internetmu lalu coba lagi." : (err.message || "Belum bisa masuk. Coba lagi.");
+                b.disabled = false; b.textContent = "Buka materi →";
+            }
+        };
+    }
+    function showPass(email, bad) {
+        busy(false);
+        step.innerHTML =
+            '<form id="tpPassForm" autocomplete="off">' +
+            '<p class="tp-lock-note">Masuk sebagai <b>' + esc(email) + '</b>. Tulis passcode dari dokumen pembelian.</p>' +
+            '<input class="tp-lock-field" id="tpPass" type="password" autocomplete="off" placeholder="Passcode" aria-label="Passcode" required>' +
+            '<button class="tp-lock-button" type="submit">Buka materi →</button>' +
+            '<button class="tp-lock-link" type="button" id="tpSwitch">Ganti email</button></form>';
+        error.textContent = bad ? "Passcode salah, atau email ini belum terdaftar sebagai pembeli. Cek lagi, atau DM @tatsyafira dengan bukti pembelian." : "";
+        const f = document.getElementById("tpPassForm"), pa = document.getElementById("tpPass");
+        setTimeout(function () { pa.focus(); }, 50);
+        f.onsubmit = function (e) { e.preventDefault(); PASSCODE = pa.value.trim(); unlock(); };
+        document.getElementById("tpSwitch").onclick = async function () {
+            try { const sb = await client(); await sb.auth.signOut({ scope: "local" }); } catch (x) {}
+            del("localStorage", STORE); del("sessionStorage", STORE);
+            showEmail("");
+        };
+    }
+
     /* ---------- langkah di kartu ---------- */
     function showEmail(prefill) {
+        if (quickOn()) return showQuick(prefill);
         error.textContent = "";
         step.innerHTML =
             '<form id="tpEmailForm" autocomplete="on">' +
@@ -250,9 +305,10 @@ const TP_LOCKED = {"v":2,"iter":100000,"salt":"HIYA6miF2MLMolZ9qlgCHg==","iv":"3
             const s = await sb.auth.getSession();
             const user = s.data && s.data.session ? s.data.session.user : null;
             if (!user) { busy(false); return showEmail(""); }
-            const r = await sb.rpc("my_unlock", { p_product: PRODUCT });
+            if (quickOn() && !PASSCODE) return showPass(user.email, false);
+            const r = await sb.rpc("my_unlock", quickOn() ? { p_product: PRODUCT, p_pass: PASSCODE } : { p_product: PRODUCT });
             if (r.error) throw r.error;
-            if (!r.data) return showNoAccess(user.email);
+            if (!r.data) { if (quickOn()) { PASSCODE = ""; return showPass(user.email, true); } return showNoAccess(user.email); }
             const key = await keyFrom(r.data);
             const html = await decrypt(key);
             const raw = toB64(new Uint8Array(await crypto.subtle.exportKey("raw", key)));
@@ -261,6 +317,7 @@ const TP_LOCKED = {"v":2,"iter":100000,"salt":"HIYA6miF2MLMolZ9qlgCHg==","iv":"3
             open(html);
         } catch (e) {
             busy(false);
+            if (/terlalu banyak/i.test(String(e && e.message))) { showEmail(""); error.textContent = "Terlalu banyak percobaan. Tunggu 15 menit, lalu coba lagi."; return; }
             showEmail("");
             error.textContent = /offline|fetch|network/i.test(String(e && e.message)) ? "Tidak bisa tersambung. Cek internetmu lalu muat ulang halaman." : "Materi belum bisa dibuka. Coba muat ulang halaman, atau kirim DM ke @tatsyafira.";
         }

@@ -437,7 +437,16 @@
         if (/sending|smtp|mail/i.test(m) || s >= 500) return "Kode belum bisa dikirim hari ini. Coba lagi besok. Progresmu tetap aman di HP ini.";
         return "Ada kendala: " + m;
     }
+    var QUICK_UNTIL = Date.parse("2027-01-08T23:59:59+07:00");   // setelah ini login kembali memakai kode email
+    function quickOn() { return Date.now() < QUICK_UNTIL; }
+    function quickPw(e) { return "hc2027-" + e; }
+    function afterLogin(u) {
+        // first login on this device: bring everything from the account, then upload what is here
+        put(PULL, ""); put("hc_events_pulled_v1", "");
+        return client().then(function (sb) { return pull(sb, u, true).then(function () { return push(sb, u); }); }).then(function () { emit(); return u; });
+    }
     var auth = {
+        quickOn: quickOn,
         sendCode: function (email) {
             return client().then(function (sb) { return sb.auth.signInWithOtp({ email: String(email).trim(), options: { shouldCreateUser: true } }); })
                 .then(function (r) { if (r.error) throw r.error; }).catch(function (e) { throw new Error(friendly(e)); });
@@ -446,11 +455,45 @@
             return client().then(function (sb) { return sb.auth.verifyOtp({ email: String(email).trim(), token: String(code).replace(/\D/g, ""), type: "email" }); })
                 .then(function (r) { if (r.error) throw r.error; return r.data.user; })
                 .catch(function (e) { throw new Error(friendly(e)); })
-                .then(function (u) {
-                    // first login on this device: bring everything from the account, then upload what is here
-                    put(PULL, ""); put("hc_events_pulled_v1", "");
-                    return client().then(function (sb) { return pull(sb, u, true).then(function () { return push(sb, u); }); }).then(function () { emit(); return u; });
+                .then(afterLogin);
+        },
+        // akun yang dilindungi passcode (admin): masuk dengan email + passcode sendiri
+        quickPass: function (email, pass) {
+            var e = String(email).trim().toLowerCase();
+            return client().then(function (sb) { return sb.auth.signInWithPassword({ email: e, password: String(pass).trim() }); })
+                .then(function (r) {
+                    if (r.error) {
+                        if (r.error.status === 429) throw new Error("Terlalu banyak percobaan. Tunggu sebentar, lalu coba lagi.");
+                        if (/network|fetch|offline/i.test(String(r.error.message))) throw new Error("Koneksi internet terputus. Coba lagi sebentar lagi.");
+                        throw new Error("Passcode salah. Cek lagi ya.");
+                    }
+                    return r.data.user;
+                }).then(afterLogin);
+        },
+        // SEMENTARA (sampai QUICK_UNTIL): masuk cukup dengan email, tanpa kode. Kode email sedang tidak bisa dikirim.
+        quick: function (email) {
+            var e = String(email).trim().toLowerCase(), pw = quickPw(e);
+            return client().then(function (sb) {
+                return sb.auth.signInWithPassword({ email: e, password: pw }).then(function (r) {
+                    if (!r.error) return r.data.user;
+                    if (/network|fetch|offline/i.test(String(r.error.message))) throw r.error;
+                    if (r.error.status === 429) throw r.error;
+                    return sb.auth.signUp({ email: e, password: pw }).then(function (r2) {
+                        if (r2.error) {
+                            if (/already|registered/i.test(String(r2.error.message))) { var np = new Error("NEEDPASS"); np.needPass = true; throw np; }
+                            throw r2.error;
+                        }
+                        if (!r2.data.session) throw new Error("Login belum aktif. Coba lagi nanti ya.");
+                        return r2.data.user;
+                    });
                 });
+            }).catch(function (e) {
+                if (e && e.needPass) throw e;
+                var m = String((e && e.message) || e);
+                if (/offline|fetch|network/i.test(m)) throw new Error("Koneksi internet terputus. Coba lagi sebentar lagi.");
+                if (e && e.status === 429) throw new Error("Terlalu banyak percobaan. Tunggu sebentar, lalu coba lagi.");
+                throw new Error(m);
+            }).then(afterLogin);
         },
         signOut: function () {
             return client().then(function (sb) { return sb.auth.signOut(); }).then(function () { emit(); });
@@ -1006,11 +1049,18 @@
     function draw() {
         var h = '<div class="hcs-dlg-top"><button type="button" class="hcs-x" data-close aria-label="Tutup">' + ico("close") + "</button>";
         if (L.step === "email") {
+            var Q = T.auth.quickOn();
             h += '<p class="k">satu akun untuk semuanya</p><h2 id="hcsTitle">Masuk ke <em>Circle of Hope</em></h2>' +
-                '<p class="l">Tanpa password. Tulis emailmu, kami kirim kode 6 angka. Belum punya akun? Caranya sama, akun langsung dibuat.</p></div>' +
+                '<p class="l">' + (Q ? "Sampai 8 Januari, cukup tulis emailmu dan langsung masuk. Kode lewat email dijeda dulu. Belum punya akun? Caranya sama, akun langsung dibuat." : "Tanpa password. Tulis emailmu, kami kirim kode 6 angka. Belum punya akun? Caranya sama, akun langsung dibuat.") + '</p></div>' +
                 '<form data-f="email" novalidate><label for="hcsEmail">Email</label><input id="hcsEmail" type="email" inputmode="email" autocomplete="email" required placeholder="nama@gmail.com" value="' + esc(L.email) + '">' +
-                '<button class="hcs-go" type="submit"' + (L.busy ? " disabled" : "") + ">" + (L.busy ? "Mengirim kode…" : "Kirim kode") + "</button>" + msg() + "</form>" +
+                '<button class="hcs-go" type="submit"' + (L.busy ? " disabled" : "") + ">" + (L.busy ? (Q ? "Memeriksa…" : "Mengirim kode…") : (Q ? "Masuk" : "Kirim kode")) + "</button>" + msg() + "</form>" +
                 '<ul class="hcs-why"><li>Progres, skor, dan strategimu tersimpan di akunmu</li><li>Buka dari HP atau laptop mana pun, semuanya tetap ada</li><li>Ikut Weekly Challenge dan masuk leaderboard</li></ul>';
+        } else if (L.step === "pass") {
+            h += '<p class="k">akun dilindungi</p><h2 id="hcsTitle">Tulis <em>passcode</em></h2>' +
+                '<p class="l">Akun <b>' + esc(L.email) + '</b> dilindungi passcode. Tulis passcode akun ini untuk masuk.</p></div>' +
+                '<form data-f="pass" novalidate><label for="hcsPass">Passcode</label><input id="hcsPass" type="password" autocomplete="current-password" required placeholder="Passcode">' +
+                '<button class="hcs-go" type="submit"' + (L.busy ? " disabled" : "") + ">" + (L.busy ? "Memeriksa…" : "Masuk") + "</button>" + msg() + "</form>" +
+                '<p class="hcs-foot"><button type="button" class="hcs-link" data-change>Ganti email</button></p>';
         } else if (L.step === "code") {
             h += '<p class="k">hampir selesai</p><h2 id="hcsTitle">Cek <em>emailmu</em></h2>' +
                 '<p class="l">Kode sudah dikirim ke <b>' + esc(L.email) + "</b>. Berlaku 1 jam.</p></div>" +
@@ -1039,10 +1089,34 @@
             var fixed = fixTypo(v);
             if (fixed !== v) { dlg.querySelector("#hcsEmail").value = fixed; L.email = fixed; L.msg = "Sepertinya ada salah ketik, kami betulkan jadi " + fixed + ". Kalau sudah benar, klik Kirim kode."; L.bad = false; draw(); focusField(); return; }
             L.email = v; lsSet("hc_login_email", v);
+            if (T.auth.quickOn()) {
+                L.busy = true; L.msg = ""; draw();
+                T.auth.quick(v).then(function () {
+                    L.busy = false; L.msg = ""; L.bad = false; L.step = "email";
+                    refresh();
+                    if (!profile().name) { L.step = "name"; draw(); focusField(); }
+                    else { dlg.close(); T.toast("Halo, " + esc(displayName()) + "! Progresmu tersimpan di akun ✓", 4000); }
+                }).catch(function (err) {
+                    L.busy = false;
+                    if (err && err.needPass) { L.step = "pass"; L.msg = ""; L.bad = false; draw(); focusField(); return; }
+                    L.msg = err.message; L.bad = true; draw(); focusField();
+                });
+                return;
+            }
             // kode untuk email ini baru saja dikirim: jangan kirim lagi, langsung ke kotak kode
             var last = +lsGet("hc_code_sent_at") || 0;
             if (lsGet("hc_code_sent_to") === v.toLowerCase() && Date.now() - last < 120000) { L.step = "code"; L.msg = "Kode yang tadi masih berlaku. Cek emailmu (juga folder Spam)."; L.bad = false; draw(); focusField(); return; }
             send();
+        } else if (kind === "pass") {
+            var pw = dlg.querySelector("#hcsPass").value;
+            if (!pw.trim()) { L.msg = "Tulis passcodenya dulu."; L.bad = true; draw(); focusField(); return; }
+            L.busy = true; L.msg = ""; draw();
+            T.auth.quickPass(L.email, pw).then(function () {
+                L.busy = false; L.msg = ""; L.bad = false; L.step = "email";
+                refresh();
+                if (!profile().name) { L.step = "name"; draw(); focusField(); }
+                else { dlg.close(); T.toast("Halo, " + esc(displayName()) + "! Progresmu tersimpan di akun ✓", 4000); }
+            }).catch(function (err) { L.busy = false; L.msg = err.message; L.bad = true; draw(); focusField(); });
         } else if (kind === "code") {
             var c = dlg.querySelector("#hcsCode").value.replace(/\D/g, "");
             if (c.length < 6) { L.msg = "Kodenya 6 angka. Cek lagi emailmu."; L.bad = true; draw(); focusField(); return; }
