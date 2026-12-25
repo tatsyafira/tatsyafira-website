@@ -1786,6 +1786,15 @@
 .access-start{width:100%;justify-content:center}
 .access-free{border-left-color:var(--sva-blue-dark)}
 .access-free a{color:inherit;font-weight:700}
+
+/* ==== PATCH: pembahasan, lanjut walau salah, reset ==== */
+.checkpoint-option.is-right{background:#e2eee5!important;border-color:#2e7d32!important;color:#14391a!important}
+.checkpoint-option.is-wrong{background:#fde4e4!important;border-color:#c0392b!important;color:#5a1a14!important}
+.checkpoint-explain{margin-top:10px;padding:12px 14px;border-radius:12px;background:#f3f6ff;border:1.5px solid #171717;font-size:15px;line-height:1.5}
+.checkpoint-explain b{display:block;margin-bottom:2px}
+.next-section-btn{margin-top:12px;display:inline-flex;gap:8px;align-items:center;padding:10px 18px;border-radius:999px;border:2px solid #171717;background:#f7e8ad;font-weight:700;cursor:pointer;font-family:inherit}
+.reset-progress{margin-left:12px;padding:7px 14px;border-radius:999px;border:2px solid #171717;background:#fff;font-weight:700;font-size:13px;cursor:pointer;font-family:inherit;color:#171717}
+.reset-progress:hover{background:#fde4e4}
 </style>
 <style id="cefr-css">
 .cefr-chip{display:inline-block;margin-left:6px;padding:1px 6px;border-radius:999px;font:700 9.5px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.03em;text-transform:none;vertical-align:middle;white-space:nowrap;color:#fff;background:#6b7a8f}
@@ -1952,6 +1961,7 @@
             >
                 0 / 6 mastered
             </span>
+<button type="button" class="reset-progress" id="resetProgress">Reset progres</button>
         </div>
 
     </div>
@@ -2057,7 +2067,7 @@
             <div>
                 <p class="mastery-kicker">MASTER THIS SECTION</p>
                 <h3>Quick mastery check</h3>
-                <p>Get both questions right to unlock the next section.</p>
+                <p>Jawab 2 soal ini. Kalau belum tepat, kamu tetap bisa lanjut: jawaban dan pembahasan akan ditampilkan.</p>
             </div>
             <div class="mastery-score">
                 <strong>0 / 2</strong>
@@ -2115,7 +2125,7 @@
             <div>
                 <p class="mastery-kicker">MASTER THIS SECTION</p>
                 <h3>Quick mastery check</h3>
-                <p>Get both questions right to unlock the next section.</p>
+                <p>Jawab 2 soal ini. Kalau belum tepat, kamu tetap bisa lanjut: jawaban dan pembahasan akan ditampilkan.</p>
             </div>
             <div class="mastery-score">
                 <strong>0 / 2</strong>
@@ -2148,7 +2158,7 @@
     <div class="lesson-content">
         <div class="lesson-table-wrap"><table class="lesson-table"><thead><tr><th>Quantifier</th><th>Dipakai dengan</th><th>Contoh</th></tr></thead><tbody><tr><td><strong>many</strong></td><td>plural countable</td><td>There aren't many trains on Sunday.</td></tr><tr><td><strong>much</strong></td><td>uncountable</td><td>There isn't much traffic today.</td></tr><tr><td><strong>a lot of / lots of</strong></td><td>keduanya</td><td>A lot of people / a lot of fun</td></tr></tbody></table></div>
 <div class="lesson-divider"></div>
-<h4 class="lesson-heading level-4">Kebiasaan pemakaian (menurut Oxford)</h4>
+<h4 class="lesson-heading level-4">Kebiasaan pemakaian</h4>
 <ul class="lesson-list">
 <li>Kalimat <strong>positif</strong>: biasanya <strong>a lot of</strong> → <em>There are a lot of tourists here.</em></li>
 <li>Kalimat <strong>negatif & pertanyaan</strong>: biasanya <strong>many/much</strong> → <em>There aren't many tourists. Are there many tourists?</em></li>
@@ -2169,7 +2179,7 @@
             <div>
                 <p class="mastery-kicker">MASTER THIS SECTION</p>
                 <h3>Quick mastery check</h3>
-                <p>Get both questions right to unlock the next section.</p>
+                <p>Jawab 2 soal ini. Kalau belum tepat, kamu tetap bisa lanjut: jawaban dan pembahasan akan ditampilkan.</p>
             </div>
             <div class="mastery-score">
                 <strong>0 / 2</strong>
@@ -2220,7 +2230,7 @@
             <div>
                 <p class="mastery-kicker">MASTER THIS SECTION</p>
                 <h3>Quick mastery check</h3>
-                <p>Get both questions right to unlock the next section.</p>
+                <p>Jawab 2 soal ini. Kalau belum tepat, kamu tetap bisa lanjut: jawaban dan pembahasan akan ditampilkan.</p>
             </div>
             <div class="mastery-score">
                 <strong>0 / 2</strong>
@@ -2279,7 +2289,7 @@
             <div>
                 <p class="mastery-kicker">MASTER THIS SECTION</p>
                 <h3>Quick mastery check</h3>
-                <p>Get both questions right to unlock the next section.</p>
+                <p>Jawab 2 soal ini. Kalau belum tepat, kamu tetap bisa lanjut: jawaban dan pembahasan akan ditampilkan.</p>
             </div>
             <div class="mastery-score">
                 <strong>0 / 2</strong>
@@ -2311,7 +2321,7 @@
 
     <div class="lesson-content">
         <div class="lesson-table-wrap"><table class="lesson-table"><thead><tr><th></th><th>Plural countable</th><th>Uncountable</th></tr></thead><tbody><tr><td>lebih sedikit</td><td><strong>fewer</strong> cars</td><td><strong>less</strong> traffic</td></tr><tr><td>paling sedikit</td><td>the <strong>fewest</strong> mistakes</td><td>the <strong>least</strong> money</td></tr></tbody></table></div>
-<p class="lesson-paragraph">Oxford mencatat bahwa orang sering bilang <em>less cars</em> dalam percakapan santai, tapi aturan bakunya <strong>fewer + plural</strong>. Untuk ujian, selalu pakai <strong>fewer</strong>.</p>
+<p class="lesson-paragraph">Orang sering bilang <em>less cars</em> dalam percakapan santai, tapi aturan bakunya <strong>fewer + plural</strong>. Untuk ujian, selalu pakai <strong>fewer</strong>.</p>
 <div class="lesson-divider"></div>
 <h4 class="lesson-heading level-4">Enough</h4>
 <p class="lesson-paragraph"><strong>Enough</strong> datang <strong>sebelum noun</strong>, tapi <strong>setelah adjective/adverb</strong>:</p>
@@ -2328,7 +2338,7 @@
             <div>
                 <p class="mastery-kicker">MASTER THIS SECTION</p>
                 <h3>Quick mastery check</h3>
-                <p>Get both questions right to unlock the next section.</p>
+                <p>Jawab 2 soal ini. Kalau belum tepat, kamu tetap bisa lanjut: jawaban dan pembahasan akan ditampilkan.</p>
             </div>
             <div class="mastery-score">
                 <strong>0 / 2</strong>
@@ -2533,10 +2543,10 @@
 
 
 const checkpointData =
-    [{"section":1,"questions":[{"question":"Which is uncountable?","options":["glass","water","bottle","cup"],"answer":1,"explanation":"Water tidak terhitung."},{"question":"She gave me ___ advice.","options":["some","many","several","a"],"answer":0,"explanation":"Advice tidak terhitung."}]},{"section":2,"questions":[{"question":"How ___ sugar do you want?","options":["many","much","a few","few"],"answer":1,"explanation":"Sugar tidak terhitung."},{"question":"How ___ eggs do you need?","options":["many","a little","little","much"],"answer":0,"explanation":"Egg terhitung."}]},{"section":3,"questions":[{"question":"I have ___ time, so I can't help.","options":["several","many","few","little"],"answer":3,"explanation":"Little + tak terhitung."},{"question":"He has ___ friends here.","options":["much","little","a few","a little"],"answer":2,"explanation":"A few + jamak terhitung."}]},{"section":4,"questions":[{"question":"Is there ___ milk?","options":["some","many","any","a"],"answer":2,"explanation":"Pertanyaan: any."},{"question":"She bought ___ bread.","options":["some","any","a few","many"],"answer":0,"explanation":"Positif: some."}]},{"section":5,"questions":[{"question":"The news ___ good.","options":["were","have been","are","is"],"answer":3,"explanation":"News tunggal."},{"question":"The number of cars ___ increased.","options":["are","have","has","were"],"answer":2,"explanation":"The number of tunggal."}]},{"section":6,"questions":[{"question":"There are ___ people than I expected.","options":["much","fewer","little","less"],"answer":1,"explanation":"Terhitung jamak: fewer."},{"question":"We have ___ furniture.","options":["several","few","many","little"],"answer":3,"explanation":"Furniture tidak terhitung."}]}];
+    [{"section":1,"questions":[{"question":"Which is uncountable?","options":["glass","water","bottle","cup"],"answer":1,"explanation":"Water tidak terhitung."},{"question":"She gave me ___ advice.","options":["some","many","several","a"],"answer":0,"explanation":"Advice tidak terhitung."}]},{"section":2,"questions":[{"question":"How ___ sugar do you want?","options":["many","much","a few","few"],"answer":1,"explanation":"Sugar tidak terhitung."},{"question":"How ___ eggs do you need?","options":["many","a little","little","much"],"answer":0,"explanation":"Egg terhitung."}]},{"section":3,"questions":[{"question":"I have ___ time, so I can't help.","options":["several","many","few","little"],"answer":3,"explanation":"Little + tak terhitung."},{"question":"He has ___ friends here.","options":["much","little","a few","a little"],"answer":2,"explanation":"A few + jamak terhitung."}]},{"section":4,"questions":[{"question":"Is there ___ milk?","options":["a few","many","any","a"],"answer":2,"explanation":"Pertanyaan: any."},{"question":"She bought ___ bread.","options":["some","any","a few","many"],"answer":0,"explanation":"Positif: some."}]},{"section":5,"questions":[{"question":"The news ___ good.","options":["were","have been","are","is"],"answer":3,"explanation":"News tunggal."},{"question":"The number of cars ___ increased.","options":["are","have","has","were"],"answer":2,"explanation":"The number of tunggal."}]},{"section":6,"questions":[{"question":"There are ___ people than I expected.","options":["much","fewer","little","less"],"answer":1,"explanation":"Terhitung jamak: fewer."},{"question":"We have ___ furniture.","options":["several","few","many","little"],"answer":3,"explanation":"Furniture tidak terhitung."}]}];
 
 const practiceData =
-    [{"number":1,"level":"Countable?","question":"Which word is uncountable?","options":["suggestion","opinion","advice","idea"],"answer":2,"explanation":"Advice tidak terhitung: tidak ada advices dan tidak dipakai a/an."},{"number":2,"level":"Countable?","question":"Which sentence is correct?","options":["She gave me an useful information.","She gave me some useful information.","She gave me some useful informations.","She gave me useful informations."],"answer":1,"explanation":"Information tidak terhitung."},{"number":3,"level":"Countable?","question":"I need to buy ___ for the trip.","options":["two luggage","some luggage","a luggage","luggages"],"answer":1,"explanation":"Luggage tidak terhitung: some luggage, a piece of luggage."},{"number":4,"level":"Countable?","question":"The news ___ not good this morning.","options":["are","have been","were","is"],"answer":3,"explanation":"News dianggap tunggal: the news is."},{"number":5,"level":"Countable?","question":"Which noun CANNOT take a/an?","options":["bag","mistake","chair","furniture"],"answer":3,"explanation":"Furniture tidak terhitung."},{"number":6,"level":"Countable?","question":"There are three ___ on the table.","options":["waters of","glasses","glass of","water"],"answer":1,"explanation":"Glass terhitung sebagai gelas."},{"number":7,"level":"Many / much","question":"We don't have ___ time before the meeting.","options":["much","many","several","a few"],"answer":0,"explanation":"Time tidak terhitung: much time (dalam negatif)."},{"number":8,"level":"Many / much","question":"How ___ people attended the event?","options":["much","a little","many","little"],"answer":2,"explanation":"People terhitung: many."},{"number":9,"level":"Many / much","question":"There isn't ___ traffic on Sundays.","options":["much","few","many","several"],"answer":0,"explanation":"Traffic tidak terhitung."},{"number":10,"level":"Many / much","question":"___ of the students passed the exam.","options":["Most","Little","Much","A little of"],"answer":0,"explanation":"Most of the + jamak terhitung."},{"number":11,"level":"Many / much","question":"She earns ___ money than her brother.","options":["many","more","a few","several"],"answer":1,"explanation":"More bisa dipakai untuk terhitung maupun tidak terhitung."},{"number":12,"level":"Many / much","question":"There were ___ mistakes in the report.","options":["a great many","much","a great deal of","a little"],"answer":0,"explanation":"A great many + terhitung jamak."},{"number":13,"level":"Few / little","question":"We have ___ time left, so let's hurry.","options":["few","many","a few","little"],"answer":3,"explanation":"Little menyatakan hampir tidak ada."},{"number":14,"level":"Few / little","question":"He has ___ friends in the city, so he feels lonely.","options":["much","little","few","a little"],"answer":2,"explanation":"Few = hampir tidak ada (negatif)."},{"number":15,"level":"Few / little","question":"I have ___ money left, enough to buy a coffee.","options":["few","many","a few","a little"],"answer":3,"explanation":"A little = sedikit tapi ada, tidak terhitung."},{"number":16,"level":"Few / little","question":"There were ___ seats left, so we were able to sit together.","options":["a few","much","few","a little"],"answer":0,"explanation":"A few = beberapa, terhitung jamak."},{"number":17,"level":"Few / little","question":"Very ___ people understood the lecture.","options":["a little","much","little","few"],"answer":3,"explanation":"Very few + jamak terhitung."},{"number":18,"level":"Few / little","question":"She showed ___ interest in the project, so it was cancelled.","options":["few","little","a few","many"],"answer":1,"explanation":"Little + tak terhitung."},{"number":19,"level":"Some / any","question":"I haven't received ___ emails today.","options":["a","any","much","some"],"answer":1,"explanation":"Negatif memakai any."},{"number":20,"level":"Some / any","question":"Would you like ___ more tea?","options":["any","many","some","a"],"answer":2,"explanation":"Penawaran memakai some."},{"number":21,"level":"Some / any","question":"If you have ___ questions, please ask.","options":["much","a","some","any"],"answer":3,"explanation":"Dalam if-clause dipakai any."},{"number":22,"level":"Some / any","question":"He left without saying ___ thing.","options":["some","any","no","a"],"answer":1,"explanation":"Without + any."},{"number":23,"level":"Some / any","question":"Is there ___ milk in the fridge?","options":["any","some","a few","many"],"answer":0,"explanation":"Pertanyaan umum memakai any."},{"number":24,"level":"Some / any","question":"___ of the guests arrived late.","options":["Much","A little","Any","Some"],"answer":3,"explanation":"Some di kalimat positif."},{"number":25,"level":"TOEFL","question":"The research did not provide ___ evidence.","options":["many sufficient","sufficients","sufficient","a sufficient"],"answer":2,"explanation":"Evidence tidak terhitung."},{"number":26,"level":"TOEFL","question":"The number of applicants ___ increased this year.","options":["were","has","are","have"],"answer":1,"explanation":"The number of + jamak memakai kata kerja tunggal."},{"number":27,"level":"TOEFL","question":"A number of applicants ___ withdrawn.","options":["have","is","has","was"],"answer":0,"explanation":"A number of + jamak memakai kata kerja jamak."},{"number":28,"level":"TOEFL","question":"There is ___ evidence to support the theory.","options":["several","many","little","few"],"answer":2,"explanation":"Evidence tidak terhitung: little."},{"number":29,"level":"TOEFL","question":"Each of the students ___ a different topic.","options":["have","were","has","are"],"answer":2,"explanation":"Each of + jamak memakai kata kerja tunggal."},{"number":30,"level":"TOEFL","question":"Choose the sentence with an error.","options":["There are less students in the class this year.","I have little time to spare.","There is less traffic on weekends.","There are fewer cars in the street."],"answer":0,"explanation":"Students terhitung: fewer students."}];
+    [{"number":1,"level":"Countable?","question":"Which word is uncountable?","options":["suggestion","opinion","advice","idea"],"answer":2,"explanation":"Advice tidak terhitung: tidak ada advices dan tidak dipakai a/an."},{"number":2,"level":"Countable?","question":"Which sentence is correct?","options":["She gave me an useful information.","She gave me some useful information.","She gave me some useful informations.","She gave me useful informations."],"answer":1,"explanation":"Information tidak terhitung."},{"number":3,"level":"Countable?","question":"I need to buy ___ for the trip.","options":["two luggage","some luggage","a luggage","luggages"],"answer":1,"explanation":"Luggage tidak terhitung: some luggage, a piece of luggage."},{"number":4,"level":"Countable?","question":"The news ___ not good this morning.","options":["are","have been","were","is"],"answer":3,"explanation":"News dianggap tunggal: the news is."},{"number":5,"level":"Countable?","question":"Which noun CANNOT take a/an?","options":["bag","mistake","chair","furniture"],"answer":3,"explanation":"Furniture tidak terhitung."},{"number":6,"level":"Countable?","question":"There are three ___ on the table.","options":["waters of","glasses","glass of","water"],"answer":1,"explanation":"Glass terhitung sebagai gelas."},{"number":7,"level":"Many / much","question":"We don't have ___ time before the meeting.","options":["much","many","several","a few"],"answer":0,"explanation":"Time tidak terhitung: much time (dalam negatif)."},{"number":8,"level":"Many / much","question":"How ___ people attended the event?","options":["much","a little","many","little"],"answer":2,"explanation":"People terhitung: many."},{"number":9,"level":"Many / much","question":"There isn't ___ traffic on Sundays.","options":["much","few","many","several"],"answer":0,"explanation":"Traffic tidak terhitung."},{"number":10,"level":"Many / much","question":"___ of the students passed the exam.","options":["Most","Little","Much","A little of"],"answer":0,"explanation":"Most of the + jamak terhitung."},{"number":11,"level":"Many / much","question":"She earns ___ money than her brother.","options":["many","more","a few","several"],"answer":1,"explanation":"More bisa dipakai untuk terhitung maupun tidak terhitung."},{"number":12,"level":"Many / much","question":"There were ___ mistakes in the report.","options":["a great many","much","a great deal of","a little"],"answer":0,"explanation":"A great many + terhitung jamak."},{"number":13,"level":"Few / little","question":"We have ___ time left, so let's hurry.","options":["few","many","a few","little"],"answer":3,"explanation":"Little menyatakan hampir tidak ada."},{"number":14,"level":"Few / little","question":"He has ___ friends in the city, so he feels lonely.","options":["much","little","few","a little"],"answer":2,"explanation":"Few = hampir tidak ada (negatif)."},{"number":15,"level":"Few / little","question":"I have ___ money left, enough to buy a coffee.","options":["few","many","a few","a little"],"answer":3,"explanation":"A little = sedikit tapi ada, tidak terhitung."},{"number":16,"level":"Few / little","question":"There were ___ seats left, so we were able to sit together.","options":["a few","much","few","a little"],"answer":0,"explanation":"A few = beberapa, terhitung jamak."},{"number":17,"level":"Few / little","question":"Very ___ people understood the lecture.","options":["a little","much","little","few"],"answer":3,"explanation":"Very few + jamak terhitung."},{"number":18,"level":"Few / little","question":"She showed ___ interest in the project, so it was cancelled.","options":["few","little","a few","many"],"answer":1,"explanation":"Little + tak terhitung."},{"number":19,"level":"Some / any","question":"I haven't received ___ emails today.","options":["a","any","much","some"],"answer":1,"explanation":"Negatif memakai any."},{"number":20,"level":"Some / any","question":"Would you like ___ more tea?","options":["few","many","some","a"],"answer":2,"explanation":"Penawaran memakai some."},{"number":21,"level":"Some / any","question":"We didn't buy ___ souvenirs.","options":["much","a","some","any"],"answer":3,"explanation":"Kalimat negatif memakai any."},{"number":22,"level":"Some / any","question":"I don't have ___ brothers or sisters.","options":["some","any","no","a"],"answer":1,"explanation":"Kalimat negatif memakai any."},{"number":23,"level":"Some / any","question":"Is there ___ milk in the fridge?","options":["any","a","a few","many"],"answer":0,"explanation":"Pertanyaan umum memakai any."},{"number":24,"level":"Some / any","question":"___ of the guests arrived late.","options":["Much","A little","Any","Some"],"answer":3,"explanation":"Some di kalimat positif."},{"number":25,"level":"TOEFL","question":"The research did not provide ___ evidence.","options":["many sufficient","sufficients","sufficient","a sufficient"],"answer":2,"explanation":"Evidence tidak terhitung."},{"number":26,"level":"TOEFL","question":"The number of applicants ___ increased this year.","options":["were","has","are","have"],"answer":1,"explanation":"The number of + jamak memakai kata kerja tunggal."},{"number":27,"level":"TOEFL","question":"A number of applicants ___ withdrawn.","options":["have","is","has","was"],"answer":0,"explanation":"A number of + jamak memakai kata kerja jamak."},{"number":28,"level":"TOEFL","question":"There is ___ evidence to support the theory.","options":["several","many","little","few"],"answer":2,"explanation":"Evidence tidak terhitung: little."},{"number":29,"level":"TOEFL","question":"Each of the students ___ a different topic.","options":["have","were","has","are"],"answer":2,"explanation":"Each of + jamak memakai kata kerja tunggal."},{"number":30,"level":"TOEFL","question":"Choose the sentence with an error.","options":["There are less students in the class this year.","I have little time to spare.","There is less traffic on weekends.","There are fewer cars in the street."],"answer":0,"explanation":"Students terhitung: fewer students."}];
 
 const accessForm =
     document.getElementById(
@@ -2758,12 +2768,7 @@ function renderCheckpoint(
                         "click",
                         function () {
 
-                            if (
-                                sectionNumber <=
-                                masteredSections
-                            ) {
-                                return;
-                            }
+                            
 
                             options
                                 .querySelectorAll(
@@ -2981,12 +2986,7 @@ document
                             button.dataset.section
                         );
 
-                    if (
-                        sectionNumber !==
-                        masteredSections + 1
-                    ) {
-                        return;
-                    }
+                    if (sectionNumber > masteredSections + 1) { return; }
 
                     const module =
                         document.querySelector(
@@ -3082,6 +3082,42 @@ document
                         return;
 
                     }
+                    // PATCH: selalu tampilkan jawaban + pembahasan, boleh lanjut walau salah
+                    (function () {
+                        var data = getCheckpoint(sectionNumber).questions;
+                        questions.forEach(function (qe, qi) {
+                            var old = qe.querySelector(".checkpoint-explain"); if (old) old.remove();
+                            var opts = qe.querySelectorAll(".checkpoint-option");
+                            var sel = Number(qe.dataset.answer);
+                            opts.forEach(function (o, oi) {
+                                o.classList.remove("is-right", "is-wrong");
+                                if (oi === data[qi].answer) o.classList.add("is-right");
+                                else if (oi === sel) o.classList.add("is-wrong");
+                            });
+                            var ex = document.createElement("div");
+                            ex.className = "checkpoint-explain";
+                            ex.innerHTML = "<b>" + (sel === data[qi].answer ? "Benar!" : "Jawaban yang benar: " + escapeHtml(data[qi].options[data[qi].answer])) + "</b>" + escapeHtml(data[qi].explanation || "");
+                            qe.appendChild(ex);
+                        });
+                        var first = sectionNumber === masteredSections + 1;
+                        if (first) { masteredSections = sectionNumber; localStorage.setItem(MASTERY_KEY, masteredSections); }
+                        var oldBtn = module.querySelector(".next-section-btn"); if (oldBtn) oldBtn.remove();
+                        feedback.textContent = score === 2
+                            ? (first ? "Mastered. Bagian berikutnya sudah terbuka." : "Benar semua!")
+                            : "Belum semua tepat, dan itu tidak apa-apa. Baca jawaban dan pembahasan di atas, lalu lanjut ke bagian berikutnya. Kamu bisa menjawab ulang kapan saja.";
+                        feedback.className = "mastery-feedback " + (score === 2 ? "success" : "retry");
+                        updateCourseState();
+                        var nx = document.querySelector('[data-section="' + (sectionNumber + 1) + '"]');
+                        var btn = document.createElement("button");
+                        btn.type = "button"; btn.className = "next-section-btn";
+                        btn.textContent = nx ? "Lanjut ke bagian berikutnya →" : "Lanjut ke latihan akhir →";
+                        btn.addEventListener("click", function () {
+                            (nx || document.getElementById("final-practice")).scrollIntoView({ behavior: "smooth", block: "start" });
+                        });
+                        feedback.appendChild(document.createElement("br")); feedback.appendChild(btn);
+                    })();
+                    return;
+
 
                     if (
                         score === 2
@@ -3747,6 +3783,23 @@ document
         }
     );
 
+
+
+(function () {
+    var b = document.getElementById("resetProgress");
+    if (!b) return;
+    b.addEventListener("click", function () {
+        if (!confirm("Reset semua progres di halaman ini? Bagian yang sudah dikerjakan akan terkunci lagi dan jawabanmu dihapus.")) return;
+        masteredSections = 0;
+        localStorage.removeItem(MASTERY_KEY);
+        renderAllCheckpoints();
+        document.querySelectorAll(".mastery-feedback").forEach(function (f) { f.textContent = ""; f.className = "mastery-feedback"; });
+        document.querySelectorAll(".mastery-score strong").forEach(function (s) { s.textContent = "0 / 2"; });
+        updateCourseState();
+        var r = document.getElementById("practiceRestart"); if (r) r.click();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+})();
 
 function escapeHtml(
     value

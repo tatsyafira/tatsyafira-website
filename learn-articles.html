@@ -1786,6 +1786,15 @@
 .access-start{width:100%;justify-content:center}
 .access-free{border-left-color:var(--sva-blue-dark)}
 .access-free a{color:inherit;font-weight:700}
+
+/* ==== PATCH: pembahasan, lanjut walau salah, reset ==== */
+.checkpoint-option.is-right{background:#e2eee5!important;border-color:#2e7d32!important;color:#14391a!important}
+.checkpoint-option.is-wrong{background:#fde4e4!important;border-color:#c0392b!important;color:#5a1a14!important}
+.checkpoint-explain{margin-top:10px;padding:12px 14px;border-radius:12px;background:#f3f6ff;border:1.5px solid #171717;font-size:15px;line-height:1.5}
+.checkpoint-explain b{display:block;margin-bottom:2px}
+.next-section-btn{margin-top:12px;display:inline-flex;gap:8px;align-items:center;padding:10px 18px;border-radius:999px;border:2px solid #171717;background:#f7e8ad;font-weight:700;cursor:pointer;font-family:inherit}
+.reset-progress{margin-left:12px;padding:7px 14px;border-radius:999px;border:2px solid #171717;background:#fff;font-weight:700;font-size:13px;cursor:pointer;font-family:inherit;color:#171717}
+.reset-progress:hover{background:#fde4e4}
 </style>
 <style id="cefr-css">
 .cefr-chip{display:inline-block;margin-left:6px;padding:1px 6px;border-radius:999px;font:700 9.5px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.03em;text-transform:none;vertical-align:middle;white-space:nowrap;color:#fff;background:#6b7a8f}
@@ -1953,6 +1962,7 @@
             >
                 0 / 6 mastered
             </span>
+<button type="button" class="reset-progress" id="resetProgress">Reset progres</button>
         </div>
 
     </div>
@@ -2053,7 +2063,7 @@
             <div>
                 <p class="mastery-kicker">MASTER THIS SECTION</p>
                 <h3>Quick mastery check</h3>
-                <p>Get both questions right to unlock the next section.</p>
+                <p>Jawab 2 soal ini. Kalau belum tepat, kamu tetap bisa lanjut: jawaban dan pembahasan akan ditampilkan.</p>
             </div>
             <div class="mastery-score">
                 <strong>0 / 2</strong>
@@ -2084,7 +2094,7 @@
     </div>
 
     <div class="lesson-content">
-        <p class="lesson-paragraph"><strong>A/an</strong> = indefinite article (tidak tertentu). <strong>The</strong> = definite article (tertentu). Kita pakai <strong>the</strong> kalau pendengar sudah tahu <strong>yang mana</strong>. Menurut Oxford, ini terjadi dengan tiga cara:</p>
+        <p class="lesson-paragraph"><strong>A/an</strong> = indefinite article (tidak tertentu). <strong>The</strong> = definite article (tertentu). Kita pakai <strong>the</strong> kalau pendengar sudah tahu <strong>yang mana</strong>. Ini terjadi dengan tiga cara:</p>
 <h5 class="lesson-heading level-5">1. Sudah disebut sebelumnya</h5>
 <div class="lesson-quote"><div class="lesson-quote-mark">“</div><div class="lesson-quote-text">
 <p>I saw <strong>a</strong> cat in the garden. <strong>The</strong> cat was black.</p>
@@ -2114,7 +2124,7 @@
             <div>
                 <p class="mastery-kicker">MASTER THIS SECTION</p>
                 <h3>Quick mastery check</h3>
-                <p>Get both questions right to unlock the next section.</p>
+                <p>Jawab 2 soal ini. Kalau belum tepat, kamu tetap bisa lanjut: jawaban dan pembahasan akan ditampilkan.</p>
             </div>
             <div class="mastery-score">
                 <strong>0 / 2</strong>
@@ -2171,7 +2181,7 @@
             <div>
                 <p class="mastery-kicker">MASTER THIS SECTION</p>
                 <h3>Quick mastery check</h3>
-                <p>Get both questions right to unlock the next section.</p>
+                <p>Jawab 2 soal ini. Kalau belum tepat, kamu tetap bisa lanjut: jawaban dan pembahasan akan ditampilkan.</p>
             </div>
             <div class="mastery-score">
                 <strong>0 / 2</strong>
@@ -2224,7 +2234,7 @@
             <div>
                 <p class="mastery-kicker">MASTER THIS SECTION</p>
                 <h3>Quick mastery check</h3>
-                <p>Get both questions right to unlock the next section.</p>
+                <p>Jawab 2 soal ini. Kalau belum tepat, kamu tetap bisa lanjut: jawaban dan pembahasan akan ditampilkan.</p>
             </div>
             <div class="mastery-score">
                 <strong>0 / 2</strong>
@@ -2283,7 +2293,7 @@
             <div>
                 <p class="mastery-kicker">MASTER THIS SECTION</p>
                 <h3>Quick mastery check</h3>
-                <p>Get both questions right to unlock the next section.</p>
+                <p>Jawab 2 soal ini. Kalau belum tepat, kamu tetap bisa lanjut: jawaban dan pembahasan akan ditampilkan.</p>
             </div>
             <div class="mastery-score">
                 <strong>0 / 2</strong>
@@ -2338,7 +2348,7 @@
             <div>
                 <p class="mastery-kicker">MASTER THIS SECTION</p>
                 <h3>Quick mastery check</h3>
-                <p>Get both questions right to unlock the next section.</p>
+                <p>Jawab 2 soal ini. Kalau belum tepat, kamu tetap bisa lanjut: jawaban dan pembahasan akan ditampilkan.</p>
             </div>
             <div class="mastery-score">
                 <strong>0 / 2</strong>
@@ -2546,7 +2556,7 @@ const checkpointData =
     [{"section":1,"questions":[{"question":"I saw ___ elephant at the zoo.","options":["a","-","the","an"],"answer":3,"explanation":"Elephant diawali bunyi vokal."},{"question":"She is ___ university student.","options":["the","an","a","-"],"answer":2,"explanation":"University diawali bunyi /j/."}]},{"section":2,"questions":[{"question":"I have ___ cat. ___ cat is black.","options":["a, The","the, A","an, The","a, A"],"answer":0,"explanation":"Disebut pertama a, kedua the."},{"question":"___ moon goes around the Earth.","options":["A","The","An","-"],"answer":1,"explanation":"Benda unik."}]},{"section":3,"questions":[{"question":"She plays ___ guitar.","options":["a","the","-","an"],"answer":1,"explanation":"Alat musik memakai the."},{"question":"I love ___ music.","options":["-","the","a","an"],"answer":0,"explanation":"Umum tanpa artikel."}]},{"section":4,"questions":[{"question":"They live in ___ Netherlands.","options":["an","the","-","a"],"answer":1,"explanation":"Negara jamak memakai the."},{"question":"He visited ___ Japan.","options":["-","an","a","the"],"answer":0,"explanation":"Negara tunggal tanpa the."}]},{"section":5,"questions":[{"question":"We crossed ___ Pacific Ocean.","options":["an","a","the","-"],"answer":2,"explanation":"Samudra memakai the."},{"question":"Mount Fuji is in ___ Japan.","options":["the","a","-","an"],"answer":2,"explanation":"Tanpa the."}]},{"section":6,"questions":[{"question":"She is ___ best teacher I know.","options":["-","an","a","the"],"answer":3,"explanation":"Superlatif."},{"question":"He has ___ idea.","options":["a","-","the","an"],"answer":3,"explanation":"Idea diawali vokal."}]}];
 
 const practiceData =
-    [{"number":1,"level":"a / an","question":"She is ___ honest person who always tells the truth.","options":["-","the","an","a"],"answer":2,"explanation":"Honest diawali bunyi vokal (h tidak dibaca): an honest."},{"number":2,"level":"a / an","question":"He works at ___ university in the north of the city.","options":["the","an","a","-"],"answer":2,"explanation":"University diawali bunyi /j/, jadi a university."},{"number":3,"level":"a / an","question":"It took me ___ hour to finish the report.","options":["a","the","-","an"],"answer":3,"explanation":"Hour diawali bunyi vokal: an hour."},{"number":4,"level":"a / an","question":"We need ___ MBA graduate for this position.","options":["-","an","a","the"],"answer":1,"explanation":"MBA dibaca em-bi-ei, bunyi vokal: an MBA."},{"number":5,"level":"a / an","question":"My brother is ___ one-year-old.","options":["the","a","an","-"],"answer":1,"explanation":"One dibaca /w/, jadi a one-year-old."},{"number":6,"level":"a / an","question":"She bought ___ umbrella because it was raining.","options":["-","a","the","an"],"answer":3,"explanation":"Umbrella diawali bunyi vokal."},{"number":7,"level":"a / the","question":"I saw ___ interesting film last night. ___ film was about space travel.","options":["the, A","an, The","a, A","an, A"],"answer":1,"explanation":"Pertama disebut a/an, kedua the."},{"number":8,"level":"a / the","question":"Could you close ___ window, please? It's cold.","options":["-","a","an","the"],"answer":3,"explanation":"Pendengar tahu jendela yang dimaksud."},{"number":9,"level":"a / the","question":"___ Sun rises in the east.","options":["-","An","A","The"],"answer":3,"explanation":"Benda unik memakai the."},{"number":10,"level":"a / the","question":"She plays ___ piano beautifully.","options":["a","the","an","-"],"answer":1,"explanation":"Alat musik memakai the."},{"number":11,"level":"a / the","question":"He is ___ best student in the class.","options":["-","an","the","a"],"answer":2,"explanation":"Superlatif memakai the."},{"number":12,"level":"a / the","question":"I'm looking for ___ job in marketing.","options":["a","-","the","an"],"answer":0,"explanation":"Belum spesifik: a job."},{"number":13,"level":"No article","question":"She goes to ___ school by bus every morning.","options":["the","an","-","a"],"answer":2,"explanation":"Pergi ke sekolah sebagai murid: tanpa artikel."},{"number":14,"level":"No article","question":"___ happiness cannot be bought.","options":["-","A","An","The"],"answer":0,"explanation":"Noun abstrak umum tanpa artikel."},{"number":15,"level":"No article","question":"They have dinner at ___ eight every day.","options":["an","a","-","the"],"answer":2,"explanation":"Waktu makan tanpa artikel."},{"number":16,"level":"No article","question":"He was taken to ___ hospital after the accident.","options":["-","an","the","a"],"answer":0,"explanation":"Rawat inap: tanpa artikel dalam bahasa Inggris Britania. (to hospital)"},{"number":17,"level":"No article","question":"I prefer ___ tea to coffee.","options":["an","-","a","the"],"answer":1,"explanation":"Nomina tak terhitung umum tanpa artikel."},{"number":18,"level":"No article","question":"We travelled by ___ train from Paris to Rome.","options":["-","a","the","an"],"answer":0,"explanation":"By + transportasi tanpa artikel."},{"number":19,"level":"Names","question":"They visited ___ Netherlands last summer.","options":["the","an","-","a"],"answer":0,"explanation":"Negara dengan bentuk jamak memakai the."},{"number":20,"level":"Names","question":"She has always wanted to climb ___ Mount Everest.","options":["an","-","the","a"],"answer":1,"explanation":"Gunung tunggal tanpa the."},{"number":21,"level":"Names","question":"We sailed along ___ Nile for three days.","options":["the","a","-","an"],"answer":0,"explanation":"Sungai memakai the."},{"number":22,"level":"Names","question":"He lives in ___ United Arab Emirates.","options":["a","-","an","the"],"answer":3,"explanation":"Negara serikat memakai the."},{"number":23,"level":"Names","question":"___ Lake Toba is the largest lake in Indonesia.","options":["An","A","-","The"],"answer":2,"explanation":"Danau tunggal tanpa the."},{"number":24,"level":"Names","question":"They stayed at ___ Hilton in Bali.","options":["an","-","the","a"],"answer":2,"explanation":"Hotel dan restoran sering memakai the."},{"number":25,"level":"TOEFL","question":"Choose the sentence with an error.","options":["I need a pen.","She is an university student.","They live in an old house.","He is the tallest in the group."],"answer":1,"explanation":"University memakai a."},{"number":26,"level":"TOEFL","question":"___ more you practise, ___ better you become.","options":["-, -","A, a","The, a","The, the"],"answer":3,"explanation":"Pola the + komparatif, the + komparatif."},{"number":27,"level":"TOEFL","question":"It was ___ extremely difficult exam.","options":["-","a","the","an"],"answer":3,"explanation":"Extremely diawali bunyi vokal: an extremely."},{"number":28,"level":"TOEFL","question":"He was elected ___ president of the club.","options":["-","an","the","a"],"answer":0,"explanation":"Jabatan tunggal tanpa artikel."},{"number":29,"level":"TOEFL","question":"The doctor said I should avoid ___ sugar.","options":["-","the","an","a"],"answer":0,"explanation":"Nomina tak terhitung umum tanpa artikel."},{"number":30,"level":"TOEFL","question":"There is ___ possibility that the flight will be delayed.","options":["the","a","an","-"],"answer":1,"explanation":"Possibility terhitung, belum spesifik."}];
+    [{"number":1,"level":"a / an","question":"She is ___ honest person who always tells the truth.","options":["-","the","an","a"],"answer":2,"explanation":"Honest diawali bunyi vokal (h tidak dibaca): an honest."},{"number":2,"level":"a / an","question":"He works at ___ university in the north of the city.","options":["the","an","a","-"],"answer":2,"explanation":"University diawali bunyi /j/, jadi a university."},{"number":3,"level":"a / an","question":"It took me ___ hour to finish the report.","options":["a","the","-","an"],"answer":3,"explanation":"Hour diawali bunyi vokal: an hour."},{"number":4,"level":"a / an","question":"We need ___ MBA graduate for this position.","options":["-","an","a","the"],"answer":1,"explanation":"MBA dibaca em-bi-ei, bunyi vokal: an MBA."},{"number":5,"level":"a / an","question":"My brother is ___ one-year-old.","options":["the","a","an","-"],"answer":1,"explanation":"One dibaca /w/, jadi a one-year-old."},{"number":6,"level":"a / an","question":"She bought ___ umbrella because it was raining.","options":["-","a","the","an"],"answer":3,"explanation":"Umbrella diawali bunyi vokal."},{"number":7,"level":"a / the","question":"I saw ___ interesting film last night. ___ film was about space travel.","options":["the, A","an, The","a, A","an, A"],"answer":1,"explanation":"Pertama disebut a/an, kedua the."},{"number":8,"level":"a / the","question":"Could you close ___ window, please? It's cold.","options":["-","a","an","the"],"answer":3,"explanation":"Pendengar tahu jendela yang dimaksud."},{"number":9,"level":"a / the","question":"___ Sun rises in the east.","options":["-","An","A","The"],"answer":3,"explanation":"Benda unik memakai the."},{"number":10,"level":"a / the","question":"She plays ___ piano beautifully.","options":["a","the","an","-"],"answer":1,"explanation":"Alat musik memakai the."},{"number":11,"level":"a / the","question":"He is ___ best student in the class.","options":["-","an","the","a"],"answer":2,"explanation":"Superlatif memakai the."},{"number":12,"level":"a / the","question":"I'm looking for ___ job in marketing.","options":["a","-","the","an"],"answer":0,"explanation":"Belum spesifik: a job."},{"number":13,"level":"No article","question":"She goes to ___ school by bus every morning.","options":["the","an","-","a"],"answer":2,"explanation":"Pergi ke sekolah sebagai murid: tanpa artikel."},{"number":14,"level":"No article","question":"___ happiness cannot be bought.","options":["-","A","An","The"],"answer":0,"explanation":"Noun abstrak umum tanpa artikel."},{"number":15,"level":"No article","question":"They have dinner at ___ eight every day.","options":["an","a","-","the"],"answer":2,"explanation":"Waktu makan tanpa artikel."},{"number":16,"level":"No article","question":"I usually go to ___ bed at eleven.","options":["-","an","the","a"],"answer":0,"explanation":"Go to bed (untuk tidur) tanpa artikel."},{"number":17,"level":"No article","question":"I prefer ___ tea to coffee.","options":["an","-","a","the"],"answer":1,"explanation":"Nomina tak terhitung umum tanpa artikel."},{"number":18,"level":"No article","question":"We travelled by ___ train from Paris to Rome.","options":["-","a","the","an"],"answer":0,"explanation":"By + transportasi tanpa artikel."},{"number":19,"level":"Names","question":"They visited ___ Netherlands last summer.","options":["the","an","-","a"],"answer":0,"explanation":"Negara dengan bentuk jamak memakai the."},{"number":20,"level":"Names","question":"She has always wanted to climb ___ Mount Everest.","options":["an","-","the","a"],"answer":1,"explanation":"Gunung tunggal tanpa the."},{"number":21,"level":"Names","question":"We sailed along ___ Nile for three days.","options":["the","a","-","an"],"answer":0,"explanation":"Sungai memakai the."},{"number":22,"level":"Names","question":"He lives in ___ United Arab Emirates.","options":["a","-","an","the"],"answer":3,"explanation":"Negara serikat memakai the."},{"number":23,"level":"Names","question":"___ Lake Toba is the largest lake in Indonesia.","options":["An","A","-","The"],"answer":2,"explanation":"Danau tunggal tanpa the."},{"number":24,"level":"Names","question":"They stayed at ___ Hilton in Bali.","options":["an","-","the","a"],"answer":2,"explanation":"Hotel dan restoran sering memakai the."},{"number":25,"level":"TOEFL","question":"Choose the sentence with an error.","options":["I need a pen.","She is an university student.","They live in an old house.","He is the tallest in the group."],"answer":1,"explanation":"University memakai a."},{"number":26,"level":"TOEFL","question":"___ more you practise, ___ better you become.","options":["-, -","A, a","The, a","The, the"],"answer":3,"explanation":"Pola the + komparatif, the + komparatif."},{"number":27,"level":"TOEFL","question":"It was ___ extremely difficult exam.","options":["-","a","the","an"],"answer":3,"explanation":"Extremely diawali bunyi vokal: an extremely."},{"number":28,"level":"TOEFL","question":"My uncle is ___ engineer.","options":["an","a","the","-"],"answer":0,"explanation":"Pekerjaan memakai a/an. Engineer diawali bunyi vokal: an engineer."},{"number":29,"level":"TOEFL","question":"The doctor said I should avoid ___ sugar.","options":["-","the","an","a"],"answer":0,"explanation":"Nomina tak terhitung umum tanpa artikel."},{"number":30,"level":"TOEFL","question":"There is ___ possibility that the flight will be delayed.","options":["the","a","an","-"],"answer":1,"explanation":"Possibility terhitung, belum spesifik."}];
 
 const accessForm =
     document.getElementById(
@@ -2768,12 +2778,7 @@ function renderCheckpoint(
                         "click",
                         function () {
 
-                            if (
-                                sectionNumber <=
-                                masteredSections
-                            ) {
-                                return;
-                            }
+                            
 
                             options
                                 .querySelectorAll(
@@ -2991,12 +2996,7 @@ document
                             button.dataset.section
                         );
 
-                    if (
-                        sectionNumber !==
-                        masteredSections + 1
-                    ) {
-                        return;
-                    }
+                    if (sectionNumber > masteredSections + 1) { return; }
 
                     const module =
                         document.querySelector(
@@ -3092,6 +3092,42 @@ document
                         return;
 
                     }
+                    // PATCH: selalu tampilkan jawaban + pembahasan, boleh lanjut walau salah
+                    (function () {
+                        var data = getCheckpoint(sectionNumber).questions;
+                        questions.forEach(function (qe, qi) {
+                            var old = qe.querySelector(".checkpoint-explain"); if (old) old.remove();
+                            var opts = qe.querySelectorAll(".checkpoint-option");
+                            var sel = Number(qe.dataset.answer);
+                            opts.forEach(function (o, oi) {
+                                o.classList.remove("is-right", "is-wrong");
+                                if (oi === data[qi].answer) o.classList.add("is-right");
+                                else if (oi === sel) o.classList.add("is-wrong");
+                            });
+                            var ex = document.createElement("div");
+                            ex.className = "checkpoint-explain";
+                            ex.innerHTML = "<b>" + (sel === data[qi].answer ? "Benar!" : "Jawaban yang benar: " + escapeHtml(data[qi].options[data[qi].answer])) + "</b>" + escapeHtml(data[qi].explanation || "");
+                            qe.appendChild(ex);
+                        });
+                        var first = sectionNumber === masteredSections + 1;
+                        if (first) { masteredSections = sectionNumber; localStorage.setItem(MASTERY_KEY, masteredSections); }
+                        var oldBtn = module.querySelector(".next-section-btn"); if (oldBtn) oldBtn.remove();
+                        feedback.textContent = score === 2
+                            ? (first ? "Mastered. Bagian berikutnya sudah terbuka." : "Benar semua!")
+                            : "Belum semua tepat, dan itu tidak apa-apa. Baca jawaban dan pembahasan di atas, lalu lanjut ke bagian berikutnya. Kamu bisa menjawab ulang kapan saja.";
+                        feedback.className = "mastery-feedback " + (score === 2 ? "success" : "retry");
+                        updateCourseState();
+                        var nx = document.querySelector('[data-section="' + (sectionNumber + 1) + '"]');
+                        var btn = document.createElement("button");
+                        btn.type = "button"; btn.className = "next-section-btn";
+                        btn.textContent = nx ? "Lanjut ke bagian berikutnya →" : "Lanjut ke latihan akhir →";
+                        btn.addEventListener("click", function () {
+                            (nx || document.getElementById("final-practice")).scrollIntoView({ behavior: "smooth", block: "start" });
+                        });
+                        feedback.appendChild(document.createElement("br")); feedback.appendChild(btn);
+                    })();
+                    return;
+
 
                     if (
                         score === 2
@@ -3757,6 +3793,23 @@ document
         }
     );
 
+
+
+(function () {
+    var b = document.getElementById("resetProgress");
+    if (!b) return;
+    b.addEventListener("click", function () {
+        if (!confirm("Reset semua progres di halaman ini? Bagian yang sudah dikerjakan akan terkunci lagi dan jawabanmu dihapus.")) return;
+        masteredSections = 0;
+        localStorage.removeItem(MASTERY_KEY);
+        renderAllCheckpoints();
+        document.querySelectorAll(".mastery-feedback").forEach(function (f) { f.textContent = ""; f.className = "mastery-feedback"; });
+        document.querySelectorAll(".mastery-score strong").forEach(function (s) { s.textContent = "0 / 2"; });
+        updateCourseState();
+        var r = document.getElementById("practiceRestart"); if (r) r.click();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+})();
 
 function escapeHtml(
     value

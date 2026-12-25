@@ -1786,6 +1786,15 @@
 .access-start{width:100%;justify-content:center}
 .access-free{border-left-color:var(--sva-blue-dark)}
 .access-free a{color:inherit;font-weight:700}
+
+/* ==== PATCH: pembahasan, lanjut walau salah, reset ==== */
+.checkpoint-option.is-right{background:#e2eee5!important;border-color:#2e7d32!important;color:#14391a!important}
+.checkpoint-option.is-wrong{background:#fde4e4!important;border-color:#c0392b!important;color:#5a1a14!important}
+.checkpoint-explain{margin-top:10px;padding:12px 14px;border-radius:12px;background:#f3f6ff;border:1.5px solid #171717;font-size:15px;line-height:1.5}
+.checkpoint-explain b{display:block;margin-bottom:2px}
+.next-section-btn{margin-top:12px;display:inline-flex;gap:8px;align-items:center;padding:10px 18px;border-radius:999px;border:2px solid #171717;background:#f7e8ad;font-weight:700;cursor:pointer;font-family:inherit}
+.reset-progress{margin-left:12px;padding:7px 14px;border-radius:999px;border:2px solid #171717;background:#fff;font-weight:700;font-size:13px;cursor:pointer;font-family:inherit;color:#171717}
+.reset-progress:hover{background:#fde4e4}
 </style>
 <style id="cefr-css">
 .cefr-chip{display:inline-block;margin-left:6px;padding:1px 6px;border-radius:999px;font:700 9.5px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.03em;text-transform:none;vertical-align:middle;white-space:nowrap;color:#fff;background:#6b7a8f}
@@ -1953,6 +1962,7 @@
             >
                 0 / 6 mastered
             </span>
+<button type="button" class="reset-progress" id="resetProgress">Reset progres</button>
         </div>
 
     </div>
@@ -2054,7 +2064,7 @@
             <div>
                 <p class="mastery-kicker">MASTER THIS SECTION</p>
                 <h3>Quick mastery check</h3>
-                <p>Get both questions right to unlock the next section.</p>
+                <p>Jawab 2 soal ini. Kalau belum tepat, kamu tetap bisa lanjut: jawaban dan pembahasan akan ditampilkan.</p>
             </div>
             <div class="mastery-score">
                 <strong>0 / 2</strong>
@@ -2113,7 +2123,7 @@
             <div>
                 <p class="mastery-kicker">MASTER THIS SECTION</p>
                 <h3>Quick mastery check</h3>
-                <p>Get both questions right to unlock the next section.</p>
+                <p>Jawab 2 soal ini. Kalau belum tepat, kamu tetap bisa lanjut: jawaban dan pembahasan akan ditampilkan.</p>
             </div>
             <div class="mastery-score">
                 <strong>0 / 2</strong>
@@ -2173,7 +2183,7 @@
             <div>
                 <p class="mastery-kicker">MASTER THIS SECTION</p>
                 <h3>Quick mastery check</h3>
-                <p>Get both questions right to unlock the next section.</p>
+                <p>Jawab 2 soal ini. Kalau belum tepat, kamu tetap bisa lanjut: jawaban dan pembahasan akan ditampilkan.</p>
             </div>
             <div class="mastery-score">
                 <strong>0 / 2</strong>
@@ -2233,7 +2243,7 @@
             <div>
                 <p class="mastery-kicker">MASTER THIS SECTION</p>
                 <h3>Quick mastery check</h3>
-                <p>Get both questions right to unlock the next section.</p>
+                <p>Jawab 2 soal ini. Kalau belum tepat, kamu tetap bisa lanjut: jawaban dan pembahasan akan ditampilkan.</p>
             </div>
             <div class="mastery-score">
                 <strong>0 / 2</strong>
@@ -2265,7 +2275,7 @@
 
     <div class="lesson-content">
         <p class="lesson-paragraph">Satu kata dasar bisa jadi noun, verb, adjective, dan adverb dengan menambah <strong>akhiran (suffix)</strong>.</p>
-<div class="lesson-table-wrap"><table class="lesson-table"><thead><tr><th>Verb</th><th>Noun</th><th>Adjective</th><th>Adverb</th></tr></thead><tbody><tr><td>succeed</td><td>success</td><td>successful</td><td>successfully</td></tr><tr><td>decide</td><td>decision</td><td>decisive</td><td>decisively</td></tr><tr><td>create</td><td>creation</td><td>creative</td><td>creatively</td></tr><tr><td>differ</td><td>difference</td><td>different</td><td>differently</td></tr><tr><td>depend</td><td>dependence</td><td>dependent</td><td>dependently</td></tr><tr><td>—</td><td>danger</td><td>dangerous</td><td>dangerously</td></tr></tbody></table></div>
+<div class="lesson-table-wrap"><table class="lesson-table"><thead><tr><th>Verb</th><th>Noun</th><th>Adjective</th><th>Adverb</th></tr></thead><tbody><tr><td>succeed</td><td>success</td><td>successful</td><td>successfully</td></tr><tr><td>decide</td><td>decision</td><td>decisive</td><td>decisively</td></tr><tr><td>create</td><td>creation</td><td>creative</td><td>creatively</td></tr><tr><td>differ</td><td>difference</td><td>different</td><td>differently</td></tr><tr><td>depend</td><td>dependence</td><td>dependent</td><td>—</td></tr><tr><td>—</td><td>danger</td><td>dangerous</td><td>dangerously</td></tr></tbody></table></div>
 <div class="lesson-divider"></div>
 <h4 class="lesson-heading level-4">Akhiran yang membantu menebak kelas kata</h4>
 <div class="lesson-table-wrap"><table class="lesson-table"><thead><tr><th>Kelas</th><th>Akhiran umum</th><th>Contoh</th></tr></thead><tbody><tr><td>Noun</td><td>-tion, -sion, -ment, -ness, -ity, -ance, -ence, -er/-or</td><td>education, development, happiness, ability, performance, teacher</td></tr><tr><td>Adjective</td><td>-ful, -less, -ous, -able/-ible, -al, -ive, -ic</td><td>useful, careless, famous, possible, national, active, economic</td></tr><tr><td>Verb</td><td>-ize/-ise, -ify, -en</td><td>organize, simplify, widen</td></tr><tr><td>Adverb</td><td>-ly</td><td>clearly, rapidly</td></tr></tbody></table></div>
@@ -2278,7 +2288,7 @@
             <div>
                 <p class="mastery-kicker">MASTER THIS SECTION</p>
                 <h3>Quick mastery check</h3>
-                <p>Get both questions right to unlock the next section.</p>
+                <p>Jawab 2 soal ini. Kalau belum tepat, kamu tetap bisa lanjut: jawaban dan pembahasan akan ditampilkan.</p>
             </div>
             <div class="mastery-score">
                 <strong>0 / 2</strong>
@@ -2337,7 +2347,7 @@
             <div>
                 <p class="mastery-kicker">MASTER THIS SECTION</p>
                 <h3>Quick mastery check</h3>
-                <p>Get both questions right to unlock the next section.</p>
+                <p>Jawab 2 soal ini. Kalau belum tepat, kamu tetap bisa lanjut: jawaban dan pembahasan akan ditampilkan.</p>
             </div>
             <div class="mastery-score">
                 <strong>0 / 2</strong>
@@ -2767,12 +2777,7 @@ function renderCheckpoint(
                         "click",
                         function () {
 
-                            if (
-                                sectionNumber <=
-                                masteredSections
-                            ) {
-                                return;
-                            }
+                            
 
                             options
                                 .querySelectorAll(
@@ -2990,12 +2995,7 @@ document
                             button.dataset.section
                         );
 
-                    if (
-                        sectionNumber !==
-                        masteredSections + 1
-                    ) {
-                        return;
-                    }
+                    if (sectionNumber > masteredSections + 1) { return; }
 
                     const module =
                         document.querySelector(
@@ -3091,6 +3091,42 @@ document
                         return;
 
                     }
+                    // PATCH: selalu tampilkan jawaban + pembahasan, boleh lanjut walau salah
+                    (function () {
+                        var data = getCheckpoint(sectionNumber).questions;
+                        questions.forEach(function (qe, qi) {
+                            var old = qe.querySelector(".checkpoint-explain"); if (old) old.remove();
+                            var opts = qe.querySelectorAll(".checkpoint-option");
+                            var sel = Number(qe.dataset.answer);
+                            opts.forEach(function (o, oi) {
+                                o.classList.remove("is-right", "is-wrong");
+                                if (oi === data[qi].answer) o.classList.add("is-right");
+                                else if (oi === sel) o.classList.add("is-wrong");
+                            });
+                            var ex = document.createElement("div");
+                            ex.className = "checkpoint-explain";
+                            ex.innerHTML = "<b>" + (sel === data[qi].answer ? "Benar!" : "Jawaban yang benar: " + escapeHtml(data[qi].options[data[qi].answer])) + "</b>" + escapeHtml(data[qi].explanation || "");
+                            qe.appendChild(ex);
+                        });
+                        var first = sectionNumber === masteredSections + 1;
+                        if (first) { masteredSections = sectionNumber; localStorage.setItem(MASTERY_KEY, masteredSections); }
+                        var oldBtn = module.querySelector(".next-section-btn"); if (oldBtn) oldBtn.remove();
+                        feedback.textContent = score === 2
+                            ? (first ? "Mastered. Bagian berikutnya sudah terbuka." : "Benar semua!")
+                            : "Belum semua tepat, dan itu tidak apa-apa. Baca jawaban dan pembahasan di atas, lalu lanjut ke bagian berikutnya. Kamu bisa menjawab ulang kapan saja.";
+                        feedback.className = "mastery-feedback " + (score === 2 ? "success" : "retry");
+                        updateCourseState();
+                        var nx = document.querySelector('[data-section="' + (sectionNumber + 1) + '"]');
+                        var btn = document.createElement("button");
+                        btn.type = "button"; btn.className = "next-section-btn";
+                        btn.textContent = nx ? "Lanjut ke bagian berikutnya →" : "Lanjut ke latihan akhir →";
+                        btn.addEventListener("click", function () {
+                            (nx || document.getElementById("final-practice")).scrollIntoView({ behavior: "smooth", block: "start" });
+                        });
+                        feedback.appendChild(document.createElement("br")); feedback.appendChild(btn);
+                    })();
+                    return;
+
 
                     if (
                         score === 2
@@ -3756,6 +3792,23 @@ document
         }
     );
 
+
+
+(function () {
+    var b = document.getElementById("resetProgress");
+    if (!b) return;
+    b.addEventListener("click", function () {
+        if (!confirm("Reset semua progres di halaman ini? Bagian yang sudah dikerjakan akan terkunci lagi dan jawabanmu dihapus.")) return;
+        masteredSections = 0;
+        localStorage.removeItem(MASTERY_KEY);
+        renderAllCheckpoints();
+        document.querySelectorAll(".mastery-feedback").forEach(function (f) { f.textContent = ""; f.className = "mastery-feedback"; });
+        document.querySelectorAll(".mastery-score strong").forEach(function (s) { s.textContent = "0 / 2"; });
+        updateCourseState();
+        var r = document.getElementById("practiceRestart"); if (r) r.click();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+})();
 
 function escapeHtml(
     value

@@ -1557,6 +1557,11 @@ body.modal-open {
     }
 }
 
+
+.reset-progress{margin-left:12px;padding:7px 14px;border-radius:999px;border:2px solid #171717;background:#fff;font-weight:700;font-size:13px;cursor:pointer;font-family:inherit;color:#171717}
+.reset-progress:hover{background:#fde4e4}
+.skip-step{margin-top:10px;margin-left:10px;padding:10px 18px;border-radius:999px;border:2px solid #171717;background:#f7e8ad;font-weight:700;cursor:pointer;font-family:inherit}
+.retry-btn{margin-left:10px;padding:6px 14px;border-radius:999px;border:2px solid #171717;background:#f7e8ad;font-weight:700;cursor:pointer;font-family:inherit;font-size:14px}
 </style>
 <style id="cefr-css">
 .cefr-chip{display:inline-block;margin-left:6px;padding:1px 6px;border-radius:999px;font:700 9.5px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.03em;text-transform:none;vertical-align:middle;white-space:nowrap;color:#fff;background:#6b7a8f}
@@ -1700,6 +1705,7 @@ body.modal-open {
         >
             0 / 39 mastered
         </span>
+<button type="button" class="reset-progress" id="resetProgress">Reset progres</button>
 
     </div>
 
@@ -2380,7 +2386,7 @@ body.modal-open {
     <div class="lesson-content">
         
         <p class="lesson-paragraph">Conditional sentences dapat menunjukkan kondisi dengan tingkat kenyataan yang berbeda.</p>
-<p class="lesson-paragraph">Oxford membedakan kondisi menjadi dua konsep utama:</p>
+<p class="lesson-paragraph">Kondisi dibedakan menjadi dua konsep utama:</p>
 <h3 class="lesson-heading level-3">Open condition</h3>
 <p class="lesson-paragraph">Kondisi yang <strong>masih terbuka terhadap kemungkinan</strong>. Kondisi tersebut mungkin benar, mungkin terjadi, atau mungkin menjadi benar.</p>
 <div class="lesson-quote"><div class="lesson-quote-mark">“</div><div class="lesson-quote-text"><p>If you join the library, you can borrow books.</p></div></div>
@@ -2398,7 +2404,7 @@ body.modal-open {
 <p class="lesson-paragraph">Contoh:</p>
 <div class="lesson-quote"><div class="lesson-quote-mark">“</div><div class="lesson-quote-text"><p>If I had more money, I would travel more.</p></div></div>
 <p class="lesson-paragraph"><strong>Had</strong> merupakan bentuk past, tetapi kondisi yang dibicarakan adalah keadaan <strong>sekarang</strong>.</p>
-<p class="lesson-paragraph">Past form dalam pola unreal conditional dapat digunakan untuk menunjukkan <strong>distance from reality</strong>, bukan hanya waktu lampau. Oxford menggunakan konsep ini dalam penjelasan Type 2.     oxford grammar</p>
+<p class="lesson-paragraph">Past form dalam pola unreal conditional dapat digunakan untuk menunjukkan <strong>distance from reality</strong>, bukan hanya waktu lampau. Konsep ini dipakai dalam penjelasan Type 2.</p>
 <div class="lesson-divider"></div>
     </div>
 
@@ -2465,7 +2471,7 @@ body.modal-open {
 <tr><td><strong>Second Conditional</strong></td><td>If + Past → would + V1</td><td>Unreal / theoretical situation</td></tr>
 <tr><td><strong>Third Conditional</strong></td><td>If + Past Perfect → would have + V3</td><td>Unreal past situation</td></tr>
 </tbody></table></div>
-<p class="lesson-paragraph">Oxford menjelaskan Type 1, Type 2, dan Type 3 sebagai pola yang umum, kemudian menyebut pola present + present sebagai <strong>Type 0</strong>.     oxford grammar</p>
+<p class="lesson-paragraph">Type 1, Type 2, dan Type 3 adalah pola yang umum; pola present + present disebut <strong>Type 0</strong>.</p>
 <div class="lesson-divider"></div>
     </div>
 
@@ -2541,7 +2547,7 @@ body.modal-open {
 <p class="lesson-paragraph">Contoh lain:</p>
 <div class="lesson-quote"><div class="lesson-quote-mark">“</div><div class="lesson-quote-text"><p>If I skip breakfast, I get hungry before lunch.</p></div></div>
 <p class="lesson-paragraph">Kalimat tersebut menggambarkan hasil yang berulang, bukan satu kejadian tertentu.</p>
-<p class="lesson-paragraph">Oxford menjelaskan Type 0 sebagai pola <strong>if + present + present</strong> yang dapat menunjukkan bahwa satu hal secara otomatis mengikuti hal lainnya.     oxford grammar</p>
+<p class="lesson-paragraph">Type 0 adalah pola <strong>if + present + present</strong> yang dapat menunjukkan bahwa satu hal secara otomatis mengikuti hal lainnya.</p>
 <div class="lesson-divider"></div>
 <h3 class="lesson-heading level-2">If and When</h3>
 <p class="lesson-paragraph">Dalam kondisi yang bersifat umum atau berulang, <strong>when</strong> dapat digunakan sebagai alternatif dari <strong>if</strong>.</p>
@@ -2551,7 +2557,7 @@ body.modal-open {
 <div class="lesson-divider"></div>
 <h3 class="lesson-heading level-2">Zero Conditional and Future Situations</h3>
 <p class="lesson-paragraph">Zero Conditional juga dapat digunakan untuk hasil otomatis dari sebuah kemungkinan future.</p>
-<div class="lesson-quote"><div class="lesson-quote-mark">“</div><div class="lesson-quote-text"><p>If the team win tomorrow, they get promotion to a higher league.</p></div></div>
+<div class="lesson-quote"><div class="lesson-quote-mark">“</div><div class="lesson-quote-text"><p>If the team wins tomorrow, it gets promoted to a higher league.</p></div></div>
 <p class="lesson-paragraph">Dengan demikian, Zero Conditional tidak terbatas pada scientific facts.</p>
 <div class="lesson-divider"></div>
     </div>
@@ -2692,7 +2698,7 @@ body.modal-open {
 <div class="lesson-quote"><div class="lesson-quote-mark">“</div><div class="lesson-quote-text"><p>If it will rain tomorrow, we will stay at home.</p></div></div>
 <h3 class="lesson-heading level-3">Correct</h3>
 <div class="lesson-quote"><div class="lesson-quote-mark">“</div><div class="lesson-quote-text"><p>If it rains tomorrow, we will stay at home.</p></div></div>
-<p class="lesson-paragraph">Dalam open conditional, <strong>will biasanya tidak digunakan dalam if-clause hanya untuk menunjukkan future time</strong>. Oxford secara eksplisit menjelaskan penggunaan present tense dengan future reference ini.     oxford grammar</p>
+<p class="lesson-paragraph">Dalam open conditional, <strong>will biasanya tidak digunakan dalam if-clause hanya untuk menunjukkan future time</strong>. Inilah penggunaan present tense dengan future reference.</p>
 <div class="lesson-divider"></div>
     </div>
 
@@ -2765,7 +2771,7 @@ body.modal-open {
 <div class="lesson-quote"><div class="lesson-quote-mark">“</div><div class="lesson-quote-text"><p>If you drink, don't drive.</p></div></div>
 <p class="lesson-paragraph">Dengan demikian, pola:</p>
 <div class="lesson-quote"><div class="lesson-quote-mark">“</div><div class="lesson-quote-text"><p><strong>If + Present → will</strong></p></div></div>
-<p class="lesson-paragraph">merupakan pola utama untuk pembelajaran, tetapi bukan satu-satunya bentuk conditional yang digunakan dalam English.     oxford grammar</p>
+<p class="lesson-paragraph">merupakan pola utama untuk pembelajaran, tetapi bukan satu-satunya bentuk conditional yang digunakan dalam English.</p>
 <div class="lesson-divider"></div>
     </div>
 
@@ -2834,7 +2840,7 @@ body.modal-open {
 <div class="lesson-quote"><div class="lesson-quote-mark">“</div><div class="lesson-quote-text"><p>If the car won't start, I'll have to ring the garage.</p></div></div>
 <h3 class="lesson-heading level-3">Request</h3>
 <div class="lesson-quote"><div class="lesson-quote-mark">“</div><div class="lesson-quote-text"><p>If you'll just take a seat, Mr Parsons will be with you in a moment.</p></div></div>
-<p class="lesson-paragraph">Penggunaan ini merupakan penggunaan khusus dan lebih advanced.     oxford grammar</p>
+<p class="lesson-paragraph">Penggunaan ini merupakan penggunaan khusus dan lebih advanced.</p>
 <div class="lesson-divider"></div>
     </div>
 
@@ -3041,7 +3047,7 @@ body.modal-open {
 <p class="lesson-paragraph"><strong>Second Conditional:</strong></p>
 <div class="lesson-quote"><div class="lesson-quote-mark">“</div><div class="lesson-quote-text"><p>If we stayed in a hotel, it would be expensive.</p></div></div>
 <p class="lesson-paragraph">Kondisi dipresentasikan sebagai <strong>theoretical possibility</strong>, sehingga terasa lebih jauh dari kenyataan.</p>
-<p class="lesson-paragraph">Oxford membuat perbedaan ini secara eksplisit dalam pembahasan Type 2.     oxford grammar</p>
+<p class="lesson-paragraph">Inilah perbedaan standar pada Type 2.</p>
 <div class="lesson-divider"></div>
     </div>
 
@@ -3174,7 +3180,7 @@ body.modal-open {
 <div class="lesson-quote"><div class="lesson-quote-mark">“</div><div class="lesson-quote-text"><p><strong>if + past</strong></p></div></div>
 <p class="lesson-paragraph">dan:</p>
 <div class="lesson-quote"><div class="lesson-quote-mark">“</div><div class="lesson-quote-text"><p><strong>would + V1</strong></p></div></div>
-<p class="lesson-paragraph">Oxford secara eksplisit memberikan pola tersebut.     oxford grammar</p>
+<p class="lesson-paragraph">Itulah pola bakunya.</p>
 <div class="lesson-divider"></div>
     </div>
 
@@ -3241,7 +3247,7 @@ body.modal-open {
 <div class="lesson-quote"><div class="lesson-quote-mark">“</div><div class="lesson-quote-text"><p>If we left earlier, we might catch the train.</p></div></div>
 <p class="lesson-paragraph">Secara umum:</p>
 <ul class="lesson-list"><li><strong>would</strong> → imagined result</li><li><strong>could</strong> → ability or possibility</li><li><strong>might</strong> → possibility</li></ul>
-<p class="lesson-paragraph">Oxford mencantumkan <em>could</em> dan <em>might</em> sebagai alternatif dalam Type 2.     oxford grammar</p>
+<p class="lesson-paragraph"><em>Could</em> dan <em>might</em> adalah alternatif yang lazim dalam Type 2.</p>
 <div class="lesson-divider"></div>
     </div>
 
@@ -3305,7 +3311,7 @@ body.modal-open {
 <div class="lesson-quote"><div class="lesson-quote-mark">“</div><div class="lesson-quote-text"><p>If I were you, I would accept the offer.</p></div></div>
 <p class="lesson-paragraph">Maknanya adalah membayangkan berada dalam posisi orang lain.</p>
 <p class="lesson-paragraph">Bentuk <strong>If I were you</strong> merupakan bentuk standard yang sangat umum dalam English.</p>
-<p class="lesson-paragraph">Oxford juga menjelaskan penggunaan <em>were</em> dalam unreal conditions.     oxford grammar</p>
+<p class="lesson-paragraph"><em>Were</em> juga dipakai dalam unreal conditions.</p>
 <div class="lesson-divider"></div>
     </div>
 
@@ -3442,7 +3448,7 @@ body.modal-open {
 <div class="lesson-quote"><div class="lesson-quote-mark">“</div><div class="lesson-quote-text"><p>I did not pass the exam.</p></div></div>
 <p class="lesson-paragraph">Conditional sentence tersebut membayangkan alternatif:</p>
 <div class="lesson-quote"><div class="lesson-quote-mark">“</div><div class="lesson-quote-text"><p>I had studied harder → I would have passed.</p></div></div>
-<p class="lesson-paragraph">Oxford menjelaskan Type 3 sebagai pola yang menggunakan <strong>past perfect</strong> dalam if-clause dan <strong>would + perfect</strong> dalam main clause untuk imaginary past action.     oxford grammar</p>
+<p class="lesson-paragraph">Type 3 adalah pola yang menggunakan <strong>past perfect</strong> dalam if-clause dan <strong>would + perfect</strong> dalam main clause untuk imaginary past action.</p>
 <div class="lesson-divider"></div>
     </div>
 
@@ -3575,7 +3581,7 @@ body.modal-open {
 <div class="lesson-quote"><div class="lesson-quote-mark">“</div><div class="lesson-quote-text"><p>If we had left earlier, we might have caught the train.</p></div></div>
 <p class="lesson-paragraph">Perbedaan utamanya terletak pada makna modal:</p>
 <ul class="lesson-list"><li><strong>would have</strong> → imagined result</li><li><strong>could have</strong> → ability/opportunity</li><li><strong>might have</strong> → possibility</li></ul>
-<p class="lesson-paragraph">Oxford mencantumkan <em>could + perfect</em> dan modal verbs seperti <em>could</em> dan <em>might</em> dalam main clause Type 3.     oxford grammar</p>
+<p class="lesson-paragraph"><em>Could + perfect</em> dan modal verbs seperti <em>could</em> dan <em>might</em> juga lazim dalam main clause Type 3.</p>
 <div class="lesson-divider"></div>
     </div>
 
@@ -3643,7 +3649,7 @@ body.modal-open {
 <p class="lesson-paragraph">Pola standard:</p>
 <div class="lesson-quote"><div class="lesson-quote-mark">“</div><div class="lesson-quote-text"><p><strong>If + Past Perfect</strong></p></div></div>
 <div class="lesson-quote"><div class="lesson-quote-mark">“</div><div class="lesson-quote-text"><p><strong>would have + V3</strong></p></div></div>
-<p class="lesson-paragraph">Oxford mencatat bahwa bentuk seperti <em>If you'd have taken...</em> memang dapat ditemukan dalam informal speech, tetapi banyak orang menganggapnya incorrect.     oxford grammar</p>
+<p class="lesson-paragraph">Bentuk seperti <em>If you'd have taken...</em> memang dapat ditemukan dalam informal speech, tetapi banyak orang menganggapnya incorrect.</p>
 <div class="lesson-divider"></div>
     </div>
 
@@ -3778,7 +3784,7 @@ body.modal-open {
     <div class="lesson-content">
         <div class="visual-condition reveal"><p class="visual-condition-label">MIXED TIME RELATIONSHIPS</p><div class="visual-split"><div><strong>PAST → PRESENT</strong><p>If you hadn't woken me up, I wouldn't feel so tired now.</p></div><div><strong>PRESENT → PAST</strong><p>If Tom was more ambitious, he would have found a better job years ago.</p></div></div></div>
         <p class="lesson-paragraph">Conditional patterns dapat dikombinasikan ketika <strong>condition dan result memiliki hubungan waktu yang berbeda</strong>.</p>
-<p class="lesson-paragraph">Oxford secara eksplisit memberikan contoh Type 2 + Type 3 dan Type 3 + Type 2.     oxford grammar</p>
+<p class="lesson-paragraph">Berikut contoh Type 2 + Type 3 dan Type 3 + Type 2.</p>
 <div class="lesson-divider"></div>
 <h3 class="lesson-heading level-2">Type 3 + Type 2</h3>
 <h3 class="lesson-heading level-3">Past condition → present result</h3>
@@ -3869,7 +3875,7 @@ body.modal-open {
 <div class="lesson-quote"><div class="lesson-quote-mark">“</div><div class="lesson-quote-text"><p>Unless you study, you won't pass the exam.</p></div></div>
 <p class="lesson-paragraph">Maknanya:</p>
 <div class="lesson-quote"><div class="lesson-quote-mark">“</div><div class="lesson-quote-text"><p>If you don't study, you won't pass the exam.</p></div></div>
-<p class="lesson-paragraph">Oxford mendefinisikan <em>unless</em> sebagai equivalent to <strong>if...not</strong>.     oxford grammar</p>
+<p class="lesson-paragraph"><em>Unless</em> setara dengan <strong>if...not</strong>.</p>
 <div class="lesson-divider"></div>
     </div>
 
@@ -4000,7 +4006,7 @@ body.modal-open {
 <div class="lesson-quote"><div class="lesson-quote-mark">“</div><div class="lesson-quote-text"><p>You can stay here as long as you don't make too much noise.</p></div></div>
 <p class="lesson-paragraph">Maknanya kurang lebih:</p>
 <div class="lesson-quote"><div class="lesson-quote-mark">“</div><div class="lesson-quote-text"><p>sesuatu diperbolehkan atau berlaku <strong>dengan syarat bahwa kondisi tertentu terpenuhi</strong>.</p></div></div>
-<p class="lesson-paragraph">Oxford mencantumkan <em>as long as</em> dan <em>so long as</em> sebagai conjunctions yang dapat menyatakan condition.     oxford grammar</p>
+<p class="lesson-paragraph">Kita juga bisa memakai <em>as long as</em> dan <em>so long as</em> sebagai conjunctions yang dapat menyatakan condition.</p>
 <div class="lesson-divider"></div>
     </div>
 
@@ -4133,7 +4139,7 @@ body.modal-open {
 <h3 class="lesson-heading level-3">Comparison</h3>
 <div class="lesson-quote"><div class="lesson-quote-mark">“</div><div class="lesson-quote-text"><p><strong>if</strong> → condition</p></div></div>
 <div class="lesson-quote"><div class="lesson-quote-mark">“</div><div class="lesson-quote-text"><p><strong>in case</strong> → precaution against a possible situation</p></div></div>
-<p class="lesson-paragraph">Oxford memberikan perbedaan ini secara eksplisit.     oxford grammar</p>
+<p class="lesson-paragraph">Inilah perbedaan standarnya.</p>
 <div class="lesson-divider"></div>
     </div>
 
@@ -4323,7 +4329,7 @@ body.modal-open {
 <div class="lesson-quote"><div class="lesson-quote-mark">“</div><div class="lesson-quote-text"><p>If anyone should ring, could you take a message?</p></div></div>
 <p class="lesson-paragraph">Bentuk formal dengan inversion:</p>
 <div class="lesson-quote"><div class="lesson-quote-mark">“</div><div class="lesson-quote-text"><p>Should anyone ring, could you take a message?</p></div></div>
-<p class="lesson-paragraph">Struktur kedua lebih formal daripada ordinary <em>if</em>-clause.     oxford grammar</p>
+<p class="lesson-paragraph">Struktur kedua lebih formal daripada ordinary <em>if</em>-clause.</p>
 <div class="lesson-divider"></div>
     </div>
 
@@ -4454,7 +4460,7 @@ body.modal-open {
 <div class="lesson-quote"><div class="lesson-quote-mark">“</div><div class="lesson-quote-text"><p>Had you taken a taxi, you would have got here on time.</p></div></div>
 <p class="lesson-paragraph">Contoh lain:</p>
 <div class="lesson-quote"><div class="lesson-quote-mark">“</div><div class="lesson-quote-text"><p>Had the guests not complained, nothing would have been done.</p></div></div>
-<p class="lesson-paragraph">Bentuk <em>had + subject</em> ini merupakan bentuk formal dari <em>if + subject + had</em>.     oxford grammar</p>
+<p class="lesson-paragraph">Bentuk <em>had + subject</em> ini merupakan bentuk formal dari <em>if + subject + had</em>.</p>
 <div class="lesson-divider"></div>
     </div>
 
@@ -4527,7 +4533,7 @@ body.modal-open {
 <div class="lesson-quote"><div class="lesson-quote-mark">“</div><div class="lesson-quote-text"><p>If you don't leave immediately, I'll call the police.</p></div></div>
 <h3 class="lesson-heading level-2">Criticism</h3>
 <div class="lesson-quote"><div class="lesson-quote-mark">“</div><div class="lesson-quote-text"><p>If you hadn't forgotten your passport, we wouldn't be in such a rush.</p></div></div>
-<p class="lesson-paragraph">Dengan demikian, conditional sentence tidak hanya digunakan untuk menyatakan future result. Oxford secara eksplisit mencantumkan request, advice, criticism, suggestion, offer, warning, dan threat sebagai fungsi conditional clauses.     oxford grammar</p>
+<p class="lesson-paragraph">Dengan demikian, conditional sentence tidak hanya digunakan untuk menyatakan future result. Conditional clauses juga dipakai untuk request, advice, criticism, suggestion, offer, warning, dan threat.</p>
 <div class="lesson-divider"></div>
     </div>
 
@@ -4884,7 +4890,7 @@ body.modal-open {
     <div class="lesson-content">
         
         <p class="lesson-paragraph">Keempat pola di atas merupakan <strong>common patterns</strong>, bukan seluruh bentuk conditional yang digunakan dalam English.</p>
-<p class="lesson-paragraph">Oxford menjelaskan bahwa terdapat <strong>many different combinations of verb forms</strong> dalam conditional sentences.     oxford grammar</p>
+<p class="lesson-paragraph">Terdapat <strong>many different combinations of verb forms</strong> dalam conditional sentences.</p>
 <p class="lesson-paragraph">Contoh:</p>
 <div class="lesson-quote"><div class="lesson-quote-mark">“</div><div class="lesson-quote-text"><p>If you need more information, you should see your teacher.</p></div></div>
 <div class="lesson-quote"><div class="lesson-quote-mark">“</div><div class="lesson-quote-text"><p>If we miss the train, we can get the next one.</p></div></div>
@@ -5518,7 +5524,7 @@ const finalTestData =
             "explanation": "Present simple negatif untuk masa depan."
         },
         {
-            "question": "If I ___ (be) taller, I would play basketball. (full form, no contractions)",
+            "question": "If I ___ (be) taller, I would play basketball. (standard formal English)",
             "answer": "were",
             "explanation": "Were untuk semua subjek dalam pengandaian formal."
         },
@@ -5888,13 +5894,7 @@ function setupSectionPractice() {
                             "click",
                             function () {
 
-                                if (
-                                    masteryState[
-                                        lessonIndex
-                                    ]
-                                ) {
-                                    return;
-                                }
+                                
 
                                 mcqOptions.forEach(
                                     function (
@@ -5961,13 +5961,7 @@ function setupSectionPractice() {
                     "input",
                     function () {
 
-                        if (
-                            masteryState[
-                                lessonIndex
-                            ]
-                        ) {
-                            return;
-                        }
+                        
 
                         typedCorrect =
                             normalizeAnswer(
@@ -6040,6 +6034,29 @@ function setupSectionPractice() {
 
                     }
                 );
+
+                
+                // PATCH: belum bisa? lihat jawaban dan lanjut
+                (function () {
+                    var sk = document.createElement("button");
+                    sk.type = "button"; sk.className = "skip-step";
+                    sk.textContent = "Belum bisa? Lihat jawaban dan lanjut";
+                    masteryButton.insertAdjacentElement("afterend", sk);
+                    sk.addEventListener("click", function () {
+                        var opt = mcqOptions[practice.mcqAnswer];
+                        mcqOptions.forEach(function (o) { o.classList.remove("selected", "wrong"); });
+                        if (opt) opt.classList.add("correct");
+                        mcqFeedback.textContent = "Jawaban pilihan ganda yang benar: " + (opt ? opt.textContent.trim() : "") + ". Baca lagi penjelasan di atas untuk melihat alasannya.";
+                        mcqFeedback.className = "practice-feedback mcq-feedback correct";
+                        typedInput.value = practice.typedAnswer;
+                        typedInput.classList.remove("wrong"); typedInput.classList.add("correct");
+                        typedFeedback.textContent = "Jawaban isian yang benar: " + practice.typedAnswer + ".";
+                        typedFeedback.className = "practice-feedback typed-feedback correct";
+                        mcqCorrect = true; typedCorrect = true;
+                        masteryButton.disabled = false;
+                        masteryButton.click();
+                    });
+                })();
 
                 function updateMasteryButton() {
 
@@ -6966,6 +6983,16 @@ setupFinalTest();
 updateLessons();
 setupRevealAnimations();
 
+
+(function () {
+    var b = document.getElementById("resetProgress");
+    if (!b) return;
+    b.addEventListener("click", function () {
+        if (!confirm("Reset semua progres di halaman ini? Bagian yang sudah dikerjakan akan terkunci lagi dan jawabanmu dihapus.")) return;
+        localStorage.removeItem(STORAGE_KEY);
+        location.reload();
+    });
+})();
 </script>
 
 <script src="hc-track.js" data-page="learn-conditional"></script>

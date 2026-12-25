@@ -2053,6 +2053,11 @@
     }
 }
 
+
+.reset-progress{margin-left:12px;padding:7px 14px;border-radius:999px;border:2px solid #171717;background:#fff;font-weight:700;font-size:13px;cursor:pointer;font-family:inherit;color:#171717}
+.reset-progress:hover{background:#fde4e4}
+.skip-step{margin-top:10px;margin-left:10px;padding:10px 18px;border-radius:999px;border:2px solid #171717;background:#f7e8ad;font-weight:700;cursor:pointer;font-family:inherit}
+.retry-btn{margin-left:10px;padding:6px 14px;border-radius:999px;border:2px solid #171717;background:#f7e8ad;font-weight:700;cursor:pointer;font-family:inherit;font-size:14px}
 </style>
 <style id="cefr-css">
 .cefr-chip{display:inline-block;margin-left:6px;padding:1px 6px;border-radius:999px;font:700 9.5px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.03em;text-transform:none;vertical-align:middle;white-space:nowrap;color:#fff;background:#6b7a8f}
@@ -2318,7 +2323,7 @@
 <p class="lesson-paragraph">at night</p>
 <p class="lesson-paragraph">At juga digunakan untuk beberapa holiday periods.</p>
 <p class="lesson-paragraph">at Christmas</p>
-<p class="lesson-paragraph">at Thanksgiving</p>
+<p class="lesson-paragraph">at Easter</p>
 <p class="lesson-paragraph">at the weekend</p>
 <p class="lesson-paragraph">NOTE:</p>
 <p class="lesson-paragraph">Dalam American English, on the weekend juga umum digunakan.</p>
@@ -3145,7 +3150,7 @@
 <p class="lesson-paragraph">She went to the park instead of the library.</p>
 <h3 class="lesson-heading level-3">IN CASE OF</h3>
 <p class="lesson-paragraph">Berarti "jika terjadi sesuatu".</p>
-<p class="lesson-paragraph">In case of fire, call 911.</p>
+<p class="lesson-paragraph">In case of fire, use the stairs.</p>
 <h3 class="lesson-heading level-3">OUT OF</h3>
 <p class="lesson-paragraph">Memiliki beberapa makna.</p>
 <p class="lesson-paragraph">He is out of money.</p>
@@ -3614,7 +3619,7 @@
 <p class="lesson-paragraph">In addition to English, she speaks French.</p>
 <p class="lesson-paragraph">in case of</p>
 <p class="lesson-paragraph lesson-arrow-line">→ situation or event</p>
-<p class="lesson-paragraph">In case of fire, call 911.</p>
+<p class="lesson-paragraph">In case of fire, use the stairs.</p>
 <p class="lesson-paragraph">out of</p>
 <p class="lesson-paragraph lesson-arrow-line">→ outside / no longer having</p>
 <p class="lesson-paragraph">He is out of money.</p>
@@ -3999,10 +4004,19 @@ sectionPracticeBoxes.forEach(
                                     : "wrong"
                             );
 
-                        feedback.textContent =
-                            isCorrect
-                                ? "✓ Correct. Continue to the next section."
-                                : "✕ Not quite. Review the explanation above and try to identify the relationship again.";
+                        feedback.textContent = "";
+                        if (isCorrect) {
+                            feedback.textContent = "✓ Benar. Lanjut ke bagian berikutnya.";
+                        } else {
+                            var ct = options[correctAnswer].querySelector(".option-text");
+                            feedback.appendChild(document.createTextNode("✕ Belum tepat. Jawaban yang benar: "));
+                            var bold = document.createElement("b"); bold.textContent = ct ? ct.textContent : ""; feedback.appendChild(bold);
+                            feedback.appendChild(document.createTextNode((/[.?!]$/.test(bold.textContent) ? " " : ". ") + "Baca lagi penjelasan di atas untuk alasannya. "));
+                        }
+                        var rb = document.createElement("button");
+                        rb.type = "button"; rb.className = "retry-btn"; rb.textContent = "Coba lagi";
+                        rb.addEventListener("click", function () { resetBox(practiceBox); });
+                        feedback.appendChild(rb);
                     }
                 );
             }
@@ -4011,6 +4025,25 @@ sectionPracticeBoxes.forEach(
 );
 
 
+
+function resetBox(box) {
+    box.dataset.answered = "false";
+    box.querySelectorAll(".practice-option").forEach(function (b) { b.disabled = false; b.classList.remove("correct", "wrong", "selected"); });
+    var f = box.querySelector(".practice-feedback"); if (f) { f.textContent = ""; f.className = "practice-feedback"; }
+}
+(function () {
+    var anchor = document.getElementById("typedResetButton");
+    if (!anchor) return;
+    var all = document.createElement("button");
+    all.type = "button"; all.className = "typed-reset-button"; all.textContent = "Reset semua latihan";
+    anchor.insertAdjacentElement("afterend", all);
+    all.addEventListener("click", function () {
+        if (!confirm("Reset semua latihan di halaman ini? Jawabanmu akan dihapus.")) return;
+        document.querySelectorAll(".section-practice").forEach(resetBox);
+        anchor.click();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+})();
 /* FINAL TYPED PRACTICE */
 
 const typedPracticeItems =
